@@ -1,0 +1,384 @@
+{
+  "surface": "ext-json",
+  "version": 1,
+  "generated_by": "extract-ext-json.ts running primebrick-v3-core/src/ext-json.ts (reference implementation)",
+  "generated_at": "2026-12-09T20:51:51.954Z",
+  "ser": [
+    {
+      "id": "ser/int-small",
+      "wire": "{\"v\":42}"
+    },
+    {
+      "id": "ser/int-negative",
+      "wire": "{\"v\":-7}"
+    },
+    {
+      "id": "ser/int-zero",
+      "wire": "{\"v\":0}"
+    },
+    {
+      "id": "ser/bigint-safe-max",
+      "wire": "{\"v\":9007199254740991}"
+    },
+    {
+      "id": "ser/bigint-over-safe",
+      "wire": "{\"v\":9007199254740993}"
+    },
+    {
+      "id": "ser/bigint-huge",
+      "wire": "{\"v\":123456789012345678901234567890}"
+    },
+    {
+      "id": "ser/bigint-negative-huge",
+      "wire": "{\"v\":-123456789012345678901234567890}"
+    },
+    {
+      "id": "ser/float-simple",
+      "wire": "{\"v\":1.5}"
+    },
+    {
+      "id": "ser/float-negative",
+      "wire": "{\"v\":-0.25}"
+    },
+    {
+      "id": "ser/string-unicode",
+      "wire": "{\"v\":\"città € ✓ \"}"
+    },
+    {
+      "id": "ser/string-escapes",
+      "wire": "{\"v\":\"a\\\"b\\\\c\\nd\\te\"}"
+    },
+    {
+      "id": "ser/null",
+      "wire": "{\"v\":null}"
+    },
+    {
+      "id": "ser/bool-true",
+      "wire": "{\"v\":true}"
+    },
+    {
+      "id": "ser/bool-false",
+      "wire": "{\"v\":false}"
+    },
+    {
+      "id": "ser/array-mixed",
+      "wire": "{\"v\":[1,2,1.5,\"x\",null,true]}"
+    },
+    {
+      "id": "ser/nested-deep",
+      "wire": "{\"a\":{\"b\":{\"c\":{\"d\":[1,{\"e\":2.5}]}}}}"
+    },
+    {
+      "id": "ser/key-order-preserved",
+      "wire": "{\"z\":1,\"a\":2,\"m\":3}"
+    },
+    {
+      "id": "ser/bigint-in-nested-array",
+      "wire": "{\"items\":[{\"id\":9007199254740993,\"n\":\"x\"}]}"
+    },
+    {
+      "id": "ser/empty-object",
+      "wire": "{}"
+    },
+    {
+      "id": "ser/empty-array",
+      "wire": "{\"v\":[]}"
+    }
+  ],
+  "des": [
+    {
+      "id": "des/int-small",
+      "wire": "{\"v\":42}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "42"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/int-becomes-bigint",
+      "wire": "{\"v\":42}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "42"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/float-stays-number",
+      "wire": "{\"v\":1.5}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "des/e-notation-int-becomes-bigint",
+      "wire": "{\"v\":1e3}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "1000"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/decimal-point-int-becomes-bigint",
+      "wire": "{\"v\":1.0}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/huge-int-exact",
+      "wire": "{\"v\":123456789012345678901234567890}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "123456789012345678901234567890"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/over-safe-exact",
+      "wire": "{\"v\":9007199254740993}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "9007199254740993"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/negative-int",
+      "wire": "{\"v\":-42}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "-42"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/rfc7807-status-stays-number",
+      "wire": "{\"type\":\"about:blank\",\"title\":\"T\",\"detail\":\"D\",\"status\":400}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "type": {
+            "k": "string",
+            "v": "about:blank"
+          },
+          "title": {
+            "k": "string",
+            "v": "T"
+          },
+          "detail": {
+            "k": "string",
+            "v": "D"
+          },
+          "status": {
+            "k": "number",
+            "v": 400
+          }
+        }
+      }
+    },
+    {
+      "id": "des/status-elsewhere-stays-bigint",
+      "wire": "{\"status\":400}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "status": {
+            "k": "bigint",
+            "v": "400"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/nested-bigint",
+      "wire": "{\"a\":{\"b\":[{\"c\":9007199254740993}]}}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "a": {
+            "k": "object",
+            "v": {
+              "b": {
+                "k": "array",
+                "v": [
+                  {
+                    "k": "object",
+                    "v": {
+                      "c": {
+                        "k": "bigint",
+                        "v": "9007199254740993"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "des/unicode-string",
+      "wire": "{\"v\":\"città € \"}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "string",
+            "v": "città € "
+          }
+        }
+      }
+    },
+    {
+      "id": "des/escaped-chars",
+      "wire": "{\"v\":\"a\\\"b\\\\c\\nd\"}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "string",
+            "v": "a\"b\\c\nd"
+          }
+        }
+      }
+    },
+    {
+      "id": "des/null-and-bools",
+      "wire": "{\"a\":null,\"b\":true,\"c\":false}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "a": {
+            "k": "null"
+          },
+          "b": {
+            "k": "bool",
+            "v": true
+          },
+          "c": {
+            "k": "bool",
+            "v": false
+          }
+        }
+      }
+    },
+    {
+      "id": "des/array-order",
+      "wire": "{\"v\":[1,2,3]}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "array",
+            "v": [
+              {
+                "k": "bigint",
+                "v": "1"
+              },
+              {
+                "k": "bigint",
+                "v": "2"
+              },
+              {
+                "k": "bigint",
+                "v": "3"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "neg": [
+    {
+      "id": "neg/duplicate-key",
+      "wire": "{\"a\":1,\"a\":2}",
+      "error_prefix": "SyntaxError: ext-json: duplicate key \"a\" @11"
+    },
+    {
+      "id": "neg/duplicate-key-nested",
+      "wire": "{\"x\":{\"a\":1,\"a\":2}}",
+      "error_prefix": "SyntaxError: ext-json: duplicate key \"a\" @16"
+    },
+    {
+      "id": "neg/trailing-comma-object",
+      "wire": "{\"a\":1,}",
+      "error_prefix": "SyntaxError: ext-json: mismatched closing bracket or trailin"
+    },
+    {
+      "id": "neg/trailing-comma-array",
+      "wire": "[1,2,]",
+      "error_prefix": "SyntaxError: ext-json: mismatched closing bracket or trailin"
+    },
+    {
+      "id": "neg/unterminated-string",
+      "wire": "{\"a\":\"abc}",
+      "error_prefix": "SyntaxError: ext-json: unterminated string @5"
+    },
+    {
+      "id": "neg/unexpected-end",
+      "wire": "{\"a\":",
+      "error_prefix": "SyntaxError: ext-json: unclosed or truncated input @5"
+    },
+    {
+      "id": "neg/single-quotes",
+      "wire": "{'a':1}",
+      "error_prefix": "SyntaxError: ext-json: expected key string @1"
+    },
+    {
+      "id": "neg/leading-zero",
+      "wire": "{\"v\":01}",
+      "error_prefix": "SyntaxError: ext-json: invalid literal 01 @7"
+    },
+    {
+      "id": "neg/bare-identifier",
+      "wire": "{\"v\":undefined}",
+      "error_prefix": "SyntaxError: ext-json: invalid literal undefined @14"
+    },
+    {
+      "id": "neg/empty-input",
+      "wire": "",
+      "error_prefix": "SyntaxError: ext-json: unclosed or truncated input @0"
+    }
+  ]
+}

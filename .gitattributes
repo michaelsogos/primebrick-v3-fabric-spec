@@ -1,0 +1,3 @@
+# Byte fidelity is the contract of this repo: golden vectors capture exact
+# wire bytes. LF everywhere, enforced at construction — never by convention.
+* text=auto eol=lf
