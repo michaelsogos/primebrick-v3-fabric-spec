@@ -26,7 +26,7 @@ const derivations = [
   { gen: 1, partB: partB1 }, { gen: 2, partB: partB2 }, { gen: 100, partB: partB1 },
 ].map(({ gen, partB }) => {
   const key = deriveMessageKey(partA, partB, gen);
-  return { id: `derive/gen-${gen}${gen === 100 ? "-same-partB" : ""}`, partA, partB, generation: gen, key_hex: key.toString("hex"), key_len: key.length };
+  return { id: `derive/gen-${gen}${gen === 100 ? "-same-partb" : ""}`, partA, partB, generation: gen, key_hex: key.toString("hex"), key_len: key.length };
 });
 if (derivations[0].key_len !== 32) failures.push("derived key is not 32 bytes");
 // cross-check: same input → same output; different gen/partB → different output
@@ -89,7 +89,6 @@ catch (e) { negs.push({ id: "neg/wrong-key", error: e instanceof Error ? e.messa
 const out = {
   surface: "fabric-crypto", version: 1,
   generated_by: "extract-crypto.ts running primebrick-v3-sdk nats/message-envelope+key-provider (reference implementation)",
-  generated_at: new Date().toISOString(),
   algorithm: "AES-256-GCM, iv 12B, tag 16B appended to ciphertext; key = HMAC-SHA256(partA, `${partB}:${generation}`)",
   wire_format: `ext-json {"enc":1,"gen":N,"iv":b64url(12B),"data":b64url(ct||tag)}; plaintext = extJsonStringify({p,h})`,
   key_derivation: derivations,

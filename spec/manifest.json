@@ -1,0 +1,31 @@
+{
+  "manifest_version": 1,
+  "surfaces": [
+    {
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "spec_chapter": "spec/ext-json.md",
+      "spec_version": "0.1.0",
+      "golden": "golden/ext-json/vectors.json",
+      "golden_format_version": 1,
+      "counts": { "ser": 20, "des": 15, "neg": 10 }
+    },
+    {
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/crypto/vectors.json",
+      "golden_format_version": 1,
+      "counts": { "key_derivation": 3, "seal_fixed_iv": 5, "neg": 3 }
+    },
+    {
+      "surface": "entity-meta",
+      "kind": "snapshot",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/meta/test_item.json",
+      "golden_format_version": 1
+    }
+  ]
+}

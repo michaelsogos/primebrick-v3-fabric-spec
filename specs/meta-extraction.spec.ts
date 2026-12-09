@@ -66,7 +66,7 @@ describe("extractor reproducibility — oracle property", () => {
     const before = read(GOLDEN);
     const run = spawnSync("bun", ["tools/extract-meta.ts"], { encoding: "utf8" });
     expect(run.status, run.stderr?.slice(0, 400)).toBe(0);
-    const mask = (s: string) => s.replace(/"generated_at": "[^"]+"/, '"generated_at": "<m>"');
-    expect(mask(read(GOLDEN))).toBe(mask(before));
+    // extraction is a pure function (spec/golden-format.md §8) — no masking of any kind
+    expect(read(GOLDEN)).toBe(before);
   });
 });

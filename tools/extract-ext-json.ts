@@ -97,7 +97,7 @@ const negCases: NegCase[] = [
 ];
 
 interface VecOut {
-  surface: "ext-json"; version: 1; generated_by: string; generated_at: string;
+  surface: "ext-json"; version: 1; generated_by: string;
   ser: { id: string; input: Desc; wire: string }[];
   des: { id: string; wire: string; expect: Desc }[];
   neg: { id: string; wire: string; error_prefix: string }[];
@@ -106,7 +106,6 @@ interface VecOut {
 const out: VecOut = {
   surface: "ext-json", version: 1,
   generated_by: "extract-ext-json.ts running primebrick-v3-core/src/ext-json.ts (reference implementation)",
-  generated_at: new Date().toISOString(),
   ser: [], des: [], neg: [],
 };
 

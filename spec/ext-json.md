@@ -2,7 +2,7 @@
 
 Specification version: 0.1.0
 
-Status: Draft — pre-freeze; the golden vector format remains provisional until milestone M1.5
+Status: Draft — the golden vector format is frozen since milestone M1.5 (`spec/golden-format.md`)
 
 The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, and **MAY** in this document are to be interpreted as described in RFC2119. These words are
 normative only when they appear in uppercase.

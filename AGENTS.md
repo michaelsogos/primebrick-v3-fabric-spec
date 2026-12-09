@@ -61,8 +61,8 @@ analysis ledgers in workspace plans may be Italian).
 
 - **Tagged descriptors for bigint** — JSON cannot carry bigint; vectors encode
   values as `{"k":"bigint","v":"<decimal digits>"}` and siblings
-  (`number`/`string`/`bool`/`null`/`array`/`object`). The format is frozen at
-  milestone M1 exit; until then it is documented as provisional.
+  (`number`/`string`/`bool`/`null`/`array`/`object`). The golden format is
+  frozen since milestone M1.5 — see `spec/golden-format.md`.
 - **Fixture material is labeled fake** — every crypto fixture key carries
   `FIXTURE-FAKE` in its value so no scanner or human can mistake it.
 - **Escape-exact construction** — test strings with escapes are built
