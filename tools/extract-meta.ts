@@ -24,7 +24,6 @@ const out = {
   service: "boilerplate",
   version: 1,
   generated_by: "extract-meta.ts — real chain: boilerplateEntityDecls → makeEntityRouter → entityMeta sidecar (auth-invariant by construction)",
-  generated_at: new Date().toISOString(),
   invariants: [
     "response body is constant across authenticated users (handler takes no request)",
     "actions derived from registered ops only — never declared",

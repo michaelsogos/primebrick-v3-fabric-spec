@@ -74,9 +74,8 @@ describe("extractors are byte-reproducible oracles", () => {
       const before = read(golden);
       const run = spawnSync("bun", [tool], { encoding: "utf8" });
       expect(run.status, `${tool} exited ${run.status}: ${run.stderr?.slice(0, 300)}`).toBe(0);
-      // generated_at is the only legitimately volatile field — compare with it masked
-      const mask = (s: string) => s.replace(/"generated_at": "[^"]+"/, '"generated_at": "<masked>"');
-      expect(mask(read(golden))).toBe(mask(before));
+      // extraction is a pure function (spec/golden-format.md §8) — no masking of any kind
+      expect(read(golden)).toBe(before);
     });
   }
 });
