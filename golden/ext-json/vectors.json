@@ -2,86 +2,335 @@
   "surface": "ext-json",
   "version": 1,
   "generated_by": "extract-ext-json.ts running primebrick-v3-core/src/ext-json.ts (reference implementation)",
-  "generated_at": "2026-12-09T21:08:56.976Z",
+  "generated_at": "2026-12-09T21:39:20.880Z",
   "ser": [
     {
       "id": "ser/int-small",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": 42
+          }
+        }
+      },
       "wire": "{\"v\":42}"
     },
     {
       "id": "ser/int-negative",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": -7
+          }
+        }
+      },
       "wire": "{\"v\":-7}"
     },
     {
       "id": "ser/int-zero",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": 0
+          }
+        }
+      },
       "wire": "{\"v\":0}"
     },
     {
       "id": "ser/bigint-safe-max",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "9007199254740991"
+          }
+        }
+      },
       "wire": "{\"v\":9007199254740991}"
     },
     {
       "id": "ser/bigint-over-safe",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "9007199254740993"
+          }
+        }
+      },
       "wire": "{\"v\":9007199254740993}"
     },
     {
       "id": "ser/bigint-huge",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "123456789012345678901234567890"
+          }
+        }
+      },
       "wire": "{\"v\":123456789012345678901234567890}"
     },
     {
       "id": "ser/bigint-negative-huge",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "-123456789012345678901234567890"
+          }
+        }
+      },
       "wire": "{\"v\":-123456789012345678901234567890}"
     },
     {
       "id": "ser/float-simple",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": 1.5
+          }
+        }
+      },
       "wire": "{\"v\":1.5}"
     },
     {
       "id": "ser/float-negative",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": -0.25
+          }
+        }
+      },
       "wire": "{\"v\":-0.25}"
     },
     {
       "id": "ser/string-unicode",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "string",
+            "v": "città € ✓ "
+          }
+        }
+      },
       "wire": "{\"v\":\"città € ✓ \"}"
     },
     {
       "id": "ser/string-escapes",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "string",
+            "v": "a\"b\\c\nd\te"
+          }
+        }
+      },
       "wire": "{\"v\":\"a\\\"b\\\\c\\nd\\te\"}"
     },
     {
       "id": "ser/null",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "null"
+          }
+        }
+      },
       "wire": "{\"v\":null}"
     },
     {
       "id": "ser/bool-true",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bool",
+            "v": true
+          }
+        }
+      },
       "wire": "{\"v\":true}"
     },
     {
       "id": "ser/bool-false",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bool",
+            "v": false
+          }
+        }
+      },
       "wire": "{\"v\":false}"
     },
     {
       "id": "ser/array-mixed",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "array",
+            "v": [
+              {
+                "k": "number",
+                "v": 1
+              },
+              {
+                "k": "bigint",
+                "v": "2"
+              },
+              {
+                "k": "number",
+                "v": 1.5
+              },
+              {
+                "k": "string",
+                "v": "x"
+              },
+              {
+                "k": "null"
+              },
+              {
+                "k": "bool",
+                "v": true
+              }
+            ]
+          }
+        }
+      },
       "wire": "{\"v\":[1,2,1.5,\"x\",null,true]}"
     },
     {
       "id": "ser/nested-deep",
+      "input": {
+        "k": "object",
+        "v": {
+          "a": {
+            "k": "object",
+            "v": {
+              "b": {
+                "k": "object",
+                "v": {
+                  "c": {
+                    "k": "object",
+                    "v": {
+                      "d": {
+                        "k": "array",
+                        "v": [
+                          {
+                            "k": "bigint",
+                            "v": "1"
+                          },
+                          {
+                            "k": "object",
+                            "v": {
+                              "e": {
+                                "k": "number",
+                                "v": 2.5
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "wire": "{\"a\":{\"b\":{\"c\":{\"d\":[1,{\"e\":2.5}]}}}}"
     },
     {
       "id": "ser/key-order-preserved",
+      "input": {
+        "k": "object",
+        "v": {
+          "z": {
+            "k": "number",
+            "v": 1
+          },
+          "a": {
+            "k": "number",
+            "v": 2
+          },
+          "m": {
+            "k": "number",
+            "v": 3
+          }
+        }
+      },
       "wire": "{\"z\":1,\"a\":2,\"m\":3}"
     },
     {
       "id": "ser/bigint-in-nested-array",
+      "input": {
+        "k": "object",
+        "v": {
+          "items": {
+            "k": "array",
+            "v": [
+              {
+                "k": "object",
+                "v": {
+                  "id": {
+                    "k": "bigint",
+                    "v": "9007199254740993"
+                  },
+                  "n": {
+                    "k": "string",
+                    "v": "x"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
       "wire": "{\"items\":[{\"id\":9007199254740993,\"n\":\"x\"}]}"
     },
     {
       "id": "ser/empty-object",
+      "input": {
+        "k": "object",
+        "v": {}
+      },
       "wire": "{}"
     },
     {
       "id": "ser/empty-array",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "array",
+            "v": []
+          }
+        }
+      },
       "wire": "{\"v\":[]}"
     }
   ],

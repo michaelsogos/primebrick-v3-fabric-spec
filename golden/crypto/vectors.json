@@ -2,7 +2,7 @@
   "surface": "fabric-crypto",
   "version": 1,
   "generated_by": "extract-crypto.ts running primebrick-v3-sdk nats/message-envelope+key-provider (reference implementation)",
-  "generated_at": "2026-12-09T21:08:57.034Z",
+  "generated_at": "2026-12-09T21:39:20.934Z",
   "algorithm": "AES-256-GCM, iv 12B, tag 16B appended to ciphertext; key = HMAC-SHA256(partA, `${partB}:${generation}`)",
   "wire_format": "ext-json {\"enc\":1,\"gen\":N,\"iv\":b64url(12B),\"data\":b64url(ct||tag)}; plaintext = extJsonStringify({p,h})",
   "key_derivation": [
