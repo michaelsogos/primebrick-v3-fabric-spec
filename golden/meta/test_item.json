@@ -1,0 +1,272 @@
+{
+  "surface": "entity-meta",
+  "entity": "test_item",
+  "service": "boilerplate",
+  "version": 1,
+  "generated_by": "extract-meta.ts — real chain: boilerplateEntityDecls → makeEntityRouter → entityMeta sidecar (auth-invariant by construction)",
+  "generated_at": "2026-12-09T21:08:56.908Z",
+  "invariants": [
+    "response body is constant across authenticated users (handler takes no request)",
+    "actions derived from registered ops only — never declared",
+    "custom entity_op chrome: none declared for test_item at capture time"
+  ],
+  "meta": {
+    "entity": "test_item",
+    "translation_key": "test_item",
+    "entities_ns": "boilerplate",
+    "uid": "uuid",
+    "display_field": "name",
+    "columns": [
+      {
+        "key": "name",
+        "label_key": "boilerplate.entities.test_item.fields.name",
+        "type": "text",
+        "order": 10,
+        "nullable": false,
+        "max_length": 120,
+        "pg_type": "varchar(120)",
+        "uniques": [
+          "solo:name"
+        ],
+        "sticky": true,
+        "hideable": false,
+        "min_length": 5
+      },
+      {
+        "key": "note",
+        "label_key": "boilerplate.entities.test_item.fields.note",
+        "type": "text",
+        "order": 20,
+        "nullable": true,
+        "pg_type": "text"
+      },
+      {
+        "key": "enabled",
+        "label_key": "boilerplate.entities.test_item.fields.enabled",
+        "type": "boolean",
+        "order": 30,
+        "searchable": false,
+        "nullable": false,
+        "pg_type": "boolean"
+      },
+      {
+        "key": "created_at",
+        "label_key": "system.common.fields.created_at",
+        "type": "datetime",
+        "order": 2110,
+        "default_visible": false,
+        "audited": true,
+        "searchable": false,
+        "nullable": false,
+        "db_default": true,
+        "pg_type": "timestamptz"
+      },
+      {
+        "key": "created_by",
+        "label_key": "system.common.fields.created_by",
+        "type": "ref",
+        "order": 2100,
+        "default_visible": false,
+        "audited": true,
+        "options_source": "audit.actors",
+        "ref": {
+          "entity_field": "created_by_ref_entity",
+          "key_field": "created_by_ref_key"
+        },
+        "nullable": false,
+        "default": "system",
+        "db_default": true,
+        "pg_type": "text"
+      },
+      {
+        "key": "updated_at",
+        "label_key": "system.common.fields.updated_at",
+        "type": "datetime",
+        "order": 2130,
+        "default_visible": false,
+        "audited": true,
+        "searchable": false,
+        "nullable": false,
+        "db_default": true,
+        "pg_type": "timestamptz"
+      },
+      {
+        "key": "updated_by",
+        "label_key": "system.common.fields.updated_by",
+        "type": "ref",
+        "order": 2120,
+        "default_visible": false,
+        "audited": true,
+        "options_source": "audit.actors",
+        "ref": {
+          "entity_field": "updated_by_ref_entity",
+          "key_field": "updated_by_ref_key"
+        },
+        "nullable": false,
+        "default": "system",
+        "db_default": true,
+        "pg_type": "text"
+      },
+      {
+        "key": "version",
+        "label_key": "system.common.fields.version",
+        "type": "number",
+        "order": 2900,
+        "default_visible": false,
+        "audited": true,
+        "searchable": false,
+        "sortable": false,
+        "nullable": false,
+        "default": 1,
+        "db_default": true,
+        "pg_type": "int4"
+      },
+      {
+        "key": "deleted_at",
+        "label_key": "system.common.fields.deleted_at",
+        "type": "datetime",
+        "order": 2150,
+        "default_visible": false,
+        "audited": true,
+        "searchable": false,
+        "nullable": true,
+        "pg_type": "timestamptz"
+      },
+      {
+        "key": "deleted_by",
+        "label_key": "system.common.fields.deleted_by",
+        "type": "ref",
+        "order": 2140,
+        "default_visible": false,
+        "audited": true,
+        "options_source": "audit.actors",
+        "ref": {
+          "entity_field": "deleted_by_ref_entity",
+          "key_field": "deleted_by_ref_key"
+        },
+        "nullable": true,
+        "pg_type": "text"
+      },
+      {
+        "key": "uuid",
+        "label_key": "system.common.fields.uuid",
+        "type": "text",
+        "order": -1,
+        "sticky": true,
+        "default_visible": false,
+        "nullable": false,
+        "db_default": true,
+        "pg_type": "uuid"
+      }
+    ],
+    "table": {
+      "default_view": "table",
+      "default_sort": {
+        "key": "updated_at",
+        "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+        10,
+        25,
+        50
+      ]
+    },
+    "display_name": "${name}",
+    "collaboration": {
+      "enabled": false,
+      "expose_editing_value": true
+    },
+    "actions": [
+      {
+        "op": "list",
+        "permissions": [],
+        "sentinel": "_authenticated_user",
+        "enabled": true
+      },
+      {
+        "op": "meta",
+        "permissions": [],
+        "sentinel": "_authenticated_user",
+        "enabled": true
+      },
+      {
+        "op": "get",
+        "permissions": [],
+        "sentinel": "_authenticated_user",
+        "enabled": true
+      },
+      {
+        "op": "create.single",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true
+      },
+      {
+        "op": "update.single",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true,
+        "color": "primary"
+      },
+      {
+        "op": "delete.single",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true
+      },
+      {
+        "op": "purge.single",
+        "permissions": [],
+        "enabled": false
+      },
+      {
+        "op": "restore.single",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true
+      },
+      {
+        "op": "read.audit",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true
+      },
+      {
+        "op": "export",
+        "permissions": [],
+        "enabled": false,
+        "color": "primary",
+        "variant": "outline"
+      },
+      {
+        "op": "delete.bulk",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true
+      },
+      {
+        "op": "restore.bulk",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true
+      },
+      {
+        "op": "duplicate.bulk",
+        "permissions": [],
+        "enabled": false,
+        "color": "violet",
+        "icon": "copy"
+      },
+      {
+        "op": "update.bulk",
+        "permissions": [],
+        "sentinel": "_authenticated_admin",
+        "enabled": true,
+        "color": "primary",
+        "icon": "pencil",
+        "confirm_key": "app.common.update_entities_confirm"
+      }
+    ]
+  }
+}

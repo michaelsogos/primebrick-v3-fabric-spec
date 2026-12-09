@@ -2,7 +2,7 @@
   "surface": "ext-json",
   "version": 1,
   "generated_by": "extract-ext-json.ts running primebrick-v3-core/src/ext-json.ts (reference implementation)",
-  "generated_at": "2026-12-09T20:51:51.954Z",
+  "generated_at": "2026-12-09T21:08:56.976Z",
   "ser": [
     {
       "id": "ser/int-small",
