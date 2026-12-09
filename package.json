@@ -1,0 +1,13 @@
+{
+  "name": "@primebrick/fabric-spec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Language-neutral fabric contract: extracted specification, golden vectors, conformance harness",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "extract:ext-json": "bun tools/extract-ext-json.ts",
+    "extract:crypto": "bun tools/extract-crypto.ts"
+  }
+}

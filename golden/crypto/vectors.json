@@ -1,0 +1,95 @@
+{
+  "surface": "fabric-crypto",
+  "version": 1,
+  "generated_by": "extract-crypto.ts running primebrick-v3-sdk nats/message-envelope+key-provider (reference implementation)",
+  "generated_at": "2026-12-09T20:51:52.049Z",
+  "algorithm": "AES-256-GCM, iv 12B, tag 16B appended to ciphertext; key = HMAC-SHA256(partA, `${partB}:${generation}`)",
+  "wire_format": "ext-json {\"enc\":1,\"gen\":N,\"iv\":b64url(12B),\"data\":b64url(ct||tag)}; plaintext = extJsonStringify({p,h})",
+  "key_derivation": [
+    {
+      "id": "derive/gen-1",
+      "partA": "FIXTURE-FAKE-parte-A-attestation-material-000000000000",
+      "partB": "FIXTURE-FAKE-parte-B-gen-1",
+      "generation": 1,
+      "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
+      "key_len": 32
+    },
+    {
+      "id": "derive/gen-2",
+      "partA": "FIXTURE-FAKE-parte-A-attestation-material-000000000000",
+      "partB": "FIXTURE-FAKE-parte-B-gen-2",
+      "generation": 2,
+      "key_hex": "83a0de117d7973434661b640412a956f954d63fa346cf7542cd3af141ed06b77",
+      "key_len": 32
+    },
+    {
+      "id": "derive/gen-100-same-partB",
+      "partA": "FIXTURE-FAKE-parte-A-attestation-material-000000000000",
+      "partB": "FIXTURE-FAKE-parte-B-gen-1",
+      "generation": 100,
+      "key_hex": "dd9503608c5f6f4a73a1767ada0d434de0cf98af14982133639b507295c5da43",
+      "key_len": 32
+    }
+  ],
+  "seal_fixed_iv": [
+    {
+      "id": "seal/simple-payload",
+      "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
+      "iv_hex": "000102030405060708090a0b",
+      "plaintext": "{\"p\":{\"op\":\"ping\",\"n\":42},\"h\":{}}",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOCkOohhgR7_P7-rjUDP5GqnS5MBOu00GiQZKxwuIbojF75PI7sudaUWeg\"}"
+    },
+    {
+      "id": "seal/with-sensitive-headers",
+      "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
+      "iv_hex": "000102030405060708090a0b",
+      "plaintext": "{\"p\":{\"x\":1},\"h\":{\"x-primebrick-user\":\"fixture-user\",\"x-primebrick-permissions\":\"a,b\"}}",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iPf2IoM-3VX5eqf8jVbAriz8W9pBIKZtCnQRwxHzYJQfsGMt2tEIf1jnkC55YVrw786D34Izi_Ev6Ibx5AwWz1cxXSX8u15M5MQsIpws2f8JxPiyKMgPamN1PNBPXUTf4A\"}"
+    },
+    {
+      "id": "seal/bigint-payload",
+      "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
+      "iv_hex": "000102030405060708090a0b",
+      "plaintext": "{\"p\":{\"id\":9007199254740993},\"h\":{}}",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOawOoh6wUemaaS-nRvZ6WqlD4YQL-MsCXteywn8lSLnnIRespypORaUaM0w2A\"}"
+    },
+    {
+      "id": "seal/null-payload",
+      "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
+      "iv_hex": "000102030405060708090a0b",
+      "plaintext": "{\"p\":null,\"h\":{}}",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNLg3-O4NJAr003qJeBUK_1fDjHpFZL36uEwefmy\"}"
+    },
+    {
+      "id": "seal/unicode",
+      "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
+      "iv_hex": "000102030405060708090a0b",
+      "plaintext": "{\"p\":{\"msg\":\"città €\"},\"h\":{}}",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOKnf5B50xT4LOlEDw4PXPK3S5MBOu00GiQZymXIazU-giftNNFZzu6HOg\"}"
+    }
+  ],
+  "structural_random_iv": {
+    "wire_shape_keys": [
+      "data",
+      "enc",
+      "gen",
+      "iv"
+    ],
+    "enc": 1,
+    "iv_b64url_len": 16
+  },
+  "neg": [
+    {
+      "id": "neg/tampered-ciphertext",
+      "error": "MESSAGE_INTEGRITY_VIOLATION"
+    },
+    {
+      "id": "neg/unknown-generation",
+      "error": "MESSAGE_KEY_GENERATION_UNKNOWN"
+    },
+    {
+      "id": "neg/wrong-key",
+      "error": "MESSAGE_INTEGRITY_VIOLATION"
+    }
+  ]
+}
