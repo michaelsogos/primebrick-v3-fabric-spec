@@ -98,7 +98,7 @@ const negCases: NegCase[] = [
 
 interface VecOut {
   surface: "ext-json"; version: 1; generated_by: string; generated_at: string;
-  ser: { id: string; wire: string }[];
+  ser: { id: string; input: Desc; wire: string }[];
   des: { id: string; wire: string; expect: Desc }[];
   neg: { id: string; wire: string; error_prefix: string }[];
 }
@@ -114,7 +114,7 @@ const failures: string[] = [];
 
 for (const c of serCases) {
   const wire = extJsonStringify(c.value);
-  out.ser.push({ id: c.id, wire });
+  out.ser.push({ id: c.id, input: describe(c.value), wire });
   // self-check: roundtrip must come back through describe() consistently
   const back = extJsonParse(wire);
   if (extJsonStringify(back) !== wire) failures.push(`${c.id}: roundtrip unstable ${wire} -> ${extJsonStringify(back)}`);
