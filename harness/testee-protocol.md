@@ -92,3 +92,59 @@ Surface ops are plain-input (no tagged descriptors — key material is hex text)
   on every seal vector with that vector's own wire and key.
 
 A crypto testee never judges: tampered inputs are ordinary opens to it.
+
+## SQL generation ops (additive — sql-generation surface)
+
+One request per golden case:
+
+```json
+{"id":"add/plain","op":"sql-generate","input":{"entity":"test_item","operation":"add","args":{"values":{"k":"object","v":{"name":{"k":"string","v":"fixture-item"},"note":{"k":"string","v":"a note"},"enabled":{"k":"bool","v":true}}},"actor":{"k":"string","v":"fixture-actor"}}}}
+```
+
+- `input.entity` is the wire entity name; `input.operation` is the repository
+  method name (`add`, `update`, `delete`, `findByUUID`, `findAll`, `addMany`,
+  `updateMany`, `deleteMany`); `input.args` carries the operation arguments
+  beyond the entity, every leaf as a tagged descriptor. Per-operation keys:
+  `add` → `values`+`actor`; `update` → `payload`+`actor` (identity, updates
+  and version merged, exactly the repository signature); `delete` →
+  `match`+`actor`; `findByUUID` → `uuid`; `findAll` → `filter`;
+  `addMany`/`updateMany`/`deleteMany` → `rows`+`actor`.
+- The testee materializes the descriptor args into native values, invokes
+  the operation on the implementation under test against a **recording
+  client**, and responds with the RAW transcript:
+
+```json
+{"id":"add/plain","ok":true,"output":{"k":"sql-transcript","v":[{"sql":"WITH ins AS (…","params":[{"k":"string","v":"fixture-item"}]}]}}
+```
+
+- `sql-transcript` is an ordered array of `{sql, params}` — one entry per
+  client query the implementation emits, in execution order; `params` is the
+  ordered array of tagged descriptors of the bound parameters. The SQL is
+  reported raw: volatile temp-table suffixes are NOT masked by the testee.
+  The mask rule lives runner-side — the testee never normalizes, never judges.
+
+### The recording-client contract (what a port must implement)
+
+The recording client is not a SQL executor. It records every `(text, params)`
+pair in order and returns canned success-shaped results that keep the
+implementation on its happy path:
+
+1. A statement containing `public.pg_raise` WITHOUT a `RETURNING` clause is a
+   guard probe: zero rows, `rowCount` 0.
+2. A statement with a `RETURNING` clause, or starting with `SELECT` (and not
+   a guard probe): exactly one entity-shaped row, `rowCount` 1. The row
+   content never influences the generated SQL on the happy path — it only
+   needs to be a complete row of the entity shape so hydration succeeds.
+3. The bulk target write — `INSERT INTO`/`UPDATE` of the real table reading
+   from a temp table: zero rows, `rowCount` = the number of input rows of the
+   bulk operation.
+4. Everything else (`BEGIN`, `COMMIT`, `SET LOCAL`, `CREATE TEMP TABLE`,
+   temp-table inserts, …): zero rows, `rowCount` 0.
+5. The client behaves as a pool-bound connection: `connect()` returns a
+   client sharing the same transcript, `release()` is a no-op. This exercises
+   the transaction-control path (`BEGIN`/`SET LOCAL`/`COMMIT`) exactly as in
+   production.
+
+If the implementation leaves the happy path mid-operation (throws), the
+testee reports `ok:false` with the implementation's own error text — a
+conformance signal, not something to hide.
