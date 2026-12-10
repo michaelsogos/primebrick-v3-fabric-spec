@@ -9,6 +9,29 @@
       "id": "add/plain",
       "op": "add",
       "entity": "test_item",
+      "input": {
+        "values": {
+          "k": "object",
+          "v": {
+            "name": {
+              "k": "string",
+              "v": "fixture-item"
+            },
+            "note": {
+              "k": "string",
+              "v": "a note"
+            },
+            "enabled": {
+              "k": "bool",
+              "v": true
+            }
+          }
+        },
+        "actor": {
+          "k": "string",
+          "v": "fixture-actor"
+        }
+      },
       "transcript": [
         {
           "sql": "WITH ins AS (\n  INSERT INTO \"boilerplate\".\"test_items\" (\"name\", \"note\", \"enabled\", \"created_at\", \"created_by\", \"updated_at\", \"updated_by\") VALUES ($1, $2, $3, clock_timestamp(), $4, clock_timestamp(), $5)\n  ON CONFLICT DO NOTHING\n  RETURNING \"created_at\" AS \"created_at\", \"created_by\" AS \"created_by\", \"updated_at\" AS \"updated_at\", \"updated_by\" AS \"updated_by\", \"version\" AS \"version\", \"deleted_at\" AS \"deleted_at\", \"deleted_by\" AS \"deleted_by\", \"uuid\" AS \"uuid\", \"name\" AS \"name\", \"note\" AS \"note\", \"enabled\" AS \"enabled\"\n),\nconflict AS (\n  SELECT t.\"uuid\" AS c_uuid, t.\"deleted_at\" AS c_deleted_at,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) THEN 'name' END AS c_constraint,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) THEN jsonb_build_object('name', $1) END AS c_keys\n  FROM \"boilerplate\".\"test_items\" t\n  WHERE (t.\"name\" IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL)\n  LIMIT 1\n),\nraised AS (\n  SELECT public.pg_raise(\n    CASE WHEN c.c_deleted_at IS NULL THEN 'ERR04' ELSE 'ERR05' END,\n    'add: unique constraint violation on TestItemEntity',\n    jsonb_build_object(\n      'entity', 'TestItemEntity',\n      'table', 'boilerplate.test_items',\n      'uuid', c.c_uuid::text,\n      'constraint', c.c_constraint,\n      'keys', c.c_keys\n    )::text\n  ) AS _raised\n  FROM conflict c\n)\nSELECT ins.* FROM ins WHERE NOT EXISTS (SELECT 1 FROM raised)",
@@ -41,6 +64,29 @@
       "id": "update/version-guard",
       "op": "update",
       "entity": "test_item",
+      "input": {
+        "payload": {
+          "k": "object",
+          "v": {
+            "uuid": {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            },
+            "name": {
+              "k": "string",
+              "v": "renamed"
+            },
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            }
+          }
+        },
+        "actor": {
+          "k": "string",
+          "v": "fixture-actor"
+        }
+      },
       "transcript": [
         {
           "sql": "WITH matched AS (\n  SELECT * FROM \"boilerplate\".\"test_items\" WHERE \"uuid\" = $3\n),\nguard AS (\n  SELECT public.pg_raise(\n    'ERR10',\n    'update: identity match resolved to multiple rows',\n    jsonb_build_object(\n      'table', '\"boilerplate\".\"test_items\"',\n      'match', jsonb_build_object('uuid', $3)\n    )::text\n  ) AS _raised\n  WHERE (SELECT count(*) FROM matched) > 1\n),\nt0 AS (\n  SELECT * FROM matched WHERE 1=1 AND \"version\" = $4\n),\nconflict AS (\n  SELECT t.\"uuid\" AS c_uuid, t.\"deleted_at\" AS c_deleted_at,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $2 AND $2 IS NOT NULL) THEN 'name' END AS c_constraint,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $2 AND $2 IS NOT NULL) THEN jsonb_build_object('name', $2) END AS c_keys\n  FROM t0, \"boilerplate\".\"test_items\" t\n  WHERE t.\"uuid\" IS DISTINCT FROM $3\n    AND ((t.\"name\" IS NOT DISTINCT FROM $2 AND $2 IS NOT NULL))\n  LIMIT 1\n),\nraised AS (\n  SELECT public.pg_raise(\n    CASE WHEN c.c_deleted_at IS NULL THEN 'ERR04' ELSE 'ERR05' END,\n    'update: unique constraint violation on TestItemEntity',\n    jsonb_build_object(\n      'entity', 'TestItemEntity',\n      'table', 'boilerplate.test_items',\n      'uuid', c.c_uuid::text,\n      'constraint', c.c_constraint,\n      'keys', c.c_keys\n    )::text\n  ) AS _raised\n  FROM conflict c\n),\nupd AS (\n  UPDATE \"boilerplate\".\"test_items\" SET \"updated_at\" = clock_timestamp(), \"updated_by\" = $1, \"version\" = \"version\" + 1, \"name\" = $2 WHERE \"uuid\" = $3 AND \"version\" = $4\n    AND NOT EXISTS (SELECT 1 FROM raised)\n  RETURNING \"created_at\" AS \"created_at\", \"created_by\" AS \"created_by\", \"updated_at\" AS \"updated_at\", \"updated_by\" AS \"updated_by\", \"version\" AS \"version\", \"deleted_at\" AS \"deleted_at\", \"deleted_by\" AS \"deleted_by\", \"uuid\" AS \"uuid\", \"name\" AS \"name\", \"note\" AS \"note\", \"enabled\" AS \"enabled\"\n)\nSELECT * FROM upd",
@@ -69,6 +115,25 @@
       "id": "delete/soft-delete",
       "op": "delete",
       "entity": "test_item",
+      "input": {
+        "match": {
+          "k": "object",
+          "v": {
+            "uuid": {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            },
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            }
+          }
+        },
+        "actor": {
+          "k": "string",
+          "v": "fixture-actor"
+        }
+      },
       "transcript": [
         {
           "sql": "WITH matched AS (\n  SELECT * FROM \"boilerplate\".\"test_items\" WHERE \"uuid\" = $3\n),\nguard AS (\n  SELECT public.pg_raise(\n    'ERR10',\n    'delete: identity match resolved to multiple rows',\n    jsonb_build_object(\n      'table', '\"boilerplate\".\"test_items\"',\n      'match', jsonb_build_object('uuid', $3)\n    )::text\n  ) AS _raised\n  WHERE (SELECT count(*) FROM matched) > 1\n),\nw AS (\n  UPDATE \"boilerplate\".\"test_items\" SET \"deleted_at\" = clock_timestamp(), \"deleted_by\" = $1, \"updated_at\" = clock_timestamp(), \"updated_by\" = $2, \"version\" = \"version\" + 1 WHERE \"uuid\" = $3 AND \"version\" = $4\n    AND NOT EXISTS (SELECT 1 FROM guard)\n  RETURNING \"created_at\" AS \"created_at\", \"created_by\" AS \"created_by\", \"updated_at\" AS \"updated_at\", \"updated_by\" AS \"updated_by\", \"version\" AS \"version\", \"deleted_at\" AS \"deleted_at\", \"deleted_by\" AS \"deleted_by\", \"uuid\" AS \"uuid\", \"name\" AS \"name\", \"note\" AS \"note\", \"enabled\" AS \"enabled\"\n)\nSELECT * FROM w",
@@ -97,6 +162,12 @@
       "id": "find-by-uuid/plain",
       "op": "findByUUID",
       "entity": "test_item",
+      "input": {
+        "uuid": {
+          "k": "string",
+          "v": "018e4f2a-1234-7000-8000-000000000042"
+        }
+      },
       "transcript": [
         {
           "sql": "SELECT \"boilerplate\".\"test_items\".\"created_at\" AS \"created_at\", \"boilerplate\".\"test_items\".\"created_by\" AS \"created_by\", \"boilerplate\".\"test_items\".\"updated_at\" AS \"updated_at\", \"boilerplate\".\"test_items\".\"updated_by\" AS \"updated_by\", \"boilerplate\".\"test_items\".\"version\" AS \"version\", \"boilerplate\".\"test_items\".\"deleted_at\" AS \"deleted_at\", \"boilerplate\".\"test_items\".\"deleted_by\" AS \"deleted_by\", \"boilerplate\".\"test_items\".\"uuid\" AS \"uuid\", \"boilerplate\".\"test_items\".\"name\" AS \"name\", \"boilerplate\".\"test_items\".\"note\" AS \"note\", \"boilerplate\".\"test_items\".\"enabled\" AS \"enabled\" FROM \"boilerplate\".\"test_items\" WHERE \"boilerplate\".\"test_items\".\"deleted_at\" IS NULL AND \"boilerplate\".\"test_items\".\"uuid\" = $1",
@@ -113,6 +184,11 @@
       "id": "find-all/default-excluded-deleted",
       "op": "findAll",
       "entity": "test_item",
+      "input": {
+        "filter": {
+          "k": "null"
+        }
+      },
       "transcript": [
         {
           "sql": "SELECT \"boilerplate\".\"test_items\".\"created_at\" AS \"created_at\", \"boilerplate\".\"test_items\".\"created_by\" AS \"created_by\", \"boilerplate\".\"test_items\".\"updated_at\" AS \"updated_at\", \"boilerplate\".\"test_items\".\"updated_by\" AS \"updated_by\", \"boilerplate\".\"test_items\".\"version\" AS \"version\", \"boilerplate\".\"test_items\".\"deleted_at\" AS \"deleted_at\", \"boilerplate\".\"test_items\".\"deleted_by\" AS \"deleted_by\", \"boilerplate\".\"test_items\".\"uuid\" AS \"uuid\", \"boilerplate\".\"test_items\".\"name\" AS \"name\", \"boilerplate\".\"test_items\".\"note\" AS \"note\", \"boilerplate\".\"test_items\".\"enabled\" AS \"enabled\" FROM \"boilerplate\".\"test_items\" WHERE \"boilerplate\".\"test_items\".\"deleted_at\" IS NULL",
@@ -124,6 +200,50 @@
       "id": "add-many/temp-table-bulk",
       "op": "addMany",
       "entity": "test_item",
+      "input": {
+        "rows": {
+          "k": "array",
+          "v": [
+            {
+              "k": "object",
+              "v": {
+                "name": {
+                  "k": "string",
+                  "v": "bulk-a"
+                },
+                "note": {
+                  "k": "null"
+                },
+                "enabled": {
+                  "k": "bool",
+                  "v": true
+                }
+              }
+            },
+            {
+              "k": "object",
+              "v": {
+                "name": {
+                  "k": "string",
+                  "v": "bulk-b"
+                },
+                "note": {
+                  "k": "string",
+                  "v": "n2"
+                },
+                "enabled": {
+                  "k": "bool",
+                  "v": false
+                }
+              }
+            }
+          ]
+        },
+        "actor": {
+          "k": "string",
+          "v": "fixture-actor"
+        }
+      },
       "transcript": [
         {
           "sql": "BEGIN",
@@ -207,6 +327,34 @@
       "id": "update-many/temp-table-bulk",
       "op": "updateMany",
       "entity": "test_item",
+      "input": {
+        "rows": {
+          "k": "array",
+          "v": [
+            {
+              "k": "object",
+              "v": {
+                "uuid": {
+                  "k": "string",
+                  "v": "018e4f2a-1234-7000-8000-000000000042"
+                },
+                "version": {
+                  "k": "bigint",
+                  "v": "1"
+                },
+                "name": {
+                  "k": "string",
+                  "v": "bulk-renamed-a"
+                }
+              }
+            }
+          ]
+        },
+        "actor": {
+          "k": "string",
+          "v": "fixture-actor"
+        }
+      },
       "transcript": [
         {
           "sql": "BEGIN",
@@ -267,6 +415,30 @@
       "id": "delete-many/temp-table-bulk",
       "op": "deleteMany",
       "entity": "test_item",
+      "input": {
+        "rows": {
+          "k": "array",
+          "v": [
+            {
+              "k": "object",
+              "v": {
+                "uuid": {
+                  "k": "string",
+                  "v": "018e4f2a-1234-7000-8000-000000000042"
+                },
+                "version": {
+                  "k": "bigint",
+                  "v": "1"
+                }
+              }
+            }
+          ]
+        },
+        "actor": {
+          "k": "string",
+          "v": "fixture-actor"
+        }
+      },
       "transcript": [
         {
           "sql": "BEGIN",

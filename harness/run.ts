@@ -152,6 +152,88 @@ if (golden.surface === "fabric-crypto") {
   process.exit(failC === 0 ? 0 : 1);
 }
 
+// ── sql-generation surface driver (additive — ext-json path below unchanged) ──
+if (golden.surface === "sql-generation") {
+  interface SqlStep { sql: string; params: unknown[] }
+  interface SqlGolden {
+    cases: { id: string; op: string; entity: string; input: unknown; transcript: SqlStep[] }[];
+  }
+  const sg = golden as unknown as SqlGolden;
+  // the surface mask rule (spec/golden-format.md §6.5) lives runner-side:
+  // the testee reports raw SQL and never normalizes — it never judges.
+  const maskSql = (sql: string) =>
+    sql.replace(/tmp_(add|update|delete|old)_([a-z0-9_]+?)_[0-9a-f]{16}\b/g, "tmp_$1_$2_XXXXXXXXXXXXXXXX");
+
+  const requests: { id: string; op: string; input: unknown }[] = [];
+  for (const c of sg.cases)
+    requests.push({ id: c.id, op: "sql-generate", input: { entity: c.entity, operation: c.op, args: c.input } });
+
+  const responses = await drive(requests);
+
+  const firstDiff = (a: string, b: string): number => {
+    const n = Math.min(a.length, b.length);
+    for (let i = 0; i < n; i++) if (a[i] !== b[i]) return i;
+    return a.length === b.length ? -1 : n;
+  };
+
+  for (const c of sg.cases) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on sql-generate: ${r.error}` }); continue; }
+    const out = r.output as unknown as { k: string; v: SqlStep[] };
+    if (!out || out.k !== "sql-transcript" || !Array.isArray(out.v)) {
+      cases.push({ id: c.id, verdict: "fail", detail: "output is not a sql-transcript" });
+      continue;
+    }
+    const got = out.v;
+    const want = c.transcript;
+    if (got.length !== want.length) {
+      cases.push({ id: c.id, verdict: "fail", detail: `step count mismatch — expected ${want.length} steps got ${got.length}` });
+      continue;
+    }
+    let failed = false;
+    for (let i = 0; i < want.length; i++) {
+      const gotSql = maskSql(String(got[i]?.sql ?? ""));
+      if (gotSql !== want[i].sql) {
+        const at = firstDiff(gotSql, want[i].sql);
+        cases.push({
+          id: c.id, verdict: "fail",
+          detail: `step ${i + 1} sql mismatch at char ${at} — expected …${JSON.stringify(want[i].sql.slice(Math.max(0, at - 40), at + 60))} got …${JSON.stringify(gotSql.slice(Math.max(0, at - 40), at + 60))}`,
+        });
+        failed = true;
+        break;
+      }
+      if (!deepEqual(got[i]?.params ?? null, want[i].params)) {
+        cases.push({
+          id: c.id, verdict: "fail",
+          detail: `step ${i + 1} params mismatch — expected ${JSON.stringify(want[i].params).slice(0, 160)} got ${JSON.stringify(got[i]?.params).slice(0, 160)}`,
+        });
+        failed = true;
+        break;
+      }
+    }
+    if (!failed) cases.push({ id: c.id, verdict: "pass" });
+  }
+
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
 const requests: { id: string; op: string; input: unknown }[] = [];
 for (const c of golden.ser) requests.push({ id: c.id, op: "ser", input: c.input });
 for (const c of golden.des) requests.push({ id: c.id, op: "des", input: { k: "wire", v: c.wire } });

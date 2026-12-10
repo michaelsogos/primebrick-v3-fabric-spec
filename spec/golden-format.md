@@ -164,9 +164,14 @@ Sections: `driver`, `hydrate`, `param`, `wire`, `neg`.
 Sections: `cases`, plus the informational envelope fields `entity_shape` and
 `normalization`.
 
-- `cases` item: `{id, op, entity, transcript}` — one invocation of a repository
-  operation on the captured entity shape. `op` is the repository method name;
-  `entity` is the wire entity name.
+- `cases` item: `{id, op, entity, input, transcript}` — one invocation of a
+  repository operation on the captured entity shape. `op` is the repository
+  method name; `entity` is the wire entity name.
+- `input` item: object keyed by operation argument name (`values`/`payload`/
+  `match`/`uuid`/`filter`/`rows`/`actor` — see `harness/testee-protocol.md`
+  sql-generation ops), every leaf a Tagged Descriptor. It is the COMPLETE
+  invocation input beyond the entity: a conformance testee can be driven from
+  the golden alone, never by reading extractor source.
 - `transcript` item: `{sql, params}` — one client query exactly as emitted by
   the reference implementation, in execution order. `params` is the ordered
   array of Tagged Descriptors for the bound parameters of that statement.
