@@ -9,6 +9,9 @@
     "test": "bun test",
     "extract:ext-json": "bun tools/extract-ext-json.ts",
     "extract:crypto": "bun tools/extract-crypto.ts",
-    "extract:type-mapping": "bun tools/extract-type-mapping.ts"
+    "extract:type-mapping": "bun tools/extract-type-mapping.ts",
+    "extract:meta": "bun tools/extract-meta.ts",
+    "check:extraction": "bun tools/check-extraction-diff.ts",
+    "build": "bun tools/check-extraction-diff.ts"
   }
 }

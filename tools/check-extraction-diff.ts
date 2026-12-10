@@ -1,0 +1,76 @@
+/**
+ * check-extraction-diff — canonical local freshness gate for golden vectors.
+ *
+ * Re-runs every extractor in place and compares golden bytes before/after.
+ * Extraction is a pure function of the LOCAL workspace state (spec/golden-format.md
+ * §8): any drift means the committed goldens no longer match what the reference
+ * implementation produces HERE — your branches, never a remote version.
+ *
+ * Drift semantics are self-healing evidence: the tree is left regenerated, so
+ * the visible git diff IS the review artifact for the human decision —
+ * spec-evolution (commit the re-extraction + bump) vs regression (fix the
+ * reference). A consecutive run is the fixed point and exits 0.
+ *
+ * Exit 0: all surfaces fresh (byte-identical). Exit 1: drift or extractor failure.
+ */
+import { spawnSync } from "node:child_process";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+
+const SURFACES: readonly [string, string][] = [
+  ["ext-json", "tools/extract-ext-json.ts"],
+  ["crypto", "tools/extract-crypto.ts"],
+  ["meta", "tools/extract-meta.ts"],
+  ["type-mapping", "tools/extract-type-mapping.ts"],
+];
+
+function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map<string, string> {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      snapshot(full, base, out);
+    } else {
+      const rel = full.replace(/\\/g, "/");
+      out.set(rel, createHash("sha256").update(readFileSync(full)).digest("hex"));
+    }
+  }
+  return out;
+}
+
+console.log("extraction-diff: checking 4 surfaces against the local workspace state");
+const before = snapshot("golden");
+let failed = false;
+
+for (const [surface, tool] of SURFACES) {
+  const r = spawnSync("bun", [tool], { encoding: "utf8", timeout: 120_000 });
+  if ((r.status ?? 1) !== 0) {
+    failed = true;
+    console.error(`extraction-diff: ${surface} extractor FAILED (exit ${r.status}) — ${tool}`);
+    console.error(`${r.stderr ?? ""}${r.stdout ?? ""}`.slice(0, 800));
+  } else {
+    console.log(`extraction-diff: ${surface} extractor ran clean`);
+  }
+}
+
+const after = snapshot("golden");
+const drifted: string[] = [];
+for (const [file, hash] of after) {
+  if (before.get(file) !== hash) drifted.push(file);
+}
+for (const file of before.keys()) {
+  if (!after.has(file) && !drifted.includes(file)) drifted.push(`${file} (removed)`);
+}
+
+if (failed) {
+  console.error("extraction-diff: FAIL — extractor failure cannot produce a verdict");
+  process.exit(1);
+}
+if (drifted.length > 0) {
+  console.error(`extraction-diff: DRIFT — ${drifted.length} golden file(s) no longer match extraction:`);
+  for (const f of drifted) console.error(`  ${f}`);
+  console.error("extraction-diff: tree left regenerated — review the git diff, decide spec-evolution vs regression, commit the decision");
+  process.exit(1);
+}
+console.log("extraction-diff: fresh — all golden files byte-identical across ext-json, crypto, meta, type-mapping");
+process.exit(0);
