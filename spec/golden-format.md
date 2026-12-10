@@ -159,6 +159,26 @@ Sections: `driver`, `hydrate`, `param`, `wire`, `neg`.
 - `neg` case: `{id, input, error_prefix}` — invalid conversion input MUST be
   rejected. `error_prefix` follows the same first-60-characters rule as §6.1.
 
+### 6.5 `sql-generation` (vector-corpus)
+
+Sections: `cases`, plus the informational envelope fields `entity_shape` and
+`normalization`.
+
+- `cases` item: `{id, op, entity, transcript}` — one invocation of a repository
+  operation on the captured entity shape. `op` is the repository method name;
+  `entity` is the wire entity name.
+- `transcript` item: `{sql, params}` — one client query exactly as emitted by
+  the reference implementation, in execution order. `params` is the ordered
+  array of Tagged Descriptors for the bound parameters of that statement.
+- Transaction-control statements (`BEGIN`, `COMMIT`, `SET LOCAL
+  statement_timeout`) are part of the transcript when the operation emits them:
+  transactional shape is implementer-visible behavior, not transport noise.
+- Bulk temporary-table names contain a random hexadecimal suffix in the
+  reference implementation. The extractor MUST mask that suffix as
+  `XXXXXXXXXXXXXXXX` while preserving the truthful table-kind and entity parts
+  (for example `tmp_update_test_items_XXXXXXXXXXXXXXXX`). This is a volatility
+  mask, never a byte-mute: the remainder of the statement stays byte-exact.
+
 ## 7. Tagged Descriptors
 
 Golden corpora cannot carry language-native bigint values inside JSON. They use

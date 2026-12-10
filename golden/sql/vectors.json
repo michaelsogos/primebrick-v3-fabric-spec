@@ -1,0 +1,328 @@
+{
+  "surface": "sql-generation",
+  "version": 1,
+  "generated_by": "extract-sql.ts — recording Queryable through the real Repository path (REPO_INTERNAL construction), boilerplate test_item entity",
+  "entity_shape": "uuid PK v7 (server-side uuidv7() default) + Auditable + Deletable, schema boilerplate",
+  "normalization": "temp-table random suffixes masked to XXXXXXXXXXXXXXXX — see spec/golden-format.md surface rule",
+  "cases": [
+    {
+      "id": "add/plain",
+      "op": "add",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "WITH ins AS (\n  INSERT INTO \"boilerplate\".\"test_items\" (\"name\", \"note\", \"enabled\", \"created_at\", \"created_by\", \"updated_at\", \"updated_by\") VALUES ($1, $2, $3, clock_timestamp(), $4, clock_timestamp(), $5)\n  ON CONFLICT DO NOTHING\n  RETURNING \"created_at\" AS \"created_at\", \"created_by\" AS \"created_by\", \"updated_at\" AS \"updated_at\", \"updated_by\" AS \"updated_by\", \"version\" AS \"version\", \"deleted_at\" AS \"deleted_at\", \"deleted_by\" AS \"deleted_by\", \"uuid\" AS \"uuid\", \"name\" AS \"name\", \"note\" AS \"note\", \"enabled\" AS \"enabled\"\n),\nconflict AS (\n  SELECT t.\"uuid\" AS c_uuid, t.\"deleted_at\" AS c_deleted_at,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) THEN 'name' END AS c_constraint,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL) THEN jsonb_build_object('name', $1) END AS c_keys\n  FROM \"boilerplate\".\"test_items\" t\n  WHERE (t.\"name\" IS NOT DISTINCT FROM $1 AND $1 IS NOT NULL)\n  LIMIT 1\n),\nraised AS (\n  SELECT public.pg_raise(\n    CASE WHEN c.c_deleted_at IS NULL THEN 'ERR04' ELSE 'ERR05' END,\n    'add: unique constraint violation on TestItemEntity',\n    jsonb_build_object(\n      'entity', 'TestItemEntity',\n      'table', 'boilerplate.test_items',\n      'uuid', c.c_uuid::text,\n      'constraint', c.c_constraint,\n      'keys', c.c_keys\n    )::text\n  ) AS _raised\n  FROM conflict c\n)\nSELECT ins.* FROM ins WHERE NOT EXISTS (SELECT 1 FROM raised)",
+          "params": [
+            {
+              "k": "string",
+              "v": "fixture-item"
+            },
+            {
+              "k": "string",
+              "v": "a note"
+            },
+            {
+              "k": "bool",
+              "v": true
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update/version-guard",
+      "op": "update",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "WITH matched AS (\n  SELECT * FROM \"boilerplate\".\"test_items\" WHERE \"uuid\" = $3\n),\nguard AS (\n  SELECT public.pg_raise(\n    'ERR10',\n    'update: identity match resolved to multiple rows',\n    jsonb_build_object(\n      'table', '\"boilerplate\".\"test_items\"',\n      'match', jsonb_build_object('uuid', $3)\n    )::text\n  ) AS _raised\n  WHERE (SELECT count(*) FROM matched) > 1\n),\nt0 AS (\n  SELECT * FROM matched WHERE 1=1 AND \"version\" = $4\n),\nconflict AS (\n  SELECT t.\"uuid\" AS c_uuid, t.\"deleted_at\" AS c_deleted_at,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $2 AND $2 IS NOT NULL) THEN 'name' END AS c_constraint,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM $2 AND $2 IS NOT NULL) THEN jsonb_build_object('name', $2) END AS c_keys\n  FROM t0, \"boilerplate\".\"test_items\" t\n  WHERE t.\"uuid\" IS DISTINCT FROM $3\n    AND ((t.\"name\" IS NOT DISTINCT FROM $2 AND $2 IS NOT NULL))\n  LIMIT 1\n),\nraised AS (\n  SELECT public.pg_raise(\n    CASE WHEN c.c_deleted_at IS NULL THEN 'ERR04' ELSE 'ERR05' END,\n    'update: unique constraint violation on TestItemEntity',\n    jsonb_build_object(\n      'entity', 'TestItemEntity',\n      'table', 'boilerplate.test_items',\n      'uuid', c.c_uuid::text,\n      'constraint', c.c_constraint,\n      'keys', c.c_keys\n    )::text\n  ) AS _raised\n  FROM conflict c\n),\nupd AS (\n  UPDATE \"boilerplate\".\"test_items\" SET \"updated_at\" = clock_timestamp(), \"updated_by\" = $1, \"version\" = \"version\" + 1, \"name\" = $2 WHERE \"uuid\" = $3 AND \"version\" = $4\n    AND NOT EXISTS (SELECT 1 FROM raised)\n  RETURNING \"created_at\" AS \"created_at\", \"created_by\" AS \"created_by\", \"updated_at\" AS \"updated_at\", \"updated_by\" AS \"updated_by\", \"version\" AS \"version\", \"deleted_at\" AS \"deleted_at\", \"deleted_by\" AS \"deleted_by\", \"uuid\" AS \"uuid\", \"name\" AS \"name\", \"note\" AS \"note\", \"enabled\" AS \"enabled\"\n)\nSELECT * FROM upd",
+          "params": [
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "renamed"
+            },
+            {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            },
+            {
+              "k": "bigint",
+              "v": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delete/soft-delete",
+      "op": "delete",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "WITH matched AS (\n  SELECT * FROM \"boilerplate\".\"test_items\" WHERE \"uuid\" = $3\n),\nguard AS (\n  SELECT public.pg_raise(\n    'ERR10',\n    'delete: identity match resolved to multiple rows',\n    jsonb_build_object(\n      'table', '\"boilerplate\".\"test_items\"',\n      'match', jsonb_build_object('uuid', $3)\n    )::text\n  ) AS _raised\n  WHERE (SELECT count(*) FROM matched) > 1\n),\nw AS (\n  UPDATE \"boilerplate\".\"test_items\" SET \"deleted_at\" = clock_timestamp(), \"deleted_by\" = $1, \"updated_at\" = clock_timestamp(), \"updated_by\" = $2, \"version\" = \"version\" + 1 WHERE \"uuid\" = $3 AND \"version\" = $4\n    AND NOT EXISTS (SELECT 1 FROM guard)\n  RETURNING \"created_at\" AS \"created_at\", \"created_by\" AS \"created_by\", \"updated_at\" AS \"updated_at\", \"updated_by\" AS \"updated_by\", \"version\" AS \"version\", \"deleted_at\" AS \"deleted_at\", \"deleted_by\" AS \"deleted_by\", \"uuid\" AS \"uuid\", \"name\" AS \"name\", \"note\" AS \"note\", \"enabled\" AS \"enabled\"\n)\nSELECT * FROM w",
+          "params": [
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            },
+            {
+              "k": "bigint",
+              "v": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-by-uuid/plain",
+      "op": "findByUUID",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "SELECT \"boilerplate\".\"test_items\".\"created_at\" AS \"created_at\", \"boilerplate\".\"test_items\".\"created_by\" AS \"created_by\", \"boilerplate\".\"test_items\".\"updated_at\" AS \"updated_at\", \"boilerplate\".\"test_items\".\"updated_by\" AS \"updated_by\", \"boilerplate\".\"test_items\".\"version\" AS \"version\", \"boilerplate\".\"test_items\".\"deleted_at\" AS \"deleted_at\", \"boilerplate\".\"test_items\".\"deleted_by\" AS \"deleted_by\", \"boilerplate\".\"test_items\".\"uuid\" AS \"uuid\", \"boilerplate\".\"test_items\".\"name\" AS \"name\", \"boilerplate\".\"test_items\".\"note\" AS \"note\", \"boilerplate\".\"test_items\".\"enabled\" AS \"enabled\" FROM \"boilerplate\".\"test_items\" WHERE \"boilerplate\".\"test_items\".\"deleted_at\" IS NULL AND \"boilerplate\".\"test_items\".\"uuid\" = $1",
+          "params": [
+            {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-all/default-excluded-deleted",
+      "op": "findAll",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "SELECT \"boilerplate\".\"test_items\".\"created_at\" AS \"created_at\", \"boilerplate\".\"test_items\".\"created_by\" AS \"created_by\", \"boilerplate\".\"test_items\".\"updated_at\" AS \"updated_at\", \"boilerplate\".\"test_items\".\"updated_by\" AS \"updated_by\", \"boilerplate\".\"test_items\".\"version\" AS \"version\", \"boilerplate\".\"test_items\".\"deleted_at\" AS \"deleted_at\", \"boilerplate\".\"test_items\".\"deleted_by\" AS \"deleted_by\", \"boilerplate\".\"test_items\".\"uuid\" AS \"uuid\", \"boilerplate\".\"test_items\".\"name\" AS \"name\", \"boilerplate\".\"test_items\".\"note\" AS \"note\", \"boilerplate\".\"test_items\".\"enabled\" AS \"enabled\" FROM \"boilerplate\".\"test_items\" WHERE \"boilerplate\".\"test_items\".\"deleted_at\" IS NULL",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "add-many/temp-table-bulk",
+      "op": "addMany",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "BEGIN",
+          "params": []
+        },
+        {
+          "sql": "SET LOCAL statement_timeout TO 1800000",
+          "params": []
+        },
+        {
+          "sql": "CREATE TEMP TABLE \"tmp_add_test_items_XXXXXXXXXXXXXXXX\" ON COMMIT DROP AS SELECT \"name\", \"note\", \"enabled\", \"created_at\", \"created_by\", \"updated_at\", \"updated_by\", \"version\" FROM \"boilerplate\".\"test_items\" WHERE false",
+          "params": []
+        },
+        {
+          "sql": "INSERT INTO \"tmp_add_test_items_XXXXXXXXXXXXXXXX\" (\"name\", \"note\", \"enabled\", \"created_at\", \"created_by\", \"updated_at\", \"updated_by\", \"version\") VALUES ($1, $2, $3, clock_timestamp(), $4, clock_timestamp(), $5, $6), ($7, $8, $9, clock_timestamp(), $10, clock_timestamp(), $11, $12)",
+          "params": [
+            {
+              "k": "string",
+              "v": "bulk-a"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "bool",
+              "v": true
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "number",
+              "v": 1
+            },
+            {
+              "k": "string",
+              "v": "bulk-b"
+            },
+            {
+              "k": "string",
+              "v": "n2"
+            },
+            {
+              "k": "bool",
+              "v": false
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "number",
+              "v": 1
+            }
+          ]
+        },
+        {
+          "sql": "WITH conf AS (\n  SELECT t.\"uuid\" AS c_uuid, NULL AS c_input_uuid,\n         t.\"deleted_at\" AS c_deleted_at,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM tmp.\"name\" AND tmp.\"name\" IS NOT NULL) THEN 'name' END AS c_constraint,\n         CASE WHEN (t.\"name\" IS NOT DISTINCT FROM tmp.\"name\" AND tmp.\"name\" IS NOT NULL) THEN jsonb_build_object('name', tmp.\"name\") END AS c_keys\n  FROM \"tmp_add_test_items_XXXXXXXXXXXXXXXX\" tmp\n  JOIN \"boilerplate\".\"test_items\" t ON (t.\"name\" IS NOT DISTINCT FROM tmp.\"name\" AND tmp.\"name\" IS NOT NULL)\n),\nagg AS (SELECT count(*) AS n, bool_and(c_deleted_at IS NOT NULL) AS all_del FROM conf),\ndet AS (\n  SELECT coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) AS rows\n  FROM (\n    SELECT c_uuid AS uuid, c_input_uuid AS input_uuid,\n           CASE WHEN c_deleted_at IS NULL THEN 'ERR04' ELSE 'ERR05' END AS code,\n           (c_deleted_at IS NOT NULL) AS deleted, c_constraint AS \"constraint\",\n           c_keys AS keys\n    FROM conf LIMIT 10\n  ) x\n)\nSELECT public.pg_raise(\n  CASE WHEN agg.all_del THEN 'ERR05' ELSE 'ERR04' END,\n  'addMany: unique constraint violation on TestItemEntity',\n  jsonb_build_object(\n    'entity', 'TestItemEntity',\n    'table', 'boilerplate.test_items',\n    'conflicts', agg.n,\n    'rows', det.rows\n  )::text\n)\nFROM agg, det\nWHERE agg.n > 0",
+          "params": []
+        },
+        {
+          "sql": "INSERT INTO \"boilerplate\".\"test_items\" (\"name\", \"note\", \"enabled\", \"created_at\", \"created_by\", \"updated_at\", \"updated_by\", \"version\") SELECT \"name\", \"note\", \"enabled\", \"created_at\", \"created_by\", \"updated_at\", \"updated_by\", \"version\" FROM \"tmp_add_test_items_XXXXXXXXXXXXXXXX\"",
+          "params": []
+        },
+        {
+          "sql": "COMMIT",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "update-many/temp-table-bulk",
+      "op": "updateMany",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "BEGIN",
+          "params": []
+        },
+        {
+          "sql": "SET LOCAL statement_timeout TO 1800000",
+          "params": []
+        },
+        {
+          "sql": "CREATE TEMP TABLE \"tmp_update_test_items_XXXXXXXXXXXXXXXX\" ON COMMIT DROP AS SELECT NULL::bigint AS row_ix, \"uuid\", \"name\", \"updated_at\", \"updated_by\", NULL::integer AS expected_version FROM \"boilerplate\".\"test_items\" WHERE false",
+          "params": []
+        },
+        {
+          "sql": "INSERT INTO \"tmp_update_test_items_XXXXXXXXXXXXXXXX\" (row_ix, \"uuid\", \"name\", \"updated_at\", \"updated_by\", \"expected_version\") VALUES ($1, $2, $3, clock_timestamp(), $4, $5)",
+          "params": [
+            {
+              "k": "number",
+              "v": 0
+            },
+            {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            },
+            {
+              "k": "string",
+              "v": "bulk-renamed-a"
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "number",
+              "v": 1
+            }
+          ]
+        },
+        {
+          "sql": "WITH dup AS (\n  SELECT tmp.row_ix, count(*) AS hits\n  FROM \"tmp_update_test_items_XXXXXXXXXXXXXXXX\" tmp\n  JOIN \"boilerplate\".\"test_items\" t ON t.\"uuid\" = tmp.\"uuid\"\n  GROUP BY tmp.row_ix\n  HAVING count(*) > 1\n),\ndet AS (\n  SELECT coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) AS rows\n  FROM (SELECT row_ix, hits FROM dup ORDER BY row_ix LIMIT 10) x\n)\nSELECT public.pg_raise(\n  'ERR10',\n  'updateMany: ambiguous identity — item(s) matched multiple rows on TestItemEntity',\n  jsonb_build_object(\n    'entity', 'TestItemEntity',\n    'table', 'boilerplate.test_items',\n    'rows', det.rows\n  )::text\n)\nFROM det\nWHERE EXISTS (SELECT 1 FROM dup)",
+          "params": []
+        },
+        {
+          "sql": "WITH st AS (\n  SELECT tmp.row_ix AS s_ix, jsonb_build_object('uuid', tmp.\"uuid\") AS s_match,\n         t.\"uuid\" AS s_pk,\n         t.\"version\" AS s_actual, tmp.expected_version AS s_expected,\n         (t.\"uuid\" IS NULL) AS s_vanished\n  FROM \"tmp_update_test_items_XXXXXXXXXXXXXXXX\" tmp\n  LEFT JOIN \"boilerplate\".\"test_items\" t ON t.\"uuid\" = tmp.\"uuid\"\n  WHERE t.\"uuid\" IS NULL OR t.\"version\" IS DISTINCT FROM tmp.expected_version\n),\nagg AS (SELECT count(*) AS n, CASE WHEN bool_and(s_vanished) THEN 'ERR03' ELSE 'ERR01' END AS code FROM st),\ndet AS (\n  SELECT coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) AS rows\n  FROM (\n    SELECT s_ix AS row_ix, s_pk AS pk, s_match AS match,\n           s_expected AS expected_version, s_actual AS actual_version,\n           s_vanished AS vanished,\n           CASE WHEN s_vanished THEN 'ERR03' ELSE 'ERR01' END AS code\n    FROM st ORDER BY s_ix LIMIT 10\n  ) x\n)\nSELECT public.pg_raise(\n  agg.code,\n  'updateMany: stale or missing rows on TestItemEntity',\n  jsonb_build_object(\n    'entity', 'TestItemEntity',\n    'table', 'boilerplate.test_items',\n    'stale', agg.n,\n    'rows', det.rows\n  )::text\n)\nFROM agg, det\nWHERE agg.n > 0",
+          "params": []
+        },
+        {
+          "sql": "UPDATE \"boilerplate\".\"test_items\" SET \"name\" = tmp.\"name\", \"updated_at\" = tmp.\"updated_at\", \"updated_by\" = tmp.\"updated_by\", \"version\" = \"boilerplate\".\"test_items\".\"version\" + 1 FROM \"tmp_update_test_items_XXXXXXXXXXXXXXXX\" tmp WHERE \"boilerplate\".\"test_items\".\"uuid\" = tmp.\"uuid\" AND \"boilerplate\".\"test_items\".\"version\" = tmp.expected_version",
+          "params": []
+        },
+        {
+          "sql": "COMMIT",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "delete-many/temp-table-bulk",
+      "op": "deleteMany",
+      "entity": "test_item",
+      "transcript": [
+        {
+          "sql": "BEGIN",
+          "params": []
+        },
+        {
+          "sql": "SET LOCAL statement_timeout TO 1800000",
+          "params": []
+        },
+        {
+          "sql": "CREATE TEMP TABLE \"tmp_delete_test_items_XXXXXXXXXXXXXXXX\" ON COMMIT DROP AS SELECT NULL::bigint AS row_ix, \"uuid\", NULL::integer AS expected_version FROM \"boilerplate\".\"test_items\" WHERE false",
+          "params": []
+        },
+        {
+          "sql": "INSERT INTO \"tmp_delete_test_items_XXXXXXXXXXXXXXXX\" (row_ix, \"uuid\", expected_version) VALUES ($1, $2, $3)",
+          "params": [
+            {
+              "k": "number",
+              "v": 0
+            },
+            {
+              "k": "string",
+              "v": "018e4f2a-1234-7000-8000-000000000042"
+            },
+            {
+              "k": "number",
+              "v": 1
+            }
+          ]
+        },
+        {
+          "sql": "WITH dup AS (\n  SELECT tmp.row_ix, count(*) AS hits\n  FROM \"tmp_delete_test_items_XXXXXXXXXXXXXXXX\" tmp\n  JOIN \"boilerplate\".\"test_items\" t ON t.\"uuid\" = tmp.\"uuid\"\n  GROUP BY tmp.row_ix\n  HAVING count(*) > 1\n),\ndet AS (\n  SELECT coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) AS rows\n  FROM (SELECT row_ix, hits FROM dup ORDER BY row_ix LIMIT 10) x\n)\nSELECT public.pg_raise(\n  'ERR10',\n  'deleteMany: ambiguous identity — item(s) matched multiple rows on TestItemEntity',\n  jsonb_build_object(\n    'entity', 'TestItemEntity',\n    'table', 'boilerplate.test_items',\n    'rows', det.rows\n  )::text\n)\nFROM det\nWHERE EXISTS (SELECT 1 FROM dup)",
+          "params": []
+        },
+        {
+          "sql": "WITH st AS (\n  SELECT tmp.row_ix AS s_ix, jsonb_build_object('uuid', tmp.\"uuid\") AS s_match,\n         t.\"uuid\" AS s_pk,\n         t.\"version\" AS s_actual, tmp.expected_version AS s_expected,\n         (t.\"uuid\" IS NULL) AS s_vanished\n  FROM \"tmp_delete_test_items_XXXXXXXXXXXXXXXX\" tmp\n  LEFT JOIN \"boilerplate\".\"test_items\" t ON t.\"uuid\" = tmp.\"uuid\"\n  WHERE t.\"uuid\" IS NULL OR t.\"version\" IS DISTINCT FROM tmp.expected_version\n),\nagg AS (SELECT count(*) AS n, CASE WHEN bool_and(s_vanished) THEN 'ERR03' ELSE 'ERR01' END AS code FROM st),\ndet AS (\n  SELECT coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) AS rows\n  FROM (\n    SELECT s_ix AS row_ix, s_pk AS pk, s_match AS match,\n           s_expected AS expected_version, s_actual AS actual_version,\n           s_vanished AS vanished,\n           CASE WHEN s_vanished THEN 'ERR03' ELSE 'ERR01' END AS code\n    FROM st ORDER BY s_ix LIMIT 10\n  ) x\n)\nSELECT public.pg_raise(\n  agg.code,\n  'deleteMany: stale or missing rows on TestItemEntity',\n  jsonb_build_object(\n    'entity', 'TestItemEntity',\n    'table', 'boilerplate.test_items',\n    'stale', agg.n,\n    'rows', det.rows\n  )::text\n)\nFROM agg, det\nWHERE agg.n > 0",
+          "params": []
+        },
+        {
+          "sql": "UPDATE \"boilerplate\".\"test_items\" SET \"deleted_at\" = clock_timestamp(), \"deleted_by\" = $1, \"updated_at\" = clock_timestamp(), \"updated_by\" = $2, \"version\" = \"boilerplate\".\"test_items\".\"version\" + 1 FROM \"tmp_delete_test_items_XXXXXXXXXXXXXXXX\" tmp WHERE \"boilerplate\".\"test_items\".\"uuid\" = tmp.\"uuid\" AND \"boilerplate\".\"test_items\".\"version\" = tmp.expected_version",
+          "params": [
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            },
+            {
+              "k": "string",
+              "v": "fixture-actor"
+            }
+          ]
+        },
+        {
+          "sql": "COMMIT",
+          "params": []
+        }
+      ]
+    }
+  ]
+}

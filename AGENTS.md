@@ -57,6 +57,7 @@ analysis ledgers in workspace plans may be Italian).
 | extract crypto | `bun run extract:crypto` |
 | extract meta | `bun run extract:meta` |
 | extract type-mapping | `bun run extract:type-mapping` |
+| extract sql | `bun run extract:sql` |
 | extraction freshness gate | `bun run check:extraction` (also `build` — drift exits 1, tree left regenerated as review evidence) |
 | gitflow audit | `bun ../primebrick-v3-sdk/tools/gitflow.ts audit` |
 

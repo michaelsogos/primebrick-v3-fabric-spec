@@ -27,6 +27,10 @@ against.
 | test | `bun test` |
 | re-extract ext-json golden | `bun run extract:ext-json` |
 | re-extract crypto golden | `bun run extract:crypto` |
+| re-extract entity meta golden | `bun run extract:meta` |
+| re-extract type-mapping golden | `bun run extract:type-mapping` |
+| re-extract SQL golden | `bun run extract:sql` |
+| extraction freshness gate | `bun run check:extraction` |
 
 Extraction imports the TypeScript reference implementation **by source** from
 sibling checkouts — the workspace layout `../primebrick-v3-core`,

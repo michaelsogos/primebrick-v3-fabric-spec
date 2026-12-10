@@ -23,6 +23,7 @@ const SURFACES: readonly [string, string][] = [
   ["crypto", "tools/extract-crypto.ts"],
   ["meta", "tools/extract-meta.ts"],
   ["type-mapping", "tools/extract-type-mapping.ts"],
+  ["sql", "tools/extract-sql.ts"],
 ];
 
 function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map<string, string> {
@@ -38,7 +39,7 @@ function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map
   return out;
 }
 
-console.log("extraction-diff: checking 4 surfaces against the local workspace state");
+console.log(`extraction-diff: checking ${SURFACES.length} surfaces against the local workspace state`);
 const before = snapshot("golden");
 let failed = false;
 
@@ -72,5 +73,5 @@ if (drifted.length > 0) {
   console.error("extraction-diff: tree left regenerated — review the git diff, decide spec-evolution vs regression, commit the decision");
   process.exit(1);
 }
-console.log("extraction-diff: fresh — all golden files byte-identical across ext-json, crypto, meta, type-mapping");
+console.log(`extraction-diff: fresh — all golden files byte-identical across ${SURFACES.map(([surface]) => surface).join(", ")}`);
 process.exit(0);
