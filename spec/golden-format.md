@@ -119,14 +119,19 @@ plus the informational envelope fields `algorithm` and `wire_format`.
 - `key_derivation` case: `{id, partA, partB, generation, key_hex, key_len}` —
   fully deterministic key-derivation capture. All key material is fixture-fake
   and labeled `FIXTURE-FAKE`. Example: `derive/gen-1`.
-- `seal_fixed_iv` case: `{id, key_hex, iv_hex, plaintext, wire}` — deterministic
-  AES-256-GCM byte capture under a fixed fixture IV. Example:
-  `seal/simple-payload`.
+- `seal_fixed_iv` case: `{id, key_hex, iv_hex, generation, plaintext, wire}` —
+  deterministic AES-256-GCM byte capture under a fixed fixture IV. `generation`
+  is an explicit case input: the harness never derives it from the wire.
+  Example: `seal/simple-payload`.
 - `structural_random_iv` — a single object (not a case array) capturing shape
   facts of a real random-IV seal: sorted wire keys, `enc` value, IV base64url
   length. Randomness itself is never captured.
-- `neg` case: `{id, error}` — `error` is a stable machine-readable error code
-  (for example `MESSAGE_INTEGRITY_VIOLATION`), not a prose message. The whole
+- `neg` case: `{id, wire, keys, error}` — replayable by construction: `wire`
+  is the exact envelope text the open operation receives and `keys` maps
+  generation strings to hex keys for the resolution step (empty when the case
+  is an unknown-generation rejection). `error` is a stable machine-readable
+  error code (for example `MESSAGE_INTEGRITY_VIOLATION`), not a prose message.
+  The whole
   code is contractual.
 
 ### 6.3 `entity-meta` (snapshot)

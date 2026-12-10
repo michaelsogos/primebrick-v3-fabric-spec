@@ -59,7 +59,7 @@ const sealVecs = sealCases.map((c) => {
     failures.push(`${c.id}: payload mismatch after open`);
   if (JSON.stringify(opened.headers) !== JSON.stringify(c.headers))
     failures.push(`${c.id}: headers mismatch after open`);
-  return { id: c.id, key_hex: key1.toString("hex"), iv_hex: FIXED_IV.toString("hex"), plaintext, wire };
+  return { id: c.id, key_hex: key1.toString("hex"), iv_hex: FIXED_IV.toString("hex"), generation: 1, plaintext, wire };
 });
 
 // ── 3. random-iv structural vector: real sealEnvelope roundtrips ──────────
@@ -72,19 +72,21 @@ if (realOpened.headers.h1 !== "v1") failures.push("real roundtrip headers mismat
 const structural = { wire_shape_keys: Object.keys(parsed as object).sort(), enc: Number((parsed as never as { enc: bigint }).enc), iv_b64url_len: (parsed as never as { iv: string }).iv.length };
 
 // ── 4. negative vectors ───────────────────────────────────────────────────
-const negs: { id: string; error: string }[] = [];
+const negs: { id: string; wire: string; keys: Record<string, string>; error: string }[] = [];
 // tampered ciphertext: flip one byte in the middle of data
 const tampered = extJsonParse(sealVecs[0].wire) as { enc: number; gen: number; iv: string; data: string };
 const raw = Buffer.from(tampered.data, "base64url"); raw[5] ^= 0xff;
 tampered.data = raw.toString("base64url");
-try { openEnvelope(extJsonParse(extJsonStringify(tampered)) as never, () => key1); failures.push("tampered accepted!"); }
-catch (e) { negs.push({ id: "neg/tampered-ciphertext", error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
+const tamperedWire = extJsonStringify(tampered);
+try { openEnvelope(extJsonParse(tamperedWire) as never, () => key1); failures.push("tampered accepted!"); }
+catch (e) { negs.push({ id: "neg/tampered-ciphertext", wire: tamperedWire, keys: { "1": key1.toString("hex") }, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
 // unknown generation
 try { openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => null); failures.push("unknown gen accepted!"); }
-catch (e) { negs.push({ id: "neg/unknown-generation", error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
+catch (e) { negs.push({ id: "neg/unknown-generation", wire: sealVecs[0].wire, keys: {}, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
 // wrong key (gen-2 key opens gen-1 envelope)
-try { openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => deriveMessageKey(partA, partB2, 2)); failures.push("wrong key accepted!"); }
-catch (e) { negs.push({ id: "neg/wrong-key", error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
+const wrongKey = deriveMessageKey(partA, partB2, 2);
+try { openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => wrongKey); failures.push("wrong key accepted!"); }
+catch (e) { negs.push({ id: "neg/wrong-key", wire: sealVecs[0].wire, keys: { "1": wrongKey.toString("hex") }, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
 
 const out = {
   surface: "fabric-crypto", version: 1,

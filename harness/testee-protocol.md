@@ -68,3 +68,27 @@ A testee implements exactly this codec for its language. Anything beyond
 it — serialization, parsing, validation — is the implementation under
 test and must come from the ported libraries, not be re-implemented in
 the adapter.
+
+## Crypto ops (additive — fabric-crypto surface)
+
+Surface ops are plain-input (no tagged descriptors — key material is hex text):
+
+- `{"id":"derive/gen-1","op":"derive","input":{"partA":"...","partB":"...","generation":1}}`
+  → the testee derives the message key with the implementation under test and
+  responds `{"k":"hex","v":"<64 lowercase hex chars>"}` on success.
+- `{"id":"seal/simple-payload","op":"seal","input":{"key_hex":"...","iv_hex":"...","generation":1,"plaintext":"..."}}`
+  → the testee encrypts the exact plaintext bytes with AES-256-GCM under the
+  given key and fixed IV, appends the 16-byte tag, assembles the envelope
+  `{enc,gen,iv,data}` and serializes it with the ext-json implementation
+  under test. Success output is the wire text. This is the deterministic
+  fixed-IV contraction: randomness is never involved; the primitive usage,
+  tag ordering and envelope assembly ARE the implementation under test.
+- `{"id":"neg/tampered-ciphertext","op":"open","input":{"wire":"...","keys":{"1":"<hex>"}}}`
+  → the testee parses the envelope, resolves the key by generation from the
+  `keys` map (absent generation means unknown — never a fallback), verifies
+  and decrypts with the implementation under test, responds with the exact
+  plaintext bytes on success or `ok:false` with the implementation's own
+  error text on rejection. Round-trip coverage: the runner also drives `open`
+  on every seal vector with that vector's own wire and key.
+
+A crypto testee never judges: tampered inputs are ordinary opens to it.
