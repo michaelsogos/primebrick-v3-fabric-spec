@@ -80,6 +80,78 @@ function markerOf(errorPrefix: string): string | null {
   return idx >= 0 ? errorPrefix.slice(idx) : null;
 }
 
+// ── fabric-crypto surface driver (additive — ext-json path below unchanged) ──
+if (golden.surface === "fabric-crypto") {
+  interface CryptoGolden {
+    key_derivation: { id: string; partA: string; partB: string; generation: number; key_hex: string }[];
+    seal_fixed_iv: { id: string; key_hex: string; iv_hex: string; generation: number; plaintext: string; wire: string }[];
+    neg: { id: string; wire: string; keys: Record<string, string>; error: string }[];
+  }
+  const cg = golden as unknown as CryptoGolden;
+  const requests: { id: string; op: string; input: unknown }[] = [];
+  for (const c of cg.key_derivation)
+    requests.push({ id: c.id, op: "derive", input: { partA: c.partA, partB: c.partB, generation: c.generation } });
+  for (const c of cg.seal_fixed_iv) {
+    requests.push({ id: c.id, op: "seal", input: { key_hex: c.key_hex, iv_hex: c.iv_hex, generation: c.generation, plaintext: c.plaintext } });
+    requests.push({ id: "open/" + c.id.replace("/", "-"), op: "open", input: { wire: c.wire, keys: { [String(c.generation)]: c.key_hex } } });
+  }
+  for (const c of cg.neg)
+    requests.push({ id: c.id, op: "open", input: { wire: c.wire, keys: c.keys } });
+
+  const responses = await drive(requests);
+  const outOf = (id: string) => responses.get(id);
+
+  for (const c of cg.key_derivation) {
+    const r = outOf(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on derive: ${r.error}` }); continue; }
+    const hex = (r.output as unknown as { v: string }).v;
+    if (hex === c.key_hex) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `key mismatch — expected ${c.key_hex} got ${hex}` });
+  }
+  for (const c of cg.seal_fixed_iv) {
+    const r = outOf(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on seal: ${r.error}` }); continue; }
+    const wire = (r.output as unknown as { v: string }).v;
+    if (wire === c.wire) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `wire mismatch — expected ${JSON.stringify(c.wire).slice(0, 120)} got ${JSON.stringify(wire).slice(0, 120)}` });
+    // round-trip: open the same wire with its own key, expect the exact plaintext back
+    const oid = "open/" + c.id.replace("/", "-");
+    const or = outOf(oid);
+    if (!or) { cases.push({ id: oid, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!or.ok) { cases.push({ id: oid, verdict: "fail", detail: `testee errored on open: ${or.error}` }); continue; }
+    const pt = (or.output as unknown as { v: string }).v;
+    if (pt === c.plaintext) cases.push({ id: oid, verdict: "pass" });
+    else cases.push({ id: oid, verdict: "fail", detail: `plaintext mismatch — expected ${JSON.stringify(c.plaintext).slice(0, 120)} got ${JSON.stringify(pt).slice(0, 120)}` });
+  }
+  for (const c of cg.neg) {
+    const r = outOf(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (r.ok) { cases.push({ id: c.id, verdict: "fail", detail: "expected rejection but open SUCCEEDED — integrity validation absent" }); continue; }
+    if ((r.error ?? "").includes(c.error)) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `error code mismatch — expected ${c.error} in ${JSON.stringify((r.error ?? "").slice(0, 160))}` });
+  }
+
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
 const requests: { id: string; op: string; input: unknown }[] = [];
 for (const c of golden.ser) requests.push({ id: c.id, op: "ser", input: c.input });
 for (const c of golden.des) requests.push({ id: c.id, op: "des", input: { k: "wire", v: c.wire } });

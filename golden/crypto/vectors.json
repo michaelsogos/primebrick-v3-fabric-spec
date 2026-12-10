@@ -35,6 +35,7 @@
       "id": "seal/simple-payload",
       "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
       "iv_hex": "000102030405060708090a0b",
+      "generation": 1,
       "plaintext": "{\"p\":{\"op\":\"ping\",\"n\":42},\"h\":{}}",
       "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOCkOohhgR7_P7-rjUDP5GqnS5MBOu00GiQZKxwuIbojF75PI7sudaUWeg\"}"
     },
@@ -42,6 +43,7 @@
       "id": "seal/with-sensitive-headers",
       "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
       "iv_hex": "000102030405060708090a0b",
+      "generation": 1,
       "plaintext": "{\"p\":{\"x\":1},\"h\":{\"x-primebrick-user\":\"fixture-user\",\"x-primebrick-permissions\":\"a,b\"}}",
       "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iPf2IoM-3VX5eqf8jVbAriz8W9pBIKZtCnQRwxHzYJQfsGMt2tEIf1jnkC55YVrw786D34Izi_Ev6Ibx5AwWz1cxXSX8u15M5MQsIpws2f8JxPiyKMgPamN1PNBPXUTf4A\"}"
     },
@@ -49,6 +51,7 @@
       "id": "seal/bigint-payload",
       "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
       "iv_hex": "000102030405060708090a0b",
+      "generation": 1,
       "plaintext": "{\"p\":{\"id\":9007199254740993},\"h\":{}}",
       "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOawOoh6wUemaaS-nRvZ6WqlD4YQL-MsCXteywn8lSLnnIRespypORaUaM0w2A\"}"
     },
@@ -56,6 +59,7 @@
       "id": "seal/null-payload",
       "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
       "iv_hex": "000102030405060708090a0b",
+      "generation": 1,
       "plaintext": "{\"p\":null,\"h\":{}}",
       "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNLg3-O4NJAr003qJeBUK_1fDjHpFZL36uEwefmy\"}"
     },
@@ -63,6 +67,7 @@
       "id": "seal/unicode",
       "key_hex": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885",
       "iv_hex": "000102030405060708090a0b",
+      "generation": 1,
       "plaintext": "{\"p\":{\"msg\":\"città €\"},\"h\":{}}",
       "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOKnf5B50xT4LOlEDw4PXPK3S5MBOu00GiQZymXIazU-giftNNFZzu6HOg\"}"
     }
@@ -80,14 +85,24 @@
   "neg": [
     {
       "id": "neg/tampered-ciphertext",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNIKiOCkOohhgR7_P7-rjUDP5GqnS5MBOu00GiQZKxwuIbojF75PI7sudaUWeg\"}",
+      "keys": {
+        "1": "ff3b1715c5542590afdf435cd38aa09a5227dc476b655807e52753fa30033885"
+      },
       "error": "MESSAGE_INTEGRITY_VIOLATION"
     },
     {
       "id": "neg/unknown-generation",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOCkOohhgR7_P7-rjUDP5GqnS5MBOu00GiQZKxwuIbojF75PI7sudaUWeg\"}",
+      "keys": {},
       "error": "MESSAGE_KEY_GENERATION_UNKNOWN"
     },
     {
       "id": "neg/wrong-key",
+      "wire": "{\"enc\":1,\"gen\":1,\"iv\":\"AAECAwQFBgcICQoL\",\"data\":\"-hURdNL1iOCkOohhgR7_P7-rjUDP5GqnS5MBOu00GiQZKxwuIbojF75PI7sudaUWeg\"}",
+      "keys": {
+        "1": "83a0de117d7973434661b640412a956f954d63fa346cf7542cd3af141ed06b77"
+      },
       "error": "MESSAGE_INTEGRITY_VIOLATION"
     }
   ]
