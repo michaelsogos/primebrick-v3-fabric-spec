@@ -1,0 +1,538 @@
+{
+  "surface": "type-mapping",
+  "version": 1,
+  "generated_by": "extract-type-mapping.ts running primebrick-dal-v3 type-parsers/column-pg-io (reference implementation)",
+  "driver": [
+    {
+      "id": "driver/int8-huge",
+      "pg_type": "int8",
+      "oid": 20,
+      "wire": "9007199254740993123",
+      "expect": {
+        "k": "bigint",
+        "v": "9007199254740993123"
+      }
+    },
+    {
+      "id": "driver/int4-plain",
+      "pg_type": "int4",
+      "oid": 23,
+      "wire": "42",
+      "expect": {
+        "k": "number",
+        "v": 42
+      }
+    },
+    {
+      "id": "driver/int2-plain",
+      "pg_type": "int2",
+      "oid": 21,
+      "wire": "7",
+      "expect": {
+        "k": "number",
+        "v": 7
+      }
+    },
+    {
+      "id": "driver/float8-plain",
+      "pg_type": "float8",
+      "oid": 701,
+      "wire": "1.25",
+      "expect": {
+        "k": "number",
+        "v": 1.25
+      }
+    },
+    {
+      "id": "driver/float4-plain",
+      "pg_type": "float4",
+      "oid": 700,
+      "wire": "1.5",
+      "expect": {
+        "k": "number",
+        "v": 1.5
+      }
+    },
+    {
+      "id": "driver/numeric-scale",
+      "pg_type": "numeric",
+      "oid": 1700,
+      "wire": "12.3400",
+      "expect": {
+        "k": "string",
+        "v": "12.3400"
+      }
+    },
+    {
+      "id": "driver/bool-true",
+      "pg_type": "boolean",
+      "oid": 16,
+      "wire": "t",
+      "expect": {
+        "k": "bool",
+        "v": true
+      }
+    },
+    {
+      "id": "driver/text-plain",
+      "pg_type": "text",
+      "oid": 25,
+      "wire": "hello",
+      "expect": {
+        "k": "string",
+        "v": "hello"
+      }
+    },
+    {
+      "id": "driver/uuid-plain",
+      "pg_type": "uuid",
+      "oid": 2950,
+      "wire": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      "expect": {
+        "k": "string",
+        "v": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+      }
+    },
+    {
+      "id": "driver/date-plain",
+      "pg_type": "date",
+      "oid": 1082,
+      "wire": "2025-03-15",
+      "expect": {
+        "k": "string",
+        "v": "2025-03-15"
+      }
+    },
+    {
+      "id": "driver/time-plain",
+      "pg_type": "time",
+      "oid": 1083,
+      "wire": "10:30:00",
+      "expect": {
+        "k": "string",
+        "v": "10:30:00"
+      }
+    },
+    {
+      "id": "driver/timestamptz-zone",
+      "pg_type": "timestamptz",
+      "oid": 1184,
+      "wire": "2025-03-15 10:30:00+02",
+      "expect": {
+        "k": "instant",
+        "v": "2025-03-15T08:30:00.000Z"
+      }
+    },
+    {
+      "id": "driver/timestamp-plain",
+      "pg_type": "timestamp",
+      "oid": 1114,
+      "wire": "2025-03-15 10:30:00",
+      "expect": {
+        "k": "instant",
+        "v": "2025-03-15T09:30:00.000Z"
+      },
+      "tz": "Europe/Rome"
+    },
+    {
+      "id": "driver/jsonb-object",
+      "pg_type": "jsonb",
+      "oid": 3802,
+      "wire": "{\"a\":1}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "a": {
+            "k": "number",
+            "v": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "driver/json-object",
+      "pg_type": "json",
+      "oid": 114,
+      "wire": "{\"a\":1}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "a": {
+            "k": "number",
+            "v": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "driver/jsonb-bigint-precision-loss",
+      "pg_type": "jsonb",
+      "oid": 3802,
+      "wire": "{\"v\":9007199254740993}",
+      "expect": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "number",
+            "v": 9007199254740992
+          }
+        }
+      }
+    },
+    {
+      "id": "driver/bytea-bytes",
+      "pg_type": "bytea",
+      "oid": 17,
+      "wire": "\\x6869",
+      "expect": {
+        "k": "bytea",
+        "v": "aGk="
+      }
+    },
+    {
+      "id": "driver/vector-raw",
+      "pg_type": "vector",
+      "oid": null,
+      "wire": "[1.5,2.5]",
+      "expect": {
+        "k": "string",
+        "v": "[1.5,2.5]"
+      }
+    },
+    {
+      "id": "driver/text-array",
+      "pg_type": "text[]",
+      "oid": 1009,
+      "wire": "{alpha,beta}",
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "string",
+            "v": "alpha"
+          },
+          {
+            "k": "string",
+            "v": "beta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "driver/int8-array",
+      "pg_type": "int8[]",
+      "oid": 1016,
+      "wire": "{9007199254740993123,2}",
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "bigint",
+            "v": "9007199254740993123"
+          },
+          {
+            "k": "bigint",
+            "v": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "driver/numeric-array",
+      "pg_type": "numeric[]",
+      "oid": 1231,
+      "wire": "{1.10,900719925474099312345.123}",
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "string",
+            "v": "1.10"
+          },
+          {
+            "k": "string",
+            "v": "900719925474099312345.123"
+          }
+        ]
+      }
+    }
+  ],
+  "hydrate": [
+    {
+      "id": "hydrate/decimal-scale",
+      "pg_type": "numeric",
+      "input": {
+        "k": "string",
+        "v": "12.3400"
+      },
+      "expect": {
+        "k": "decimal",
+        "v": "12.3400d"
+      }
+    },
+    {
+      "id": "hydrate/int8-array",
+      "pg_type": "bigint[]",
+      "input": {
+        "k": "array",
+        "v": [
+          {
+            "k": "string",
+            "v": "9007199254740993123"
+          },
+          {
+            "k": "number",
+            "v": 2
+          }
+        ]
+      },
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "bigint",
+            "v": "9007199254740993123"
+          },
+          {
+            "k": "bigint",
+            "v": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hydrate/numeric-array-decimal",
+      "pg_type": "numeric[]",
+      "input": {
+        "k": "array",
+        "v": [
+          {
+            "k": "string",
+            "v": "1.10"
+          },
+          {
+            "k": "string",
+            "v": "900719925474099312345.123"
+          }
+        ]
+      },
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "decimal",
+            "v": "1.10d"
+          },
+          {
+            "k": "decimal",
+            "v": "900719925474099312345.123d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hydrate/instant",
+      "pg_type": "timestamptz",
+      "input": {
+        "k": "string",
+        "v": "2025-03-15T10:30:00.000Z"
+      },
+      "expect": {
+        "k": "instant",
+        "v": "2025-03-15T10:30:00.000Z"
+      }
+    },
+    {
+      "id": "hydrate/vector",
+      "pg_type": "vector",
+      "input": {
+        "k": "string",
+        "v": "[1.5,2.5]"
+      },
+      "expect": {
+        "k": "vector",
+        "v": [
+          1.5,
+          2.5
+        ]
+      }
+    }
+  ],
+  "param": [
+    {
+      "id": "param/decimal-scale",
+      "pg_type": "numeric",
+      "input": {
+        "k": "decimal",
+        "v": "12.3400d"
+      },
+      "expect": {
+        "k": "string",
+        "v": "12.3400"
+      }
+    },
+    {
+      "id": "param/numeric-array-decimal",
+      "pg_type": "numeric[]",
+      "input": {
+        "k": "array",
+        "v": [
+          {
+            "k": "decimal",
+            "v": "1.10d"
+          }
+        ]
+      },
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "string",
+            "v": "1.10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "param/int8-array-bigint",
+      "pg_type": "bigint[]",
+      "input": {
+        "k": "array",
+        "v": [
+          {
+            "k": "bigint",
+            "v": "9007199254740993123"
+          },
+          {
+            "k": "bigint",
+            "v": "2"
+          }
+        ]
+      },
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "bigint",
+            "v": "9007199254740993123"
+          },
+          {
+            "k": "bigint",
+            "v": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "param/vector-literal",
+      "pg_type": "vector",
+      "input": {
+        "k": "vector",
+        "v": [
+          1.5,
+          2.5
+        ]
+      },
+      "expect": {
+        "k": "string",
+        "v": "[1.5,2.5]"
+      }
+    },
+    {
+      "id": "param/jsonb-bigint-coercion",
+      "pg_type": "jsonb",
+      "input": {
+        "k": "object",
+        "v": {
+          "v": {
+            "k": "bigint",
+            "v": "9007199254740993123"
+          }
+        }
+      },
+      "expect": {
+        "k": "string",
+        "v": "{\"v\":9007199254740993000}"
+      }
+    }
+  ],
+  "wire": [
+    {
+      "id": "wire/decimal-self-describing",
+      "input": {
+        "k": "decimal",
+        "v": "12.3400d"
+      },
+      "expect": {
+        "k": "string",
+        "v": "12.3400d"
+      }
+    },
+    {
+      "id": "wire/vector-erased-array",
+      "input": {
+        "k": "vector",
+        "v": [
+          1.5,
+          2.5
+        ]
+      },
+      "expect": {
+        "k": "array",
+        "v": [
+          {
+            "k": "number",
+            "v": 1.5
+          },
+          {
+            "k": "number",
+            "v": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "wire/bytea-degraded-object",
+      "input": {
+        "k": "bytea",
+        "v": "aGk="
+      },
+      "expect": {
+        "k": "object",
+        "v": {
+          "0": {
+            "k": "number",
+            "v": 104
+          },
+          "1": {
+            "k": "number",
+            "v": 105
+          }
+        }
+      }
+    },
+    {
+      "id": "wire/string-collision-not-decimal",
+      "input": {
+        "k": "string",
+        "v": "12.3400d"
+      },
+      "expect": {
+        "k": "string",
+        "v": "12.3400d"
+      }
+    }
+  ],
+  "neg": [
+    {
+      "id": "neg/decimal-nan",
+      "input": "NaN",
+      "error_prefix": "DecimalError: Decimal cannot represent non-finite value: \"Na"
+    },
+    {
+      "id": "neg/decimal-infinity",
+      "input": "Infinity",
+      "error_prefix": "DecimalError: Decimal cannot represent non-finite value: \"In"
+    }
+  ]
+}

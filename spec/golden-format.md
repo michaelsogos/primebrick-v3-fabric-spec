@@ -136,13 +136,33 @@ informational envelope fields `entity`, `service`, `invariants`, and the
 captured object under `meta`. The snapshot is the contract; there are no case
 ids.
 
+### 6.4 `type-mapping` (vector-corpus)
+
+Sections: `driver`, `hydrate`, `param`, `wire`, `neg`.
+
+- `driver` case: `{id, pg_type, oid, wire, expect}` — PostgreSQL wire text is
+  parsed by the captured driver parser into the tagged driver-side value.
+  `oid` is the fixed PostgreSQL type oid, or `null` for extension types whose
+  oid is database-assigned (for example pgvector). Environment-sensitive cases
+  carry their explicit extraction input (for example `tz` on `timestamp`).
+- `hydrate` case: `{id, pg_type, input, expect}` — a driver-side value is
+  converted into the entity-side value for the declared storage type.
+- `param` case: `{id, pg_type, input, expect}` — an entity-side value is
+  converted into the PostgreSQL parameter representation.
+- `wire` case: `{id, input, expect}` — an entity-side value is captured in its
+  ext-json-safe wire shape.
+- `neg` case: `{id, input, error_prefix}` — invalid conversion input MUST be
+  rejected. `error_prefix` follows the same first-60-characters rule as §6.1.
+
 ## 7. Tagged Descriptors
 
 Golden corpora cannot carry language-native bigint values inside JSON. They use
-the closed Tagged Descriptor codec defined in `harness/testee-protocol.md` and
-normatively described in `spec/ext-json.md` §8: `bigint`, `number`, `string`,
-`bool`, `null`, `array`, `object`, plus the harness meta-descriptor `wire`.
-Object key order inside descriptors is significant and represents wire order.
+the Tagged Descriptor codec defined in `harness/testee-protocol.md` and
+normatively described in `spec/ext-json.md` §8. The immutable primitive kinds
+are `bigint`, `number`, `string`, `bool`, `null`, `array`, `object`, plus the
+harness meta-descriptor `wire`; the type-mapping surface additively uses
+`decimal`, `instant`, `vector`, and `bytea`. Object key order inside
+descriptors is significant and represents wire order.
 
 ## 8. Determinism — Extraction Is a Pure Function
 

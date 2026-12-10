@@ -16,10 +16,10 @@ const read = (p: string) => readFileSync(p, "utf8");
 const chapter = existsSync(CHAPTER) ? read(CHAPTER) : "";
 
 describe("spec/ext-json.md exists as a versioned RFC2119 contract", () => {
-  test("chapter exists, declares specification version 0.1.0, and interprets RFC2119 keywords", () => {
+  test("chapter exists, declares specification version 0.2.0, and interprets RFC2119 keywords", () => {
     expect(existsSync(CHAPTER)).toBe(true);
     expect(chapter).toMatch(/^# Ext-JSON Wire Codec/m);
-    expect(chapter).toMatch(/Specification version:\s*0\.1\.0/);
+    expect(chapter).toMatch(/Specification version:\s*0\.2\.0/);
     expect(chapter).toMatch(/Status:\s*(Draft|Provisional)/);
     expect(chapter).toContain("RFC2119");
     expect(chapter).toMatch(/key words.*interpreted/i);

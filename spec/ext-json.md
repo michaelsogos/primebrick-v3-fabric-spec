@@ -1,6 +1,6 @@
 # Ext-JSON Wire Codec
 
-Specification version: 0.1.0
+Specification version: 0.2.0
 
 Status: Draft — the golden vector format is frozen since milestone M1.5 (`spec/golden-format.md`)
 
@@ -168,7 +168,7 @@ outside the RFC7807 shape.
 
 Golden vectors and the conformance harness cannot store a language-native
 bigint directly in JSON. They therefore use Tagged Descriptors. This codec is
-small, closed, and shared by every language testee:
+small and shared by every language testee. The original seven primitive kinds below are closed and immutable; since version 0.2.0 the type-mapping surface additively registers `decimal`, `instant`, `vector`, and `bytea` descriptors in `harness/testee-protocol.md`. Ext-json testees never receive those additional kinds:
 
 ```json
 {"k":"bigint","v":"9007199254740993"}
@@ -200,7 +200,7 @@ The transport relationship is defined in `harness/testee-protocol.md`.
 ## 9. Conformance Vectors
 
 The authoritative executable corpus is `golden/ext-json/vectors.json`. It is
-extraction output and MUST NOT be hand-edited. Version 0.1.0 uses 45 vectors:
+extraction output and MUST NOT be hand-edited. The corpus uses 45 vectors:
 20 serialization cases, 15 deserialization cases, and 10 negative cases.
 
 Representative citations by contract family:
@@ -232,7 +232,7 @@ defect and MUST be reported rather than silently resolved by an implementation.
 
 ## 10. Non-Goals
 
-Ext-JSON version 0.1.0 is not:
+Ext-JSON version 0.2.0 is not:
 
 1. a string-wrapped bigint format — bigint string encoding exists only inside
    Tagged Descriptors, never in payload wire text;
