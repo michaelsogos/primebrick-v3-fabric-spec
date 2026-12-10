@@ -5,7 +5,7 @@
       "surface": "ext-json",
       "kind": "vector-corpus",
       "spec_chapter": "spec/ext-json.md",
-      "spec_version": "0.1.0",
+      "spec_version": "0.2.0",
       "golden": "golden/ext-json/vectors.json",
       "golden_format_version": 1,
       "counts": { "ser": 20, "des": 15, "neg": 10 }
@@ -18,6 +18,15 @@
       "golden": "golden/crypto/vectors.json",
       "golden_format_version": 1,
       "counts": { "key_derivation": 3, "seal_fixed_iv": 5, "neg": 3 }
+    },
+    {
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/type-mapping/vectors.json",
+      "golden_format_version": 1,
+      "counts": { "driver": 21, "hydrate": 5, "param": 5, "wire": 4, "neg": 2 }
     },
     {
       "surface": "entity-meta",

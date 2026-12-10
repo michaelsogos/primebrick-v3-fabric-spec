@@ -46,7 +46,7 @@
 - failure (either op): `ok:false` plus `error` — the implementation's own
   error text, verbatim. The runner decides how much of it is contractual.
 
-## Tagged descriptor codec (shared contract, small and closed)
+## Tagged descriptor codec (shared contract, small and additively extensible)
 
 ```
 {"k":"bigint","v":"9007199254740993"}  — decimal digit string, exact, arbitrary length
@@ -54,7 +54,15 @@
 {"k":"string","v":"..."}  {"k":"bool","v":true}  {"k":"null"}
 {"k":"array","v":[<desc>,...]}         — order significant
 {"k":"object","v":{"key":<desc>,...}}  — insertion order significant (wire order)
+{"k":"decimal","v":"12.3400d"}          — exact decimal, self-describing wire string
+{"k":"instant","v":"2025-03-15T10:30:00.000Z"} — UTC instant, ISO 8601
+{"k":"vector","v":[1.5,2.5]}            — numeric embedding components
+{"k":"bytea","v":"aGk="}                — bytes, base64
 ```
+
+The original seven primitive kinds are immutable. The four type-mapping kinds
+(`decimal`, `instant`, `vector`, `bytea`) are additive: older ext-json testees
+never receive them; type-mapping testees must materialize them natively.
 
 A testee implements exactly this codec for its language. Anything beyond
 it — serialization, parsing, validation — is the implementation under
