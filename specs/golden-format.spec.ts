@@ -62,7 +62,7 @@ describe("spec/golden-format.md exists as a versioned RFC2119 frozen contract", 
 });
 
 describe("spec/manifest.json is the machine-readable entry point", () => {
-  it("exists, parses, declares manifest_version, covers exactly the three existing surfaces", () => {
+  it("exists, parses, declares manifest_version, covers exactly the existing surfaces", () => {
     expect(manifest).not.toBeNull();
     expect(manifest.manifest_version).toBe(1);
     const names = manifest.surfaces.map((s: { surface: string }) => s.surface).sort();
