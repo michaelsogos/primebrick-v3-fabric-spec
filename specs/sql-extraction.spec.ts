@@ -30,6 +30,7 @@ describe("golden exists, is oracle-stable, and every case is replayable", () => 
     expect(g.cases.length).toBeGreaterThanOrEqual(8);
     for (const c of g.cases) {
       expect(typeof c.id).toBe("string");
+      expect(c.id, `id violates the frozen namespace: ${c.id}`).toMatch(/^[a-z0-9-]+\/[a-z0-9-]+$/);
       expect(typeof c.op).toBe("string");
       expect(Array.isArray(c.transcript), `${c.id} missing transcript`).toBe(true);
       expect(c.transcript.length).toBeGreaterThan(0);
@@ -63,12 +64,16 @@ describe("the hard behaviors are captured as implementer-visible evidence", () =
     const c = g().cases.find((c: { id: string }) => c.id === "update/version-guard");
     expect(c, "update/version-guard case missing").toBeDefined();
     const sql = c.transcript.map((s: { sql: string }) => s.sql).join("\n");
-    expect(sql).toMatch(/version\s*=\s*version\s*\+\s*1/i);
-    expect(sql).toMatch(/version\s*=\s*\$\d+/i);
+    expect(sql).toMatch(/"?version"?\s*=\s*"?version"?\s*\+\s*1/i);
+    expect(sql).toMatch(/"?version"?\s*=\s*\$\d+/i);
   });
-  test("writes use RETURNING *", () => {
+  test("writes return the full row through a RETURNING projection", () => {
     const add = g().cases.find((c: { id: string }) => c.id.startsWith("add/"));
-    expect(add.transcript.some((s: { sql: string }) => /returning\s+\*/i.test(s.sql))).toBe(true);
+    const sql = add.transcript.map((s: { sql: string }) => s.sql).join("\n");
+    expect(sql).toMatch(/\bRETURNING\b/i);
+    for (const col of ["created_at", "created_by", "updated_at", "updated_by", "version", "deleted_at", "deleted_by", "uuid", "name", "note", "enabled"]) {
+      expect(sql).toContain(`"${col}" AS "${col}"`);
+    }
   });
   test("delete is a soft-delete UPDATE, never a DELETE statement", () => {
     const del = g().cases.find((c: { id: string }) => c.id.startsWith("delete/"));
@@ -78,15 +83,15 @@ describe("the hard behaviors are captured as implementer-visible evidence", () =
     expect(sql).not.toMatch(/^delete\s+from/im);
   });
   test("bulk ops open a transaction with SET LOCAL statement_timeout", () => {
-    const many = g().cases.find((c: { id: string }) => c.id.startsWith("addMany/") || c.id.startsWith("updateMany/"));
+    const many = g().cases.find((c: { id: string }) => c.id.startsWith("add-many/") || c.id.startsWith("update-many/"));
     const first = many.transcript.map((s: { sql: string }) => s.sql);
     expect(first[0]).toBe("BEGIN");
     expect(first.some((sql) => /set local statement_timeout/i.test(sql))).toBe(true);
   });
-  test("audit timestamps are server-side now() — no volatile JS timestamp params", () => {
+  test("audit timestamps are server-side clock functions — no volatile JS timestamp params", () => {
     const add = g().cases.find((c: { id: string }) => c.id.startsWith("add/"));
     const sql = add.transcript.map((s: { sql: string }) => s.sql).join("\n");
-    expect(sql).toMatch(/now\(\)/i);
+    expect(sql).toMatch(/\b(?:now|clock_timestamp)\(\)/i);
   });
 });
 

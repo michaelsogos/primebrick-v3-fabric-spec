@@ -29,6 +29,15 @@
       "counts": { "driver": 21, "hydrate": 5, "param": 5, "wire": 4, "neg": 2 }
     },
     {
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/sql/vectors.json",
+      "golden_format_version": 1,
+      "counts": { "cases": 8 }
+    },
+    {
       "surface": "entity-meta",
       "kind": "snapshot",
       "spec_chapter": null,

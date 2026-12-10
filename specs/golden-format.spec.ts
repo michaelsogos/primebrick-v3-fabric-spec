@@ -15,6 +15,7 @@ const GOLDENS = [
   "golden/ext-json/vectors.json",
   "golden/crypto/vectors.json",
   "golden/meta/test_item.json",
+  "golden/sql/vectors.json",
 ];
 
 const formatDoc = existsSync(FORMAT) ? read(FORMAT) : "";
@@ -66,7 +67,7 @@ describe("spec/manifest.json is the machine-readable entry point", () => {
     expect(manifest).not.toBeNull();
     expect(manifest.manifest_version).toBe(1);
     const names = manifest.surfaces.map((s: { surface: string }) => s.surface).sort();
-    expect(names).toEqual(["entity-meta", "ext-json", "fabric-crypto", "type-mapping"].sort());
+    expect(names).toEqual(["entity-meta", "ext-json", "fabric-crypto", "sql-generation", "type-mapping"].sort());
   });
 
   it("every declared surface points at real files and truthful content", () => {
@@ -125,11 +126,13 @@ describe("case id namespace is uniform across every vector-corpus surface", () =
     const re = /^[a-z0-9-]+\/[a-z0-9-]+$/;
     const v = JSON.parse(read("golden/ext-json/vectors.json"));
     const c = JSON.parse(read("golden/crypto/vectors.json"));
+    const s = JSON.parse(read("golden/sql/vectors.json"));
     const ids = [
       ...v.ser, ...v.des, ...v.neg,
       ...c.key_derivation, ...c.seal_fixed_iv, ...c.neg,
+      ...s.cases,
     ].map((x: { id: string }) => x.id);
-    expect(ids.length).toBeGreaterThanOrEqual(56);
+    expect(ids.length).toBeGreaterThanOrEqual(64);
     for (const id of ids) expect(re.test(id), `id violates namespace: ${id}`).toBe(true);
   });
 });

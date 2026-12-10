@@ -47,7 +47,6 @@ interface Step { sql: string; params: unknown[] }
 
 const FIXED_UUID = "018e4f2a-1234-7000-8000-000000000042"; // fixture uuid v7-shape
 const fixtureRow = {
-  id: 42n,
   uuid: FIXED_UUID,
   name: "fixture-item",
   note: null,
@@ -61,21 +60,50 @@ const fixtureRow = {
   deleted_by: null,
 };
 
-function makeRecorder() {
+/**
+ * Recording fake — not a SQL executor, a truthful success-shape responder.
+ * The transcript is the extraction target; the canned responses exist only to
+ * keep the real Repository on its happy path (no error-path second probes).
+ * Discrimination is by statement content because conflict-reporting writes are
+ * one WITH statement: INSERT/UPDATE ride CTEs, while the outermost command is
+ * a SELECT over the write CTE.
+ */
+function makeRecorder(expectedBulkAffected = 1) {
   const transcript: Step[] = [];
+  const query = async (text: string, params?: unknown[]) => {
+    const sql = typeof text === "string" ? text : String(text);
+    transcript.push({ sql, params: params ?? [] });
+
+    const rows: Record<string, unknown>[] = [];
+    let rowCount = 0;
+
+    const isBulkTargetWrite =
+      (/^\s*INSERT\s+INTO\s+"boilerplate"\."test_items"/i.test(sql) && /tmp_add_/i.test(sql)) ||
+      (/^\s*UPDATE\s+"boilerplate"\."test_items"/i.test(sql) && /tmp_(update|delete)_/i.test(sql));
+    const hasReturning = /\bRETURNING\b/i.test(sql);
+    const isSuccessfulGuardProbe = /\bpublic\.pg_raise\b/i.test(sql) && !hasReturning;
+    const returnsRow = /^\s*SELECT\b/i.test(sql) || hasReturning;
+
+    if (isBulkTargetWrite) {
+      rowCount = expectedBulkAffected;
+    } else if (!isSuccessfulGuardProbe && returnsRow) {
+      rows.push({ ...fixtureRow });
+      rowCount = 1;
+    }
+
+    return {
+      rows,
+      rowCount,
+      command: sql.split(/\s/)[0],
+      oid: 0,
+      fields: [],
+    };
+  };
   const client = {
     transcript,
-    async query(text: string, params?: unknown[]) {
-      const sql = typeof text === "string" ? text : String(text);
-      transcript.push({ sql, params: params ?? [] });
-      const isSelectLike = /returning\s+\*/i.test(sql) || /^\s*select/i.test(sql);
-      return {
-        rows: isSelectLike ? [{ ...fixtureRow }] : [],
-        rowCount: isSelectLike ? 1 : 0,
-        command: sql.split(/\s/)[0],
-        oid: 0,
-        fields: [],
-      };
+    query,
+    async connect() {
+      return { query, release: () => {} };
     },
   };
   return client;
@@ -83,21 +111,27 @@ function makeRecorder() {
 
 // ── normalization: temp-table random suffix → stable placeholder ───────────
 function normalizeSql(sql: string): string {
-  return sql.replace(/tmp_(add|delete|old)_([a-z0-9_]+?)_[0-9a-f]{16}\b/g, "tmp_$1_$2_XXXXXXXXXXXXXXXX");
+  return sql.replace(/tmp_(add|update|delete|old)_([a-z0-9_]+?)_[0-9a-f]{16}\b/g, "tmp_$1_$2_XXXXXXXXXXXXXXXX");
 }
 
 // ── drive the operation matrix ─────────────────────────────────────────────
 interface CaseOut { id: string; op: string; entity: string; transcript: { sql: string; params: Desc[] }[] }
 
-async function runCase(id: string, op: string, fn: (repo: Repository) => Promise<unknown>): Promise<CaseOut> {
-  const rec = makeRecorder();
+async function runCase(
+  id: string,
+  op: string,
+  fn: (repo: Repository) => Promise<unknown>,
+  options: { expectedBulkAffected?: number } = {},
+): Promise<CaseOut> {
+  const rec = makeRecorder(options.expectedBulkAffected ?? 1);
   const repo = new Repository(rec as never, REPO_INTERNAL);
   try {
     await fn(repo);
   } catch (e) {
-    // a mid-operation failure still yields the transcript up to the throw —
-    // but a case that cannot complete is an extraction defect: fail loud.
-    throw new Error(`${id}: operation threw mid-transcript — ${String(e).slice(0, 200)}`);
+    // A mid-operation failure still yields the transcript up to the throw —
+    // print it in the extraction defect: the transcript is the debugging evidence.
+    const seen = rec.transcript.map((s, ix) => `${ix + 1}. ${s.sql.slice(0, 180).replace(/\s+/g, " ")}`).join("\n");
+    throw new Error(`${id}: operation threw mid-transcript — ${String(e).slice(0, 200)}\n${seen}`);
   }
   return {
     id,
@@ -117,30 +151,31 @@ cases.push(await runCase("add/plain", "add", (repo) =>
   repo.add(TestItemEntity, { name: "fixture-item", note: "a note", enabled: true }, ACTOR as never),
 ));
 cases.push(await runCase("update/version-guard", "update", (repo) =>
-  repo.update(TestItemEntity, FIXED_UUID, { name: "renamed" }, { ...ACTOR, version: 1n } as never),
+  repo.update(TestItemEntity, { uuid: FIXED_UUID, name: "renamed", version: 1n }, ACTOR as never),
 ));
 cases.push(await runCase("delete/soft-delete", "delete", (repo) =>
-  repo.delete(TestItemEntity, FIXED_UUID, ACTOR as never),
+  repo.delete(TestItemEntity, { uuid: FIXED_UUID, version: 1n }, ACTOR as never),
 ));
-cases.push(await runCase("findByUUID/plain", "findByUUID", (repo) =>
+cases.push(await runCase("find-by-uuid/plain", "findByUUID", (repo) =>
   repo.findByUUID(TestItemEntity, FIXED_UUID),
 ));
-cases.push(await runCase("findAll/default-excluded-deleted", "findAll", (repo) =>
+cases.push(await runCase("find-all/default-excluded-deleted", "findAll", (repo) =>
   repo.findAll(TestItemEntity, null),
 ));
-cases.push(await runCase("addMany/temp-table-bulk", "addMany", (repo) =>
+cases.push(await runCase("add-many/temp-table-bulk", "addMany", (repo) =>
   repo.addMany(TestItemEntity, [
     { name: "bulk-a", note: null, enabled: true },
     { name: "bulk-b", note: "n2", enabled: false },
   ], ACTOR as never),
+  { expectedBulkAffected: 2 },
 ));
-cases.push(await runCase("updateMany/temp-table-bulk", "updateMany", (repo) =>
+cases.push(await runCase("update-many/temp-table-bulk", "updateMany", (repo) =>
   repo.updateMany(TestItemEntity, [
     { uuid: FIXED_UUID, version: 1n, name: "bulk-renamed-a" },
   ], ACTOR as never),
 ));
-cases.push(await runCase("deleteMany/temp-table-bulk", "deleteMany", (repo) =>
-  repo.deleteMany(TestItemEntity, [FIXED_UUID], ACTOR as never),
+cases.push(await runCase("delete-many/temp-table-bulk", "deleteMany", (repo) =>
+  repo.deleteMany(TestItemEntity, [{ uuid: FIXED_UUID, version: 1n }], ACTOR as never),
 ));
 
 const out = {

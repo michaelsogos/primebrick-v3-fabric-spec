@@ -24,14 +24,15 @@ describe("extraction-diff check — canonical local freshness gate", () => {
     expect(existsSync(TOOL)).toBe(true);
     const pkg = JSON.parse(readFileSync("package.json", "utf8"));
     expect(pkg.scripts["extract:meta"]).toBe("bun tools/extract-meta.ts");
+    expect(pkg.scripts["extract:sql"]).toBe("bun tools/extract-sql.ts");
     expect(pkg.scripts["check:extraction"]).toBe("bun tools/check-extraction-diff.ts");
     expect(pkg.scripts.build).toContain("check-extraction-diff");
   });
 
-  it("clean state: exit 0 and output declares all four surfaces fresh", () => {
+  it("clean state: exit 0 and output declares all five surfaces fresh", () => {
     const r = runCheck();
     expect(r.status, r.out.slice(0, 600)).toBe(0);
-    for (const surface of ["ext-json", "crypto", "meta", "type-mapping"]) {
+    for (const surface of ["ext-json", "crypto", "meta", "type-mapping", "sql"]) {
       expect(r.out).toContain(surface);
     }
     expect(r.out).toMatch(/fresh|byte-identical/i);
