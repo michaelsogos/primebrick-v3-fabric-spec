@@ -148,3 +148,77 @@ implementation on its happy path:
 If the implementation leaves the happy path mid-operation (throws), the
 testee reports `ok:false` with the implementation's own error text — a
 conformance signal, not something to hide.
+
+## Meta ops (additive — entity-meta surface)
+
+One request per golden snapshot entity:
+
+```json
+{"id":"meta/test_item","op":"meta-serve","input":{"entity":"test_item"}}
+```
+
+- The testee resolves the entity's production declaration through its own
+  meta assembly chain and responds `{"k":"entity-meta","v":<the served object>}`
+  — the exact object its `/meta` endpoint would serve, unaltered.
+- Comparison is byte-level and lives runner-side alone: key order, derived
+  action enablement, column defaults — everything is contractual. The testee
+  never prunes, never sorts, never judges.
+
+## HTTP ops (additive — http-crud surface)
+
+One request per golden case; input is the case's `input` object verbatim:
+
+```json
+{"id":"create/success","op":"http-serve","input":{"method":"POST","path":"/api/v1/entities/test_item","user":"admin","body":{...},"store":"fixture-rows"}}
+```
+
+- `input.store` is the persistence scenario the testee MUST arrange before
+  invoking: `fixture-rows` (the canonical fixture row exists) or `empty`
+  (the store is empty). A recording-backed seam is the reference strategy —
+  a port may equivalently use a real isolated store, but MUST NOT skip the
+  arrangement.
+- The testee executes the request through its real chain — fabricated
+  transport is the reference strategy (no server socket needed) — and
+  responds `{"k":"http-response","v":{"status":<number>,"body":<parsed body>}}`
+  unaltered. DAL errors surfacing out of the chain MUST be mapped through
+  the port's RFC 7807 boundary equivalent of `mapDalError`.
+- `user` selects the gateway-headers identity fixture (`admin`/`user`/`none`)
+  documented in spec/golden-format.md §6.6 — gateway-resolved auth is header
+  deserialization; the fixture headers ARE the authenticated identity.
+- Comparison is byte-level runner-side: status exact, body deep order-
+  sensitive. The testee never normalizes, never judges.
+
+## Migrations ops (additive — migration-outcomes surface)
+
+Conformance for this surface requires a **live PG** by definition: the
+surface is behavioral-on-real-DB — atomicity, advisory locks, registry
+state and refusal behavior are DB-interaction semantics that no recording
+seam can reproduce. The testee executes scenarios against the fixture
+schema on a real PostgreSQL (the reference env pins PG 18.x error texts),
+exactly like the reference extraction.
+
+One request per golden case; input is `{"scenario": <the case scenario>}` —
+complete and self-contained (golden-format §6.7):
+
+```json
+{"id":"apply/fresh-boot","op":"migrations-run","input":{"scenario":{"run":{"patches":[{"name":"001_create_alpha","content":"CREATE TABLE ..."}],"manifest":"valid","options":{"firstBoot":true}}}}}
+```
+
+Scenario contract for native ports:
+
+1. **Reset** the fixture schema `fabric_spec_mig` (DROP CASCADE) — every case
+   starts from byte-identical initial state.
+2. If `seed_config_mode` is `"check"`, create the schema's `config_entries`
+   table and seed `db_migration.mode = check` BEFORE anything else.
+3. Materialize and execute each `arrange_runs` entry IN ORDER (outcomes
+   discarded — they arrange state), then the measured `run`. Materialization
+   per entry: write each patch file bytes verbatim (`content` is the full
+   file), then — if `manifest` is `"valid"` — sign a manifest covering
+   `signed_content ?? content` per patch with a throwaway ed25519 keypair
+   (scaffolding, never part of outcomes); if `"absent"`, write no manifest.
+4. Execute the measured run through the port's real migration engine with
+   `options` verbatim. Capture the outcome in the contractual projection
+   (§6.7): kind returned/thrown, result fields, registry rows ordered by
+   patch_name — stamps excluded by contract definition.
+5. Respond `{"k":"migration-outcome","v":<raw outcome>}` — NEVER mask the
+   tmp path, never judge. The `<dbmeta-dir>` mask rule lives runner-side.
