@@ -75,3 +75,23 @@ Rules (DR-3):
 Lists are language-owned artifacts: the generator seeds them once when
 absent and NEVER overwrites them — regeneration must never erase a
 language's honest state.
+
+## divergence chapters — known per-language divergence points
+
+`divergence/` holds the authored analysis chapters every port MUST read
+before implementation: the points where Python and C# naturally diverge
+from the TypeScript reference behavior, what the contract requires there,
+and what a port MUST do. Documented divergence is a choice; undocumented
+divergence is a bug.
+
+| chapter | topic |
+|---|---|
+| `divergence/integers-and-bigint.md` | bigint arbitrary precision, bare-number wire encoding, tagged descriptors |
+| `divergence/object-key-order.md` | key order is contract — Python dict ordering vs C# Dictionary |
+| `divergence/decimal-and-scale.md` | numeric scale preservation — Python Decimal vs C# 128-bit decimal |
+| `divergence/crypto-primitives.md` | AES-256-GCM envelope, ed25519 availability per platform |
+| `divergence/pg-driver-error-text.md` | server error text verbatim, per-driver extraction, version pinning |
+| `divergence/timestamp-and-timezone.md` | UTC instant normalization, millisecond shape, tz pinning |
+| `divergence/recording-client-contract.md` | the recording-backed persistence seam native ports reimplement |
+| `divergence/python-runtime-behavior.md` | contextvars, tx-scoping, cache rules, validation single-source |
+| `divergence/why-not-industry-default.md` | rationale: bare-number encoding, internal spec format, no AsyncAPI |
