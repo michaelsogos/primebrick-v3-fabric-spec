@@ -30,6 +30,7 @@ against.
 | re-extract entity meta golden | `bun run extract:meta` |
 | re-extract type-mapping golden | `bun run extract:type-mapping` |
 | re-extract SQL golden | `bun run extract:sql` |
+| re-extract HTTP golden | `bun run extract:http` |
 | extraction freshness gate | `bun run check:extraction` |
 
 Extraction imports the TypeScript reference implementation **by source** from

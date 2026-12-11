@@ -184,6 +184,37 @@ Sections: `cases`, plus the informational envelope fields `entity_shape` and
   (for example `tmp_update_test_items_XXXXXXXXXXXXXXXX`). This is a volatility
   mask, never a byte-mute: the remainder of the statement stays byte-exact.
 
+### 6.6 `http-crud` (vector-corpus)
+
+Sections: `cases`, plus the informational envelope fields `entity`, `service`
+and `invariants`.
+
+- `cases` item: `{id, input, response}` — one HTTP invocation of the canonical
+  entity CRUD surface (`/api/v1/entities/test_item/...`) and the exact wire
+  response the reference implementation produces for it.
+- `input` item: `{method, path, user, body?}` — the complete replayable
+  request. `path` carries the query string when the contract requires one
+  (e.g. `?version=1` on DELETE). `user` is the caller profile
+  (`admin`/`user`/`none`): RBAC outcomes are part of the wire contract, and
+  the profile encodes exactly which authenticated identity class the gateway
+  would forward as `x-user-*` headers. `body` is the JSON request payload for
+  write verbs.
+- `response` item: `{status, body}` — the status code and the parsed response
+  body exactly as serialized on the wire (ext-json). Error bodies are the
+  RFC 7807 problem-details shape (`type`/`title`/`status`/`detail`/
+  `instance`/`internal_code`), including the DAL error taxonomy produced by
+  the shared `mapDalError` server boundary (`urn:primebrick:errNN` types).
+- Extraction is server-less but chain-faithful: transport is fabricated,
+  persistence is recording-backed at the pg driver seam, and every layer
+  between — auth header deserialization, RBAC enforcement, envelope
+  validation, the production DomainService, the RFC 7807 mapping — is the
+  reference implementation executing. The internal-provenance transport edge
+  (signature verification) is out of scope for this surface by construction:
+  the golden captures the chain downstream of the edge, exactly what the
+  gateway-forwarded identity produces.
+- Responses materialize fixture rows only; there is no wall-clock or random
+  input anywhere, so no normalization mask exists for this surface.
+
 ## 7. Tagged Descriptors
 
 Golden corpora cannot carry language-native bigint values inside JSON. They use

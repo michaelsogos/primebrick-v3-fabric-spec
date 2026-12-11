@@ -8,7 +8,11 @@
       "spec_version": "0.2.0",
       "golden": "golden/ext-json/vectors.json",
       "golden_format_version": 1,
-      "counts": { "ser": 20, "des": 15, "neg": 10 }
+      "counts": {
+        "ser": 20,
+        "des": 15,
+        "neg": 10
+      }
     },
     {
       "surface": "fabric-crypto",
@@ -17,7 +21,11 @@
       "spec_version": null,
       "golden": "golden/crypto/vectors.json",
       "golden_format_version": 1,
-      "counts": { "key_derivation": 3, "seal_fixed_iv": 5, "neg": 3 }
+      "counts": {
+        "key_derivation": 3,
+        "seal_fixed_iv": 5,
+        "neg": 3
+      }
     },
     {
       "surface": "type-mapping",
@@ -26,7 +34,13 @@
       "spec_version": null,
       "golden": "golden/type-mapping/vectors.json",
       "golden_format_version": 1,
-      "counts": { "driver": 21, "hydrate": 5, "param": 5, "wire": 4, "neg": 2 }
+      "counts": {
+        "driver": 21,
+        "hydrate": 5,
+        "param": 5,
+        "wire": 4,
+        "neg": 2
+      }
     },
     {
       "surface": "sql-generation",
@@ -35,7 +49,20 @@
       "spec_version": null,
       "golden": "golden/sql/vectors.json",
       "golden_format_version": 1,
-      "counts": { "cases": 8 }
+      "counts": {
+        "cases": 8
+      }
+    },
+    {
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/http/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 11
+      }
     },
     {
       "surface": "entity-meta",
