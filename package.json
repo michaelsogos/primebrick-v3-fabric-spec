@@ -12,6 +12,7 @@
     "extract:type-mapping": "bun tools/extract-type-mapping.ts",
     "extract:sql": "bun tools/extract-sql.ts",
     "extract:http": "bun tools/extract-http.ts",
+    "extract:migrations": "bun tools/extract-migrations.ts",
     "extract:meta": "bun tools/extract-meta.ts",
     "check:extraction": "bun tools/check-extraction-diff.ts",
     "build": "bun tools/check-extraction-diff.ts"

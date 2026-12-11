@@ -1,0 +1,362 @@
+{
+  "surface": "migration-outcomes",
+  "version": 1,
+  "generated_by": "extract-migrations.ts — real runMigrations on dev-machine live PG, fixture schema fabric_spec_mig reset per group; outcomes projected without stamps",
+  "invariants": [
+    "extraction env is the documented dev-machine PG (same DATABASE_URL as the dal suite) — the surface is behavioral-on-real-DB by definition",
+    "PG error texts are pinned to the env major version (PG 18.x at capture time)",
+    "registry projection excludes duration_ms/applied_at/updated_at/signed_key_id — engine stamps, never contract",
+    "fixture key material is per-run scaffolding, never captured, labeled fake",
+    "thrown outcomes carry the exact engine error message — securityEvents never escape a throw by engine design"
+  ],
+  "cases": [
+    {
+      "id": "apply/fresh-boot",
+      "input": {
+        "setup": "virgin schema, firstBoot: true",
+        "patches": [
+          "001_create_alpha",
+          "002_create_beta",
+          "003_create_gamma"
+        ],
+        "options": {
+          "firstBoot": true
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "mode": "apply",
+          "degraded": false,
+          "applied": [
+            "001_create_alpha",
+            "002_create_beta",
+            "003_create_gamma"
+          ],
+          "failed": [],
+          "pendingReview": [],
+          "skipped": [],
+          "securityEvents": []
+        },
+        "registry": [
+          {
+            "patch_name": "001_create_alpha",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "002_create_beta",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "003_create_gamma",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "apply/idempotent-rerun",
+      "input": {
+        "setup": "same state as previous case — no reset",
+        "patches": "unchanged",
+        "options": {}
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "mode": "apply",
+          "degraded": false,
+          "applied": [],
+          "failed": [],
+          "pendingReview": [],
+          "skipped": [
+            "001_create_alpha",
+            "002_create_beta",
+            "003_create_gamma"
+          ],
+          "securityEvents": []
+        },
+        "registry": [
+          {
+            "patch_name": "001_create_alpha",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "002_create_beta",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "003_create_gamma",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "tamper/immutable-registered-patch",
+      "input": {
+        "setup": "patch 001 file altered after registration, manifest re-signed to match",
+        "patches": "001 altered",
+        "options": {}
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "db-migration: 001_create_alpha.sql is registered as applied with a different sha256 — immutable patch changed, refusing",
+        "registry": [
+          {
+            "patch_name": "001_create_alpha",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "002_create_beta",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "003_create_gamma",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gate/requires-review-pending",
+      "input": {
+        "setup": "virgin schema, firstBoot: true",
+        "patches": [
+          "001_create_alpha",
+          "002_reviewed_change (requires-review)"
+        ],
+        "options": {
+          "firstBoot": true
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "mode": "apply",
+          "degraded": true,
+          "applied": [
+            "001_create_alpha"
+          ],
+          "failed": [],
+          "pendingReview": [
+            "002_reviewed_change"
+          ],
+          "skipped": [],
+          "securityEvents": []
+        },
+        "registry": [
+          {
+            "patch_name": "001_create_alpha",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "002_reviewed_change",
+            "status": "pending_review",
+            "attempts": 1,
+            "atomic": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gate/requires-review-approved",
+      "input": {
+        "setup": "same state — resume with admin approval",
+        "patches": "unchanged",
+        "options": {
+          "approvedReviews": [
+            "002_reviewed_change"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "mode": "apply",
+          "degraded": false,
+          "applied": [
+            "002_reviewed_change"
+          ],
+          "failed": [],
+          "pendingReview": [],
+          "skipped": [
+            "001_create_alpha"
+          ],
+          "securityEvents": []
+        },
+        "registry": [
+          {
+            "patch_name": "001_create_alpha",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "002_reviewed_change",
+            "status": "applied",
+            "attempts": 2,
+            "atomic": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "failure/atomic-rollback",
+      "input": {
+        "setup": "virgin schema, firstBoot: true",
+        "patches": [
+          "001_create_alpha",
+          "002_broken_sql (invalid)",
+          "003_create_gamma"
+        ],
+        "options": {
+          "firstBoot": true
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "mode": "apply",
+          "degraded": true,
+          "applied": [
+            "001_create_alpha"
+          ],
+          "failed": [
+            {
+              "patch_name": "002_broken_sql",
+              "error": "syntax error at or near \"THIS\""
+            }
+          ],
+          "pendingReview": [],
+          "skipped": [],
+          "securityEvents": []
+        },
+        "registry": [
+          {
+            "patch_name": "001_create_alpha",
+            "status": "applied",
+            "attempts": 1,
+            "atomic": true
+          },
+          {
+            "patch_name": "002_broken_sql",
+            "status": "failed",
+            "attempts": 1,
+            "atomic": true,
+            "error": "syntax error at or near \"THIS\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "guard/first-boot-refusal",
+      "input": {
+        "setup": "virgin schema, NO firstBoot opt-in",
+        "patches": [
+          "001_create_alpha"
+        ],
+        "options": {}
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "db-migration: \"fabric_spec_mig\".primebrick_database_patches does not exist — schema \"fabric_spec_mig\" was never materialized. Running migrations here would create a parallel empty installation (schema bifurcation). If this is a genuine first boot, pass firstBoot: true",
+        "registry": []
+      }
+    },
+    {
+      "id": "guard/empty-registry-incomplete",
+      "input": {
+        "setup": "registry table exists but is empty (bootstrap-only prior run), no firstBoot",
+        "patches": [
+          "001_create_alpha"
+        ],
+        "options": {}
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "db-migration: \"fabric_spec_mig\".primebrick_database_patches exists but is empty — incomplete materialization; pass firstBoot: true to proceed",
+        "registry": []
+      }
+    },
+    {
+      "id": "tamper/manifest-sha-mismatch",
+      "input": {
+        "setup": "virgin schema, firstBoot: true — patch file mutated after manifest signing",
+        "patches": [
+          "001_create_alpha (mutated)"
+        ],
+        "options": {
+          "firstBoot": true
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "db-migration: 001_create_alpha.sql content sha256 ≠ manifest — refusing (fail-closed)",
+        "registry": []
+      }
+    },
+    {
+      "id": "tamper/manifest-missing",
+      "input": {
+        "setup": "virgin schema, firstBoot: true — no MANIFEST.json",
+        "patches": [
+          "001_create_alpha"
+        ],
+        "options": {
+          "firstBoot": true
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "db-migration: 1 patch file(s) present but no MANIFEST.json at <dbmeta-dir>\\MANIFEST.json — refusing (fail-closed)",
+        "registry": []
+      }
+    },
+    {
+      "id": "check/pending-not-applied",
+      "input": {
+        "setup": "virgin schema + config_entries db_migration.mode=check, firstBoot: true",
+        "patches": [
+          "001_create_alpha"
+        ],
+        "options": {
+          "firstBoot": true
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "mode": "check",
+          "degraded": false,
+          "applied": [],
+          "failed": [],
+          "pendingReview": [],
+          "skipped": [],
+          "securityEvents": []
+        },
+        "registry": []
+      }
+    }
+  ]
+}

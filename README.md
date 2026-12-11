@@ -31,6 +31,7 @@ against.
 | re-extract type-mapping golden | `bun run extract:type-mapping` |
 | re-extract SQL golden | `bun run extract:sql` |
 | re-extract HTTP golden | `bun run extract:http` |
+| re-extract migrations golden | `bun run extract:migrations` |
 | extraction freshness gate | `bun run check:extraction` |
 
 Extraction imports the TypeScript reference implementation **by source** from

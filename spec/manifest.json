@@ -65,6 +65,17 @@
       }
     },
     {
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/migrations/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 11
+      }
+    },
+    {
       "surface": "entity-meta",
       "kind": "snapshot",
       "spec_chapter": null,
