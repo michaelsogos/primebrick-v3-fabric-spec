@@ -24,6 +24,7 @@ const SURFACES: readonly [string, string][] = [
   ["meta", "tools/extract-meta.ts"],
   ["type-mapping", "tools/extract-type-mapping.ts"],
   ["sql", "tools/extract-sql.ts"],
+  ["http", "tools/extract-http.ts"],
 ];
 
 function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map<string, string> {

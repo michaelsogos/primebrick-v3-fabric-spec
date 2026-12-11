@@ -1,0 +1,542 @@
+{
+  "surface": "http-crud",
+  "entity": "test_item",
+  "service": "boilerplate",
+  "version": 1,
+  "generated_by": "extract-http.ts — real chain in-process: fabricated req/res → makeEntityRouter (auth gateway-headers → RBAC → validation → TestItemsService over recording-backed repo) → RFC 7807",
+  "invariants": [
+    "no server, no NATS, no PG — transport is fabricated, persistence is recording-backed",
+    "auth is gateway-resolved header deserialization: x-user-* fixture headers are the authenticated identity the BE would forward",
+    "responder content-truthful per query shape: RETURNING→fixture row, count→1, SELECT→fixture row unless case mode empty-reads",
+    "responses materialize fixture rows only — no wall-clock or random input anywhere"
+  ],
+  "cases": [
+    {
+      "id": "meta/success",
+      "input": {
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/meta",
+        "user": "user"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "entity": "test_item",
+          "translation_key": "test_item",
+          "entities_ns": "boilerplate",
+          "uid": "uuid",
+          "display_field": "name",
+          "columns": [
+            {
+              "key": "name",
+              "label_key": "boilerplate.entities.test_item.fields.name",
+              "type": "text",
+              "order": 10,
+              "nullable": false,
+              "max_length": 120,
+              "pg_type": "varchar(120)",
+              "uniques": [
+                "solo:name"
+              ],
+              "sticky": true,
+              "hideable": false,
+              "min_length": 5
+            },
+            {
+              "key": "note",
+              "label_key": "boilerplate.entities.test_item.fields.note",
+              "type": "text",
+              "order": 20,
+              "nullable": true,
+              "pg_type": "text"
+            },
+            {
+              "key": "enabled",
+              "label_key": "boilerplate.entities.test_item.fields.enabled",
+              "type": "boolean",
+              "order": 30,
+              "searchable": false,
+              "nullable": false,
+              "pg_type": "boolean"
+            },
+            {
+              "key": "created_at",
+              "label_key": "system.common.fields.created_at",
+              "type": "datetime",
+              "order": 2110,
+              "default_visible": false,
+              "audited": true,
+              "searchable": false,
+              "nullable": false,
+              "db_default": true,
+              "pg_type": "timestamptz"
+            },
+            {
+              "key": "created_by",
+              "label_key": "system.common.fields.created_by",
+              "type": "ref",
+              "order": 2100,
+              "default_visible": false,
+              "audited": true,
+              "options_source": "audit.actors",
+              "ref": {
+                "entity_field": "created_by_ref_entity",
+                "key_field": "created_by_ref_key"
+              },
+              "nullable": false,
+              "default": "system",
+              "db_default": true,
+              "pg_type": "text"
+            },
+            {
+              "key": "updated_at",
+              "label_key": "system.common.fields.updated_at",
+              "type": "datetime",
+              "order": 2130,
+              "default_visible": false,
+              "audited": true,
+              "searchable": false,
+              "nullable": false,
+              "db_default": true,
+              "pg_type": "timestamptz"
+            },
+            {
+              "key": "updated_by",
+              "label_key": "system.common.fields.updated_by",
+              "type": "ref",
+              "order": 2120,
+              "default_visible": false,
+              "audited": true,
+              "options_source": "audit.actors",
+              "ref": {
+                "entity_field": "updated_by_ref_entity",
+                "key_field": "updated_by_ref_key"
+              },
+              "nullable": false,
+              "default": "system",
+              "db_default": true,
+              "pg_type": "text"
+            },
+            {
+              "key": "version",
+              "label_key": "system.common.fields.version",
+              "type": "number",
+              "order": 2900,
+              "default_visible": false,
+              "audited": true,
+              "searchable": false,
+              "sortable": false,
+              "nullable": false,
+              "default": 1,
+              "db_default": true,
+              "pg_type": "int4"
+            },
+            {
+              "key": "deleted_at",
+              "label_key": "system.common.fields.deleted_at",
+              "type": "datetime",
+              "order": 2150,
+              "default_visible": false,
+              "audited": true,
+              "searchable": false,
+              "nullable": true,
+              "pg_type": "timestamptz"
+            },
+            {
+              "key": "deleted_by",
+              "label_key": "system.common.fields.deleted_by",
+              "type": "ref",
+              "order": 2140,
+              "default_visible": false,
+              "audited": true,
+              "options_source": "audit.actors",
+              "ref": {
+                "entity_field": "deleted_by_ref_entity",
+                "key_field": "deleted_by_ref_key"
+              },
+              "nullable": true,
+              "pg_type": "text"
+            },
+            {
+              "key": "uuid",
+              "label_key": "system.common.fields.uuid",
+              "type": "text",
+              "order": -1,
+              "sticky": true,
+              "default_visible": false,
+              "nullable": false,
+              "db_default": true,
+              "pg_type": "uuid"
+            }
+          ],
+          "table": {
+            "default_view": "table",
+            "default_sort": {
+              "key": "updated_at",
+              "dir": "desc"
+            },
+            "default_page_size": 25,
+            "page_size_options": [
+              10,
+              25,
+              50
+            ]
+          },
+          "display_name": "${name}",
+          "collaboration": {
+            "enabled": false,
+            "expose_editing_value": true
+          },
+          "actions": [
+            {
+              "op": "list",
+              "permissions": [],
+              "sentinel": "_authenticated_user",
+              "enabled": true
+            },
+            {
+              "op": "meta",
+              "permissions": [],
+              "sentinel": "_authenticated_user",
+              "enabled": true
+            },
+            {
+              "op": "get",
+              "permissions": [],
+              "sentinel": "_authenticated_user",
+              "enabled": true
+            },
+            {
+              "op": "create.single",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true
+            },
+            {
+              "op": "update.single",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true,
+              "color": "primary"
+            },
+            {
+              "op": "delete.single",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true
+            },
+            {
+              "op": "purge.single",
+              "permissions": [],
+              "enabled": false
+            },
+            {
+              "op": "restore.single",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true
+            },
+            {
+              "op": "read.audit",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true
+            },
+            {
+              "op": "export",
+              "permissions": [],
+              "enabled": false,
+              "color": "primary",
+              "variant": "outline"
+            },
+            {
+              "op": "delete.bulk",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true
+            },
+            {
+              "op": "restore.bulk",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true
+            },
+            {
+              "op": "duplicate.bulk",
+              "permissions": [],
+              "enabled": false,
+              "color": "violet",
+              "icon": "copy"
+            },
+            {
+              "op": "update.bulk",
+              "permissions": [],
+              "sentinel": "_authenticated_admin",
+              "enabled": true,
+              "color": "primary",
+              "icon": "pencil",
+              "confirm_key": "app.common.update_entities_confirm"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "list/success",
+      "input": {
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list",
+        "user": "user"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "rows": [
+            {
+              "uuid": "018e4f2a-1234-7000-8000-000000000042",
+              "name": "fixture-item",
+              "note": null,
+              "enabled": true,
+              "created_at": "2025-03-15T10:30:00.000Z",
+              "created_by": "fixture-actor",
+              "updated_at": "2025-03-15T10:30:00.000Z",
+              "updated_by": "fixture-actor",
+              "version": 1,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "page": 1,
+          "page_size": 25,
+          "total": 1
+        }
+      }
+    },
+    {
+      "id": "list/unauthenticated",
+      "input": {
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list",
+        "user": "none"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_USER_CONTEXT_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "No user identity in the verified request — user context is required on this route",
+          "instance": "/api/v1/entities/test_item/list",
+          "internal_code": "AUTH_USER_CONTEXT_MISSING",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "create/success",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/entities/test_item",
+        "user": "admin",
+        "body": {
+          "entity": {
+            "name": "fixture-item",
+            "note": "a note",
+            "enabled": true
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "created_at": "2025-03-15T10:30:00.000Z",
+          "created_by": "fixture-actor",
+          "updated_at": "2025-03-15T10:30:00.000Z",
+          "updated_by": "fixture-actor",
+          "version": 1,
+          "deleted_at": null,
+          "deleted_by": null,
+          "uuid": "018e4f2a-1234-7000-8000-000000000042",
+          "name": "fixture-item",
+          "note": null,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "create/validation-error-envelope",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/entities/test_item",
+        "user": "admin",
+        "body": {
+          "entity": {
+            "name": "x"
+          },
+          "translations": {
+            "en": {}
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+          "title": "Validation Error",
+          "status": 400,
+          "detail": "Request body must be { entity: {...} }",
+          "instance": "/api/v1/entities/test_item",
+          "internal_code": "VALIDATION_ERROR",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "create/forbidden-rbac",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/entities/test_item",
+        "user": "user",
+        "body": {
+          "entity": {
+            "name": "fixture-item",
+            "note": "a note",
+            "enabled": true
+          }
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Insufficient permissions",
+          "instance": "/api/v1/entities/test_item",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "get/success",
+      "input": {
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042",
+        "user": "user"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "uuid": "018e4f2a-1234-7000-8000-000000000042",
+          "name": "fixture-item",
+          "note": null,
+          "enabled": true,
+          "created_at": "2025-03-15T10:30:00.000Z",
+          "created_by": "fixture-actor",
+          "updated_at": "2025-03-15T10:30:00.000Z",
+          "updated_by": "fixture-actor",
+          "version": 1,
+          "deleted_at": null,
+          "deleted_by": null
+        }
+      }
+    },
+    {
+      "id": "get/not-found",
+      "input": {
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042",
+        "user": "user"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "/errors/not-found",
+          "title": "Not found",
+          "status": 404,
+          "detail": "The requested TestItemEntity could not be found",
+          "instance": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042",
+          "internal_code": "NOT_FOUND",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "update/success",
+      "input": {
+        "method": "PUT",
+        "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042",
+        "user": "admin",
+        "body": {
+          "entity": {
+            "name": "fixture-item",
+            "note": "a note",
+            "enabled": true,
+            "version": 1
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "created_at": "2025-03-15T10:30:00.000Z",
+          "created_by": "fixture-actor",
+          "updated_at": "2025-03-15T10:30:00.000Z",
+          "updated_by": "fixture-actor",
+          "version": 1,
+          "deleted_at": null,
+          "deleted_by": null,
+          "uuid": "018e4f2a-1234-7000-8000-000000000042",
+          "name": "fixture-item",
+          "note": null,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "delete/success",
+      "input": {
+        "method": "DELETE",
+        "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042?version=1",
+        "user": "admin"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "created_at": "2025-03-15T10:30:00.000Z",
+          "created_by": "fixture-actor",
+          "updated_at": "2025-03-15T10:30:00.000Z",
+          "updated_by": "fixture-actor",
+          "version": 1,
+          "deleted_at": null,
+          "deleted_by": null,
+          "uuid": "018e4f2a-1234-7000-8000-000000000042",
+          "name": "fixture-item",
+          "note": null,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "delete/not-found",
+      "input": {
+        "method": "DELETE",
+        "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042?version=1",
+        "user": "admin"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "type": "urn:primebrick:err03",
+          "title": "Record vanished",
+          "status": 404,
+          "detail": "Entity TestItemEntity: record vanished — the row was deleted by another writer between read and write.",
+          "instance": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042?version=1",
+          "internal_code": "ERR03",
+          "severity": "MEDIUM"
+        }
+      }
+    }
+  ]
+}
