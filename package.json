@@ -15,6 +15,7 @@
     "extract:migrations": "bun tools/extract-migrations.ts",
     "extract:meta": "bun tools/extract-meta.ts",
     "check:extraction": "bun tools/check-extraction-diff.ts",
-    "build": "bun tools/check-extraction-diff.ts"
+    "build": "bun tools/check-extraction-diff.ts",
+    "compliance:update": "bun tools/build-compliance.ts"
   }
 }

@@ -1,0 +1,133 @@
+/**
+ * build-compliance — machine generator of the compliance matrix (M3.2).
+ * DR-6 doctrine in the ratified local form (M1.8): the matrix is produced
+ * ONLY by this tool from real harness executions, never hand-edited;
+ * blank means honestly unknown, never forgotten.
+ *
+ * Two phases:
+ *  - default (or --run): execute the six harness runs against the TS
+ *    reference testees into harness/out/compliance/ (same environmental
+ *    constraint as extraction — migration-outcomes needs the dev-machine
+ *    live PG), then emit. This is `bun run compliance:update`.
+ *  - --emit-only: skip execution, read the existing reports, emit. This
+ *    phase is deterministic given the same reports — the oracle property
+ *    the spec enforces byte-for-byte.
+ *
+ * Matrix semantics (OTel format): rows = surfaces, columns = languages
+ * (ts/py/cs/rs). "+" = conforming by harness execution, "-" = measured
+ * and failing, blank = unknown/unmeasured. type-mapping carries no harness
+ * op: its ts cell is honestly blank — extraction fidelity is not
+ * conformance, and the matrix never lies about what was measured.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+
+const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = [
+  { surface: "ext-json", golden: "golden/ext-json/vectors.json", testee: "harness/testees/ts/ext-json-testee.ts" },
+  { surface: "fabric-crypto", golden: "golden/crypto/vectors.json", testee: "harness/testees/ts/crypto-testee.ts" },
+  { surface: "sql-generation", golden: "golden/sql/vectors.json", testee: "harness/testees/ts/sql-testee.ts" },
+  { surface: "entity-meta", golden: "golden/meta/test_item.json", testee: "harness/testees/ts/meta-testee.ts" },
+  { surface: "http-crud", golden: "golden/http/vectors.json", testee: "harness/testees/ts/http-testee.ts" },
+  { surface: "migration-outcomes", golden: "golden/migrations/vectors.json", testee: "harness/testees/ts/migrations-testee.ts" },
+];
+const OUT_DIR = "harness/out/compliance";
+const emitOnly = process.argv.includes("--emit-only");
+
+// ── phase 1: fresh harness evidence ─────────────────────────────────────────
+if (!emitOnly) {
+  mkdirSync(OUT_DIR, { recursive: true });
+  for (const h of HARNESS_SURFACES) {
+    const out = `${OUT_DIR}/${h.surface}.json`;
+    const r = spawnSync("bun", ["harness/run.ts", h.golden, h.testee, out], { encoding: "utf8", timeout: 300_000 });
+    if (!existsSync(out)) {
+      console.error(`harness run produced no report for ${h.surface}: ${(r.stderr ?? "").slice(0, 300)}`);
+      process.exit(1);
+    }
+    const report = JSON.parse(readFileSync(out, "utf8"));
+    console.log(`  ${h.surface}: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
+  }
+}
+
+// ── phase 2: deterministic emission from the reports ────────────────────────
+interface Report {
+  started_at?: string;
+  totals: { pass: number; fail: number };
+  cases: { id: string; verdict: string }[];
+}
+
+const registry = JSON.parse(readFileSync("registry/test-cases.json", "utf8")) as {
+  cases: { name: string; surface: string; kind: string; negative: boolean }[];
+};
+const manifest = JSON.parse(readFileSync("spec/manifest.json", "utf8")) as {
+  surfaces: { surface: string }[];
+};
+
+// fixed row order: manifest order is the registered surface order — stable,
+// never alphabetical noise
+const surfaceOrder = manifest.surfaces.map((s) => s.surface);
+
+const reports = new Map<string, Report>();
+for (const h of HARNESS_SURFACES) {
+  const p = `${OUT_DIR}/${h.surface}.json`;
+  if (!existsSync(p)) {
+    console.error(`missing harness report ${p} — run bun run compliance:update (without --emit-only)`);
+    process.exit(1);
+  }
+  reports.set(h.surface, JSON.parse(readFileSync(p, "utf8")) as Report);
+}
+
+const surfaces: unknown[] = [];
+for (const surface of surfaceOrder) {
+  const report = reports.get(surface) ?? null;
+  const byId = new Map((report?.cases ?? []).map((c) => [c.id, c.verdict]));
+  const cases = registry.cases
+    .filter((c) => c.surface === surface)
+    .map((c) => {
+      const caseId = c.name.slice(surface.length + 1);
+      const verdict = byId.get(caseId);
+      const ts = verdict === undefined ? null : verdict === "pass";
+      return { name: c.name, ts, py: null, cs: null, rs: null };
+    });
+  surfaces.push({
+    surface,
+    measured_at: report?.started_at ?? null,
+    totals: report ? { pass: report.totals.pass, fail: report.totals.fail } : null,
+    cases,
+  });
+}
+
+const matrix = {
+  matrix_version: 1,
+  generated_by: "tools/build-compliance.ts — machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
+  semantics: "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured — blank is an honest statement, never a forgotten one",
+  surfaces,
+};
+
+// ── matrix.md — the public scoreboard ───────────────────────────────────────
+const lines: string[] = [];
+lines.push("# Compliance Matrix");
+lines.push("");
+lines.push("machine-generated by `tools/build-compliance.ts` from real harness executions — **never hand-edited**.");
+lines.push("Regenerate with `bun run compliance:update` (executes the harness fresh; migration-outcomes needs the dev-machine live PG).");
+lines.push("");
+lines.push("cells: `+` conforming by harness execution · `-` measured and failing · blank = unknown/unmeasured — blank is an honest statement, never a forgotten one.");
+lines.push("");
+lines.push("| surface | ts | py | cs | rs |");
+lines.push("| --- | --- | --- | --- | --- |");
+for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; measured_at: string | null }[]) {
+  let tsCell = "";
+  if (s.totals) tsCell = s.totals.fail === 0 ? "+" : "-";
+  lines.push(`| ${s.surface} | ${tsCell} |  |  |  |`);
+}
+lines.push("");
+lines.push("## Honest notes");
+lines.push("");
+lines.push("- **type-mapping carries no ts `+` despite being extracted and oracle-verified**: no harness op exists for it yet — extraction fidelity is not conformance execution, and this matrix never presents unmeasured behavior as measured. Wiring its op is open conformance work.");
+lines.push("- **py/cs/rs are blank everywhere**: no native testee has ever been measured. Blank means unknown — never assumed green, never assumed red.");
+lines.push("- per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).");
+lines.push("");
+
+mkdirSync("compliance", { recursive: true });
+writeFileSync("compliance/matrix.json", JSON.stringify(matrix, null, 2) + "\n");
+writeFileSync("compliance/matrix.md", lines.join("\n"));
+console.log(`compliance matrix emitted: ${surfaceOrder.length} surfaces × 4 languages`);
