@@ -215,6 +215,42 @@ and `invariants`.
 - Responses materialize fixture rows only; there is no wall-clock or random
   input anywhere, so no normalization mask exists for this surface.
 
+### 6.7 `migration-outcomes` (vector-corpus)
+
+Sections: `cases`, plus the informational envelope `invariants`.
+
+- `cases` item: `{id, input, outcome}` — one `runMigrations` invocation of
+  the reference migration engine against the dev-machine live PG, and the
+  exact outcome the engine produces.
+- `input` item: `{setup, patches, options}` — the replayable scenario:
+  schema state preparation, fixture patch set, engine options (`firstBoot`,
+  `approvedReviews`). Fixture patch content is deterministic, authored
+  programmatically by the extractor.
+- `outcome` item: `{kind, result?, error?, registry?}` — `kind` is
+  `returned` (the engine produced a `MigrationRunResult`) or `thrown` (the
+  engine refused/failed closed). `result` is the projected run result —
+  mode/degraded/applied/failed/pendingReview/skipped/securityEvents —
+  never the volatile stamps. `error` is the exact thrown message.
+  `registry` is the post-run projection of
+  `<schema>.primebrick_database_patches`: patch_name/status/attempts/
+  atomic/error — NEVER duration_ms/applied_at/updated_at/signed_key_id,
+  which are engine stamps, not contract.
+- This surface is behavioral-on-real-DB BY DEFINITION: atomicity, advisory
+  locks and registry state are DB-interaction semantics. Extraction runs
+  against the documented dev-machine PG (the same DATABASE_URL as the dal
+  suite), with the fixture schema dropped+recreated per case group, so the
+  oracle property holds by construction. PG-generated error texts are
+  pinned to the env major version (PG 18.x at capture time) — an env major
+  upgrade is a governed re-extraction event with a human-reviewed diff.
+- Normalization registry: the extractor's temporary db-meta directory
+  carries a random suffix; engine messages embedding that path are masked
+  to the stable placeholder `<dbmeta-dir>`. Volatility mask, never
+  byte-mute — same class as the sql-generation temp-table mask.
+- Thrown outcomes never carry `securityEvents` — the engine's result
+  object does not escape a throw (evidence: engine.ts securityEvents.push
+  precedes throw, internally). The refusal taxonomy lives in the exact
+  error message.
+
 ## 7. Tagged Descriptors
 
 Golden corpora cannot carry language-native bigint values inside JSON. They use
