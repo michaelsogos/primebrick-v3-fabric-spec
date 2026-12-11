@@ -1,0 +1,5 @@
+{
+  "language": "cs",
+  "contract": "public and shrinking-only — entries may only be removed as conformance improves; adding one requires a root decision recorded in the decision log (DR-3)",
+  "failures": []
+}
