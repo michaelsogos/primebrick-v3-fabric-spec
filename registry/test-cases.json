@@ -1,0 +1,785 @@
+{
+  "registry_version": 1,
+  "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
+  "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
+  "counts": {
+    "total": 129,
+    "negative": 15
+  },
+  "cases": [
+    {
+      "name": "entity-meta/meta/test_item",
+      "surface": "entity-meta",
+      "kind": "snapshot",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/array-order",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/decimal-point-int-becomes-bigint",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/e-notation-int-becomes-bigint",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/escaped-chars",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/float-stays-number",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/huge-int-exact",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/int-becomes-bigint",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/int-small",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/negative-int",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/nested-bigint",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/null-and-bools",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/over-safe-exact",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/rfc7807-status-stays-number",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/status-elsewhere-stays-bigint",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/des/unicode-string",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/neg/bare-identifier",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/duplicate-key",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/duplicate-key-nested",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/empty-input",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/leading-zero",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/single-quotes",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/trailing-comma-array",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/trailing-comma-object",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/unexpected-end",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/neg/unterminated-string",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "ext-json/ser/array-mixed",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bigint-huge",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bigint-in-nested-array",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bigint-negative-huge",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bigint-over-safe",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bigint-safe-max",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bool-false",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/bool-true",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/empty-array",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/empty-object",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/float-negative",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/float-simple",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/int-negative",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/int-small",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/int-zero",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/key-order-preserved",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/nested-deep",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/null",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/string-escapes",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ext-json/ser/string-unicode",
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/derive/gen-1",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/derive/gen-100-same-partb",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/derive/gen-2",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/neg/tampered-ciphertext",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "fabric-crypto/neg/unknown-generation",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "fabric-crypto/neg/wrong-key",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "fabric-crypto/open/seal-bigint-payload",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/open/seal-null-payload",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/open/seal-simple-payload",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/open/seal-unicode",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/open/seal-with-sensitive-headers",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/seal/bigint-payload",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/seal/null-payload",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/seal/simple-payload",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/seal/unicode",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fabric-crypto/seal/with-sensitive-headers",
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/create/forbidden-rbac",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/create/success",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/create/validation-error-envelope",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/delete/not-found",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/delete/success",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/get/not-found",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/get/success",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/list/success",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/list/unauthenticated",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/meta/success",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-crud/update/success",
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/apply/fresh-boot",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/apply/idempotent-rerun",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/check/pending-not-applied",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/failure/atomic-rollback",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/gate/requires-review-approved",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/gate/requires-review-pending",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/guard/empty-registry-incomplete",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/guard/first-boot-refusal",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/tamper/immutable-registered-patch",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/tamper/manifest-missing",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "migration-outcomes/tamper/manifest-sha-mismatch",
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/add-many/temp-table-bulk",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/add/plain",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/delete-many/temp-table-bulk",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/delete/soft-delete",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/find-all/default-excluded-deleted",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/find-by-uuid/plain",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/update-many/temp-table-bulk",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sql-generation/update/version-guard",
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/bool-true",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/bytea-bytes",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/date-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/float4-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/float8-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/int2-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/int4-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/int8-array",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/int8-huge",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/json-object",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/jsonb-bigint-precision-loss",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/jsonb-object",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/numeric-array",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/numeric-scale",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/text-array",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/text-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/time-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/timestamp-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/timestamptz-zone",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/uuid-plain",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/driver/vector-raw",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/hydrate/decimal-scale",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/hydrate/instant",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/hydrate/int8-array",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/hydrate/numeric-array-decimal",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/hydrate/vector",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/neg/decimal-infinity",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "type-mapping/neg/decimal-nan",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "type-mapping/param/decimal-scale",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/param/int8-array-bigint",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/param/jsonb-bigint-coercion",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/param/numeric-array-decimal",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/param/vector-literal",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/wire/bytea-degraded-object",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/wire/decimal-self-describing",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/wire/string-collision-not-decimal",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "type-mapping/wire/vector-erased-array",
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    }
+  ]
+}
