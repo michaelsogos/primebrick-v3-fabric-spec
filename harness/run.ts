@@ -13,6 +13,7 @@
  *         (the engine-specific exception-class prefix is NOT contractual);
  *         prefixes without the marker degrade to throws-only, annotated.
  */
+import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -133,6 +134,202 @@ if (golden.surface === "fabric-crypto") {
     else cases.push({ id: c.id, verdict: "fail", detail: `error code mismatch — expected ${c.error} in ${JSON.stringify((r.error ?? "").slice(0, 160))}` });
   }
 
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
+
+// ── entity-meta surface driver (additive — byte-comparison of the served object) ──
+if (golden.surface === "entity-meta") {
+  const mg = golden as unknown as { entity: string; meta: unknown };
+  const caseId = "meta/" + mg.entity;
+  const requests = [{ id: caseId, op: "meta-serve", input: { entity: mg.entity } }];
+  const responses = await drive(requests);
+  const r = responses.get(caseId);
+  if (!r) {
+    cases.push({ id: caseId, verdict: "fail", detail: "no response from testee" });
+  } else if (!r.ok) {
+    cases.push({ id: caseId, verdict: "fail", detail: `testee errored on meta-serve: ${r.error}` });
+  } else {
+    const out = r.output as unknown as { k: string; v: unknown };
+    if (!out || out.k !== "entity-meta") {
+      cases.push({ id: caseId, verdict: "fail", detail: "output is not an entity-meta object" });
+    } else if (!deepEqual(out.v, mg.meta)) {
+      // locate the first drifted key path for honest evidence
+      const drift = (a: unknown, b: unknown, path: string): string | null => {
+        if (typeof a !== typeof b) return path + " (type drift)";
+        if (a === null || b === null || typeof a !== "object") {
+          return a === b ? null : `${path} (expected ${JSON.stringify(b)} got ${JSON.stringify(a)})`;
+        }
+        if (Array.isArray(a) || Array.isArray(b)) {
+          if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
+            return `${path} (array length ${Array.isArray(a) ? a.length : "?"} vs ${Array.isArray(b) ? b.length : "?"})`;
+          }
+          for (let i = 0; i < a.length; i++) {
+            const d = drift(a[i], b[i], `${path}[${i}]`);
+            if (d) return d;
+          }
+          return null;
+        }
+        const ka = Object.keys(a as object);
+        const kb = Object.keys(b as object);
+        if (ka.length !== kb.length) return `${path} (key count ${ka.length} vs ${kb.length})`;
+        for (let i = 0; i < ka.length; i++) {
+          if (ka[i] !== kb[i]) return `${path} (key order drift at ${ka[i]} vs ${kb[i]})`;
+        }
+        for (const k of ka) {
+          const d = drift((a as never)[k], (b as never)[k], path ? `${path}.${k}` : k);
+          if (d) return d;
+        }
+        return null;
+      };
+      cases.push({ id: caseId, verdict: "fail", detail: "meta byte-drift at " + (drift(out.v, mg.meta, "") ?? "unknown") });
+    } else {
+      cases.push({ id: caseId, verdict: "pass" });
+    }
+  }
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
+// ── http-crud surface driver (additive — wire-comparison per case) ──
+if (golden.surface === "http-crud") {
+  interface HttpGoldenCase {
+    id: string;
+    input: { method: string; path: string; user: string; body?: unknown; store?: string };
+    response: { status: number; body: unknown };
+  }
+  const hg = golden as unknown as { cases: HttpGoldenCase[] };
+  const requests = hg.cases.map((c) => ({ id: c.id, op: "http-serve", input: c.input }));
+  const responses = await drive(requests);
+  for (const c of hg.cases) {
+    const r = responses.get(c.id);
+    if (!r) {
+      cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" });
+      continue;
+    }
+    if (!r.ok) {
+      cases.push({ id: c.id, verdict: "fail", detail: `testee errored on http-serve: ${r.error}` });
+      continue;
+    }
+    const out = r.output as unknown as { k: string; v: { status: number; body: unknown } };
+    if (!out || out.k !== "http-response") {
+      cases.push({ id: c.id, verdict: "fail", detail: "output is not an http-response object" });
+      continue;
+    }
+    if (out.v.status !== c.response.status) {
+      cases.push({ id: c.id, verdict: "fail", detail: `status drift: expected ${c.response.status} got ${out.v.status}` });
+      continue;
+    }
+    if (!deepEqual(out.v.body, c.response.body)) {
+      const exp = JSON.stringify(c.response.body);
+      const got = JSON.stringify(out.v.body);
+      let i = 0;
+      while (i < Math.min(exp.length, got.length) && exp[i] === got[i]) i++;
+      cases.push({
+        id: c.id,
+        verdict: "fail",
+        detail: `body drift at char ${i}: expected …${exp.slice(Math.max(0, i - 20), i + 60)}… got …${got.slice(Math.max(0, i - 20), i + 60)}…`,
+      });
+      continue;
+    }
+    cases.push({ id: c.id, verdict: "pass" });
+  }
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
+// ── migration-outcomes surface driver (additive — stateful scenario replay) ──
+if (golden.surface === "migration-outcomes") {
+  interface MigGoldenCase {
+    id: string;
+    input: { scenario: unknown };
+    outcome: unknown;
+  }
+  const mg = golden as unknown as { cases: MigGoldenCase[] };
+  // one scenario at a time, IN ORDER — scenarios are stateful on the shared
+  // dev-machine PG and must never interleave. The batch protocol still holds:
+  // requests are sent together, the testee processes them sequentially.
+  const requests = mg.cases.map((c) => ({ id: c.id, op: "migrations-run", input: c.input }));
+  const responses = await drive(requests);
+  for (const c of mg.cases) {
+    const r = responses.get(c.id);
+    if (!r) {
+      cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" });
+      continue;
+    }
+    if (!r.ok) {
+      cases.push({ id: c.id, verdict: "fail", detail: `testee errored on migrations-run: ${r.error}` });
+      continue;
+    }
+    const out = r.output as unknown as { k: string; v: unknown };
+    if (!out || out.k !== "migration-outcome") {
+      cases.push({ id: c.id, verdict: "fail", detail: "output is not a migration-outcome object" });
+      continue;
+    }
+    // the §6.7 mask rule lives runner-side: the testee reports raw engine
+    // messages, the runner masks the volatile db-meta tmp path before the
+    // byte-level comparison — the testee never normalizes, never judges.
+    const masked = maskMigVolatileDeep(out.v);
+    if (!deepEqual(masked, c.outcome)) {
+      const exp = JSON.stringify(c.outcome);
+      const got = JSON.stringify(masked);
+      let i = 0;
+      while (i < Math.min(exp.length, got.length) && exp[i] === got[i]) i++;
+      cases.push({
+        id: c.id,
+        verdict: "fail",
+        detail: `outcome drift at char ${i}: expected …${exp.slice(Math.max(0, i - 30), i + 90)}… got …${got.slice(Math.max(0, i - 30), i + 90)}…`,
+      });
+      continue;
+    }
+    cases.push({ id: c.id, verdict: "pass" });
+  }
   const passC = cases.filter((c) => c.verdict === "pass").length;
   const failC = cases.filter((c) => c.verdict === "fail").length;
   const report = {

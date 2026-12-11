@@ -1,27 +1,42 @@
 {
   "surface": "migration-outcomes",
   "version": 1,
-  "generated_by": "extract-migrations.ts — real runMigrations on dev-machine live PG, fixture schema fabric_spec_mig reset per group; outcomes projected without stamps",
+  "generated_by": "extract-migrations.ts — real runMigrations on dev-machine live PG, fixture schema fabric_spec_mig reset per case; every case input is a self-contained re-executable scenario; outcomes projected without stamps",
   "invariants": [
     "extraction env is the documented dev-machine PG (same DATABASE_URL as the dal suite) — the surface is behavioral-on-real-DB by definition",
     "PG error texts are pinned to the env major version (PG 18.x at capture time)",
     "registry projection excludes duration_ms/applied_at/updated_at/signed_key_id — engine stamps, never contract",
     "fixture key material is per-run scaffolding, never captured, labeled fake",
-    "thrown outcomes carry the exact engine error message — securityEvents never escape a throw by engine design"
+    "thrown outcomes carry the exact engine error message — securityEvents never escape a throw by engine design",
+    "input.scenario is complete per case: seed_config_mode, arrange_runs in order, then the measured run — a port never reads the extractor to replay it",
+    "patch content is the full file bytes; signed_content diverging from content encodes a manifest signed for pre-mutation content"
   ],
   "cases": [
     {
       "id": "apply/fresh-boot",
       "input": {
-        "setup": "virgin schema, firstBoot: true",
-        "patches": [
-          "001_create_alpha",
-          "002_create_beta",
-          "003_create_gamma"
-        ],
-        "options": {
-          "firstBoot": true
-        }
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_create_beta",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".beta (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "003_create_gamma",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".gamma (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "returned",
@@ -63,9 +78,46 @@
     {
       "id": "apply/idempotent-rerun",
       "input": {
-        "setup": "same state as previous case — no reset",
-        "patches": "unchanged",
-        "options": {}
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_create_beta",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".beta (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "003_create_gamma",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".gamma (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          },
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_create_beta",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".beta (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "003_create_gamma",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".gamma (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {}
+          }
+        ]
       },
       "outcome": {
         "kind": "returned",
@@ -107,9 +159,46 @@
     {
       "id": "tamper/immutable-registered-patch",
       "input": {
-        "setup": "patch 001 file altered after registration, manifest re-signed to match",
-        "patches": "001 altered",
-        "options": {}
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_create_beta",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".beta (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "003_create_gamma",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".gamma (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          },
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);\n-- tampered after registration\n"
+              },
+              {
+                "name": "002_create_beta",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".beta (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "003_create_gamma",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".gamma (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {}
+          }
+        ]
       },
       "outcome": {
         "kind": "thrown",
@@ -139,14 +228,24 @@
     {
       "id": "gate/requires-review-pending",
       "input": {
-        "setup": "virgin schema, firstBoot: true",
-        "patches": [
-          "001_create_alpha",
-          "002_reviewed_change (requires-review)"
-        ],
-        "options": {
-          "firstBoot": true
-        }
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_reviewed_change",
+                "sql": "-- pb:requires-review\nCREATE TABLE \"fabric_spec_mig\".reviewed (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "returned",
@@ -182,13 +281,42 @@
     {
       "id": "gate/requires-review-approved",
       "input": {
-        "setup": "same state — resume with admin approval",
-        "patches": "unchanged",
-        "options": {
-          "approvedReviews": [
-            "002_reviewed_change"
-          ]
-        }
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_reviewed_change",
+                "sql": "-- pb:requires-review\nCREATE TABLE \"fabric_spec_mig\".reviewed (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          },
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_reviewed_change",
+                "sql": "-- pb:requires-review\nCREATE TABLE \"fabric_spec_mig\".reviewed (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "approvedReviews": [
+                "002_reviewed_change"
+              ]
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "returned",
@@ -224,15 +352,28 @@
     {
       "id": "failure/atomic-rollback",
       "input": {
-        "setup": "virgin schema, firstBoot: true",
-        "patches": [
-          "001_create_alpha",
-          "002_broken_sql (invalid)",
-          "003_create_gamma"
-        ],
-        "options": {
-          "firstBoot": true
-        }
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              },
+              {
+                "name": "002_broken_sql",
+                "sql": "THIS IS NOT VALID SQL;"
+              },
+              {
+                "name": "003_create_gamma",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".gamma (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "returned",
@@ -272,11 +413,18 @@
     {
       "id": "guard/first-boot-refusal",
       "input": {
-        "setup": "virgin schema, NO firstBoot opt-in",
-        "patches": [
-          "001_create_alpha"
-        ],
-        "options": {}
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {}
+          }
+        ]
       },
       "outcome": {
         "kind": "thrown",
@@ -287,11 +435,25 @@
     {
       "id": "guard/empty-registry-incomplete",
       "input": {
-        "setup": "registry table exists but is empty (bootstrap-only prior run), no firstBoot",
-        "patches": [
-          "001_create_alpha"
-        ],
-        "options": {}
+        "scenario": [
+          {
+            "patches": [],
+            "manifest": "absent",
+            "options": {
+              "firstBoot": true
+            }
+          },
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {}
+          }
+        ]
       },
       "outcome": {
         "kind": "thrown",
@@ -302,13 +464,21 @@
     {
       "id": "tamper/manifest-sha-mismatch",
       "input": {
-        "setup": "virgin schema, firstBoot: true — patch file mutated after manifest signing",
-        "patches": [
-          "001_create_alpha (mutated)"
-        ],
-        "options": {
-          "firstBoot": true
-        }
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);\n-- unsigned mutation\n",
+                "signed_sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "thrown",
@@ -319,13 +489,20 @@
     {
       "id": "tamper/manifest-missing",
       "input": {
-        "setup": "virgin schema, firstBoot: true — no MANIFEST.json",
-        "patches": [
-          "001_create_alpha"
-        ],
-        "options": {
-          "firstBoot": true
-        }
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "absent",
+            "options": {
+              "firstBoot": true
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "thrown",
@@ -336,13 +513,21 @@
     {
       "id": "check/pending-not-applied",
       "input": {
-        "setup": "virgin schema + config_entries db_migration.mode=check, firstBoot: true",
-        "patches": [
-          "001_create_alpha"
-        ],
-        "options": {
-          "firstBoot": true
-        }
+        "seed_config_mode": "check",
+        "scenario": [
+          {
+            "patches": [
+              {
+                "name": "001_create_alpha",
+                "sql": "CREATE TABLE \"fabric_spec_mig\".alpha (id int PRIMARY KEY, note text);"
+              }
+            ],
+            "manifest": "valid",
+            "options": {
+              "firstBoot": true
+            }
+          }
+        ]
       },
       "outcome": {
         "kind": "returned",

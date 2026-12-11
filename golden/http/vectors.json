@@ -3,12 +3,13 @@
   "entity": "test_item",
   "service": "boilerplate",
   "version": 1,
-  "generated_by": "extract-http.ts — real chain in-process: fabricated req/res → makeEntityRouter (auth gateway-headers → RBAC → validation → TestItemsService over recording-backed repo) → RFC 7807",
+  "generated_by": "extract-http.ts — real chain in-process: fabricated req/res → makeEntityRouter (auth gateway-headers → RBAC → validation → TestItemsService over recording-backed repo) → RFC 7807; invocation machinery shared with the harness testee via tools/http-fixture.ts",
   "invariants": [
     "no server, no NATS, no PG — transport is fabricated, persistence is recording-backed",
     "auth is gateway-resolved header deserialization: x-user-* fixture headers are the authenticated identity the BE would forward",
-    "responder content-truthful per query shape: RETURNING→fixture row, count→1, SELECT→fixture row unless case mode empty-reads",
-    "responses materialize fixture rows only — no wall-clock or random input anywhere"
+    "responder content-truthful per query shape: RETURNING→fixture row, count→1, SELECT→fixture row unless case store is empty",
+    "responses materialize fixture rows only — no wall-clock or random input anywhere",
+    "input.store is part of the contract input — a native port arranges its persistence in the declared state before invoking"
   ],
   "cases": [
     {
@@ -16,7 +17,8 @@
       "input": {
         "method": "GET",
         "path": "/api/v1/entities/test_item/meta",
-        "user": "user"
+        "user": "user",
+        "store": "fixture-rows"
       },
       "response": {
         "status": 200,
@@ -286,7 +288,8 @@
       "input": {
         "method": "GET",
         "path": "/api/v1/entities/test_item/list",
-        "user": "user"
+        "user": "user",
+        "store": "fixture-rows"
       },
       "response": {
         "status": 200,
@@ -317,7 +320,8 @@
       "input": {
         "method": "GET",
         "path": "/api/v1/entities/test_item/list",
-        "user": "none"
+        "user": "none",
+        "store": "fixture-rows"
       },
       "response": {
         "status": 401,
@@ -344,7 +348,8 @@
             "note": "a note",
             "enabled": true
           }
-        }
+        },
+        "store": "fixture-rows"
       },
       "response": {
         "status": 201,
@@ -376,7 +381,8 @@
           "translations": {
             "en": {}
           }
-        }
+        },
+        "store": "fixture-rows"
       },
       "response": {
         "status": 400,
@@ -403,7 +409,8 @@
             "note": "a note",
             "enabled": true
           }
-        }
+        },
+        "store": "fixture-rows"
       },
       "response": {
         "status": 403,
@@ -423,7 +430,8 @@
       "input": {
         "method": "GET",
         "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042",
-        "user": "user"
+        "user": "user",
+        "store": "fixture-rows"
       },
       "response": {
         "status": 200,
@@ -447,7 +455,8 @@
       "input": {
         "method": "GET",
         "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042",
-        "user": "user"
+        "user": "user",
+        "store": "empty"
       },
       "response": {
         "status": 404,
@@ -475,7 +484,8 @@
             "enabled": true,
             "version": 1
           }
-        }
+        },
+        "store": "fixture-rows"
       },
       "response": {
         "status": 200,
@@ -499,7 +509,8 @@
       "input": {
         "method": "DELETE",
         "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042?version=1",
-        "user": "admin"
+        "user": "admin",
+        "store": "fixture-rows"
       },
       "response": {
         "status": 200,
@@ -523,7 +534,8 @@
       "input": {
         "method": "DELETE",
         "path": "/api/v1/entities/test_item/018e4f2a-1234-7000-8000-000000000042?version=1",
-        "user": "admin"
+        "user": "admin",
+        "store": "empty"
       },
       "response": {
         "status": 404,
