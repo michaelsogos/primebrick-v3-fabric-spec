@@ -20,6 +20,24 @@ against.
 | `specs/` | persistent executable contracts about this repo itself |
 | `docs/` | governance: gitflow, workflow, agent rules |
 
+## Consuming this contract — the day-one path
+
+A new language implementation starts here, in this order:
+
+1. **`compliance/matrix.md`** — the public conformance matrix: surfaces
+   rows, language columns, `+` only where the harness has measured green.
+   Blank means honestly unknown — never assumed.
+2. **`registry/test-cases.json`** — the canonical registry of every
+   conformance test name (`<surface>/<case-id>`), with
+   `registry/README.md` as the naming and failure-list contract.
+3. **`registry/divergence/`** — the per-language divergence chapters:
+   read them BEFORE writing the first line of a port.
+4. **`harness/testee-protocol.md`** — the testee contract your language
+   adapter implements; the harness measures you, you never judge yourself.
+
+The spec release version is declared in `spec/manifest.json` —
+consumability is versioned: minor adds, major breaks.
+
 ## Commands
 
 | action | command |

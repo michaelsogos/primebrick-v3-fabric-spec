@@ -1,0 +1,96 @@
+/**
+ * m3-exit-gate.spec.ts — M3 exit review END-USER contract (M3.4).
+ * End user: the WS2 Python implementer consuming the spec on day one.
+ * This spec is the executable form of acceptance §7.3: the artifacts exist
+ * INDIVIDUALLY (per-artifact specs cover that) — here the INTEGRATED
+ * consumability is verified as the consumer experiences it. Persistent spec.
+ */
+import { test, expect, describe } from "bun:test";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+describe("acceptance §7.3 — compliance matrix published, ts column green", () => {
+  test("matrix.md and matrix.json exist", () => {
+    expect(existsSync("compliance/matrix.md")).toBe(true);
+    expect(existsSync("compliance/matrix.json")).toBe(true);
+  });
+
+  test("ts column is green exactly on the six executed surfaces — honest blank elsewhere", () => {
+    const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
+    const green = ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "migration-outcomes", "entity-meta"];
+    const bySurface = new Map(matrix.surfaces.map((s: any) => [s.surface, s]));
+    for (const surface of green) {
+      const s: any = bySurface.get(surface);
+      expect(s, `${surface} present in matrix`).toBeTruthy();
+      // green means: every case measured ts-pass, zero fails
+      expect(s.totals.fail, `${surface} zero fails`).toBe(0);
+      expect(s.cases.length, `${surface} cases measured`).toBeGreaterThan(0);
+      for (const c of s.cases) {
+        expect(c.ts, `${surface}/${c.name} ts pass`).toBe(true);
+      }
+    }
+    // honest blank — extraction fidelity is not conformance execution
+    const tm: any = bySurface.get("type-mapping");
+    for (const c of tm?.cases ?? []) {
+      expect(c.ts == null, "type-mapping must stay blank until a harness op exists").toBe(true);
+    }
+    // unmeasured languages are unknown everywhere — never presumed
+    for (const s of matrix.surfaces) {
+      for (const c of s.cases) {
+        for (const lang of ["py", "cs", "rs"]) {
+          expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
+        }
+      }
+    }
+  });
+});
+
+describe("acceptance §7.3 — divergence registry with first py/cs chapters", () => {
+  test("nine mandated chapters exist", () => {
+    const chapters = [
+      "integers-and-bigint", "object-key-order", "decimal-and-scale", "crypto-primitives",
+      "pg-driver-error-text", "timestamp-and-timezone", "recording-client-contract",
+      "python-runtime-behavior", "why-not-industry-default",
+    ];
+    for (const c of chapters) {
+      expect(existsSync(`registry/divergence/${c}.md`), `missing ${c}`).toBe(true);
+    }
+  });
+
+  test("the registry README points the consumer to the divergence chapters", () => {
+    const readme = readFileSync("registry/README.md", "utf8");
+    expect(readme).toMatch(/divergence/i);
+  });
+});
+
+describe("integrated consumability — the WS2 day-one path", () => {
+  test("canonical test names cover every matrix surface — registry and matrix agree", () => {
+    const registry = JSON.parse(readFileSync("registry/test-cases.json", "utf8"));
+    const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
+    const registrySurfaces = new Set(registry.cases.map((t: any) => t.surface));
+    for (const s of matrix.surfaces) {
+      expect(registrySurfaces.has(s.surface), `surface ${s.surface} in matrix but not in registry`).toBe(true);
+    }
+  });
+
+  test("failure lists py/cs exist and are empty — honest blank, never measured", () => {
+    for (const lang of ["py", "cs"]) {
+      const path = join("registry", "failure-lists", `${lang}.json`);
+      expect(existsSync(path), `missing failure list ${lang}`).toBe(true);
+      const list = JSON.parse(readFileSync(path, "utf8"));
+      const entries = Array.isArray(list) ? list : (list.failures ?? list.tests ?? []);
+      expect(entries, `${lang} failure list must be empty — the language was never measured`).toHaveLength(0);
+    }
+  });
+
+  test("the spec carries a semver v0.x version — consumability is versioned (RP7)", () => {
+    const manifest = JSON.parse(readFileSync("spec/manifest.json", "utf8"));
+    expect(manifest.version, "spec/manifest.json must declare a version").toMatch(/^0\.\d+\.\d+$/);
+  });
+
+  test("the repository README guides the consumer to matrix, registry and chapters", () => {
+    const readme = readFileSync("README.md", "utf8");
+    expect(readme).toMatch(/compliance\/matrix\.md|matrix\.md/);
+    expect(readme).toMatch(/registry/);
+  });
+});

@@ -5,7 +5,7 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-11T15:59:16.206Z",
+      "measured_at": "2026-12-11T16:19:31.103Z",
       "totals": {
         "pass": 45,
         "fail": 0
@@ -330,7 +330,7 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-11T15:59:16.337Z",
+      "measured_at": "2026-12-11T16:19:31.236Z",
       "totals": {
         "pass": 16,
         "fail": 0
@@ -718,7 +718,7 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-11T15:59:16.510Z",
+      "measured_at": "2026-12-11T16:19:31.460Z",
       "totals": {
         "pass": 8,
         "fail": 0
@@ -784,7 +784,7 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-11T15:59:17.953Z",
+      "measured_at": "2026-12-11T16:19:32.903Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -871,7 +871,7 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-11T15:59:18.440Z",
+      "measured_at": "2026-12-11T16:19:33.361Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -958,7 +958,7 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-11T15:59:17.213Z",
+      "measured_at": "2026-12-11T16:19:32.198Z",
       "totals": {
         "pass": 1,
         "fail": 0
