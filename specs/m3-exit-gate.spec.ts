@@ -43,8 +43,8 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
         for (const lang of ["cs", "rs"]) {
           expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
         }
-        if (s.surface === "ext-json") {
-          expect(c.py === true, `${c.name}/py must carry the WP1.a measured truth`).toBe(true);
+        if (s.surface === "ext-json" || s.surface === "fabric-crypto") {
+          expect(c.py === true, `${c.name}/py must carry the measured truth (WP1.a/b)`).toBe(true);
         } else {
           expect(c.py == null, `${c.name}/py must be blank — no native testee exists`).toBe(true);
         }

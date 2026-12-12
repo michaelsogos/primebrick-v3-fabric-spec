@@ -37,6 +37,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
 // report simply never exists and the cells stay honestly blank.
 const PY_TESTEES: Record<string, string> = {
   "ext-json": "harness/testees/py/ext-json-testee.py",
+  "fabric-crypto": "harness/testees/py/crypto-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

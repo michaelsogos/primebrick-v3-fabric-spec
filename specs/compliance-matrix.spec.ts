@@ -20,6 +20,12 @@ import { spawnSync } from "node:child_process";
 const MATRIX_MD = "compliance/matrix.md";
 const MATRIX_JSON = "compliance/matrix.json";
 
+// surfaces with a native python testee measured into the matrix (WP1.a+
+// slices extend this set — every entry is backed by a real harness
+// execution report, never by assumption)
+const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto"]);
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16 };
+
 interface MatrixJson {
   matrix_version: number;
   generated_by: string;
@@ -95,9 +101,10 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
       for (const cell of [csCell, rsCell]) {
         expect(cell, `cs/rs cell not blank in row: ${row.slice(0, 60)}`).not.toMatch(/^[+-]$/);
       }
-      // py: measured green ONLY on ext-json (the WP1.a first cell); blank elsewhere
-      if (surface === "ext-json") {
-        expect(pyCell, "ext-json py cell must carry the measured + (WP1.a acceptance)").toBe("+");
+      // py: measured green ONLY where a native testee exists (WP1.a ext-json,
+      // WP1.b fabric-crypto); blank elsewhere — honesty doctrine unchanged
+      if (PY_MEASURED_SURFACES.has(surface)) {
+        expect(pyCell, `${surface} py cell must carry the measured +`).toBe("+");
       } else {
         expect(pyCell, `py cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
       }
@@ -139,34 +146,38 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("py per-case: true on exactly the 45 ext-json canonical cases, null everywhere else; cs/rs null everywhere", () => {
+  test("py per-case: true on exactly the measured surfaces' canonical cases, null everywhere else; cs/rs null everywhere", () => {
     const m = loadMatrix();
-    let pyTrue = 0;
-    let pyNonNullOutsideExtJson = 0;
+    const pyTrueBySurface: Record<string, number> = {};
+    let pyNonNullOutsideMeasured = 0;
     for (const s of m.surfaces) {
       for (const c of s.cases) {
         expect(c.cs, `cs must be null on ${c.name}`).toBeNull();
         expect(c.rs, `rs must be null on ${c.name}`).toBeNull();
-        if (s.surface === "ext-json") {
-          expect(c.py, `py ext-json case ${c.name} must be measured true`).toBe(true);
-          if (c.py === true) pyTrue++;
+        if (PY_MEASURED_SURFACES.has(s.surface)) {
+          expect(c.py, `py ${s.surface} case ${c.name} must be measured true`).toBe(true);
+          if (c.py === true) pyTrueBySurface[s.surface] = (pyTrueBySurface[s.surface] ?? 0) + 1;
         } else if (c.py !== null) {
-          pyNonNullOutsideExtJson++;
+          pyNonNullOutsideMeasured++;
         }
       }
     }
-    expect(pyTrue).toBe(45);
-    expect(pyNonNullOutsideExtJson, "py measured outside ext-json — impossible without a native testee").toBe(0);
+    for (const [surface, count] of Object.entries(PY_MEASURED_CASE_COUNTS)) {
+      expect(pyTrueBySurface[surface] ?? 0, `py true count on ${surface}`).toBe(count);
+    }
+    expect(pyNonNullOutsideMeasured, "py measured outside a native-testee surface — impossible").toBe(0);
   });
 
-  test("ext-json surface carries the python measurement evidence — totals and timestamp", () => {
+  test("measured surfaces carry the python measurement evidence — totals and timestamps", () => {
     const m = loadMatrix();
-    const ext = m.surfaces.find((s) => s.surface === "ext-json")!;
-    const raw = ext as unknown as { totals_py?: { pass: number; fail: number } | null; measured_at_py?: string | null };
-    expect(raw.totals_py, "ext-json must carry totals_py from the real python execution").toEqual({ pass: 45, fail: 0 });
-    expect(typeof raw.measured_at_py, "ext-json must carry measured_at_py freshness evidence").toBe("string");
+    for (const [surface, count] of Object.entries(PY_MEASURED_CASE_COUNTS)) {
+      const s = m.surfaces.find((x) => x.surface === surface)!;
+      const raw = s as unknown as { totals_py?: { pass: number; fail: number } | null; measured_at_py?: string | null };
+      expect(raw.totals_py, `${surface} must carry totals_py from the real python execution`).toEqual({ pass: count, fail: 0 });
+      expect(typeof raw.measured_at_py, `${surface} must carry measured_at_py freshness evidence`).toBe("string");
+    }
     for (const s of m.surfaces) {
-      if (s.surface !== "ext-json") {
+      if (!PY_MEASURED_SURFACES.has(s.surface)) {
         const r = s as unknown as { totals_py?: unknown };
         expect(r.totals_py ?? null, `${s.surface} must honestly carry no python measurement`).toBeNull();
       }
