@@ -50,8 +50,18 @@ function deepEqual(a: unknown, b: unknown): boolean {
 // ── drive the testee ──────────────────────────────────────────────────────
 interface Response { id: string; ok: boolean; output?: never; error?: string }
 
+// The runner is language-neutral: the testee file extension picks the
+// interpreter. `.py` testees are python subprocesses; everything else is bun
+// (the typescript reference). Additive — never a per-language fork of the
+// comparison logic, judgment stays here regardless of testee language.
+function testeeCommand(file: string): { cmd: string; args: string[] } {
+  if (file.endsWith(".py")) return { cmd: "python", args: [file] };
+  return { cmd: "bun", args: [file] };
+}
+
 async function drive(requests: { id: string; op: string; input: unknown }[]): Promise<Map<string, Response>> {
-  const proc = spawn("bun", [testeeFile], { stdio: ["pipe", "pipe", "inherit"] });
+  const { cmd, args } = testeeCommand(testeeFile);
+  const proc = spawn(cmd, args, { stdio: ["pipe", "pipe", "inherit"] });
   const responses = new Map<string, Response>();
   let buffer = "";
   proc.stdout!.setEncoding("utf8");
