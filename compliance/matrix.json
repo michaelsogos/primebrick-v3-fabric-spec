@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-12T22:27:16.458Z",
+      "measured_at": "2026-12-12T22:42:53.650Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T22:27:19.174Z",
+      "measured_at_py": "2026-12-12T22:42:56.401Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,123 +335,126 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-12T22:27:16.605Z",
+      "measured_at": "2026-12-12T22:42:53.788Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at_py": "2026-12-12T22:42:56.692Z",
+      "totals_py": {
+        "pass": 16,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "fabric-crypto/derive/gen-1",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/derive/gen-100-same-partb",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/derive/gen-2",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/neg/tampered-ciphertext",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/neg/unknown-generation",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/neg/wrong-key",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-bigint-payload",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-null-payload",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-simple-payload",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-unicode",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-with-sensitive-headers",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/bigint-payload",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/null-payload",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/simple-payload",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/unicode",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/with-sensitive-headers",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -727,7 +730,7 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-12T22:27:16.785Z",
+      "measured_at": "2026-12-12T22:42:53.967Z",
       "totals": {
         "pass": 8,
         "fail": 0
@@ -795,7 +798,7 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-12T22:27:18.217Z",
+      "measured_at": "2026-12-12T22:42:55.586Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -884,7 +887,7 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-12T22:27:18.914Z",
+      "measured_at": "2026-12-12T22:42:56.105Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -973,7 +976,7 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-12T22:27:17.497Z",
+      "measured_at": "2026-12-12T22:42:54.754Z",
       "totals": {
         "pass": 1,
         "fail": 0
