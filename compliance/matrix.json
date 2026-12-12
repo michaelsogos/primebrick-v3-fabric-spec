@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-12T22:42:53.650Z",
+      "measured_at": "2026-12-12T23:27:27.319Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T22:42:56.401Z",
+      "measured_at_py": "2026-12-12T23:27:30.732Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-12T22:42:53.788Z",
+      "measured_at": "2026-12-12T23:27:27.534Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T22:42:56.692Z",
+      "measured_at_py": "2026-12-12T23:27:31.122Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -730,67 +730,70 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-12T22:42:53.967Z",
+      "measured_at": "2026-12-12T23:27:27.764Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at_py": "2026-12-12T23:27:31.498Z",
+      "totals_py": {
+        "pass": 8,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "sql-generation/add-many/temp-table-bulk",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/add/plain",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/delete-many/temp-table-bulk",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/delete/soft-delete",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/find-all/default-excluded-deleted",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/find-by-uuid/plain",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/update-many/temp-table-bulk",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sql-generation/update/version-guard",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -798,7 +801,7 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-12T22:42:55.586Z",
+      "measured_at": "2026-12-12T23:27:29.794Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -887,7 +890,7 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-12T22:42:56.105Z",
+      "measured_at": "2026-12-12T23:27:30.398Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -976,7 +979,7 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-12T22:42:54.754Z",
+      "measured_at": "2026-12-12T23:27:28.710Z",
       "totals": {
         "pass": 1,
         "fail": 0

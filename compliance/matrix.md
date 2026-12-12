@@ -10,7 +10,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | ext-json | + | + |  |  |
 | fabric-crypto | + | + |  |  |
 | type-mapping |  |  |  |  |
-| sql-generation | + |  |  |  |
+| sql-generation | + | + |  |  |
 | http-crud | + |  |  |  |
 | migration-outcomes | + |  |  |  |
 | entity-meta | + |  |  |  |
@@ -18,5 +18,5 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 ## Honest notes
 
 - **type-mapping carries no ts `+` despite being extracted and oracle-verified**: no harness op exists for it yet — extraction fidelity is not conformance execution, and this matrix never presents unmeasured behavior as measured. Wiring its op is open conformance work.
-- **py is measured only where a native python testee exists** (currently: ext-json, fabric-crypto); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.
+- **py is measured only where a native python testee exists** (currently: ext-json, fabric-crypto, sql-generation); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.
 - per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).
