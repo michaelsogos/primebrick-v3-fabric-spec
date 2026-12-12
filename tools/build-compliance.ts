@@ -30,6 +30,15 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "http-crud", golden: "golden/http/vectors.json", testee: "harness/testees/ts/http-testee.ts" },
   { surface: "migration-outcomes", golden: "golden/migrations/vectors.json", testee: "harness/testees/ts/migrations-testee.ts" },
 ];
+// Native-language testees measured in addition to the TS reference (WP1.a+).
+// Additive: a surface appears here only when a real native implementation
+// exists. The py/cs/rs cells fill ONLY from these executions — never from
+// assumption. If a language runtime is unavailable on the machine the
+// report simply never exists and the cells stay honestly blank.
+const PY_TESTEES: Record<string, string> = {
+  "ext-json": "harness/testees/py/ext-json-testee.py",
+};
+
 const OUT_DIR = "harness/out/compliance";
 const emitOnly = process.argv.includes("--emit-only");
 
@@ -45,6 +54,19 @@ if (!emitOnly) {
     }
     const report = JSON.parse(readFileSync(out, "utf8"));
     console.log(`  ${h.surface}: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
+  }
+  for (const [surface, testee] of Object.entries(PY_TESTEES)) {
+    const golden = HARNESS_SURFACES.find((h) => h.surface === surface)?.golden;
+    if (!golden) continue;
+    const out = `${OUT_DIR}/${surface}.py.json`;
+    spawnSync("bun", ["harness/run.ts", golden, testee, out], { encoding: "utf8", timeout: 300_000 });
+    if (!existsSync(out)) {
+      // no python runtime / crashed before writing — cells stay honestly blank
+      console.warn(`  ${surface} [py]: no report — python measurement unavailable on this machine`);
+      continue;
+    }
+    const report = JSON.parse(readFileSync(out, "utf8"));
+    console.log(`  ${surface} [py]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
   }
 }
 
@@ -76,22 +98,36 @@ for (const h of HARNESS_SURFACES) {
   reports.set(h.surface, JSON.parse(readFileSync(p, "utf8")) as Report);
 }
 
+// optional per-language reports — presence IS the measurement boundary:
+// a surface fills a language column only if a real execution report exists
+const pyReports = new Map<string, Report>();
+for (const surface of Object.keys(PY_TESTEES)) {
+  const p = `${OUT_DIR}/${surface}.py.json`;
+  if (existsSync(p)) pyReports.set(surface, JSON.parse(readFileSync(p, "utf8")) as Report);
+}
+
 const surfaces: unknown[] = [];
 for (const surface of surfaceOrder) {
   const report = reports.get(surface) ?? null;
   const byId = new Map((report?.cases ?? []).map((c) => [c.id, c.verdict]));
+  const pyReport = pyReports.get(surface) ?? null;
+  const pyById = new Map((pyReport?.cases ?? []).map((c) => [c.id, c.verdict]));
   const cases = registry.cases
     .filter((c) => c.surface === surface)
     .map((c) => {
       const caseId = c.name.slice(surface.length + 1);
       const verdict = byId.get(caseId);
       const ts = verdict === undefined ? null : verdict === "pass";
-      return { name: c.name, ts, py: null, cs: null, rs: null };
+      const pyVerdict = pyById.get(caseId);
+      const py = pyVerdict === undefined ? null : pyVerdict === "pass";
+      return { name: c.name, ts, py, cs: null, rs: null };
     });
   surfaces.push({
     surface,
     measured_at: report?.started_at ?? null,
     totals: report ? { pass: report.totals.pass, fail: report.totals.fail } : null,
+    measured_at_py: pyReport?.started_at ?? null,
+    totals_py: pyReport ? { pass: pyReport.totals.pass, fail: pyReport.totals.fail } : null,
     cases,
   });
 }
@@ -114,16 +150,25 @@ lines.push("cells: `+` conforming by harness execution · `-` measured and faili
 lines.push("");
 lines.push("| surface | ts | py | cs | rs |");
 lines.push("| --- | --- | --- | --- | --- |");
-for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; measured_at: string | null }[]) {
+for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; totals_py: { pass: number; fail: number } | null; measured_at: string | null }[]) {
   let tsCell = "";
   if (s.totals) tsCell = s.totals.fail === 0 ? "+" : "-";
-  lines.push(`| ${s.surface} | ${tsCell} |  |  |  |`);
+  let pyCell = "";
+  if (s.totals_py) pyCell = s.totals_py.fail === 0 ? "+" : "-";
+  lines.push(`| ${s.surface} | ${tsCell} | ${pyCell} |  |  |`);
 }
 lines.push("");
 lines.push("## Honest notes");
 lines.push("");
 lines.push("- **type-mapping carries no ts `+` despite being extracted and oracle-verified**: no harness op exists for it yet — extraction fidelity is not conformance execution, and this matrix never presents unmeasured behavior as measured. Wiring its op is open conformance work.");
-lines.push("- **py/cs/rs are blank everywhere**: no native testee has ever been measured. Blank means unknown — never assumed green, never assumed red.");
+{
+  const pyMeasured = (surfaces as { surface: string; totals_py: unknown }[]).filter((s) => s.totals_py).map((s) => s.surface);
+  if (pyMeasured.length === 0) {
+    lines.push("- **py/cs/rs are blank everywhere**: no native testee has ever been measured. Blank means unknown — never assumed green, never assumed red.");
+  } else {
+    lines.push(`- **py is measured only where a native python testee exists** (currently: ${pyMeasured.join(", ")}); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.`);
+  }
+}
 lines.push("- per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).");
 lines.push("");
 

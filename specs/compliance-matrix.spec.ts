@@ -81,14 +81,25 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
     expect(tmCells[1], "type-mapping ts cell must be honestly blank — no harness op exists").not.toBe("+");
   });
 
-  test("py/cs/rs columns are blank everywhere — unmeasured, honestly", () => {
+  test("cs/rs columns are blank everywhere; py is blank except where natively measured (WP1.a: ext-json)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     for (const row of rows) {
-      const cells = row.split("|").map((c) => c.trim()).filter((c) => c !== "");
-      // columns after ts (py, cs, rs) carry no + and no -
-      for (const cell of cells.slice(2)) {
-        expect(cell, `foreign language cell not blank in row: ${row.slice(0, 60)}`).not.toMatch(/^[+-]$/);
+      // positional parse: drop only the structural empties before the first
+      // and after the last pipe — inner blank cells are significant positions
+      const raw = row.split("|");
+      const cells = raw.slice(1, raw.length - 1).map((c) => c.trim());
+      const surface = cells[0];
+      const [tsCell, pyCell, csCell, rsCell] = cells.slice(1);
+      // cs/rs: never any measurement yet — blank honestly
+      for (const cell of [csCell, rsCell]) {
+        expect(cell, `cs/rs cell not blank in row: ${row.slice(0, 60)}`).not.toMatch(/^[+-]$/);
+      }
+      // py: measured green ONLY on ext-json (the WP1.a first cell); blank elsewhere
+      if (surface === "ext-json") {
+        expect(pyCell, "ext-json py cell must carry the measured + (WP1.a acceptance)").toBe("+");
+      } else {
+        expect(pyCell, `py cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
       }
     }
   });
@@ -128,13 +139,36 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("foreign languages are null per-case — unknown, never assumed green", () => {
+  test("py per-case: true on exactly the 45 ext-json canonical cases, null everywhere else; cs/rs null everywhere", () => {
     const m = loadMatrix();
+    let pyTrue = 0;
+    let pyNonNullOutsideExtJson = 0;
     for (const s of m.surfaces) {
       for (const c of s.cases) {
-        expect(c.py).toBeNull();
-        expect(c.cs).toBeNull();
-        expect(c.rs).toBeNull();
+        expect(c.cs, `cs must be null on ${c.name}`).toBeNull();
+        expect(c.rs, `rs must be null on ${c.name}`).toBeNull();
+        if (s.surface === "ext-json") {
+          expect(c.py, `py ext-json case ${c.name} must be measured true`).toBe(true);
+          if (c.py === true) pyTrue++;
+        } else if (c.py !== null) {
+          pyNonNullOutsideExtJson++;
+        }
+      }
+    }
+    expect(pyTrue).toBe(45);
+    expect(pyNonNullOutsideExtJson, "py measured outside ext-json — impossible without a native testee").toBe(0);
+  });
+
+  test("ext-json surface carries the python measurement evidence — totals and timestamp", () => {
+    const m = loadMatrix();
+    const ext = m.surfaces.find((s) => s.surface === "ext-json")!;
+    const raw = ext as unknown as { totals_py?: { pass: number; fail: number } | null; measured_at_py?: string | null };
+    expect(raw.totals_py, "ext-json must carry totals_py from the real python execution").toEqual({ pass: 45, fail: 0 });
+    expect(typeof raw.measured_at_py, "ext-json must carry measured_at_py freshness evidence").toBe("string");
+    for (const s of m.surfaces) {
+      if (s.surface !== "ext-json") {
+        const r = s as unknown as { totals_py?: unknown };
+        expect(r.totals_py ?? null, `${s.surface} must honestly carry no python measurement`).toBeNull();
       }
     }
   });

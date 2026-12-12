@@ -34,11 +34,19 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     for (const c of tm?.cases ?? []) {
       expect(c.ts == null, "type-mapping must stay blank until a harness op exists").toBe(true);
     }
-    // unmeasured languages are unknown everywhere — never presumed
+    // unmeasured languages are unknown everywhere — never presumed.
+    // WP1.a evolution (2026-12-13): py is MEASURED on ext-json — the first
+    // native conformance execution. Blank doctrine unchanged everywhere else:
+    // cs/rs null on every case, py null outside the measured surface.
     for (const s of matrix.surfaces) {
       for (const c of s.cases) {
-        for (const lang of ["py", "cs", "rs"]) {
+        for (const lang of ["cs", "rs"]) {
           expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
+        }
+        if (s.surface === "ext-json") {
+          expect(c.py === true, `${c.name}/py must carry the WP1.a measured truth`).toBe(true);
+        } else {
+          expect(c.py == null, `${c.name}/py must be blank — no native testee exists`).toBe(true);
         }
       }
     }

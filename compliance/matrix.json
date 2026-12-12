@@ -5,8 +5,13 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-11T16:19:31.103Z",
+      "measured_at": "2026-12-12T22:27:16.458Z",
       "totals": {
+        "pass": 45,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-12T22:27:19.174Z",
+      "totals_py": {
         "pass": 45,
         "fail": 0
       },
@@ -14,315 +19,315 @@
         {
           "name": "ext-json/des/array-order",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/decimal-point-int-becomes-bigint",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/e-notation-int-becomes-bigint",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/escaped-chars",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/float-stays-number",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/huge-int-exact",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/int-becomes-bigint",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/int-small",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/negative-int",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/nested-bigint",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/null-and-bools",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/over-safe-exact",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/rfc7807-status-stays-number",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/status-elsewhere-stays-bigint",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/des/unicode-string",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/bare-identifier",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/duplicate-key",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/duplicate-key-nested",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/empty-input",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/leading-zero",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/single-quotes",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/trailing-comma-array",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/trailing-comma-object",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/unexpected-end",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/neg/unterminated-string",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/array-mixed",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-huge",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-in-nested-array",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-negative-huge",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-over-safe",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-safe-max",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bool-false",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/bool-true",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/empty-array",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/empty-object",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/float-negative",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/float-simple",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/int-negative",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/int-small",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/int-zero",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/key-order-preserved",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/nested-deep",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/null",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/string-escapes",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ext-json/ser/string-unicode",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -330,11 +335,13 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-11T16:19:31.236Z",
+      "measured_at": "2026-12-12T22:27:16.605Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
+      "measured_at_py": null,
+      "totals_py": null,
       "cases": [
         {
           "name": "fabric-crypto/derive/gen-1",
@@ -454,6 +461,8 @@
       "surface": "type-mapping",
       "measured_at": null,
       "totals": null,
+      "measured_at_py": null,
+      "totals_py": null,
       "cases": [
         {
           "name": "type-mapping/driver/bool-true",
@@ -718,11 +727,13 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-11T16:19:31.460Z",
+      "measured_at": "2026-12-12T22:27:16.785Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
+      "measured_at_py": null,
+      "totals_py": null,
       "cases": [
         {
           "name": "sql-generation/add-many/temp-table-bulk",
@@ -784,11 +795,13 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-11T16:19:32.903Z",
+      "measured_at": "2026-12-12T22:27:18.217Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
+      "measured_at_py": null,
+      "totals_py": null,
       "cases": [
         {
           "name": "http-crud/create/forbidden-rbac",
@@ -871,11 +884,13 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-11T16:19:33.361Z",
+      "measured_at": "2026-12-12T22:27:18.914Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
+      "measured_at_py": null,
+      "totals_py": null,
       "cases": [
         {
           "name": "migration-outcomes/apply/fresh-boot",
@@ -958,11 +973,13 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-11T16:19:32.198Z",
+      "measured_at": "2026-12-12T22:27:17.497Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
+      "measured_at_py": null,
+      "totals_py": null,
       "cases": [
         {
           "name": "entity-meta/meta/test_item",
