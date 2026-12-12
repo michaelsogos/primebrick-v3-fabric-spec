@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-12T23:45:43.566Z",
+      "measured_at": "2026-12-12T23:54:32.151Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:45:46.157Z",
+      "measured_at_py": "2026-12-12T23:54:35.624Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-12T23:45:43.695Z",
+      "measured_at": "2026-12-12T23:54:32.329Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:45:46.437Z",
+      "measured_at_py": "2026-12-12T23:54:36.062Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -730,12 +730,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-12T23:45:43.877Z",
+      "measured_at": "2026-12-12T23:54:32.568Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:45:46.733Z",
+      "measured_at_py": "2026-12-12T23:54:36.429Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -801,12 +801,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-12T23:45:45.438Z",
+      "measured_at": "2026-12-12T23:54:34.566Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:45:46.993Z",
+      "measured_at_py": "2026-12-12T23:54:36.761Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -893,7 +893,7 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-12T23:45:45.903Z",
+      "measured_at": "2026-12-12T23:54:35.258Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -982,18 +982,21 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-12T23:45:44.641Z",
+      "measured_at": "2026-12-12T23:54:33.548Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at_py": "2026-12-12T23:54:37.084Z",
+      "totals_py": {
+        "pass": 1,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "entity-meta/meta/test_item",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         }

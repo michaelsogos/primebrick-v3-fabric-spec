@@ -40,6 +40,7 @@ const PY_TESTEES: Record<string, string> = {
   "fabric-crypto": "harness/testees/py/crypto-testee.py",
   "sql-generation": "harness/testees/py/sql-testee.py",
   "http-crud": "harness/testees/py/http-testee.py",
+  "entity-meta": "harness/testees/py/meta-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
