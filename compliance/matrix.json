@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-12T23:27:27.319Z",
+      "measured_at": "2026-12-12T23:45:43.566Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:27:30.732Z",
+      "measured_at_py": "2026-12-12T23:45:46.157Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-12T23:27:27.534Z",
+      "measured_at": "2026-12-12T23:45:43.695Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:27:31.122Z",
+      "measured_at_py": "2026-12-12T23:45:46.437Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -730,12 +730,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-12T23:27:27.764Z",
+      "measured_at": "2026-12-12T23:45:43.877Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:27:31.498Z",
+      "measured_at_py": "2026-12-12T23:45:46.733Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -801,88 +801,91 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-12T23:27:29.794Z",
+      "measured_at": "2026-12-12T23:45:45.438Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at_py": "2026-12-12T23:45:46.993Z",
+      "totals_py": {
+        "pass": 11,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "http-crud/create/forbidden-rbac",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/create/success",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/create/validation-error-envelope",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/delete/not-found",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/delete/success",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/get/not-found",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/get/success",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/list/success",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/list/unauthenticated",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/meta/success",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "http-crud/update/success",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -890,7 +893,7 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-12T23:27:30.398Z",
+      "measured_at": "2026-12-12T23:45:45.903Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -979,7 +982,7 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-12T23:27:28.710Z",
+      "measured_at": "2026-12-12T23:45:44.641Z",
       "totals": {
         "pass": 1,
         "fail": 0
