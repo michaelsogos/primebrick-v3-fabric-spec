@@ -23,8 +23,8 @@ const MATRIX_JSON = "compliance/matrix.json";
 // surfaces with a native python testee measured into the matrix (WP1.a+
 // slices extend this set — every entry is backed by a real harness
 // execution report, never by assumption)
-const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud"]);
-const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11 };
+const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta"]);
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1 };
 
 interface MatrixJson {
   matrix_version: number;
