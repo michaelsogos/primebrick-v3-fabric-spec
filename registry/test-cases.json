@@ -3,10 +3,64 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 191,
+    "total": 200,
     "negative": 15
   },
   "cases": [
+    {
+      "name": "auth-gateway-identity/cache/get-before-load-throws",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/cache/load-before-init-throws",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/cache/load-invalidate-reload",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/deserialize/full-headers-exact-user",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/deserialize/missing-headers-empty-user",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/serialize/full-user-exact-headers",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/serialize/minimal-user-optional-fields-absent",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/verify/missing-identity-user-context-missing",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "auth-gateway-identity/verify/resolved-user-pass-through",
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
     {
       "name": "config-resolution/config-changed/broadcast-payload-shape",
       "surface": "config-resolution",
