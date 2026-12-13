@@ -1,6 +1,7 @@
 {
   "surface": "service-lifecycle",
-  "extracted_at": "fixture-deterministic",
+  "version": 1,
+  "generated_by": "tools/extract-service-lifecycle.ts — real ServiceRegistrar execution on the dedicated fixture NATS broker, never hand-edited",
   "cases": [
     {
       "id": "register/minimal-config-shape",

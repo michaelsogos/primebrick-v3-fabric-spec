@@ -73,7 +73,16 @@ for (const c of CATALOG) {
 mkdirSync("golden/service-lifecycle", { recursive: true });
 writeFileSync(
   "golden/service-lifecycle/vectors.json",
-  JSON.stringify({ surface: "service-lifecycle", extracted_at: "fixture-deterministic", cases }, null, 2) + "\n",
+  JSON.stringify(
+    {
+      surface: "service-lifecycle",
+      version: 1,
+      generated_by: "tools/extract-service-lifecycle.ts — real ServiceRegistrar execution on the dedicated fixture NATS broker, never hand-edited",
+      cases,
+    },
+    null,
+    2,
+  ) + "\n",
 );
 console.log(`golden/service-lifecycle/vectors.json — ${cases.length} cases`);
 process.exit(0);

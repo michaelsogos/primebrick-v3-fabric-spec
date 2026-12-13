@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 175,
+    "total": 181,
     "negative": 15
   },
   "cases": [
@@ -724,6 +724,42 @@
     {
       "name": "schema-domain/resolve/unpinned-resolves-primary",
       "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/heartbeat/immediate-first",
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/heartbeat/payload-shape",
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/register/full-config-shape",
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/register/minimal-config-shape",
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/register/no-licensing-absent-not-null",
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/unregister/payload-shape",
+      "surface": "service-lifecycle",
       "kind": "vector-corpus",
       "negative": false
     },
