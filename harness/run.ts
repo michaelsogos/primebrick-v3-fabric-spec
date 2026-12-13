@@ -538,6 +538,7 @@ if (golden.surface === "write-path") await driveScenarioSurface("write-path", "w
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
 if (golden.surface === "events") await driveScenarioSurface("events", "events-run", "events-outcome");
 if (golden.surface === "schema-domain") await driveScenarioSurface("schema-domain", "schema-domain-run", "schema-domain-outcome");
+if (golden.surface === "service-lifecycle") await driveScenarioSurface("service-lifecycle", "service-lifecycle-run", "service-lifecycle-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {
