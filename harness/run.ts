@@ -55,13 +55,35 @@ interface Response { id: string; ok: boolean; output?: never; error?: string }
 // (the typescript reference). Additive — never a per-language fork of the
 // comparison logic, judgment stays here regardless of testee language.
 function testeeCommand(file: string): { cmd: string; args: string[] } {
-  if (file.endsWith(".py")) return { cmd: "python", args: [file] };
+  // PRIMEBRICK_PYTHON_BIN selects the interpreter — per-repo venvs are the
+  // ratified python isolation doctrine (WP6): the caller points the harness
+  // at the venv python carrying the pinned deps, never at a system install
+  // whose drift would be invisible. Default stays plain `python` for the
+  // zero-dep surfaces (ext-json/crypto/sql/http/meta need no venv).
+  if (file.endsWith(".py")) return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
   return { cmd: "bun", args: [file] };
+}
+
+// DATABASE_URL plumbing for behavioral-on-real-DB surfaces (WP6 decision of
+// record): python testees read os.environ, never parse .env files. The runner
+// reads the SAME documented source the TS fixture uses (primebrick-dal-v3/.env
+// — the extraction env is contract, golden-format §6.7 invariant 1) and passes
+// it to python subprocesses only. Never logged, never part of outcomes.
+function pythonSubprocessEnv(): NodeJS.ProcessEnv {
+  const env = { ...process.env };
+  if (!env.DATABASE_URL) {
+    try {
+      const text = readFileSync("../primebrick-dal-v3/.env", "utf8");
+      const m = text.match(/DATABASE_URL\s*=\s*(\S+)/);
+      if (m) env.DATABASE_URL = m[1]!.trim().replace(/^["']|["']$/g, "");
+    } catch { /* absent env file — the testee will fail honestly */ }
+  }
+  return env;
 }
 
 async function drive(requests: { id: string; op: string; input: unknown }[]): Promise<Map<string, Response>> {
   const { cmd, args } = testeeCommand(testeeFile);
-  const proc = spawn(cmd, args, { stdio: ["pipe", "pipe", "inherit"] });
+  const proc = spawn(cmd, args, { stdio: ["pipe", "pipe", "inherit"], env: cmd === "bun" ? process.env : pythonSubprocessEnv() });
   const responses = new Map<string, Response>();
   let buffer = "";
   proc.stdout!.setEncoding("utf8");

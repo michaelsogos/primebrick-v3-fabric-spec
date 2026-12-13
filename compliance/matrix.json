@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-13T00:33:11.769Z",
+      "measured_at": "2026-12-13T00:53:20.336Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:33:16.529Z",
+      "measured_at_py": "2026-12-13T00:53:23.136Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-13T00:33:11.967Z",
+      "measured_at": "2026-12-13T00:53:20.470Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:33:16.989Z",
+      "measured_at_py": "2026-12-13T00:53:23.360Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -462,12 +462,12 @@
     },
     {
       "surface": "type-mapping",
-      "measured_at": "2026-12-13T00:33:14.175Z",
+      "measured_at": "2026-12-13T00:53:21.606Z",
       "totals": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:33:18.472Z",
+      "measured_at_py": "2026-12-13T00:53:24.106Z",
       "totals_py": {
         "pass": 37,
         "fail": 0
@@ -736,12 +736,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-13T00:33:12.216Z",
+      "measured_at": "2026-12-13T00:53:20.643Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:33:17.346Z",
+      "measured_at_py": "2026-12-13T00:53:23.548Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -807,12 +807,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-13T00:33:15.336Z",
+      "measured_at": "2026-12-13T00:53:22.406Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:33:17.725Z",
+      "measured_at_py": "2026-12-13T00:53:23.700Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -899,88 +899,91 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-13T00:33:16.199Z",
+      "measured_at": "2026-12-13T00:53:22.949Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at_py": "2026-12-13T00:53:25.157Z",
+      "totals_py": {
+        "pass": 11,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "migration-outcomes/apply/fresh-boot",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/guard/empty-registry-incomplete",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/guard/first-boot-refusal",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/tamper/manifest-missing",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
           "ts": true,
-          "py": null,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -988,12 +991,12 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-13T00:33:13.930Z",
+      "measured_at": "2026-12-13T00:53:21.435Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:33:18.106Z",
+      "measured_at_py": "2026-12-13T00:53:23.870Z",
       "totals_py": {
         "pass": 1,
         "fail": 0

@@ -43,6 +43,7 @@ const PY_TESTEES: Record<string, string> = {
   "http-crud": "harness/testees/py/http-testee.py",
   "entity-meta": "harness/testees/py/meta-testee.py",
   "type-mapping": "harness/testees/py/type-mapping-testee.py",
+  "migration-outcomes": "harness/testees/py/migrations-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
