@@ -232,6 +232,83 @@ if (golden.surface === "entity-meta") {
   process.exit(failC === 0 ? 0 : 1);
 }
 
+// ── type-mapping surface driver (contract completion WP5 — the surface had
+//    vectors but no measurement; this driver measures reference and ports) ──
+if (golden.surface === "type-mapping") {
+  interface TMCase {
+    id: string; pg_type?: string; oid?: number | null; wire?: string;
+    input?: unknown; expect?: unknown; error_prefix?: string; tz?: string;
+  }
+  const tg = golden as unknown as {
+    driver: TMCase[]; hydrate: TMCase[]; param: TMCase[]; wire: TMCase[]; neg: TMCase[];
+  };
+  const positives: { c: TMCase; input: unknown }[] = [];
+  for (const c of tg.driver)
+    positives.push({ c, input: { section: "driver", pg_type: c.pg_type, oid: c.oid ?? null, wire: c.wire, tz: c.tz ?? null } });
+  for (const c of tg.hydrate)
+    positives.push({ c, input: { section: "hydrate", pg_type: c.pg_type, input: c.input } });
+  for (const c of tg.param)
+    positives.push({ c, input: { section: "param", pg_type: c.pg_type, input: c.input } });
+  for (const c of tg.wire)
+    positives.push({ c, input: { section: "wire", input: c.input } });
+  const requests = [
+    ...positives.map(({ c, input }) => ({ id: c.id, op: "type-map", input })),
+    ...tg.neg.map((c) => ({ id: c.id, op: "type-map", input: { section: "neg", input: c.input } })),
+  ];
+  const responses = await drive(requests);
+  const emitTypeMappingReport = () => {
+    const passC = cases.filter((c) => c.verdict === "pass").length;
+    const failC = cases.filter((c) => c.verdict === "fail").length;
+    const report = {
+      harness: "primebrick-fabric conformance harness v0",
+      surface: golden.surface,
+      testee: testeeFile,
+      started_at: new Date().toISOString(),
+      totals: { pass: passC, fail: failC },
+      cases,
+    };
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+    console.log(`surface=${golden.surface} testee=${testeeFile}`);
+    console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+    for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+    console.log(`report: ${outPath}`);
+    process.exit(failC === 0 ? 0 : 1);
+  };
+  for (const { c } of positives) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on type-map: ${r.error}` }); continue; }
+    const out = r.output as unknown as { k: string; v: unknown };
+    if (!out || out.k !== "type-value") {
+      cases.push({ id: c.id, verdict: "fail", detail: `output is not a type-value (got ${out?.k ?? "none"})` });
+      continue;
+    }
+    if (!deepEqual(out.v, c.expect)) {
+      cases.push({
+        id: c.id, verdict: "fail",
+        detail: `value drift: expected ${JSON.stringify(c.expect).slice(0, 120)} got ${JSON.stringify(out.v).slice(0, 120)}`,
+      });
+      continue;
+    }
+    cases.push({ id: c.id, verdict: "pass" });
+  }
+  for (const c of tg.neg) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on type-map: ${r.error}` }); continue; }
+    const out = r.output as unknown as { k: string; v: unknown };
+    if (out?.k !== "type-error") {
+      cases.push({ id: c.id, verdict: "fail", detail: "expected rejection — the input was accepted" });
+      continue;
+    }
+    const actual = String(out.v).slice(0, 60);
+    if (actual === c.error_prefix) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `error drift: expected prefix ${JSON.stringify(c.error_prefix)} got ${JSON.stringify(actual)}` });
+  }
+  emitTypeMappingReport();
+}
+
 // ── http-crud surface driver (additive — wire-comparison per case) ──
 if (golden.surface === "http-crud") {
   interface HttpGoldenCase {
