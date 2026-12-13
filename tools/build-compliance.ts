@@ -35,6 +35,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "events", golden: "golden/events/vectors.json", testee: "harness/testees/ts/events-testee.ts" },
   { surface: "schema-domain", golden: "golden/schema-domain/vectors.json", testee: "harness/testees/ts/schema-domain-testee.ts" },
   { surface: "service-lifecycle", golden: "golden/service-lifecycle/vectors.json", testee: "harness/testees/ts/service-lifecycle-testee.ts" },
+  { surface: "config-resolution", golden: "golden/config-resolution/vectors.json", testee: "harness/testees/ts/config-resolution-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -54,6 +55,7 @@ const PY_TESTEES: Record<string, string> = {
   "events": "harness/testees/py/events-testee.py",
   "schema-domain": "harness/testees/py/schema-domain-testee.py",
   "service-lifecycle": "harness/testees/py/service-lifecycle-testee.py",
+  "config-resolution": "harness/testees/py/config-resolution-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

@@ -12,9 +12,8 @@
  * in-memory port, the NATS units against the live fixture broker with the
  * REAL subscribeSharedConfig responder playing the BE role.
  *
- * Scope honesty: W7a measures the TS oracle. The python port assertions
- * are the W7b contract — this spec gains them when that slice opens,
- * per the W6a/W6b precedent. Boot-level orchestration (retry-until-keys,
+ * Scope honesty: W7a measured the TS oracle; W7b adds the python port
+ * assertions below, per the W6a/W6b precedent. Boot-level orchestration (retry-until-keys,
  * hot-reload application order) is pilot-level wiring proven in WP4 —
  * this surface measures the exported units, never a boot simulation.
  */
@@ -102,5 +101,33 @@ describe("config resolution behavioral contract — extraction and measured orac
     expect(cc.outcome.received, "handler must have fired").toBe(true);
     expect(Array.isArray(cc.outcome.payload.keys)).toBe(true);
     expect(cc.outcome.payload.keys.length).toBeGreaterThan(0);
+  });
+});
+
+// ── W7b — the python port measured against the same oracle ────────────────
+const PY_TESTEE = "harness/testees/py/config-resolution-testee.py";
+const PY_REPORT = "harness/out/report-config-resolution-py.json";
+
+describe("config resolution python port — measured, never assumed (W7b)", () => {
+  test("the python testee exists", () => {
+    expect(existsSync(PY_TESTEE)).toBe(true);
+  });
+
+  test("the python oracle is measured green on every case", () => {
+    expect(existsSync(PY_REPORT), "run the harness against the python testee").toBe(true);
+    const r = JSON.parse(readFileSync(PY_REPORT, "utf8"));
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    expect(r.totals.fail).toBe(0);
+    expect(r.totals.pass).toBe(v.cases.length);
+    for (const c of r.cases) expect(c.verdict, `python case ${c.id} failed: ${c.detail ?? ""}`).toBe("pass");
+  });
+
+  test("the surface is wired into the machine-generated matrix for both languages", () => {
+    const matrix = readFileSync("compliance/matrix.md", "utf8");
+    const row = matrix.split(String.fromCharCode(10)).find((l) => l.startsWith("| config-resolution"));
+    expect(row, "matrix row for config-resolution missing").toBeTruthy();
+    const cells = row!.split("|").map((c) => c.trim());
+    expect(cells[2]).toBe("+");
+    expect(cells[3]).toBe("+");
   });
 });

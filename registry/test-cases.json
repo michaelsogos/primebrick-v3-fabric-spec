@@ -3,10 +3,64 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 182,
+    "total": 191,
     "negative": 15
   },
   "cases": [
+    {
+      "name": "config-resolution/config-changed/broadcast-payload-shape",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/loader/get-before-load-throws",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/loader/get-hit-null-and-missing",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/loader/invalidate-reload-sees-new-values",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/loader/require-missing-null-empty",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/loader/typed-converters",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/shared-config/happy-path-wire-and-shape",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/shared-config/no-responder-degrades-to-empty",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "config-resolution/shared-config/timeout-degrades-to-empty",
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
     {
       "name": "entity-meta/meta/test_item",
       "surface": "entity-meta",
