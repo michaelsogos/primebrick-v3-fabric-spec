@@ -309,6 +309,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "gateway-online/re-register-on-beacon",
+      "input": {
+        "op_kind": "gateway_reconnect",
+        "config": {},
+        "with_health_check": false
+      },
+      "outcome": {
+        "kind": "returned",
+        "re_registered": true,
+        "frames": [
+          {
+            "subject": "service.register",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "endpoints": {},
+              "part_of": "spec",
+              "service_version": "0.1.0",
+              "name": "@primebrick/fabric-spec",
+              "is_behind_scaler": false,
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {},
+              "pkg_name": "@primebrick/fabric-spec",
+              "schemas": []
+            }
+          }
+        ]
+      }
     }
   ]
 }
