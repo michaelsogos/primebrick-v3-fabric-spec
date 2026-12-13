@@ -1,0 +1,723 @@
+{
+  "surface": "write-path",
+  "version": 1,
+  "generated_by": "extract-write-path.ts — real Repository execution on live PG (fixture schema), positional volatile masking",
+  "invariants": [
+    "extraction env is the documented dev-machine PG (same DATABASE_URL as the dal suite) — behavioral-on-real-DB by definition",
+    "uuid/timestamp values are positional-masked (<uuid-N>/<ts-N> in first-appearance order) — volatile by construction, positions deterministic",
+    "bigint values carry tagged descriptors {k:bigint,v:decimal-digits} — the M1.5 frozen golden format",
+    "thrown outcomes carry error name+message verbatim — enforcement vocabulary is contract",
+    "audit rows are projected without entity uuid link breakage — entity_uuid masks consistently within a case"
+  ],
+  "cases": [
+    {
+      "id": "add/happy-path",
+      "input": {
+        "arrange": {
+          "sql": []
+        },
+        "op": {
+          "kind": "add",
+          "payload": {
+            "name": "alpha",
+            "email": "alpha@example.com",
+            "description": "first"
+          },
+          "actor": "fixture-actor"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "alpha",
+          "email": "alpha@example.com",
+          "description": "first",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-actor",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "deleted_at": null,
+          "deleted_by": null
+        },
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "alpha",
+              "email": "alpha@example.com",
+              "description": "first",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "INSERT",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 1,
+              "delta": {
+                "id": {
+                  "new": 1
+                },
+                "name": {
+                  "new": "alpha"
+                },
+                "uuid": {
+                  "new": "<uuid-1>"
+                },
+                "email": {
+                  "new": "alpha@example.com"
+                },
+                "version": {
+                  "new": 1
+                },
+                "created_at": {
+                  "new": "<ts-1>"
+                },
+                "created_by": {
+                  "new": "fixture-actor"
+                },
+                "deleted_at": {
+                  "new": null
+                },
+                "deleted_by": {
+                  "new": null
+                },
+                "updated_at": {
+                  "new": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor"
+                },
+                "description": {
+                  "new": "first"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add/empty-payload-validation",
+      "input": {
+        "arrange": {
+          "sql": []
+        },
+        "op": {
+          "kind": "add",
+          "payload": {},
+          "actor": "fixture-actor"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: add: no columns to insert (all undefined?)",
+        "error_code": "VALIDATION",
+        "tables": {
+          "write_items": [],
+          "write_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "add/unique-conflict-live",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','taken@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "add",
+          "payload": {
+            "name": "other",
+            "email": "taken@example.com"
+          },
+          "actor": "fixture-actor"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "error: add: unique constraint violation on WriteItemEntity",
+        "error_code": "ERR04",
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "taken@example.com",
+              "description": "arranged description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "update/happy-path",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','arranged@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "description": "changed description"
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "arranged-item",
+          "email": "arranged@example.com",
+          "description": "changed description",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          },
+          "deleted_at": null,
+          "deleted_by": null
+        },
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "arranged@example.com",
+              "description": "changed description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "UPDATE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                },
+                "description": {
+                  "new": "changed description",
+                  "old": "arranged description"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "update/stale-version",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','arranged@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 99,
+            "description": "x"
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "error: Optimistic Concurrency Violation",
+        "error_code": "ERR01",
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "arranged@example.com",
+              "description": "arranged description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "update/missing-version",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','arranged@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "description": "x"
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "MissingVersionError: Auditable entity write requires a 'version' field; entity WriteItemEntity is auditable but no version was provided.",
+        "error_code": "ERR02",
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "arranged@example.com",
+              "description": "arranged description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "update/no-fields",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','arranged@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: update: no fields to update",
+        "error_code": "VALIDATION",
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "arranged@example.com",
+              "description": "arranged description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "delete/happy-soft",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','arranged@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "delete",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "arranged-item",
+          "email": "arranged@example.com",
+          "description": "arranged description",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          },
+          "deleted_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "deleted_by": "fixture-actor"
+        },
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "arranged@example.com",
+              "description": "arranged description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2,
+              "deleted_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "deleted_by": "fixture-actor"
+            }
+          ],
+          "write_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "SOFT_DELETE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "deleted_at": {
+                  "new": "<ts-2>",
+                  "old": null
+                },
+                "deleted_by": {
+                  "new": "fixture-actor",
+                  "old": null
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "delete/record-vanished",
+      "input": {
+        "arrange": {
+          "sql": []
+        },
+        "op": {
+          "kind": "delete",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "RecordVanishedError: Entity WriteItemEntity: record vanished — the row was deleted by another writer between read and write.",
+        "error_code": "ERR03",
+        "tables": {
+          "write_items": [],
+          "write_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "restore/happy-path",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_items (uuid, name, email, description, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-item','arranged@example.com','arranged description','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "restore",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1
+          },
+          "actor": "fixture-actor",
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "arranged-item",
+          "email": "arranged@example.com",
+          "description": "arranged description",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          },
+          "deleted_at": null,
+          "deleted_by": null
+        },
+        "tables": {
+          "write_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-item",
+              "email": "arranged@example.com",
+              "description": "arranged description",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2,
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "write_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "RESTORE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "deleted_at": {
+                  "new": null,
+                  "old": "<ts-1>"
+                },
+                "deleted_by": {
+                  "new": null,
+                  "old": "fixture-seed"
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
