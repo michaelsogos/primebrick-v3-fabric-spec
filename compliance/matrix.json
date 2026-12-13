@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-12T23:54:32.151Z",
+      "measured_at": "2026-12-13T00:33:11.769Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:54:35.624Z",
+      "measured_at_py": "2026-12-13T00:33:16.529Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-12T23:54:32.329Z",
+      "measured_at": "2026-12-13T00:33:11.967Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:54:36.062Z",
+      "measured_at_py": "2026-12-13T00:33:16.989Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -462,267 +462,273 @@
     },
     {
       "surface": "type-mapping",
-      "measured_at": null,
-      "totals": null,
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at": "2026-12-13T00:33:14.175Z",
+      "totals": {
+        "pass": 37,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-13T00:33:18.472Z",
+      "totals_py": {
+        "pass": 37,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "type-mapping/driver/bool-true",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/bytea-bytes",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/date-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/float4-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/float8-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int2-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int4-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int8-array",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int8-huge",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/json-object",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/jsonb-bigint-precision-loss",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/jsonb-object",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/numeric-array",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/numeric-scale",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/text-array",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/text-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/time-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/timestamp-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/timestamptz-zone",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/uuid-plain",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/driver/vector-raw",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/decimal-scale",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/instant",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/int8-array",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/numeric-array-decimal",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/vector",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/neg/decimal-infinity",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/neg/decimal-nan",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/param/decimal-scale",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/param/int8-array-bigint",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/param/jsonb-bigint-coercion",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/param/numeric-array-decimal",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/param/vector-literal",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/wire/bytea-degraded-object",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/wire/decimal-self-describing",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/wire/string-collision-not-decimal",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "type-mapping/wire/vector-erased-array",
-          "ts": null,
-          "py": null,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -730,12 +736,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-12T23:54:32.568Z",
+      "measured_at": "2026-12-13T00:33:12.216Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:54:36.429Z",
+      "measured_at_py": "2026-12-13T00:33:17.346Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -801,12 +807,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-12T23:54:34.566Z",
+      "measured_at": "2026-12-13T00:33:15.336Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:54:36.761Z",
+      "measured_at_py": "2026-12-13T00:33:17.725Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -893,7 +899,7 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-12T23:54:35.258Z",
+      "measured_at": "2026-12-13T00:33:16.199Z",
       "totals": {
         "pass": 11,
         "fail": 0
@@ -982,12 +988,12 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-12T23:54:33.548Z",
+      "measured_at": "2026-12-13T00:33:13.930Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-12T23:54:37.084Z",
+      "measured_at_py": "2026-12-13T00:33:18.106Z",
       "totals_py": {
         "pass": 1,
         "fail": 0

@@ -15,7 +15,7 @@
  *
  * Matrix semantics (OTel format): rows = surfaces, columns = languages
  * (ts/py/cs/rs). "+" = conforming by harness execution, "-" = measured
- * and failing, blank = unknown/unmeasured. type-mapping carries no harness
+ * and failing, blank = unknown/unmeasured.
  * op: its ts cell is honestly blank — extraction fidelity is not
  * conformance, and the matrix never lies about what was measured.
  */
@@ -27,6 +27,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "fabric-crypto", golden: "golden/crypto/vectors.json", testee: "harness/testees/ts/crypto-testee.ts" },
   { surface: "sql-generation", golden: "golden/sql/vectors.json", testee: "harness/testees/ts/sql-testee.ts" },
   { surface: "entity-meta", golden: "golden/meta/test_item.json", testee: "harness/testees/ts/meta-testee.ts" },
+  { surface: "type-mapping", golden: "golden/type-mapping/vectors.json", testee: "harness/testees/ts/type-mapping-testee.ts" },
   { surface: "http-crud", golden: "golden/http/vectors.json", testee: "harness/testees/ts/http-testee.ts" },
   { surface: "migration-outcomes", golden: "golden/migrations/vectors.json", testee: "harness/testees/ts/migrations-testee.ts" },
 ];
@@ -41,6 +42,7 @@ const PY_TESTEES: Record<string, string> = {
   "sql-generation": "harness/testees/py/sql-testee.py",
   "http-crud": "harness/testees/py/http-testee.py",
   "entity-meta": "harness/testees/py/meta-testee.py",
+  "type-mapping": "harness/testees/py/type-mapping-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
@@ -164,7 +166,9 @@ for (const s of surfaces as { surface: string; totals: { pass: number; fail: num
 lines.push("");
 lines.push("## Honest notes");
 lines.push("");
-lines.push("- **type-mapping carries no ts `+` despite being extracted and oracle-verified**: no harness op exists for it yet — extraction fidelity is not conformance execution, and this matrix never presents unmeasured behavior as measured. Wiring its op is open conformance work.");
+// WP5 evolution note: type-mapping is now measured for ts AND py — the
+// harness op was the missing piece; extraction fidelity was never execution.
+// (Historical honesty note removed — the surface is measured now.)
 {
   const pyMeasured = (surfaces as { surface: string; totals_py: unknown }[]).filter((s) => s.totals_py).map((s) => s.surface);
   if (pyMeasured.length === 0) {

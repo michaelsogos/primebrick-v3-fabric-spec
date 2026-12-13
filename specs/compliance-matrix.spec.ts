@@ -10,7 +10,7 @@
  * Matrix semantics (OTel format, DR-6): rows = surfaces (feature rows),
  * columns = languages (ts/py/cs/rs). Cell "+" = conforming by harness
  * execution, blank = unknown/unmeasured. The ts column is green ONLY where
- * the harness actually executes — type-mapping has no harness op, so its
+ * the harness actually executes.
  * ts cell is honestly blank too: extraction fidelity is not conformance.
  */
 import { test, expect, describe } from "bun:test";
@@ -23,8 +23,8 @@ const MATRIX_JSON = "compliance/matrix.json";
 // surfaces with a native python testee measured into the matrix (WP1.a+
 // slices extend this set — every entry is backed by a real harness
 // execution report, never by assumption)
-const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta"]);
-const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1 };
+const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping"]);
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -70,21 +70,17 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
     expect(headerLine, "matrix.md missing language column header").toBeTruthy();
   });
 
-  test("ts column is + exactly on the six harness-executed surfaces — type-mapping is honestly blank", () => {
+  test("ts column is + exactly on the seven harness-executed surfaces (WP5: type-mapping joined)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     const rowOf = (surface: string) => rows.find((l) => l.includes(surface));
-    for (const surface of ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "migration-outcomes"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "migration-outcomes", "type-mapping"]) {
       const row = rowOf(surface);
       expect(row, `missing row ${surface}`).toBeTruthy();
       // the ts cell (first cell after the surface name) carries +
       const cells = row!.split("|").map((c) => c.trim()).filter((c) => c !== "");
       expect(cells[1], `${surface} ts cell should be +`).toBe("+");
     }
-    const tm = rowOf("type-mapping");
-    expect(tm).toBeTruthy();
-    const tmCells = tm!.split("|").map((c) => c.trim()).filter((c) => c !== "");
-    expect(tmCells[1], "type-mapping ts cell must be honestly blank — no harness op exists").not.toBe("+");
   });
 
   test("cs/rs columns are blank everywhere; py is blank except where natively measured (WP1.a: ext-json)", () => {
@@ -123,26 +119,22 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("ts passes exactly the 92 harness-executed cases — the six-surface acceptance evidence", () => {
+  test("ts passes exactly the 129 harness-executed cases — the seven-surface acceptance evidence", () => {
     const m = loadMatrix();
     const allCases = m.surfaces.flatMap((s) => s.cases);
     const tsPass = allCases.filter((c) => c.ts === true).length;
     const tsFail = allCases.filter((c) => c.ts === false).length;
     const tsUnknown = allCases.filter((c) => c.ts === null).length;
-    expect(tsPass).toBe(92);
+    expect(tsPass).toBe(129);
     expect(tsFail).toBe(0);
-    expect(tsUnknown).toBe(37); // the type-mapping contract cases — no harness op
+    expect(tsUnknown).toBe(0); // WP5: every contract case is now measured — none unknown
   });
 
   test("every surface carries measured_at evidence from its harness report — freshness is visible", () => {
     const m = loadMatrix();
     for (const s of m.surfaces) {
-      if (s.surface === "type-mapping") {
-        expect(s.measured_at, "type-mapping must honestly carry no measurement").toBeNull();
-      } else {
-        expect(typeof s.measured_at, `${s.surface} missing measured_at`).toBe("string");
-        expect(s.measured_at!.length).toBeGreaterThan(0);
-      }
+      expect(typeof s.measured_at, `${s.surface} missing measured_at`).toBe("string");
+      expect(s.measured_at!.length).toBeGreaterThan(0);
     }
   });
 

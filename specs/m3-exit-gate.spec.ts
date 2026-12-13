@@ -15,9 +15,9 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     expect(existsSync("compliance/matrix.json")).toBe(true);
   });
 
-  test("ts column is green exactly on the six executed surfaces — honest blank elsewhere", () => {
+  test("ts column is green exactly on the seven executed surfaces — honest blank elsewhere (WP5: type-mapping joined)", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
-    const green = ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "migration-outcomes", "entity-meta"];
+    const green = ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "migration-outcomes", "entity-meta", "type-mapping"];
     const bySurface = new Map(matrix.surfaces.map((s: any) => [s.surface, s]));
     for (const surface of green) {
       const s: any = bySurface.get(surface);
@@ -29,10 +29,12 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
         expect(c.ts, `${surface}/${c.name} ts pass`).toBe(true);
       }
     }
-    // honest blank — extraction fidelity is not conformance execution
+    // WP5 evolution: the harness op exists now — type-mapping is measured
+    // green for the reference AND for python, never assumed. The historical
+    // honest-blank assertion is retired because reality advanced.
     const tm: any = bySurface.get("type-mapping");
     for (const c of tm?.cases ?? []) {
-      expect(c.ts == null, "type-mapping must stay blank until a harness op exists").toBe(true);
+      expect(c.ts === true, "type-mapping carries the measured reference truth (WP5)").toBe(true);
     }
     // unmeasured languages are unknown everywhere — never presumed.
     // WP1.a evolution (2026-12-13): py is MEASURED on ext-json — the first
@@ -43,7 +45,7 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
         for (const lang of ["cs", "rs"]) {
           expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
         }
-        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta"].includes(s.surface)) {
+        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping"].includes(s.surface)) {
           expect(c.py === true, `${c.name}/py must carry the measured truth (WP1.a/b, WP2)`).toBe(true);
         } else {
           expect(c.py == null, `${c.name}/py must be blank — no native testee exists`).toBe(true);
