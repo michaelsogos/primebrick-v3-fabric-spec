@@ -45,7 +45,7 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
         for (const lang of ["cs", "rs"]) {
           expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
         }
-        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution"].includes(s.surface)) {
+        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity"].includes(s.surface)) {
           expect(c.py === true, `${c.name}/py must carry the measured truth (WP1.a/b, WP2)`).toBe(true);
         } else {
           expect(c.py == null, `${c.name}/py must be blank — no native testee exists`).toBe(true);

@@ -57,6 +57,7 @@ const PY_TESTEES: Record<string, string> = {
   "schema-domain": "harness/testees/py/schema-domain-testee.py",
   "service-lifecycle": "harness/testees/py/service-lifecycle-testee.py",
   "config-resolution": "harness/testees/py/config-resolution-testee.py",
+  "auth-gateway-identity": "harness/testees/py/auth-gateway-identity-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
