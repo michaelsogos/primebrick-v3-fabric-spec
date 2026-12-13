@@ -1,0 +1,232 @@
+{
+  "surface": "auth-gateway-identity",
+  "version": 1,
+  "generated_by": "tools/extract-auth-gateway-identity.ts — real serializer/verify/auth-config units on fixture inputs, never hand-edited",
+  "cases": [
+    {
+      "id": "cache/load-before-init-throws",
+      "input": {
+        "op_kind": "cache_load_before_init"
+      },
+      "outcome": {
+        "kind": "returned",
+        "error": "AuthConfigPort not initialized. Call initAuthConfig() first."
+      }
+    },
+    {
+      "id": "cache/get-before-load-throws",
+      "input": {
+        "op_kind": "cache_get_before_load"
+      },
+      "outcome": {
+        "kind": "returned",
+        "error": "Auth configuration is not loaded. Call loadAuthConfig() at startup."
+      }
+    },
+    {
+      "id": "cache/load-invalidate-reload",
+      "input": {
+        "op_kind": "cache_load_invalidate_reload"
+      },
+      "outcome": {
+        "kind": "returned",
+        "loaded_first": "v1-marker",
+        "stale_after_mutation": "v1-marker",
+        "error_after_invalidate": "Auth configuration is not loaded. Call loadAuthConfig() at startup.",
+        "loaded_second": "v2-marker"
+      }
+    },
+    {
+      "id": "serialize/full-user-exact-headers",
+      "input": {
+        "op_kind": "serialize",
+        "user": {
+          "id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "idp_code": "casdoor-org/alice.rossi",
+          "email": "alice.rossi@example.com",
+          "name": "Alice Rossi",
+          "roles": [
+            "admin",
+            "crm-manager"
+          ],
+          "permissions": [
+            "customer.read.all",
+            "customer.update.single",
+            "crm.customer_contact.read.all"
+          ],
+          "isAdmin": true,
+          "isSystem": false,
+          "idp_org": "casdoor-org",
+          "idp_username": "alice.rossi",
+          "locale": "it-IT"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-name": "Alice Rossi",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-idp-code": "casdoor-org/alice.rossi",
+          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-username": "alice.rossi",
+          "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false",
+          "x-user-locale": "it-IT"
+        }
+      }
+    },
+    {
+      "id": "serialize/minimal-user-optional-fields-absent",
+      "input": {
+        "op_kind": "serialize",
+        "user": {
+          "id": "00000000-0000-4000-8000-000000000000",
+          "idp_code": "system",
+          "email": null,
+          "name": null,
+          "roles": [],
+          "permissions": [],
+          "isAdmin": false,
+          "isSystem": true,
+          "idp_org": null,
+          "idp_username": null
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-roles": "",
+          "x-user-idp-code": "system",
+          "x-user-permissions": "",
+          "x-user-is-admin": "false",
+          "x-user-is-system": "true"
+        }
+      }
+    },
+    {
+      "id": "deserialize/full-headers-exact-user",
+      "input": {
+        "op_kind": "deserialize",
+        "headers": {
+          "x-user-id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-name": "Alice Rossi",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-idp-code": "casdoor-org/alice.rossi",
+          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-username": "alice.rossi",
+          "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false",
+          "x-user-locale": "it-IT"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "user": {
+          "id": "<uuid-1>",
+          "idp_code": "casdoor-org/alice.rossi",
+          "email": "alice.rossi@example.com",
+          "name": "Alice Rossi",
+          "roles": [
+            "admin",
+            "crm-manager"
+          ],
+          "permissions": [
+            "customer.read.all",
+            "customer.update.single",
+            "crm.customer_contact.read.all"
+          ],
+          "isAdmin": true,
+          "isSystem": false,
+          "idp_org": "casdoor-org",
+          "idp_username": "alice.rossi",
+          "locale": "it-IT"
+        }
+      }
+    },
+    {
+      "id": "deserialize/missing-headers-empty-user",
+      "input": {
+        "op_kind": "deserialize",
+        "headers": {}
+      },
+      "outcome": {
+        "kind": "returned",
+        "user": {
+          "id": "",
+          "idp_code": "",
+          "email": null,
+          "name": null,
+          "roles": [],
+          "permissions": [],
+          "isAdmin": false,
+          "isSystem": false,
+          "idp_org": null,
+          "idp_username": null
+        }
+      }
+    },
+    {
+      "id": "verify/resolved-user-pass-through",
+      "input": {
+        "op_kind": "verify",
+        "headers": {
+          "x-user-id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-name": "Alice Rossi",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-idp-code": "casdoor-org/alice.rossi",
+          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-username": "alice.rossi",
+          "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false",
+          "x-user-locale": "it-IT"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "user": {
+          "id": "<uuid-1>",
+          "idp_code": "casdoor-org/alice.rossi",
+          "email": "alice.rossi@example.com",
+          "name": "Alice Rossi",
+          "roles": [
+            "admin",
+            "crm-manager"
+          ],
+          "permissions": [
+            "customer.read.all",
+            "customer.update.single",
+            "crm.customer_contact.read.all"
+          ],
+          "isAdmin": true,
+          "isSystem": false,
+          "idp_org": "casdoor-org",
+          "idp_username": "alice.rossi",
+          "locale": "it-IT"
+        },
+        "error": null,
+        "error_code": null
+      }
+    },
+    {
+      "id": "verify/missing-identity-user-context-missing",
+      "input": {
+        "op_kind": "verify",
+        "headers": {}
+      },
+      "outcome": {
+        "kind": "returned",
+        "user": null,
+        "error": "No user identity in the verified request — user context is required on this route",
+        "error_code": "AUTH_USER_CONTEXT_MISSING"
+      }
+    }
+  ]
+}

@@ -20,6 +20,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | service-lifecycle | + | + |  |  |
 | entity-meta | + | + |  |  |
 | config-resolution | + | + |  |  |
+| auth-gateway-identity | + |  |  |  |
 
 ## Honest notes
 

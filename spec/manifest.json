@@ -149,6 +149,17 @@
       "counts": {
         "cases": 9
       }
+    },
+    {
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/auth-gateway-identity/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
     }
   ]
 }

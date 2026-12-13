@@ -1534,6 +1534,81 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "auth-gateway-identity",
+      "measured_at": "2026-12-13T22:57:24.410Z",
+      "totals": {
+        "pass": 9,
+        "fail": 0
+      },
+      "measured_at_py": null,
+      "totals_py": null,
+      "cases": [
+        {
+          "name": "auth-gateway-identity/cache/get-before-load-throws",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/cache/load-before-init-throws",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/cache/load-invalidate-reload",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/deserialize/full-headers-exact-user",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/deserialize/missing-headers-empty-user",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/serialize/full-user-exact-headers",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/serialize/minimal-user-optional-fields-absent",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/verify/missing-identity-user-context-missing",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/verify/resolved-user-pass-through",
+          "ts": true,
+          "py": null,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }
