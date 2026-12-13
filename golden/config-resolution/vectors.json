@@ -1,0 +1,221 @@
+{
+  "surface": "config-resolution",
+  "version": 1,
+  "generated_by": "tools/extract-config-resolution.ts — real ConfigLoader/fetchSharedConfig/subscribeConfigChanged execution on the dedicated fixture NATS broker, never hand-edited",
+  "cases": [
+    {
+      "id": "loader/get-hit-null-and-missing",
+      "input": {
+        "op_kind": "loader_get",
+        "rows": [
+          {
+            "key": "nats_url",
+            "value": "nats://127.0.0.1:4229"
+          },
+          {
+            "key": "nullable_key",
+            "value": null
+          },
+          {
+            "key": "empty_key",
+            "value": ""
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "get_present": "nats://127.0.0.1:4229",
+        "get_null_valued": null,
+        "get_absent": null,
+        "get_all": {
+          "nats_url": "nats://127.0.0.1:4229",
+          "nullable_key": null,
+          "empty_key": ""
+        }
+      }
+    },
+    {
+      "id": "loader/get-before-load-throws",
+      "input": {
+        "op_kind": "loader_preload_error"
+      },
+      "outcome": {
+        "kind": "returned",
+        "error": "ConfigLoader.load() must be called before get()"
+      }
+    },
+    {
+      "id": "loader/require-missing-null-empty",
+      "input": {
+        "op_kind": "loader_require",
+        "rows": [
+          {
+            "key": "present_key",
+            "value": "present-value"
+          },
+          {
+            "key": "null_key",
+            "value": null
+          },
+          {
+            "key": "empty_key",
+            "value": ""
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "require_missing_error": "Missing required config key: absent_key",
+        "require_null_error": "Missing required config key: null_key",
+        "require_empty_error": "Missing required config key: empty_key",
+        "require_present_value": "present-value"
+      }
+    },
+    {
+      "id": "loader/typed-converters",
+      "input": {
+        "op_kind": "loader_typed",
+        "rows": [
+          {
+            "key": "http_port",
+            "value": "3042"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "get_typed_present": 3042,
+        "get_typed_missing": null,
+        "require_typed_present": 3042,
+        "require_typed_missing_error": "Missing required config key: absent_key"
+      }
+    },
+    {
+      "id": "loader/invalidate-reload-sees-new-values",
+      "input": {
+        "op_kind": "loader_invalidate",
+        "rows": [
+          {
+            "key": "mutable_key",
+            "value": "v1-value"
+          }
+        ],
+        "rows_after": [
+          {
+            "key": "mutable_key",
+            "value": "v2-value"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "stale_before_invalidate": "v1-value",
+        "error_after_invalidate": "ConfigLoader.load() must be called before get()",
+        "fresh_after_reload": "v2-value"
+      }
+    },
+    {
+      "id": "shared-config/no-responder-degrades-to-empty",
+      "input": {
+        "op_kind": "fetch_shared",
+        "responder_mode": "none"
+      },
+      "outcome": {
+        "kind": "returned",
+        "fetched": {},
+        "threw": false,
+        "request_frames": []
+      }
+    },
+    {
+      "id": "shared-config/timeout-degrades-to-empty",
+      "input": {
+        "op_kind": "fetch_shared",
+        "responder_mode": "silent"
+      },
+      "outcome": {
+        "kind": "returned",
+        "fetched": {},
+        "threw": false,
+        "request_frames": [
+          {
+            "subject": "config.get",
+            "payload": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "shared-config/happy-path-wire-and-shape",
+      "input": {
+        "op_kind": "fetch_shared",
+        "responder_mode": "real"
+      },
+      "outcome": {
+        "kind": "returned",
+        "fetched": {
+          "redis_url": "redis://127.0.0.1:6399",
+          "telemetry": {
+            "enabled": true,
+            "otlp_endpoint": "http://127.0.0.1:4318",
+            "sampler": "traceidratio",
+            "sampler_arg": 0.25,
+            "log_format": "json",
+            "log_level": "debug"
+          },
+          "security_rate_limit_auth_public_user_points": {
+            "k": "bigint",
+            "v": "100"
+          },
+          "security_rate_limit_auth_public_user_duration_sec": {
+            "k": "bigint",
+            "v": "300"
+          },
+          "security_rate_limit_ip_escalation_steps_sec": [
+            {
+              "k": "bigint",
+              "v": "60"
+            },
+            {
+              "k": "bigint",
+              "v": "300"
+            },
+            {
+              "k": "bigint",
+              "v": "900"
+            }
+          ],
+          "security_rate_limit_behind_reverse_proxy": true,
+          "security_rate_limit_trusted_proxies": "127.0.0.1,10.0.0.0/8"
+        },
+        "threw": false,
+        "request_frames": [
+          {
+            "subject": "config.get",
+            "payload": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "config-changed/broadcast-payload-shape",
+      "input": {
+        "op_kind": "config_changed",
+        "keys": [
+          "telemetry",
+          "redis_url"
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "received": true,
+        "payload": {
+          "keys": [
+            "telemetry",
+            "redis_url"
+          ]
+        }
+      }
+    }
+  ]
+}
