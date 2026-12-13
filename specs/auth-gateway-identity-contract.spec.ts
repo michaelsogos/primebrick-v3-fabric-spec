@@ -15,8 +15,8 @@
  * is a different surface. This contract measures what the units DO, never
  * what the architecture wishes they did.
  *
- * Scope honesty: W8a measures the TS oracle; W8b adds the python port
- * assertions per the W6/W7 precedent. OIDC standalone verification, RBAC
+ * Scope honesty: W8a measured the TS oracle; W8b adds the python port
+ * assertions below, per the W6/W7 precedent. OIDC standalone verification, RBAC
  * enforcement, api-key verification and http-signing are separate auth
  * slices, each with its own TIC — never this surface.
  */
@@ -100,5 +100,33 @@ describe("auth gateway-identity behavioral contract — extraction and measured 
     expect(row, "matrix row for auth-gateway-identity missing").toBeTruthy();
     const cells = row!.split("|").map((c) => c.trim());
     expect(cells[2]).toBe("+");
+  });
+});
+
+// ── W8b — the python port measured against the same oracle ────────────────
+const PY_TESTEE = "harness/testees/py/auth-gateway-identity-testee.py";
+const PY_REPORT = "harness/out/report-auth-gateway-identity-py.json";
+
+describe("auth gateway-identity python port — measured, never assumed (W8b)", () => {
+  test("the python testee exists", () => {
+    expect(existsSync(PY_TESTEE)).toBe(true);
+  });
+
+  test("the python oracle is measured green on every case", () => {
+    expect(existsSync(PY_REPORT), "run the harness against the python testee").toBe(true);
+    const r = JSON.parse(readFileSync(PY_REPORT, "utf8"));
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    expect(r.totals.fail).toBe(0);
+    expect(r.totals.pass).toBe(v.cases.length);
+    for (const c of r.cases) expect(c.verdict, `python case ${c.id} failed: ${c.detail ?? ""}`).toBe("pass");
+  });
+
+  test("the matrix wires the surface for BOTH languages — python cell measured", () => {
+    const matrix = readFileSync("compliance/matrix.md", "utf8");
+    const row = matrix.split(String.fromCharCode(10)).find((l) => l.startsWith("| auth-gateway-identity"));
+    expect(row, "matrix row for auth-gateway-identity missing").toBeTruthy();
+    const cells = row!.split("|").map((c) => c.trim());
+    expect(cells[2]).toBe("+");
+    expect(cells[3]).toBe("+");
   });
 });
