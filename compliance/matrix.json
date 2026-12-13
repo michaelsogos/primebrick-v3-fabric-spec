@@ -1373,17 +1373,24 @@
     },
     {
       "surface": "service-lifecycle",
-      "measured_at": "2026-12-13T19:36:48.468Z",
+      "measured_at": "2026-12-13T20:36:29.487Z",
       "totals": {
-        "pass": 6,
+        "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T19:36:49.202Z",
+      "measured_at_py": "2026-12-13T20:36:30.132Z",
       "totals_py": {
-        "pass": 6,
+        "pass": 7,
         "fail": 0
       },
       "cases": [
+        {
+          "name": "service-lifecycle/gateway-online/re-register-on-beacon",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
         {
           "name": "service-lifecycle/heartbeat/immediate-first",
           "ts": true,

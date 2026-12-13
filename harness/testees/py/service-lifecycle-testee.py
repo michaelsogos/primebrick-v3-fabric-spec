@@ -165,6 +165,15 @@ async def execute_scenario(input_data):
             await registrar.unregister()
             frames = await wait_for_frames(buffer, SERVICE_SUBJECTS["UNREGISTER"], 1, 5)
             outcome = {"kind": "returned", "frames": frames}
+        elif op_kind == "gateway_reconnect":
+            await registrar.register()
+            buffer.clear()
+            await nc.publish(
+                SERVICE_SUBJECTS["GATEWAY_ONLINE"],
+                encode_outbound_message(provider, {"at": "2026-01-02T03:04:05.000Z"}),
+            )
+            frames = await wait_for_frames(buffer, SERVICE_SUBJECTS["REGISTER"], 1, 5)
+            outcome = {"kind": "returned", "re_registered": len(frames) >= 1, "frames": frames}
         else:
             raise RuntimeError(f"unknown op_kind {op_kind}")
         return describe_value(outcome)

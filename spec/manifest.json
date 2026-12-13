@@ -128,7 +128,7 @@
       "golden": "golden/service-lifecycle/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 6
+        "cases": 7
       }
     },
     {

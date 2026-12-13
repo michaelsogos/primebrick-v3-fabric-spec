@@ -1,11 +1,12 @@
 /**
- * service-lifecycle-python — the END-USER result of WP3-slice W6b: the
+ * service-lifecycle-python — the END-USER result of WP3 slices W6b+W6c: the
  * python microservice boot emits the SAME lifecycle contract as the TS
  * reference — register request-reply with retry-until-ack, heartbeat
  * immediate-first, unregister fire-and-forget — measured against the
  * golden vectors on the dedicated fixture broker, never assumed.
  *
- * RED-first: the python module, testee and matrix wiring do not exist yet.
+ * W6c extends the same surface: a sealed service.gateway_online beacon must
+ * trigger a full re-register, measured as a second register frame.
  */
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
@@ -16,9 +17,24 @@ const REPORT = "harness/out/report-service-lifecycle-py.json";
 const GOLDEN = "golden/service-lifecycle/vectors.json";
 const MATRIX = "compliance/matrix.json";
 
-describe("service lifecycle python port — measured conformance (W6b)", () => {
+describe("service lifecycle python port — measured conformance (W6c)", () => {
   test("the python service registrar module exists in sdk-py", () => {
     expect(existsSync(PY_MODULE), "service_registrar.py missing — implement the port").toBe(true);
+  });
+
+  test("the lifecycle contract includes gateway-online re-registration as a measured case", () => {
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    const c = v.cases.find((x: { id: string }) => x.id === "gateway-online/re-register-on-beacon");
+    expect(c, "gateway-online/re-register-on-beacon missing from the frozen golden contract").toBeTruthy();
+    expect(c.outcome.re_registered).toBe(true);
+  });
+
+  test("the python oracle passes the gateway-online re-registration case on the fixture broker", () => {
+    expect(existsSync(REPORT), "run the harness against the python testee").toBe(true);
+    const r = JSON.parse(readFileSync(REPORT, "utf8"));
+    const c = r.cases.find((x: { id: string }) => x.id === "gateway-online/re-register-on-beacon");
+    expect(c, "gateway-online case missing from the python report").toBeTruthy();
+    expect(c.verdict).toBe("pass");
   });
 
   test("the python testee exists", () => {
@@ -33,7 +49,7 @@ describe("service lifecycle python port — measured conformance (W6b)", () => {
     expect(r.totals.pass).toBe(v.cases.length);
   });
 
-  test("service-lifecycle is the twelfth matrix surface with every case measured positive in both languages", () => {
+  test("service-lifecycle remains the twelfth matrix surface with every case measured positive in both languages", () => {
     expect(existsSync(MATRIX)).toBe(true);
     const m = JSON.parse(readFileSync(MATRIX, "utf8"));
     const v = JSON.parse(readFileSync(GOLDEN, "utf8"));

@@ -12,6 +12,7 @@
  */
 import { NatsClient } from "../../primebrick-v3-sdk/dist/nats/nats-client.js";
 import { ServiceRegistrar } from "../../primebrick-v3-sdk/dist/service/service-registrar.js";
+import { SERVICE_SUBJECTS } from "../../primebrick-v3-sdk/dist/service/service-lifecycle-subjects.js";
 import { MessageKeyProvider, setMessageKeyProvider } from "../../primebrick-v3-sdk/dist/nats/message-key-provider.js";
 import { decodeInboundMessage, encodeOutboundMessage } from "../../primebrick-v3-sdk/dist/nats/message-codec.js";
 import { headers as natsHeaders } from "../../primebrick-v3-sdk/node_modules/@nats-io/transport-node/index.js";
@@ -75,7 +76,7 @@ export async function ensureLifecycleWiring(): Promise<{ buffer: CapturedFrame[]
 }
 
 export interface LifecycleScenarioInput {
-  op_kind: "register" | "heartbeat" | "unregister";
+  op_kind: "register" | "heartbeat" | "unregister" | "gateway_reconnect";
   config: Record<string, unknown>;
   with_health_check?: boolean;
 }
@@ -136,6 +137,23 @@ async function executeLifecycleScenarioRaw(input: LifecycleScenarioInput): Promi
     } finally {
       clearInterval(timer as never);
     }
+  }
+
+  if (input.op_kind === "gateway_reconnect") {
+    await registrar.register();
+    buffer.length = 0;
+    // Same fire-and-forget sealed beacon the real BE publishes when its
+    // lifecycle subscriber is ready. The fixed timestamp makes extraction
+    // deterministic; the measured outcome is the second service.register.
+    await NatsClient.publishEphemeralLossy(SERVICE_SUBJECTS.GATEWAY_ONLINE, {
+      at: "2026-01-02T03:04:05.000Z",
+    });
+    const frames = await waitForFrames(buffer, "service.register", 1, 5000);
+    return {
+      kind: "returned",
+      re_registered: frames.length >= 1,
+      frames: frames.map(({ subject, payload }) => ({ subject, payload })),
+    };
   }
 
   // unregister — fire-and-forget: the frame IS the outcome
