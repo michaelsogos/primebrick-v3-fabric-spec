@@ -14,9 +14,10 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | http-crud | + | + |  |  |
 | migration-outcomes | + | + |  |  |
 | write-path | + | + |  |  |
+| read-path | + | + |  |  |
 | entity-meta | + | + |  |  |
 
 ## Honest notes
 
-- **py is measured only where a native python testee exists** (currently: ext-json, fabric-crypto, type-mapping, sql-generation, http-crud, migration-outcomes, write-path, entity-meta); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.
+- **py is measured only where a native python testee exists** (currently: ext-json, fabric-crypto, type-mapping, sql-generation, http-crud, migration-outcomes, write-path, read-path, entity-meta); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.
 - per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).

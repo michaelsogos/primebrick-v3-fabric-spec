@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 139,
+    "total": 156,
     "negative": 15
   },
   "cases": [
@@ -508,6 +508,108 @@
     {
       "name": "migration-outcomes/tamper/manifest-sha-mismatch",
       "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/exists/false",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/exists/true",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-all/default-excludes-deleted",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-all/filter-operators-combo",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-all/included-sees-all",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-all/only-deleted",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-all/sorting-multi-key",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-id/hit-bigint-key",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-page/happy-window-total",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-page/invalid-page-validation",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-uuid/hit-full-hydration",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-uuid/invalid-uuid-validation",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-uuid/missing-null",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find-by-uuid/missing-throw",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find/filter-hit",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find/no-match-null",
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "read-path/find/no-match-throw",
+      "surface": "read-path",
       "kind": "vector-corpus",
       "negative": false
     },
