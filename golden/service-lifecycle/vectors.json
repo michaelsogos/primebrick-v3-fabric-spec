@@ -1,0 +1,313 @@
+{
+  "surface": "service-lifecycle",
+  "extracted_at": "fixture-deterministic",
+  "cases": [
+    {
+      "id": "register/minimal-config-shape",
+      "input": {
+        "op_kind": "register",
+        "config": {},
+        "with_health_check": false
+      },
+      "outcome": {
+        "kind": "returned",
+        "frames": [
+          {
+            "subject": "service.register",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "endpoints": {},
+              "part_of": "spec",
+              "service_version": "0.1.0",
+              "name": "@primebrick/fabric-spec",
+              "is_behind_scaler": false,
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {},
+              "pkg_name": "@primebrick/fabric-spec",
+              "schemas": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "register/full-config-shape",
+      "input": {
+        "op_kind": "register",
+        "config": {
+          "endpoints": {
+            "http": "http://127.0.0.1:9999",
+            "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
+          },
+          "is_default": true,
+          "label_key": "modules.lifecycle_spec.label",
+          "service_version": "9.9.9-fixture",
+          "name": "Lifecycle Spec Service",
+          "description": "fixture-declared description",
+          "author": "Primebrick Spec",
+          "github_repo_url": "https://github.com/primebrick/lifecycle-spec",
+          "is_behind_scaler": true,
+          "icon": "activity",
+          "icon_type": "icon",
+          "schemas": [
+            "lifecycle_spec",
+            "public"
+          ],
+          "capabilities_note": "capabilities/pkg identity auto-derived from package.json",
+          "licensing": {
+            "self_license": "MIT",
+            "state": "compliant",
+            "deps_total": 3,
+            "deps_violations": 0,
+            "deps_asserted": 3,
+            "obligations_count": 0
+          }
+        },
+        "with_health_check": true
+      },
+      "outcome": {
+        "kind": "returned",
+        "frames": [
+          {
+            "subject": "service.register",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "endpoints": {
+                "http": "http://127.0.0.1:9999",
+                "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
+              },
+              "part_of": "spec",
+              "service_version": "9.9.9-fixture",
+              "name": "Lifecycle Spec Service",
+              "description": "fixture-declared description",
+              "author": "Primebrick Spec",
+              "github_repo_url": "https://github.com/primebrick/lifecycle-spec",
+              "is_behind_scaler": true,
+              "icon": "activity",
+              "icon_type": "icon",
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {
+                "fixture_probe": {
+                  "ok": true
+                }
+              },
+              "pkg_name": "@primebrick/fabric-spec",
+              "schemas": [
+                "lifecycle_spec",
+                "public"
+              ],
+              "licensing": {
+                "self_license": "MIT",
+                "state": "compliant",
+                "deps_total": {
+                  "k": "bigint",
+                  "v": "3"
+                },
+                "deps_violations": {
+                  "k": "bigint",
+                  "v": "0"
+                },
+                "deps_asserted": {
+                  "k": "bigint",
+                  "v": "3"
+                },
+                "obligations_count": {
+                  "k": "bigint",
+                  "v": "0"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "register/no-licensing-absent-not-null",
+      "input": {
+        "op_kind": "register",
+        "config": {
+          "endpoints": {
+            "http": "http://127.0.0.1:9999",
+            "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
+          },
+          "is_default": true,
+          "label_key": "modules.lifecycle_spec.label",
+          "service_version": "9.9.9-fixture",
+          "name": "Lifecycle Spec Service",
+          "description": "fixture-declared description",
+          "author": "Primebrick Spec",
+          "github_repo_url": "https://github.com/primebrick/lifecycle-spec",
+          "is_behind_scaler": true,
+          "icon": "activity",
+          "icon_type": "icon",
+          "schemas": [
+            "lifecycle_spec",
+            "public"
+          ],
+          "capabilities_note": "capabilities/pkg identity auto-derived from package.json"
+        },
+        "with_health_check": true
+      },
+      "outcome": {
+        "kind": "returned",
+        "frames": [
+          {
+            "subject": "service.register",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "endpoints": {
+                "http": "http://127.0.0.1:9999",
+                "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
+              },
+              "part_of": "spec",
+              "service_version": "9.9.9-fixture",
+              "name": "Lifecycle Spec Service",
+              "description": "fixture-declared description",
+              "author": "Primebrick Spec",
+              "github_repo_url": "https://github.com/primebrick/lifecycle-spec",
+              "is_behind_scaler": true,
+              "icon": "activity",
+              "icon_type": "icon",
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {
+                "fixture_probe": {
+                  "ok": true
+                }
+              },
+              "pkg_name": "@primebrick/fabric-spec",
+              "schemas": [
+                "lifecycle_spec",
+                "public"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "heartbeat/payload-shape",
+      "input": {
+        "op_kind": "heartbeat",
+        "config": {
+          "endpoints": {
+            "http": "http://127.0.0.1:9999",
+            "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
+          },
+          "is_default": true,
+          "label_key": "modules.lifecycle_spec.label",
+          "service_version": "9.9.9-fixture",
+          "name": "Lifecycle Spec Service",
+          "description": "fixture-declared description",
+          "author": "Primebrick Spec",
+          "github_repo_url": "https://github.com/primebrick/lifecycle-spec",
+          "is_behind_scaler": true,
+          "icon": "activity",
+          "icon_type": "icon",
+          "schemas": [
+            "lifecycle_spec",
+            "public"
+          ],
+          "capabilities_note": "capabilities/pkg identity auto-derived from package.json",
+          "licensing": {
+            "self_license": "MIT",
+            "state": "compliant",
+            "deps_total": 3,
+            "deps_violations": 0,
+            "deps_asserted": 3,
+            "obligations_count": 0
+          }
+        },
+        "with_health_check": true
+      },
+      "outcome": {
+        "kind": "returned",
+        "arrived_before_interval": true,
+        "frames": [
+          {
+            "subject": "service.heartbeat",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "service_version": "9.9.9-fixture",
+              "name": "Lifecycle Spec Service",
+              "description": "fixture-declared description",
+              "author": "Primebrick Spec",
+              "github_repo_url": "https://github.com/primebrick/lifecycle-spec",
+              "is_behind_scaler": true,
+              "icon": "activity",
+              "icon_type": "icon",
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {
+                "fixture_probe": {
+                  "ok": true
+                }
+              },
+              "pkg_name": "@primebrick/fabric-spec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "heartbeat/immediate-first",
+      "input": {
+        "op_kind": "heartbeat",
+        "config": {},
+        "with_health_check": false
+      },
+      "outcome": {
+        "kind": "returned",
+        "arrived_before_interval": true,
+        "frames": [
+          {
+            "subject": "service.heartbeat",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "service_version": "0.1.0",
+              "name": "@primebrick/fabric-spec",
+              "is_behind_scaler": false,
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {},
+              "pkg_name": "@primebrick/fabric-spec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unregister/payload-shape",
+      "input": {
+        "op_kind": "unregister",
+        "config": {
+          "service_version": "9.9.9-fixture",
+          "is_behind_scaler": true
+        },
+        "with_health_check": false
+      },
+      "outcome": {
+        "kind": "returned",
+        "frames": [
+          {
+            "subject": "service.unregister",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "is_behind_scaler": true,
+              "pkg_name": "@primebrick/fabric-spec",
+              "service_version": "9.9.9-fixture"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
