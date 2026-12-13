@@ -536,6 +536,7 @@ async function driveScenarioSurface(
 //    the ONE driver above; only the op/outcome vocabulary differs. ────────
 if (golden.surface === "write-path") await driveScenarioSurface("write-path", "write-run", "write-outcome");
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
+if (golden.surface === "events") await driveScenarioSurface("events", "events-run", "events-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {
