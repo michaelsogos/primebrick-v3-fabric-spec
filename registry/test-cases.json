@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 156,
+    "total": 162,
     "negative": 15
   },
   "cases": [
@@ -11,6 +11,42 @@
       "name": "entity-meta/meta/test_item",
       "surface": "entity-meta",
       "kind": "snapshot",
+      "negative": false
+    },
+    {
+      "name": "events/add/emits-create-event",
+      "surface": "events",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "events/add/no-port-zero-events",
+      "surface": "events",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "events/add/unique-conflict-zero-events",
+      "surface": "events",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "events/delete/emits-delete-event",
+      "surface": "events",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "events/restore/emits-restore-event",
+      "surface": "events",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "events/update/emits-update-event",
+      "surface": "events",
+      "kind": "vector-corpus",
       "negative": false
     },
     {
