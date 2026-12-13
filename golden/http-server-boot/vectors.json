@@ -1,0 +1,324 @@
+{
+  "surface": "http-server-boot",
+  "version": 1,
+  "generated_by": "tools/extract-http-server-boot.ts — real createHttpServer on loopback fixture sockets, real HTTP probes, never hand-edited",
+  "cases": [
+    {
+      "id": "health/no-checks-basic-200",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "health": "none",
+          "provenance": "enforce"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/health"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "ok": true,
+          "service": "fixture-service",
+          "version": "0.0.0-fixture",
+          "url": "http://fixture-service.local",
+          "checks": {}
+        }
+      }
+    },
+    {
+      "id": "health/with-checks-ok-200",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "health": "ok",
+          "provenance": "off"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/health"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "ok": true,
+          "service": "fixture-service",
+          "version": "0.0.0-fixture",
+          "url": "http://fixture-service.local",
+          "checks": {
+            "db": {
+              "ok": true
+            },
+            "nats": {
+              "ok": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "health/failing-check-503-error-captured",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "health": "failing",
+          "provenance": "off"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/health"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 503,
+        "content_type": "application/json",
+        "body": {
+          "ok": false,
+          "service": "fixture-service",
+          "version": "0.0.0-fixture",
+          "url": "http://fixture-service.local",
+          "checks": {
+            "db": {
+              "ok": true
+            },
+            "nats": {
+              "ok": false,
+              "error": "NATS connection is not alive"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "provenance/enforce-no-signature-401",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "enforce",
+          "route_handler": "echo"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/entities/customer"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_SIGNATURE_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Internal request missing proof-of-possession signature",
+          "instance": "/api/v1/entities/customer",
+          "internal_code": "AUTH_SIGNATURE_MISSING",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "provenance/cleartext-xuser-injection-401",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "verify-if-present",
+          "route_handler": "echo"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/entities/customer",
+          "headers": {
+            "x-user-id": "attacker-controlled"
+          }
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_SIGNATURE_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Internal request missing proof-of-possession signature",
+          "instance": "/api/v1/entities/customer",
+          "internal_code": "AUTH_SIGNATURE_MISSING",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "provenance/verify-if-present-plain-passes",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "verify-if-present",
+          "route_handler": "echo"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/public-thing"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "reached": "echo-handler"
+        }
+      }
+    },
+    {
+      "id": "provenance/invalid-signature-401",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "enforce",
+          "route_handler": "echo"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/entities/customer",
+          "headers": {
+            "x-pb-service": "fixture-service",
+            "x-pb-keygen": "1",
+            "x-pb-timestamp": "1700000000000",
+            "x-pb-nonce": "fixture-nonce",
+            "x-pb-signature": "FIXTURE-FAKE-garbage-signature"
+          }
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_SIGNATURE_STALE",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Internal request signature verification failed",
+          "instance": "/api/v1/entities/customer",
+          "internal_code": "AUTH_SIGNATURE_STALE",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "provenance/exempt-path-bypass",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "enforce",
+          "exempt_paths": [
+            "^/webhook"
+          ],
+          "route_handler": "echo"
+        },
+        "request": {
+          "method": "POST",
+          "path": "/webhook/incoming"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "reached": "echo-handler"
+        }
+      }
+    },
+    {
+      "id": "routing/no-match-404-exact-shape",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "off"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/nowhere/at/all"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 404,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/ROUTE_NOT_FOUND",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "No route matched GET /nowhere/at/all",
+          "instance": "/nowhere/at/all",
+          "internal_code": "ROUTE_NOT_FOUND",
+          "severity": "LOW"
+        }
+      }
+    },
+    {
+      "id": "error/handler-crash-500",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "off",
+          "route_handler": "crash"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/entities/customer"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 500,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/INTERNAL_ERROR",
+          "title": "Error",
+          "status": 500,
+          "detail": "fixture handler crash",
+          "instance": "/api/v1/entities/customer",
+          "internal_code": "INTERNAL_ERROR",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "error/auth-error-passthrough",
+      "input": {
+        "op_kind": "http_probe",
+        "server": {
+          "provenance": "off",
+          "route_handler": "auth-crash"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/entities/customer"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "AuthError",
+          "status": 403,
+          "detail": "fixture forbidden action",
+          "instance": "/api/v1/entities/customer",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    }
+  ]
+}

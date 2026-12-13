@@ -1612,6 +1612,98 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "http-server-boot",
+      "measured_at": "2026-12-13T23:21:22.281Z",
+      "totals": {
+        "pass": 11,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-13T23:24:01.351Z",
+      "totals_py": {
+        "pass": 11,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "http-server-boot/error/auth-error-passthrough",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/error/handler-crash-500",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/health/failing-check-503-error-captured",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/health/no-checks-basic-200",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/health/with-checks-ok-200",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/provenance/cleartext-xuser-injection-401",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/provenance/enforce-no-signature-401",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/provenance/exempt-path-bypass",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/provenance/invalid-signature-401",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/provenance/verify-if-present-plain-passes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "http-server-boot/routing/no-match-404-exact-shape",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }

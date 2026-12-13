@@ -11,8 +11,8 @@
  * measured. The measurement is REAL HTTP: the fixture boots the actual
  * server on a loopback fixture port and captures status+body on the wire.
  *
- * Scope honesty: W9a measures the TS oracle; W9b adds the python port
- * assertions per the W6/W7/W8 precedent. POSITIVE signature verification
+ * Scope honesty: W9a measured the TS oracle; W9b adds the python port
+ * assertions below, per the W6/W7/W8 precedent. POSITIVE signature verification
  * (a correctly signed internal request passing the gate) requires the
  * http-signing/vault/edge-verification machinery — the internal-trust
  * seam, a different slice; this surface measures the gate's negative
@@ -100,5 +100,33 @@ describe("http-server boot behavioral contract — extraction and measured oracl
     expect(row, "matrix row for http-server-boot missing").toBeTruthy();
     const cells = row!.split("|").map((c) => c.trim());
     expect(cells[2]).toBe("+");
+  });
+});
+
+// ── W9b — the python port measured against the same oracle ────────────────
+const PY_TESTEE = "harness/testees/py/http-server-boot-testee.py";
+const PY_REPORT = "harness/out/report-http-server-boot-py.json";
+
+describe("http-server boot python port — measured, never assumed (W9b)", () => {
+  test("the python testee exists", () => {
+    expect(existsSync(PY_TESTEE)).toBe(true);
+  });
+
+  test("the python oracle is measured green on every case", () => {
+    expect(existsSync(PY_REPORT), "run the harness against the python testee").toBe(true);
+    const r = JSON.parse(readFileSync(PY_REPORT, "utf8"));
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    expect(r.totals.fail).toBe(0);
+    expect(r.totals.pass).toBe(v.cases.length);
+    for (const c of r.cases) expect(c.verdict, `python case ${c.id} failed: ${c.detail ?? ""}`).toBe("pass");
+  });
+
+  test("the matrix wires the surface for BOTH languages — python cell measured", () => {
+    const matrix = readFileSync("compliance/matrix.md", "utf8");
+    const row = matrix.split(String.fromCharCode(10)).find((l) => l.startsWith("| http-server-boot"));
+    expect(row, "matrix row for http-server-boot missing").toBeTruthy();
+    const cells = row!.split("|").map((c) => c.trim());
+    expect(cells[2]).toBe("+");
+    expect(cells[3]).toBe("+");
   });
 });

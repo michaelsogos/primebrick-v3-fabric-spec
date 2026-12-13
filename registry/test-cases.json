@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 200,
+    "total": 211,
     "negative": 15
   },
   "cases": [
@@ -586,6 +586,72 @@
     {
       "name": "http-crud/update/success",
       "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/error/auth-error-passthrough",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/error/handler-crash-500",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/health/failing-check-503-error-captured",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/health/no-checks-basic-200",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/health/with-checks-ok-200",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/provenance/cleartext-xuser-injection-401",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/provenance/enforce-no-signature-401",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/provenance/exempt-path-bypass",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/provenance/invalid-signature-401",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/provenance/verify-if-present-plain-passes",
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-server-boot/routing/no-match-404-exact-shape",
+      "surface": "http-server-boot",
       "kind": "vector-corpus",
       "negative": false
     },

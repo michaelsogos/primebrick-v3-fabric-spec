@@ -160,6 +160,17 @@
       "counts": {
         "cases": 9
       }
+    },
+    {
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/http-server-boot/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 11
+      }
     }
   ]
 }
