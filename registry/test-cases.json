@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 129,
+    "total": 139,
     "negative": 15
   },
   "cases": [
@@ -778,6 +778,66 @@
     {
       "name": "type-mapping/wire/vector-erased-array",
       "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/add/empty-payload-validation",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/add/happy-path",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/add/unique-conflict-live",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/delete/happy-soft",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/delete/record-vanished",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/restore/happy-path",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/update/happy-path",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/update/missing-version",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/update/no-fields",
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-path/update/stale-version",
+      "surface": "write-path",
       "kind": "vector-corpus",
       "negative": false
     }

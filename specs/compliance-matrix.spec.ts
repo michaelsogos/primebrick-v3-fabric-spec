@@ -23,8 +23,8 @@ const MATRIX_JSON = "compliance/matrix.json";
 // surfaces with a native python testee measured into the matrix (WP1.a+
 // slices extend this set — every entry is backed by a real harness
 // execution report, never by assumption)
-const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes"]);
-const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11 };
+const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path"]);
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11, "write-path": 10 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -70,11 +70,11 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
     expect(headerLine, "matrix.md missing language column header").toBeTruthy();
   });
 
-  test("ts column is + exactly on the seven harness-executed surfaces (WP5: type-mapping joined)", () => {
+  test("ts column is + exactly on the eight harness-executed surfaces (W2: write-path joined)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     const rowOf = (surface: string) => rows.find((l) => l.includes(surface));
-    for (const surface of ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "migration-outcomes", "type-mapping"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "migration-outcomes", "type-mapping", "write-path"]) {
       const row = rowOf(surface);
       expect(row, `missing row ${surface}`).toBeTruthy();
       // the ts cell (first cell after the surface name) carries +
@@ -119,13 +119,13 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("ts passes exactly the 129 harness-executed cases — the seven-surface acceptance evidence", () => {
+  test("ts passes exactly the 139 harness-executed cases — the eight-surface acceptance evidence", () => {
     const m = loadMatrix();
     const allCases = m.surfaces.flatMap((s) => s.cases);
     const tsPass = allCases.filter((c) => c.ts === true).length;
     const tsFail = allCases.filter((c) => c.ts === false).length;
     const tsUnknown = allCases.filter((c) => c.ts === null).length;
-    expect(tsPass).toBe(129);
+    expect(tsPass).toBe(139);
     expect(tsFail).toBe(0);
     expect(tsUnknown).toBe(0); // WP5: every contract case is now measured — none unknown
   });
