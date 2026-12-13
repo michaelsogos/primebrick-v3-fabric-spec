@@ -459,18 +459,25 @@ if (golden.surface === "migration-outcomes") {
   process.exit(failC === 0 ? 0 : 1);
 }
 
-// ── write-path surface driver (WP2-write W1 — behavioral write outcomes on
-//    live PG; positional volatile masking is runner-side, never the testee) ──
-if (golden.surface === "write-path") {
-  interface WriteGoldenCase {
+// ── behavioral scenario surface driver — shared by write-path (WP2-write)
+//    and read-path (WP2-read): behavioral outcomes on live PG, positional
+//    volatile masking runner-side, never the testee. The ONLY per-surface
+//    variation is the op/outcome vocabulary. ──────────────────────────────
+async function driveScenarioSurface(
+  surface: string,
+  opName: string,
+  outcomeKey: string,
+): Promise<never> {
+  interface ScenarioGoldenCase {
     id: string;
     input: { arrange: { sql: string[] }; op: unknown };
     outcome: unknown;
   }
-  const wg = golden as unknown as { cases: WriteGoldenCase[] };
+  const cases: { id: string; verdict: "pass" | "fail"; detail?: string }[] = [];
+  const wg = golden as unknown as { cases: ScenarioGoldenCase[] };
   // one scenario at a time, IN ORDER — scenarios are stateful on the shared
   // dev-machine PG and must never interleave.
-  const requests = wg.cases.map((c) => ({ id: c.id, op: "write-run", input: c.input }));
+  const requests = wg.cases.map((c) => ({ id: c.id, op: opName, input: c.input }));
   const responses = await drive(requests);
   for (const c of wg.cases) {
     const r = responses.get(c.id);
@@ -479,12 +486,12 @@ if (golden.surface === "write-path") {
       continue;
     }
     if (!r.ok) {
-      cases.push({ id: c.id, verdict: "fail", detail: `testee errored on write-run: ${r.error}` });
+      cases.push({ id: c.id, verdict: "fail", detail: `testee errored on ${opName}: ${r.error}` });
       continue;
     }
     const out = r.output as unknown as { k: string; v: unknown };
-    if (!out || out.k !== "write-outcome") {
-      cases.push({ id: c.id, verdict: "fail", detail: "output is not a write-outcome object" });
+    if (!out || out.k !== outcomeKey) {
+      cases.push({ id: c.id, verdict: "fail", detail: `output is not a ${outcomeKey} object` });
       continue;
     }
     // positional volatile masking lives runner-side: the testee reports raw
@@ -524,6 +531,11 @@ if (golden.surface === "write-path") {
   console.log(`report: ${outPath}`);
   process.exit(failC === 0 ? 0 : 1);
 }
+
+// ── behavioral scenario surface dispatch — write-path and read-path share
+//    the ONE driver above; only the op/outcome vocabulary differs. ────────
+if (golden.surface === "write-path") await driveScenarioSurface("write-path", "write-run", "write-outcome");
+if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {

@@ -1,0 +1,947 @@
+{
+  "surface": "read-path",
+  "version": 1,
+  "generated_by": "tools/extract-read-path.ts — behavioral execution on live PG, never hand-edited",
+  "cases": [
+    {
+      "id": "find-by-uuid/hit-full-hydration",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','arranged-item','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "find-by-uuid",
+          "uuid": "00000000-0000-7000-8000-000000000001"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "id": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "uuid": "<uuid-1>",
+          "name": "arranged-item",
+          "description": "arranged description",
+          "price": {
+            "k": "decimal",
+            "v": "19.99d"
+          },
+          "active": true,
+          "attrs": {
+            "size": 3,
+            "color": "red"
+          },
+          "day": "2025-03-04",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-seed",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "deleted_at": null,
+          "deleted_by": null
+        }
+      }
+    },
+    {
+      "id": "find-by-uuid/missing-throw",
+      "input": {
+        "op": {
+          "kind": "find-by-uuid",
+          "uuid": "00000000-0000-7000-8000-000000000001"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "NotFoundError: No read_items found with uuid 00000000-0000-7000-8000-000000000001",
+        "error_code": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "find-by-uuid/missing-null",
+      "input": {
+        "op": {
+          "kind": "find-by-uuid",
+          "uuid": "00000000-0000-7000-8000-000000000001",
+          "throwIfNotFound": false
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": null
+      }
+    },
+    {
+      "id": "find-by-uuid/invalid-uuid-validation",
+      "input": {
+        "op": {
+          "kind": "find-by-uuid",
+          "uuid": "not-a-uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: findByUUID on ReadItemEntity: expected a uuid v7 value, got not-a-uuid",
+        "error_code": "VALIDATION"
+      }
+    },
+    {
+      "id": "find-by-id/hit-bigint-key",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','arranged-item','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "find-by-id",
+          "id": {
+            "k": "bigint",
+            "v": "1"
+          }
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "id": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "uuid": "<uuid-1>",
+          "name": "arranged-item",
+          "description": "arranged description",
+          "price": {
+            "k": "decimal",
+            "v": "19.99d"
+          },
+          "active": true,
+          "attrs": {
+            "size": 3,
+            "color": "red"
+          },
+          "day": "2025-03-04",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-seed",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "deleted_at": null,
+          "deleted_by": null
+        }
+      }
+    },
+    {
+      "id": "find/filter-hit",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find",
+          "filters": [
+            {
+              "field": "name",
+              "op": "=",
+              "value": "bravo"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "id": {
+            "k": "bigint",
+            "v": "2"
+          },
+          "uuid": "<uuid-1>",
+          "name": "bravo",
+          "description": "arranged description",
+          "price": {
+            "k": "decimal",
+            "v": "20.75d"
+          },
+          "active": false,
+          "attrs": {
+            "size": 7,
+            "color": "blue"
+          },
+          "day": "2025-02-15",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-seed",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "deleted_at": null,
+          "deleted_by": null
+        }
+      }
+    },
+    {
+      "id": "find/no-match-throw",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find",
+          "filters": [
+            {
+              "field": "name",
+              "op": "=",
+              "value": "nobody"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "NotFoundError: No read_items found matching filters",
+        "error_code": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "find/no-match-null",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find",
+          "throwIfNotFound": false,
+          "filters": [
+            {
+              "field": "name",
+              "op": "=",
+              "value": "nobody"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": null
+      }
+    },
+    {
+      "id": "find-all/default-excludes-deleted",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find-all",
+          "sorting": [
+            {
+              "field": "name",
+              "dir": "ASC"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": [
+          {
+            "id": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "uuid": "<uuid-1>",
+            "name": "alpha",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "10.50d"
+            },
+            "active": true,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-01-10",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          },
+          {
+            "id": {
+              "k": "bigint",
+              "v": "2"
+            },
+            "uuid": "<uuid-2>",
+            "name": "bravo",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "20.75d"
+            },
+            "active": false,
+            "attrs": {
+              "size": 7,
+              "color": "blue"
+            },
+            "day": "2025-02-15",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-all/included-sees-all",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find-all",
+          "deletedRecords": "INCLUDED",
+          "sorting": [
+            {
+              "field": "name",
+              "dir": "ASC"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": [
+          {
+            "id": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "uuid": "<uuid-1>",
+            "name": "alpha",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "10.50d"
+            },
+            "active": true,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-01-10",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          },
+          {
+            "id": {
+              "k": "bigint",
+              "v": "2"
+            },
+            "uuid": "<uuid-2>",
+            "name": "bravo",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "20.75d"
+            },
+            "active": false,
+            "attrs": {
+              "size": 7,
+              "color": "blue"
+            },
+            "day": "2025-02-15",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          },
+          {
+            "id": {
+              "k": "bigint",
+              "v": "3"
+            },
+            "uuid": "<uuid-3>",
+            "name": "charlie",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "30.00d"
+            },
+            "active": true,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-03-20",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "deleted_by": "fixture-seed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-all/only-deleted",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find-all",
+          "deletedRecords": "ONLY",
+          "sorting": [
+            {
+              "field": "name",
+              "dir": "ASC"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": [
+          {
+            "id": {
+              "k": "bigint",
+              "v": "3"
+            },
+            "uuid": "<uuid-1>",
+            "name": "charlie",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "30.00d"
+            },
+            "active": true,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-03-20",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "deleted_by": "fixture-seed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-all/sorting-multi-key",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','zulu','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','mike','arranged description','19.99',false,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "find-all",
+          "sorting": [
+            {
+              "field": "active",
+              "dir": "DESC"
+            },
+            {
+              "field": "name",
+              "dir": "ASC"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": [
+          {
+            "id": {
+              "k": "bigint",
+              "v": "2"
+            },
+            "uuid": "<uuid-1>",
+            "name": "alpha",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "19.99d"
+            },
+            "active": true,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-03-04",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          },
+          {
+            "id": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "uuid": "<uuid-2>",
+            "name": "zulu",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "19.99d"
+            },
+            "active": true,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-03-04",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          },
+          {
+            "id": {
+              "k": "bigint",
+              "v": "3"
+            },
+            "uuid": "<uuid-3>",
+            "name": "mike",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "19.99d"
+            },
+            "active": false,
+            "attrs": {
+              "size": 3,
+              "color": "red"
+            },
+            "day": "2025-03-04",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-all/filter-operators-combo",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "find-all",
+          "filters": [
+            {
+              "field": "name",
+              "op": "ILIKE",
+              "value": "%a%"
+            },
+            {
+              "field": "price",
+              "op": ">=",
+              "value": "15.00"
+            }
+          ],
+          "sorting": [
+            {
+              "field": "name",
+              "dir": "ASC"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": [
+          {
+            "id": {
+              "k": "bigint",
+              "v": "2"
+            },
+            "uuid": "<uuid-1>",
+            "name": "bravo",
+            "description": "arranged description",
+            "price": {
+              "k": "decimal",
+              "v": "20.75d"
+            },
+            "active": false,
+            "attrs": {
+              "size": 7,
+              "color": "blue"
+            },
+            "day": "2025-02-15",
+            "created_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "created_by": "fixture-seed",
+            "updated_at": {
+              "k": "instant",
+              "v": "<ts-1>"
+            },
+            "updated_by": "fixture-seed",
+            "version": {
+              "k": "bigint",
+              "v": "1"
+            },
+            "deleted_at": null,
+            "deleted_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-by-page/happy-window-total",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','a1','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','a2','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','a3','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','a4','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','a5','arranged description','19.99',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-04','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+          ]
+        },
+        "op": {
+          "kind": "find-by-page",
+          "page": 2,
+          "recordsPerPage": 2,
+          "sorting": [
+            {
+              "field": "name",
+              "dir": "ASC"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "entities": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "3"
+              },
+              "uuid": "<uuid-1>",
+              "name": "a3",
+              "description": "arranged description",
+              "price": {
+                "k": "decimal",
+                "v": "19.99d"
+              },
+              "active": true,
+              "attrs": {
+                "size": 3,
+                "color": "red"
+              },
+              "day": "2025-03-04",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "deleted_at": null,
+              "deleted_by": null
+            },
+            {
+              "id": {
+                "k": "bigint",
+                "v": "4"
+              },
+              "uuid": "<uuid-2>",
+              "name": "a4",
+              "description": "arranged description",
+              "price": {
+                "k": "decimal",
+                "v": "19.99d"
+              },
+              "active": true,
+              "attrs": {
+                "size": 3,
+                "color": "red"
+              },
+              "day": "2025-03-04",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "deleted_at": null,
+              "deleted_by": null
+            }
+          ],
+          "total_records": {
+            "k": "bigint",
+            "v": "5"
+          }
+        }
+      }
+    },
+    {
+      "id": "find-by-page/invalid-page-validation",
+      "input": {
+        "op": {
+          "kind": "find-by-page",
+          "page": 0,
+          "recordsPerPage": 2
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: Cannot query with page number lower than 1",
+        "error_code": "VALIDATION"
+      }
+    },
+    {
+      "id": "exists/true",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "exists",
+          "filters": [
+            {
+              "field": "name",
+              "op": "=",
+              "value": "alpha"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": true
+      }
+    },
+    {
+      "id": "exists/false",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','alpha','arranged description','10.50',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-01-10','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','bravo','arranged description','20.75',false,'{\"color\":\"blue\",\"size\":7}'::jsonb,'2025-02-15','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+            "INSERT INTO \"__SCHEMA__\".read_items (uuid, name, description, price, active, attrs, day, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','charlie','arranged description','30.00',true,'{\"color\":\"red\",\"size\":3}'::jsonb,'2025-03-20','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,'2025-01-01T00:00:00.000Z','fixture-seed')"
+          ]
+        },
+        "op": {
+          "kind": "exists",
+          "filters": [
+            {
+              "field": "name",
+              "op": "=",
+              "value": "nobody"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": false
+      }
+    }
+  ]
+}
