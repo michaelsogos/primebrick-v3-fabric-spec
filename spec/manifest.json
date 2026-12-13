@@ -77,6 +77,17 @@
       }
     },
     {
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/write-path/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 10
+      }
+    },
+    {
       "surface": "entity-meta",
       "kind": "snapshot",
       "spec_chapter": null,

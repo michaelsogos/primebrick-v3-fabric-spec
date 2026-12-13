@@ -54,3 +54,29 @@ describe("write-path behavioral contract — extraction and measured oracle (W1)
     }
   });
 });
+
+describe("write-path python port — measured oracle and matrix wiring (W2)", () => {
+  const PY_TESTEE = "harness/testees/py/write-testee.py";
+  const PY_REPORT = "harness/out/report-write-path-py.json";
+
+  test("the python write testee exists", () => {
+    expect(existsSync(PY_TESTEE), "harness/testees/py/write-testee.py missing — W2 port not implemented").toBe(true);
+  });
+
+  test("the python port is measured green — same scenarios, same outcomes, real PG", () => {
+    expect(existsSync(PY_REPORT), "run the harness against the py testee").toBe(true);
+    const r = JSON.parse(readFileSync(PY_REPORT, "utf8"));
+    expect(r.totals.fail).toBe(0);
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    expect(r.totals.pass).toBe(v.cases.length);
+  });
+
+  test("write-path is wired in the compliance matrix with both languages measured", () => {
+    const matrix = readFileSync("compliance/matrix.md", "utf8");
+    const row = matrix.split("\n").find((l) => l.startsWith("| write-path"));
+    expect(row, "write-path row missing from conformance matrix").toBeTruthy();
+    const cells = row!.split("|").map((c) => c.trim());
+    expect(cells[2]).toBe("+");
+    expect(cells[3]).toBe("+");
+  });
+});

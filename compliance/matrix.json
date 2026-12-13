@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-13T00:53:20.336Z",
+      "measured_at": "2026-12-13T02:22:39.886Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:23.136Z",
+      "measured_at_py": "2026-12-13T02:22:47.764Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-13T00:53:20.470Z",
+      "measured_at": "2026-12-13T02:22:40.192Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:23.360Z",
+      "measured_at_py": "2026-12-13T02:22:48.098Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -462,12 +462,12 @@
     },
     {
       "surface": "type-mapping",
-      "measured_at": "2026-12-13T00:53:21.606Z",
+      "measured_at": "2026-12-13T02:22:42.940Z",
       "totals": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:24.106Z",
+      "measured_at_py": "2026-12-13T02:22:49.501Z",
       "totals_py": {
         "pass": 37,
         "fail": 0
@@ -736,12 +736,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-13T00:53:20.643Z",
+      "measured_at": "2026-12-13T02:22:40.532Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:23.548Z",
+      "measured_at_py": "2026-12-13T02:22:48.333Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -807,12 +807,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-13T00:53:22.406Z",
+      "measured_at": "2026-12-13T02:22:43.898Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:23.700Z",
+      "measured_at_py": "2026-12-13T02:22:48.700Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -899,12 +899,12 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-13T00:53:22.949Z",
+      "measured_at": "2026-12-13T02:22:44.599Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:25.157Z",
+      "measured_at_py": "2026-12-13T02:22:50.408Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -990,13 +990,98 @@
       ]
     },
     {
+      "surface": "write-path",
+      "measured_at": "2026-12-13T02:22:47.576Z",
+      "totals": {
+        "pass": 10,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-13T02:22:51.338Z",
+      "totals_py": {
+        "pass": 10,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "write-path/add/empty-payload-validation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/add/happy-path",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/add/unique-conflict-live",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/delete/happy-soft",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/delete/record-vanished",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/restore/happy-path",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/update/happy-path",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/update/missing-version",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/update/no-fields",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-path/update/stale-version",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
       "surface": "entity-meta",
-      "measured_at": "2026-12-13T00:53:21.435Z",
+      "measured_at": "2026-12-13T02:22:42.738Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T00:53:23.870Z",
+      "measured_at_py": "2026-12-13T02:22:49.045Z",
       "totals_py": {
         "pass": 1,
         "fail": 0
