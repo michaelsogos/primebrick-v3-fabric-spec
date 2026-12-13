@@ -23,8 +23,8 @@ const MATRIX_JSON = "compliance/matrix.json";
 // surfaces with a native python testee measured into the matrix (WP1.a+
 // slices extend this set — every entry is backed by a real harness
 // execution report, never by assumption)
-const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events"]);
-const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6 };
+const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain"]);
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6, "schema-domain": 13 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -119,13 +119,13 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("ts passes exactly the 162 harness-executed cases — the ten-surface acceptance evidence", () => {
+  test("ts passes exactly the 175 harness-executed cases — the eleven-surface acceptance evidence", () => {
     const m = loadMatrix();
     const allCases = m.surfaces.flatMap((s) => s.cases);
     const tsPass = allCases.filter((c) => c.ts === true).length;
     const tsFail = allCases.filter((c) => c.ts === false).length;
     const tsUnknown = allCases.filter((c) => c.ts === null).length;
-    expect(tsPass).toBe(162);
+    expect(tsPass).toBe(175);
     expect(tsFail).toBe(0);
     expect(tsUnknown).toBe(0); // WP5: every contract case is now measured — none unknown
   });

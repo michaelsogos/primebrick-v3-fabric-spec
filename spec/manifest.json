@@ -110,6 +110,17 @@
       }
     },
     {
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/schema-domain/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 13
+      }
+    },
+    {
       "surface": "entity-meta",
       "kind": "snapshot",
       "spec_chapter": null,

@@ -33,6 +33,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "write-path", golden: "golden/write-path/vectors.json", testee: "harness/testees/ts/write-testee.ts" },
   { surface: "read-path", golden: "golden/read-path/vectors.json", testee: "harness/testees/ts/read-testee.ts" },
   { surface: "events", golden: "golden/events/vectors.json", testee: "harness/testees/ts/events-testee.ts" },
+  { surface: "schema-domain", golden: "golden/schema-domain/vectors.json", testee: "harness/testees/ts/schema-domain-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -50,6 +51,7 @@ const PY_TESTEES: Record<string, string> = {
   "write-path": "harness/testees/py/write-testee.py",
   "read-path": "harness/testees/py/read-testee.py",
   "events": "harness/testees/py/events-testee.py",
+  "schema-domain": "harness/testees/py/schema-domain-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

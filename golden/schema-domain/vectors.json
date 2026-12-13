@@ -1,0 +1,263 @@
+{
+  "surface": "schema-domain",
+  "version": 1,
+  "generated_by": "tools/extract-schema-domain.ts",
+  "cases": [
+    {
+      "id": "resolve/pinned-inside-domain",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "domainSchemas": [
+            "spec",
+            "shared"
+          ],
+          "tableSchema": "shared",
+          "tableName": "items"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "resolved": "shared"
+        }
+      }
+    },
+    {
+      "id": "resolve/unpinned-resolves-primary",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "domainSchemas": [
+            "spec",
+            "shared"
+          ],
+          "tableName": "items"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "resolved": "spec"
+        }
+      }
+    },
+    {
+      "id": "resolve/pinned-outside-domain-throws",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "domainSchemas": [
+            "spec"
+          ],
+          "tableSchema": "other",
+          "tableName": "items"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "SchemaDomainViolationError: entity targets schema \"other\" which is outside the declared domain [spec]",
+        "error_code": "SCHEMA_DOMAIN_VIOLATION"
+      }
+    },
+    {
+      "id": "resolve/no-domain-fallback-public",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "tableName": "items"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "resolved": "public"
+        }
+      }
+    },
+    {
+      "id": "resolve/platform-shared-table-exempt",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "domainSchemas": [
+            "spec"
+          ],
+          "tableSchema": "public",
+          "tableName": "user_profiles"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "resolved": "public"
+        }
+      }
+    },
+    {
+      "id": "resolve/custom-shared-table-exempt",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "domainSchemas": [
+            "spec"
+          ],
+          "sharedTables": [
+            "legacy_table"
+          ],
+          "tableSchema": "other",
+          "tableName": "legacy_table"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "resolved": "other"
+        }
+      }
+    },
+    {
+      "id": "resolve/pinned-primary-explicitly",
+      "input": {
+        "kind": "resolve",
+        "input": {
+          "domainSchemas": [
+            "spec",
+            "shared"
+          ],
+          "tableSchema": "spec",
+          "tableName": "items"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "resolved": "spec"
+        }
+      }
+    },
+    {
+      "id": "configure/empty-schemas-throws",
+      "input": {
+        "kind": "configure",
+        "input": {
+          "schemas": []
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "SchemaDomainViolationError: DalConfig.schemas must be a non-empty array of schema names",
+        "error_code": "SCHEMA_DOMAIN_VIOLATION"
+      }
+    },
+    {
+      "id": "configure/invalid-schema-name-throws",
+      "input": {
+        "kind": "configure",
+        "input": {
+          "schemas": [
+            "Bad-Name"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "SchemaDomainViolationError: DalConfig.schemas contains invalid name(s) [Bad-Name] — must match /^[a-z_][a-z0-9_]*$/",
+        "error_code": "SCHEMA_DOMAIN_VIOLATION"
+      }
+    },
+    {
+      "id": "configure/invalid-shared-table-throws",
+      "input": {
+        "kind": "configure",
+        "input": {
+          "schemas": [
+            "spec"
+          ],
+          "sharedTables": [
+            "Bad Table"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "SchemaDomainViolationError: DalConfig.sharedTables contains invalid name(s) [Bad Table] — must match /^[a-z_][a-z0-9_]*$/",
+        "error_code": "SCHEMA_DOMAIN_VIOLATION"
+      }
+    },
+    {
+      "id": "configure/happy-domain-shape",
+      "input": {
+        "kind": "configure",
+        "input": {
+          "schemas": [
+            "spec",
+            "shared"
+          ],
+          "sharedTables": [
+            "legacy_table"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "primary": "spec",
+          "allowed": [
+            "spec",
+            "shared"
+          ],
+          "sharedTables": [
+            "legacy_table",
+            "service_registry",
+            "translations",
+            "user_profiles"
+          ]
+        }
+      }
+    },
+    {
+      "id": "connection/session-settings-live",
+      "input": {
+        "kind": "connection",
+        "input": {
+          "schemas": [
+            "spec"
+          ],
+          "statementTimeoutMs": 30000,
+          "applicationName": "fabric-spec-sd"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "search_path": "spec, public",
+          "statement_timeout": "30s",
+          "application_name": "fabric-spec-sd"
+        }
+      }
+    },
+    {
+      "id": "connection/multi-schema-search-path",
+      "input": {
+        "kind": "connection",
+        "input": {
+          "schemas": [
+            "spec",
+            "shared"
+          ],
+          "statementTimeoutMs": 45000,
+          "applicationName": "fabric-spec-sd"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "value": {
+          "search_path": "spec, shared, public",
+          "statement_timeout": "45s",
+          "application_name": "fabric-spec-sd"
+        }
+      }
+    }
+  ]
+}
