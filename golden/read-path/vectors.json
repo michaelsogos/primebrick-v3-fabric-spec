@@ -65,7 +65,7 @@
       },
       "outcome": {
         "kind": "thrown",
-        "error": "NotFoundError: No read_items found with uuid 00000000-0000-7000-8000-000000000001",
+        "error": "NotFoundError: No read_items found with uuid <uuid-1>",
         "error_code": "NOT_FOUND"
       }
     },

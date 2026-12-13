@@ -183,21 +183,32 @@ export function describeValue(x: unknown): unknown {
  *  distinct value seen → `<uuid-1>` / `<ts-1>`, consistently per case. */
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$/;
+// embedded variants — event subjects carry the row uuid INSIDE a larger
+// string (`events.spec.write_item.<uuid>`); whole-string matching alone
+// leaks volatile values whenever the wire embeds them. Same positional
+// rule, applied to every occurrence within the string, left to right.
+const UUID_RE_G = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+const TS_RE_G = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/g;
 
 export function maskWriteVolatileDeep(value: unknown): unknown {
   const uuids = new Map<string, string>();
   const tss = new Map<string, string>();
+  const maskString = (v: string): string =>
+    v
+      .replace(UUID_RE_G, (m) => {
+        const key = m.toLowerCase();
+        if (!uuids.has(key)) uuids.set(key, `<uuid-${uuids.size + 1}>`);
+        return uuids.get(key)!;
+      })
+      .replace(TS_RE_G, (m) => {
+        if (!tss.has(m)) tss.set(m, `<ts-${tss.size + 1}>`);
+        return tss.get(m)!;
+      });
   const walk = (v: unknown): unknown => {
     if (typeof v === "string") {
-      if (UUID_RE.test(v)) {
-        if (!uuids.has(v)) uuids.set(v, `<uuid-${uuids.size + 1}>`);
-        return uuids.get(v);
-      }
-      if (TS_RE.test(v)) {
-        if (!tss.has(v)) tss.set(v, `<ts-${tss.size + 1}>`);
-        return tss.get(v);
-      }
-      return v;
+      // no /g .test() here — global regexes are stateful in JS (lastIndex);
+      // maskString is a no-op when nothing matches, walk it unconditionally.
+      return maskString(v);
     }
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === "object") {
