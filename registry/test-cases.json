@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 162,
+    "total": 175,
     "negative": 15
   },
   "cases": [
@@ -646,6 +646,84 @@
     {
       "name": "read-path/find/no-match-throw",
       "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/configure/empty-schemas-throws",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/configure/happy-domain-shape",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/configure/invalid-schema-name-throws",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/configure/invalid-shared-table-throws",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/connection/multi-schema-search-path",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/connection/session-settings-live",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/custom-shared-table-exempt",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/no-domain-fallback-public",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/pinned-inside-domain",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/pinned-outside-domain-throws",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/pinned-primary-explicitly",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/platform-shared-table-exempt",
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-domain/resolve/unpinned-resolves-primary",
+      "surface": "schema-domain",
       "kind": "vector-corpus",
       "negative": false
     },

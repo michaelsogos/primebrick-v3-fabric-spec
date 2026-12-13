@@ -5,12 +5,12 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-13T13:48:42.358Z",
+      "measured_at": "2026-12-13T14:12:31.939Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:00.783Z",
+      "measured_at_py": "2026-12-13T14:12:51.133Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
@@ -335,12 +335,12 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-13T13:48:42.537Z",
+      "measured_at": "2026-12-13T14:12:32.145Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:01.061Z",
+      "measured_at_py": "2026-12-13T14:12:51.323Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
@@ -462,12 +462,12 @@
     },
     {
       "surface": "type-mapping",
-      "measured_at": "2026-12-13T13:48:43.932Z",
+      "measured_at": "2026-12-13T14:12:33.793Z",
       "totals": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:02.027Z",
+      "measured_at_py": "2026-12-13T14:12:52.036Z",
       "totals_py": {
         "pass": 37,
         "fail": 0
@@ -736,12 +736,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-13T13:48:42.747Z",
+      "measured_at": "2026-12-13T14:12:32.433Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:01.342Z",
+      "measured_at_py": "2026-12-13T14:12:51.500Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -807,12 +807,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-13T13:48:44.884Z",
+      "measured_at": "2026-12-13T14:12:34.915Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:01.539Z",
+      "measured_at_py": "2026-12-13T14:12:51.669Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -899,12 +899,12 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-13T13:48:45.494Z",
+      "measured_at": "2026-12-13T14:12:35.651Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:02.886Z",
+      "measured_at_py": "2026-12-13T14:12:52.699Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -991,12 +991,12 @@
     },
     {
       "surface": "write-path",
-      "measured_at": "2026-12-13T13:48:48.443Z",
+      "measured_at": "2026-12-13T14:12:38.599Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:03.802Z",
+      "measured_at_py": "2026-12-13T14:12:53.451Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
@@ -1076,12 +1076,12 @@
     },
     {
       "surface": "read-path",
-      "measured_at": "2026-12-13T13:48:49.184Z",
+      "measured_at": "2026-12-13T14:12:39.362Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:05.135Z",
+      "measured_at_py": "2026-12-13T14:12:54.447Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
@@ -1210,12 +1210,12 @@
     },
     {
       "surface": "events",
-      "measured_at": "2026-12-13T13:49:00.568Z",
+      "measured_at": "2026-12-13T14:12:50.774Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:10.479Z",
+      "measured_at_py": "2026-12-13T14:12:59.717Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -1266,13 +1266,119 @@
       ]
     },
     {
+      "surface": "schema-domain",
+      "measured_at": "2026-12-13T14:12:50.971Z",
+      "totals": {
+        "pass": 13,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-13T14:13:00.069Z",
+      "totals_py": {
+        "pass": 13,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "schema-domain/configure/empty-schemas-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/configure/happy-domain-shape",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/configure/invalid-schema-name-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/configure/invalid-shared-table-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/connection/multi-schema-search-path",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/connection/session-settings-live",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/custom-shared-table-exempt",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/no-domain-fallback-public",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/pinned-inside-domain",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/pinned-outside-domain-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/pinned-primary-explicitly",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/platform-shared-table-exempt",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-domain/resolve/unpinned-resolves-primary",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
       "surface": "entity-meta",
-      "measured_at": "2026-12-13T13:48:43.729Z",
+      "measured_at": "2026-12-13T14:12:33.553Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-13T13:49:01.747Z",
+      "measured_at_py": "2026-12-13T14:12:51.818Z",
       "totals_py": {
         "pass": 1,
         "fail": 0
