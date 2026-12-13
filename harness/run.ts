@@ -14,6 +14,7 @@
  *         prefixes without the marker degrade to throws-only, annotated.
  */
 import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
+import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -425,6 +426,72 @@ if (golden.surface === "migration-outcomes") {
     // messages, the runner masks the volatile db-meta tmp path before the
     // byte-level comparison — the testee never normalizes, never judges.
     const masked = maskMigVolatileDeep(out.v);
+    if (!deepEqual(masked, c.outcome)) {
+      const exp = JSON.stringify(c.outcome);
+      const got = JSON.stringify(masked);
+      let i = 0;
+      while (i < Math.min(exp.length, got.length) && exp[i] === got[i]) i++;
+      cases.push({
+        id: c.id,
+        verdict: "fail",
+        detail: `outcome drift at char ${i}: expected …${exp.slice(Math.max(0, i - 30), i + 90)}… got …${got.slice(Math.max(0, i - 30), i + 90)}…`,
+      });
+      continue;
+    }
+    cases.push({ id: c.id, verdict: "pass" });
+  }
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
+// ── write-path surface driver (WP2-write W1 — behavioral write outcomes on
+//    live PG; positional volatile masking is runner-side, never the testee) ──
+if (golden.surface === "write-path") {
+  interface WriteGoldenCase {
+    id: string;
+    input: { arrange: { sql: string[] }; op: unknown };
+    outcome: unknown;
+  }
+  const wg = golden as unknown as { cases: WriteGoldenCase[] };
+  // one scenario at a time, IN ORDER — scenarios are stateful on the shared
+  // dev-machine PG and must never interleave.
+  const requests = wg.cases.map((c) => ({ id: c.id, op: "write-run", input: c.input }));
+  const responses = await drive(requests);
+  for (const c of wg.cases) {
+    const r = responses.get(c.id);
+    if (!r) {
+      cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" });
+      continue;
+    }
+    if (!r.ok) {
+      cases.push({ id: c.id, verdict: "fail", detail: `testee errored on write-run: ${r.error}` });
+      continue;
+    }
+    const out = r.output as unknown as { k: string; v: unknown };
+    if (!out || out.k !== "write-outcome") {
+      cases.push({ id: c.id, verdict: "fail", detail: "output is not a write-outcome object" });
+      continue;
+    }
+    // positional volatile masking lives runner-side: the testee reports raw
+    // outcomes (uuid/timestamp values random per run), the runner substitutes
+    // <uuid-N>/<ts-N> in first-appearance order — positions are deterministic
+    // because scenario execution is deterministic.
+    const masked = maskWriteVolatileDeep(out.v);
     if (!deepEqual(masked, c.outcome)) {
       const exp = JSON.stringify(c.outcome);
       const got = JSON.stringify(masked);
