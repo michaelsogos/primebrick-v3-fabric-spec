@@ -2759,6 +2759,63 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "secret-vault-reader",
+      "measured_at": "2026-12-14T18:06:56.405Z",
+      "totals": {
+        "pass": 6,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-14T18:06:57.795Z",
+      "totals_py": {
+        "pass": 6,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "secret-vault-reader/construction/invalid-schema-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "secret-vault-reader/happy/read-single-generation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "secret-vault-reader/happy/read-window-two-generations",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "secret-vault-reader/happy/reader-feeds-message-key-provider",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "secret-vault-reader/neg/empty-vault-returns-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "secret-vault-reader/neg/unknown-ref-returns-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }

@@ -3,8 +3,8 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 336,
-    "negative": 25
+    "total": 342,
+    "negative": 27
   },
   "cases": [
     {
@@ -1614,6 +1614,42 @@
       "surface": "schema-domain",
       "kind": "vector-corpus",
       "negative": false
+    },
+    {
+      "name": "secret-vault-reader/construction/invalid-schema-throws",
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "secret-vault-reader/happy/read-single-generation",
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "secret-vault-reader/happy/read-window-two-generations",
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "secret-vault-reader/happy/reader-feeds-message-key-provider",
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "secret-vault-reader/neg/empty-vault-returns-null",
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "secret-vault-reader/neg/unknown-ref-returns-null",
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "negative": true
     },
     {
       "name": "service-lifecycle/gateway-online/re-register-on-beacon",

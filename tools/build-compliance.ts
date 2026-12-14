@@ -50,6 +50,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "service-routes-composition", golden: "golden/service-routes-composition/vectors.json", testee: "harness/testees/ts/service-routes-composition-testee.ts" },
   { surface: "microservice-boot-env", golden: "golden/microservice-boot-env/vectors.json", testee: "harness/testees/ts/microservice-boot-env-testee.ts" },
   { surface: "message-key-provider", golden: "golden/message-key-provider/vectors.json", testee: "harness/testees/ts/message-key-provider-testee.ts" },
+  { surface: "secret-vault-reader", golden: "golden/secret-vault-reader/vectors.json", testee: "harness/testees/ts/secret-vault-reader-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -84,6 +85,7 @@ const PY_TESTEES: Record<string, string> = {
   "service-routes-composition": "harness/testees/py/service-routes-composition-testee.py",
   "microservice-boot-env": "harness/testees/py/microservice-boot-env-testee.py",
   "message-key-provider": "harness/testees/py/message-key-provider-testee.py",
+  "secret-vault-reader": "harness/testees/py/secret-vault-reader-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
