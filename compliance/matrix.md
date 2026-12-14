@@ -25,6 +25,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | rpc-route-dispatch | + | + |  |  |
 | route-auth-rbac | + | + |  |  |
 | route-apikey-auth | + | + |  |  |
+| route-mfa-stepup | + |  |  |  |
 
 ## Honest notes
 

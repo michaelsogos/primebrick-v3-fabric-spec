@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 243,
+    "total": 251,
     "negative": 15
   },
   "cases": [
@@ -934,6 +934,54 @@
     {
       "name": "route-auth-rbac/wildcard/prefix-covers-specific",
       "surface": "route-auth-rbac",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/chain/mfa-after-rbac-pass",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/chain/missing-identity-401-before-mfa",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/chain/rbac-denied-before-mfa",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/deny/consume-reject-code-propagated",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/deny/consume-unavailable-503",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/deny/missing-token-403-exact",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/deny/user-mismatch-token",
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-mfa-stepup/happy/valid-token-action-authorized",
+      "surface": "route-mfa-stepup",
       "kind": "vector-corpus",
       "negative": false
     },

@@ -1,0 +1,300 @@
+{
+  "surface": "route-mfa-stepup",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/valid-token-action-authorized",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "ai.foo.delete.single"
+          ]
+        },
+        "token": "fixture-token-aaa",
+        "consume_outcome": {
+          "kind": "ok-self"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [
+              "ai.foo.delete.single"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/missing-token-403-exact",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "ai.foo.delete.single"
+          ]
+        },
+        "consume_outcome": {
+          "kind": "ok-self"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/MFA_STEP_UP_REQUIRED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "MFA step-up verification required",
+          "instance": "/api/v1/ai/foo/<uuid-1>",
+          "internal_code": "MFA_STEP_UP_REQUIRED",
+          "severity": "MEDIUM",
+          "extra": {
+            "mfa_step_up_required": true,
+            "action": "delete",
+            "target_resource": "ai_foo"
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/consume-reject-code-propagated",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "ai.foo.delete.single"
+          ]
+        },
+        "token": "fixture-token-aaa",
+        "consume_outcome": {
+          "kind": "reject",
+          "code": "MFA_TOKEN_EXPIRED"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/MFA_TOKEN_EXPIRED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "MFA step-up verification required",
+          "instance": "/api/v1/ai/foo/<uuid-1>",
+          "internal_code": "MFA_TOKEN_EXPIRED",
+          "severity": "MEDIUM",
+          "extra": {
+            "mfa_step_up_required": true,
+            "action": "delete",
+            "target_resource": "ai_foo"
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/user-mismatch-token",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "ai.foo.delete.single"
+          ]
+        },
+        "token": "fixture-token-aaa",
+        "consume_outcome": {
+          "kind": "ok-other"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/MFA_ACTION_TOKEN_MISMATCH",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "MFA step-up verification required",
+          "instance": "/api/v1/ai/foo/<uuid-1>",
+          "internal_code": "MFA_ACTION_TOKEN_MISMATCH",
+          "severity": "MEDIUM",
+          "extra": {
+            "mfa_step_up_required": true,
+            "action": "delete",
+            "target_resource": "ai_foo"
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/consume-unavailable-503",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "ai.foo.delete.single"
+          ]
+        },
+        "token": "fixture-token-aaa",
+        "consume_outcome": {
+          "kind": "throw"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 503,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/MFA_CONSUME_UNAVAILABLE",
+          "title": "Service Unavailable",
+          "status": 503,
+          "detail": "auth.mfa.consume unavailable: connection refused",
+          "instance": "/api/v1/ai/foo/<uuid-1>",
+          "internal_code": "MFA_CONSUME_UNAVAILABLE",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "chain/missing-identity-401-before-mfa",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": false
+        },
+        "consume_outcome": {
+          "kind": "ok-self"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_USER_CONTEXT_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "No user identity in the verified request — user context is required on this route",
+          "instance": "/api/v1/ai/foo/<uuid-1>",
+          "internal_code": "AUTH_USER_CONTEXT_MISSING",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "chain/rbac-denied-before-mfa",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "DELETE",
+          "path": "/api/v1/ai/foo/00000000-0000-0000-0000-0000000000f1"
+        },
+        "identity": {
+          "present": true,
+          "permissions": []
+        },
+        "token": "fixture-token-aaa",
+        "consume_outcome": {
+          "kind": "ok-self"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Insufficient permissions",
+          "instance": "/api/v1/ai/foo/<uuid-1>",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "chain/mfa-after-rbac-pass",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "PUT",
+          "path": "/api/v1/ai/bar/00000000-0000-0000-0000-0000000000b2"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "ai.bar.update.single"
+          ]
+        },
+        "consume_outcome": {
+          "kind": "ok-self"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/MFA_STEP_UP_REQUIRED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "MFA step-up verification required",
+          "instance": "/api/v1/ai/bar/<uuid-1>",
+          "internal_code": "MFA_STEP_UP_REQUIRED",
+          "severity": "MEDIUM",
+          "extra": {
+            "mfa_step_up_required": true,
+            "action": "update",
+            "target_resource": "ai_bar"
+          }
+        }
+      }
+    }
+  ]
+}

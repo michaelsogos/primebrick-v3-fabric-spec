@@ -30,7 +30,7 @@ const stubTrafficPort = {
   reward: async () => undefined,
 };
 
-function fixtureUser(overrides: Record<string, unknown>): any {
+export function fixtureUser(overrides: Record<string, unknown>): any {
   return {
     id: "u-fixture-1",
     idp_code: "loc",

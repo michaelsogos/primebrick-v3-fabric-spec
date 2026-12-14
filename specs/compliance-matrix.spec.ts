@@ -61,20 +61,20 @@ describe("matrix artifacts — exist, machine-generated, schema-valid", () => {
 });
 
 describe("the OTel table — rows are surfaces, columns are languages", () => {
-  test("matrix.md table carries exactly the 18 surfaces as rows and ts/py/cs/rs as columns", () => {
+  test("matrix.md table carries exactly the 19 surfaces as rows and ts/py/cs/rs as columns", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup"]) {
       expect(md.includes(surface), `matrix.md missing row ${surface}`).toBe(true);
     }
     const headerLine = md.split("\n").find((l) => l.includes("ts") && l.includes("py") && l.includes("cs") && l.includes("rs") && l.includes("|"));
     expect(headerLine, "matrix.md missing language column header").toBeTruthy();
   });
 
-  test("ts column is + exactly on the eighteen harness-executed surfaces (W12a: route-apikey-auth joined, ts-only)", () => {
+  test("ts column is + exactly on the nineteen harness-executed surfaces (W13a: route-mfa-stepup joined, ts-only)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     const rowOf = (surface: string) => rows.find((l) => l.includes(surface));
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup"]) {
       const row = rowOf(surface);
       expect(row, `missing row ${surface}`).toBeTruthy();
       // the ts cell (first cell after the surface name) carries +
@@ -119,13 +119,13 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("ts passes exactly the 243 harness-executed cases — the eighteen-surface acceptance evidence", () => {
+  test("ts passes exactly the 251 harness-executed cases — the nineteen-surface acceptance evidence", () => {
     const m = loadMatrix();
     const allCases = m.surfaces.flatMap((s) => s.cases);
     const tsPass = allCases.filter((c) => c.ts === true).length;
     const tsFail = allCases.filter((c) => c.ts === false).length;
     const tsUnknown = allCases.filter((c) => c.ts === null).length;
-    expect(tsPass).toBe(243);
+    expect(tsPass).toBe(251);
     expect(tsFail).toBe(0);
     expect(tsUnknown).toBe(0); // WP5: every contract case is now measured — none unknown
   });
