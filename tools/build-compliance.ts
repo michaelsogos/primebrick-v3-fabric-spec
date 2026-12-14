@@ -38,6 +38,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "config-resolution", golden: "golden/config-resolution/vectors.json", testee: "harness/testees/ts/config-resolution-testee.ts" },
   { surface: "auth-gateway-identity", golden: "golden/auth-gateway-identity/vectors.json", testee: "harness/testees/ts/auth-gateway-identity-testee.ts" },
   { surface: "http-server-boot", golden: "golden/http-server-boot/vectors.json", testee: "harness/testees/ts/http-server-boot-testee.ts" },
+  { surface: "rpc-route-dispatch", golden: "golden/rpc-route-dispatch/vectors.json", testee: "harness/testees/ts/rpc-route-dispatch-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation

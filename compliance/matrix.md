@@ -22,6 +22,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | config-resolution | + | + |  |  |
 | auth-gateway-identity | + | + |  |  |
 | http-server-boot | + | + |  |  |
+| rpc-route-dispatch | + |  |  |  |
 
 ## Honest notes
 
