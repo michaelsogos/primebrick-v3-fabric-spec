@@ -44,6 +44,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "route-mfa-stepup", golden: "golden/route-mfa-stepup/vectors.json", testee: "harness/testees/ts/route-mfa-stepup-testee.ts" },
   { surface: "route-sse-stream", golden: "golden/route-sse-stream/vectors.json", testee: "harness/testees/ts/route-sse-stream-testee.ts" },
   { surface: "route-traffic-enforcement", golden: "golden/route-traffic-enforcement/vectors.json", testee: "harness/testees/ts/route-traffic-enforcement-testee.ts" },
+  { surface: "entity-crud-core", golden: "golden/entity-crud-core/vectors.json", testee: "harness/testees/ts/entity-crud-core-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -72,6 +73,7 @@ const PY_TESTEES: Record<string, string> = {
   "route-mfa-stepup": "harness/testees/py/route-mfa-stepup-testee.py",
   "route-sse-stream": "harness/testees/py/route-sse-stream-testee.py",
   "route-traffic-enforcement": "harness/testees/py/route-traffic-enforcement-testee.py",
+  "entity-crud-core": "harness/testees/py/entity-crud-core-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

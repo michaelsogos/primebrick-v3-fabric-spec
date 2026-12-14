@@ -1,0 +1,531 @@
+{
+  "surface": "entity-crud-core",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/list-bracket-query-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/list?filters[0][field]=name&filters[0][op]==&page=1"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "list",
+              "query": {
+                "filters": [
+                  {
+                    "field": "name",
+                    "op": "="
+                  }
+                ],
+                "page": "1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/get-single",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "get",
+              "uuid": "<uuid-1>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/create-envelope",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity",
+            "body": {
+              "entity": {
+                "name": "fixture"
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 201,
+            "body": {
+              "echo": "create",
+              "entity": {
+                "name": "fixture"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/update-envelope",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "PUT",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000",
+            "body": {
+              "entity": {
+                "name": "renamed"
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "update",
+              "uuid": "<uuid-1>",
+              "entity": {
+                "name": "renamed"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/delete-versioned-reasons",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "DELETE",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000?version=3&reasons[deleted_at]=reason.obsolete"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "delete",
+              "uuid": "<uuid-1>",
+              "version": 3,
+              "reasons": {
+                "deleted_at": "reason.obsolete"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/meta-assembly",
+      "input": {
+        "op_kind": "entity_scenario",
+        "meta": {
+          "uid": "uuid",
+          "fields": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid"
+            },
+            {
+              "key": "name",
+              "type": "string",
+              "label_key": "field.name"
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/meta"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "uid": "uuid",
+              "fields": [
+                {
+                  "key": "uuid",
+                  "type": "uuid",
+                  "label_key": "field.uuid"
+                },
+                {
+                  "key": "name",
+                  "type": "string",
+                  "label_key": "field.name"
+                }
+              ],
+              "display_name": null,
+              "collaboration": {
+                "enabled": false,
+                "expose_editing_value": true
+              },
+              "actions": [
+                {
+                  "op": "list",
+                  "permissions": [
+                    "fixture_entity.list"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "meta",
+                  "permissions": [
+                    "fixture_entity.meta"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "get",
+                  "permissions": [
+                    "fixture_entity.get"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "create.single",
+                  "permissions": [
+                    "fixture_entity.create"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "update.single",
+                  "permissions": [
+                    "fixture_entity.update"
+                  ],
+                  "enabled": true,
+                  "color": "primary"
+                },
+                {
+                  "op": "delete.single",
+                  "permissions": [
+                    "fixture_entity.delete"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "purge.single",
+                  "permissions": [
+                    "fixture_entity.purge"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "restore.single",
+                  "permissions": [
+                    "fixture_entity.restore"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "read.audit",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "export",
+                  "permissions": [],
+                  "enabled": false,
+                  "color": "primary",
+                  "variant": "outline"
+                },
+                {
+                  "op": "delete.bulk",
+                  "permissions": [
+                    "fixture_entity.delete"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "restore.bulk",
+                  "permissions": [
+                    "fixture_entity.restore"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "duplicate.bulk",
+                  "permissions": [],
+                  "enabled": false,
+                  "color": "violet",
+                  "icon": "copy"
+                },
+                {
+                  "op": "update.bulk",
+                  "permissions": [
+                    "fixture_entity.update"
+                  ],
+                  "enabled": true,
+                  "color": "primary",
+                  "icon": "pencil",
+                  "confirm_key": "app.common.update_entities_confirm"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/version-required",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "DELETE",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VERSION_REQUIRED",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Query param 'version' (int) is required for this write",
+              "instance": "/api/v1/entities/fixture_entity/<uuid-1>",
+              "internal_code": "VERSION_REQUIRED",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/reason-malformed",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "DELETE",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000?version=3&reasons[deleted_at]="
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/REASON_MALFORMED",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Query param 'reasons[deleted_at]' must be a non-empty string — the reason label_key verbatim",
+              "instance": "/api/v1/entities/fixture_entity/<uuid-1>",
+              "internal_code": "REASON_MALFORMED",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/envelope-required",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity",
+            "body": {
+              "name": "no-envelope"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Body must be the { entity } envelope",
+              "instance": "/api/v1/entities/fixture_entity",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/uuid-param-invalid",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/not-a-uuid"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Request validation failed",
+              "instance": "/api/v1/entities/fixture_entity/not-a-uuid",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape/bracket-query-nested-arrays",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/list?search_in[]=a&search_in[]=b&a=1&a=2&nested[x][y]=z"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "list",
+              "query": {
+                "search_in": [
+                  "a",
+                  "b"
+                ],
+                "a": [
+                  "1",
+                  "2"
+                ],
+                "nested": {
+                  "x": {
+                    "y": "z"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape/permission-absent-route-missing",
+      "input": {
+        "op_kind": "entity_scenario",
+        "permissions": {
+          "get": false
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 405,
+            "body": {
+              "type": "https://primebrick.io/errors/METHOD_NOT_ALLOWED",
+              "title": "Method Not Allowed",
+              "status": 405,
+              "detail": "GET not allowed on /api/v1/entities/fixture_entity/<uuid-1>",
+              "instance": "/api/v1/entities/fixture_entity/<uuid-1>",
+              "internal_code": "METHOD_NOT_ALLOWED",
+              "severity": "LOW"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction/export-without-meta-throws",
+      "input": {
+        "op_kind": "construct",
+        "permissions": {
+          "export": [
+            "fixture_entity.export"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "entity-router[fixture_entity]: permissions.export requires \"meta\" — export columns derive from it"
+      }
+    },
+    {
+      "id": "construction/duplicate-nonclonable-throws",
+      "input": {
+        "op_kind": "construct",
+        "permissions": {
+          "duplicate": [
+            "fixture_entity.duplicate.bulk"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "entity-router[fixture_entity]: duplicate configured but the service is not clonable — add the Clonable mixin to the entity class (or remove the duplicate config)"
+      }
+    }
+  ]
+}

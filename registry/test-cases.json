@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 275,
+    "total": 289,
     "negative": 15
   },
   "cases": [
@@ -112,6 +112,90 @@
     {
       "name": "config-resolution/shared-config/timeout-degrades-to-empty",
       "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/construction/duplicate-nonclonable-throws",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/construction/export-without-meta-throws",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/denial/envelope-required",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/denial/reason-malformed",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/denial/uuid-param-invalid",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/denial/version-required",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/happy/create-envelope",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/happy/delete-versioned-reasons",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/happy/get-single",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/happy/list-bracket-query-echo",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/happy/meta-assembly",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/happy/update-envelope",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/shape/bracket-query-nested-arrays",
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-crud-core/shape/permission-absent-route-missing",
+      "surface": "entity-crud-core",
       "kind": "vector-corpus",
       "negative": false
     },
