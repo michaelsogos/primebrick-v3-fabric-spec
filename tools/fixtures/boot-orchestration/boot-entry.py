@@ -109,6 +109,13 @@ class ScriptedMigrationEngine:
 
 
 async def probe(path: str) -> dict:
+    loop = asyncio.get_running_loop()
+    # urllib is blocking sync I/O — run it off-loop or the fixture freezes
+    # the very server it is probing.
+    return await loop.run_in_executor(None, _probe_sync, path)
+
+
+def _probe_sync(path: str) -> dict:
     import urllib.request
 
     try:
