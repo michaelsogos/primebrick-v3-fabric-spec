@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 258,
+    "total": 275,
     "negative": 15
   },
   "cases": [
@@ -1024,6 +1024,108 @@
     {
       "name": "route-sse-stream/shape/sse-headers-exact",
       "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/class/authed-never-consumes",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/construction/body-capable-needs-keying-throws",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/construction/exempt-without-reason-throws",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/construction/unknown-class-throws",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/construction/user-key-plus-ip-only-throws",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/denial/429-exact-shape",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/extraction/body-still-reaches-handler",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/extraction/extractor-throws-ip-only",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/extraction/form-body-visibility",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/extraction/user-key-from-json-body",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/failopen/port-throws",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/happy/allowed-proceeds",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/ipkey/trusted-proxy-composite-key",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/ipkey/xff-ignored-proxy-off",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/ipkey/xff-ignored-untrusted",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/reward/success-reward-fires",
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-traffic-enforcement/reward/suppressed-success-reward-false",
+      "surface": "route-traffic-enforcement",
       "kind": "vector-corpus",
       "negative": false
     },

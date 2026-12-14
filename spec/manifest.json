@@ -226,6 +226,17 @@
       "counts": {
         "cases": 7
       }
+    },
+    {
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-traffic-enforcement/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 17
+      }
     }
   ]
 }
