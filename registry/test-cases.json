@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 289,
+    "total": 310,
     "negative": 15
   },
   "cases": [
@@ -196,6 +196,132 @@
     {
       "name": "entity-crud-core/shape/permission-absent-route-missing",
       "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/bulk-items-bad-uuid",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/bulk-items-bad-version",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/bulk-items-empty",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/bulk-update-empty-set",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/bulk-update-non-allowlisted-column",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/check-exists-member-op-not-equality",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/check-exists-no-filters",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/check-exists-no-group-match",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/check-exists-uid-wrong-op",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/denial/duplicate-body-invalid",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/audit-actors-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/audit-defaults-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/audit-paged-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/bulk-delete-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/bulk-restore-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/bulk-update-merged-set-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/check-exists-available",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/check-exists-taken",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/happy/duplicate-echo",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/shape/audit-actors-route-absent-without-capability",
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-extended-ops/shape/check-exists-route-absent-without-uniques",
+      "surface": "entity-extended-ops",
       "kind": "vector-corpus",
       "negative": false
     },

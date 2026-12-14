@@ -549,6 +549,7 @@ if (golden.surface === "http-server-boot") await driveScenarioSurface("http-serv
   if (golden.surface === "route-sse-stream") await driveScenarioSurface("route-sse-stream", "route-sse-stream-run", "route-sse-stream-outcome");
   if (golden.surface === "route-traffic-enforcement") await driveScenarioSurface("route-traffic-enforcement", "route-traffic-enforcement-run", "route-traffic-enforcement-outcome");
   if (golden.surface === "entity-crud-core") await driveScenarioSurface("entity-crud-core", "entity-crud-core-run", "entity-crud-core-outcome");
+  if (golden.surface === "entity-extended-ops") await driveScenarioSurface("entity-extended-ops", "entity-extended-ops-run", "entity-extended-ops-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {

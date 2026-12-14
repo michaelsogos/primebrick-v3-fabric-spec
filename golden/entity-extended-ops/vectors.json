@@ -1,0 +1,934 @@
+{
+  "surface": "entity-extended-ops",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/bulk-delete-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-delete?reasons[deleted_at]=reason.obsolete",
+            "body": {
+              "items": [
+                {
+                  "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                  "version": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "bulk_delete",
+              "items": [
+                {
+                  "uuid": "<uuid-1>",
+                  "version": 3
+                }
+              ],
+              "reasons": {
+                "deleted_at": "reason.obsolete"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/bulk-restore-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-restore",
+            "body": {
+              "items": [
+                {
+                  "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                  "version": 0
+                },
+                {
+                  "uuid": "223e4567-e89b-42d3-a456-426614174000",
+                  "version": 12
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "bulk_restore",
+              "items": [
+                {
+                  "uuid": "<uuid-1>",
+                  "version": 0
+                },
+                {
+                  "uuid": "<uuid-2>",
+                  "version": 12
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/bulk-update-merged-set-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "name",
+              "type": "string",
+              "label_key": "field.name",
+              "order": 1
+            },
+            {
+              "key": "updated_at",
+              "type": "datetime",
+              "label_key": "field.updated_at",
+              "order": 2,
+              "managed": true
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-update",
+            "body": {
+              "items": [
+                {
+                  "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                  "version": 1
+                }
+              ],
+              "set": {
+                "name": "uniform"
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "bulk_update",
+              "items": [
+                {
+                  "uuid": "<uuid-1>",
+                  "version": 1,
+                  "name": "uniform"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/duplicate-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "clonable": true
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/duplicate",
+            "body": {
+              "uuids": [
+                "123e4567-e89b-42d3-a456-426614174000",
+                "223e4567-e89b-42d3-a456-426614174000"
+              ]
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "duplicate",
+              "uuids": [
+                "<uuid-1>",
+                "<uuid-2>"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/audit-paged-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000/audit?page=2&limit=10"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "audit",
+              "uuid": "<uuid-1>",
+              "page": 2,
+              "limit": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/audit-defaults-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/123e4567-e89b-42d3-a456-426614174000/audit"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "audit",
+              "uuid": "<uuid-1>",
+              "page": 1,
+              "limit": 50
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/audit-actors-echo",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "audit_actors": true
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/audit-actors?page=2&search=ab"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "echo": "audit_actors",
+              "query": {
+                "page": 2,
+                "search": "ab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/check-exists-available",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true,
+          "check_exists_result": false
+        },
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "email",
+              "type": "string",
+              "label_key": "field.email",
+              "order": 1,
+              "uniques": [
+                "primary"
+              ]
+            },
+            {
+              "key": "tenant_id",
+              "type": "string",
+              "label_key": "field.tenant_id",
+              "order": 2,
+              "uniques": [
+                "primary"
+              ]
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists?filters[0][field]=email&filters[0][op]==&filters[0][value]=a%40b.c&filters[1][field]=tenant_id&filters[1][op]==&filters[1][value]=t1"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "available": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/check-exists-taken",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true,
+          "check_exists_result": true
+        },
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "email",
+              "type": "string",
+              "label_key": "field.email",
+              "order": 1,
+              "uniques": [
+                "primary"
+              ]
+            },
+            {
+              "key": "tenant_id",
+              "type": "string",
+              "label_key": "field.tenant_id",
+              "order": 2,
+              "uniques": [
+                "primary"
+              ]
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists?filters[0][field]=email&filters[0][op]==&filters[0][value]=a%40b.c&filters[1][field]=tenant_id&filters[1][op]==&filters[1][value]=t1"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "body": {
+              "available": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/bulk-items-empty",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-delete",
+            "body": {
+              "items": []
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Body must be { items: [{ uuid, version }] } — 1..100 items",
+              "instance": "/api/v1/entities/fixture_entity/bulk-delete",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/bulk-items-bad-version",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-delete",
+            "body": {
+              "items": [
+                {
+                  "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                  "version": -1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Body must be { items: [{ uuid, version }] } — 1..100 items",
+              "instance": "/api/v1/entities/fixture_entity/bulk-delete",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/bulk-items-bad-uuid",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-delete",
+            "body": {
+              "items": [
+                {
+                  "uuid": "nope",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Body must be { items: [{ uuid, version }] } — 1..100 items",
+              "instance": "/api/v1/entities/fixture_entity/bulk-delete",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/bulk-update-empty-set",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-update",
+            "body": {
+              "items": [
+                {
+                  "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                  "version": 1
+                }
+              ],
+              "set": {}
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Body must carry a non-empty { set: { col: value } } object",
+              "instance": "/api/v1/entities/fixture_entity/bulk-update",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/bulk-update-non-allowlisted-column",
+      "input": {
+        "op_kind": "entity_scenario",
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "name",
+              "type": "string",
+              "label_key": "field.name",
+              "order": 1
+            },
+            {
+              "key": "updated_at",
+              "type": "datetime",
+              "label_key": "field.updated_at",
+              "order": 2,
+              "managed": true
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/bulk-update",
+            "body": {
+              "items": [
+                {
+                  "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                  "version": 1
+                }
+              ],
+              "set": {
+                "updated_at": "2026-01-01"
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "set.updated_at is not a bulk-editable column (audited/managed/immutable/calculated, uid or version are excluded)",
+              "instance": "/api/v1/entities/fixture_entity/bulk-update",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/duplicate-body-invalid",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "clonable": true
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/entities/fixture_entity/duplicate",
+            "body": {
+              "uuids": []
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Body must be { uuids: string[] } — 1..100 uuids",
+              "instance": "/api/v1/entities/fixture_entity/duplicate",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/check-exists-no-filters",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true
+        },
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "email",
+              "type": "string",
+              "label_key": "field.email",
+              "order": 1,
+              "uniques": [
+                "primary"
+              ]
+            },
+            {
+              "key": "tenant_id",
+              "type": "string",
+              "label_key": "field.tenant_id",
+              "order": 2,
+              "uniques": [
+                "primary"
+              ]
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "check-exists requires filters[i][field]/[op]/[value] — the equality set must match a unique group",
+              "instance": "/api/v1/entities/fixture_entity/check-exists",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/check-exists-member-op-not-equality",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true
+        },
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "email",
+              "type": "string",
+              "label_key": "field.email",
+              "order": 1,
+              "uniques": [
+                "primary"
+              ]
+            },
+            {
+              "key": "tenant_id",
+              "type": "string",
+              "label_key": "field.tenant_id",
+              "order": 2,
+              "uniques": [
+                "primary"
+              ]
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists?filters[0][field]=email&filters[0][op]=!=&filters[0][value]=x"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "check-exists: member filter \"email\" uses \"!=\" — an availability probe is exact-match only (\"=\")",
+              "instance": "/api/v1/entities/fixture_entity/check-exists",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/check-exists-no-group-match",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true
+        },
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "email",
+              "type": "string",
+              "label_key": "field.email",
+              "order": 1,
+              "uniques": [
+                "primary"
+              ]
+            },
+            {
+              "key": "tenant_id",
+              "type": "string",
+              "label_key": "field.tenant_id",
+              "order": 2,
+              "uniques": [
+                "primary"
+              ]
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists?filters[0][field]=email&filters[0][op]==&filters[0][value]=x"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "check-exists: the equality field set {email} matches no unique group — one of {email, tenant_id} is required",
+              "instance": "/api/v1/entities/fixture_entity/check-exists",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/check-exists-uid-wrong-op",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true
+        },
+        "meta": {
+          "uid": "uuid",
+          "columns": [
+            {
+              "key": "uuid",
+              "type": "uuid",
+              "label_key": "field.uuid",
+              "order": 0
+            },
+            {
+              "key": "email",
+              "type": "string",
+              "label_key": "field.email",
+              "order": 1,
+              "uniques": [
+                "primary"
+              ]
+            },
+            {
+              "key": "tenant_id",
+              "type": "string",
+              "label_key": "field.tenant_id",
+              "order": 2,
+              "uniques": [
+                "primary"
+              ]
+            }
+          ]
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists?filters[0][field]=email&filters[0][op]==&filters[0][value]=a%40b.c&filters[1][field]=tenant_id&filters[1][op]==&filters[1][value]=t1&filters[2][field]=uuid&filters[2][op]==&filters[2][value]=123e4567-e89b-42d3-a456-426614174000"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "check-exists: the uid filter \"uuid\" is the self-exclusion of an update surface — operator must be \"!=\", never \"=\"",
+              "instance": "/api/v1/entities/fixture_entity/check-exists",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape/audit-actors-route-absent-without-capability",
+      "input": {
+        "op_kind": "entity_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/audit-actors"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Request validation failed",
+              "instance": "/api/v1/entities/fixture_entity/audit-actors",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape/check-exists-route-absent-without-uniques",
+      "input": {
+        "op_kind": "entity_scenario",
+        "service": {
+          "check_exists": true
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/check-exists?filters[0][field]=email&filters[0][op]==&filters[0][value]=a%40b.c&filters[1][field]=tenant_id&filters[1][op]==&filters[1][value]=t1"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Request validation failed",
+              "instance": "/api/v1/entities/fixture_entity/check-exists",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
