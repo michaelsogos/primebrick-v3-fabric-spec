@@ -23,8 +23,8 @@ const MATRIX_JSON = "compliance/matrix.json";
 // surfaces with a native python testee measured into the matrix (WP1.a+
 // slices extend this set — every entry is backed by a real harness
 // execution report, never by assumption)
-const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth"]);
-const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6, "schema-domain": 13, "service-lifecycle": 7, "config-resolution": 9, "auth-gateway-identity": 9, "http-server-boot": 11, "rpc-route-dispatch": 13, "route-auth-rbac": 9, "route-apikey-auth": 10 };
+const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup"]);
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6, "schema-domain": 13, "service-lifecycle": 7, "config-resolution": 9, "auth-gateway-identity": 9, "http-server-boot": 11, "rpc-route-dispatch": 13, "route-auth-rbac": 9, "route-apikey-auth": 10, "route-mfa-stepup": 8 };
 
 interface MatrixJson {
   matrix_version: number;

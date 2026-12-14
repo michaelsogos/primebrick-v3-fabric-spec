@@ -67,6 +67,7 @@ const PY_TESTEES: Record<string, string> = {
   "rpc-route-dispatch": "harness/testees/py/rpc-route-dispatch-testee.py",
   "route-auth-rbac": "harness/testees/py/route-auth-rbac-testee.py",
   "route-apikey-auth": "harness/testees/py/route-apikey-auth-testee.py",
+  "route-mfa-stepup": "harness/testees/py/route-mfa-stepup-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
