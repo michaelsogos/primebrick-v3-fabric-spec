@@ -32,8 +32,9 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | entity-extended-ops | + | + |  |  |
 | entity-export-engine | + | + |  |  |
 | service-routes-composition | + | + |  |  |
+| microservice-boot-env | + | + |  |  |
 
 ## Honest notes
 
-- **py is measured only where a native python testee exists** (currently: ext-json, fabric-crypto, type-mapping, sql-generation, http-crud, migration-outcomes, write-path, read-path, events, schema-domain, service-lifecycle, entity-meta, config-resolution, auth-gateway-identity, http-server-boot, rpc-route-dispatch, route-auth-rbac, route-apikey-auth, route-mfa-stepup, route-sse-stream, route-traffic-enforcement, entity-crud-core, entity-extended-ops, entity-export-engine, service-routes-composition); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.
+- **py is measured only where a native python testee exists** (currently: ext-json, fabric-crypto, type-mapping, sql-generation, http-crud, migration-outcomes, write-path, read-path, events, schema-domain, service-lifecycle, entity-meta, config-resolution, auth-gateway-identity, http-server-boot, rpc-route-dispatch, route-auth-rbac, route-apikey-auth, route-mfa-stepup, route-sse-stream, route-traffic-enforcement, entity-crud-core, entity-extended-ops, entity-export-engine, service-routes-composition, microservice-boot-env); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.
 - per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).

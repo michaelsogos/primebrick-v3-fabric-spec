@@ -2624,6 +2624,84 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "microservice-boot-env",
+      "measured_at": "2026-12-14T16:59:37.505Z",
+      "totals": {
+        "pass": 9,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-14T16:59:38.913Z",
+      "totals_py": {
+        "pass": 9,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "microservice-boot-env/happy/pg-keyword-connstring",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/happy/postgres-url-and-env-defaults",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/database-schema-reserved-env",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/dotenv-extra-key",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/empty-schema-list",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/invalid-database-url",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/malformed-schema-list",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/missing-database-url",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "microservice-boot-env/neg/missing-required-custom-env",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }

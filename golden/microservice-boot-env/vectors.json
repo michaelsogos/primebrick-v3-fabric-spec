@@ -1,0 +1,156 @@
+{
+  "surface": "microservice-boot-env",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/postgres-url-and-env-defaults",
+      "input": {
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "custom_required": "yes",
+        "schemas": [
+          "fixture",
+          "fixture_audit",
+          "fixture"
+        ]
+      },
+      "outcome": {
+        "kind": "resolved",
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "env": {
+          "CUSTOM_REQUIRED": "yes",
+          "CUSTOM_DEFAULTED": "fallback-value"
+        },
+        "schemas": [
+          "fixture",
+          "fixture_audit"
+        ]
+      }
+    },
+    {
+      "id": "happy/pg-keyword-connstring",
+      "input": {
+        "database_url": "host=localhost dbname=db user=u",
+        "custom_required": "yes",
+        "schemas": [
+          "fixture"
+        ]
+      },
+      "outcome": {
+        "kind": "resolved",
+        "database_url": "host=localhost dbname=db user=u",
+        "env": {
+          "CUSTOM_REQUIRED": "yes",
+          "CUSTOM_DEFAULTED": "fallback-value"
+        },
+        "schemas": [
+          "fixture"
+        ]
+      }
+    },
+    {
+      "id": "neg/missing-database-url",
+      "input": {
+        "custom_required": "yes",
+        "schemas": [
+          "fixture"
+        ]
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "DB env contract violated — fix and restart:\n  - DATABASE_URL is required and must be non-empty"
+      }
+    },
+    {
+      "id": "neg/database-schema-reserved-env",
+      "input": {
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "custom_required": "yes",
+        "schemas": [
+          "fixture"
+        ],
+        "process_extra": {
+          "DATABASE_SCHEMA": "fixture"
+        }
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "DB env contract violated — fix and restart:\n  - env 'DATABASE_SCHEMA' is in the reserved DATABASE_*/DB_* namespace but is not an allowed key"
+      }
+    },
+    {
+      "id": "neg/dotenv-extra-key",
+      "input": {
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "custom_required": "yes",
+        "schemas": [
+          "fixture"
+        ],
+        "dotenv": "DATABASE_URL=postgres://u:p@localhost:5432/db\nEXTRA_KEY=x\n"
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "DB env contract violated — fix and restart:\n  - .env contains 'EXTRA_KEY' — only DATABASE_URL is allowed"
+      }
+    },
+    {
+      "id": "neg/invalid-database-url",
+      "input": {
+        "database_url": "not-a-url",
+        "custom_required": "yes",
+        "schemas": [
+          "fixture"
+        ]
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "DB env contract violated — fix and restart:\n  - DATABASE_URL is neither a postgres:// URL nor a PG keyword conn string (needs host=… dbname=…)"
+      }
+    },
+    {
+      "id": "neg/missing-required-custom-env",
+      "input": {
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "schemas": [
+          "fixture"
+        ]
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "Environment validation failed:\n  - CUSTOM_REQUIRED is required (fixture required value)"
+      }
+    },
+    {
+      "id": "neg/empty-schema-list",
+      "input": {
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "custom_required": "yes",
+        "schemas": []
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "schemas must be a non-empty list (first = the service's primary/owned schema)"
+      }
+    },
+    {
+      "id": "neg/malformed-schema-list",
+      "input": {
+        "database_url": "postgres://u:p@localhost:5432/db",
+        "custom_required": "yes",
+        "schemas": [
+          "Fixture"
+        ]
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "schemas invalid name(s) [Fixture] — must match /^[a-z][a-z0-9_]*$/"
+      }
+    }
+  ]
+}
