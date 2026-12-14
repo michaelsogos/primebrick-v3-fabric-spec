@@ -543,6 +543,7 @@ if (golden.surface === "config-resolution") await driveScenarioSurface("config-r
 if (golden.surface === "auth-gateway-identity") await driveScenarioSurface("auth-gateway-identity", "auth-gateway-identity-run", "auth-gateway-identity-outcome");
 if (golden.surface === "http-server-boot") await driveScenarioSurface("http-server-boot", "http-server-boot-run", "http-server-boot-outcome");
   if (golden.surface === "rpc-route-dispatch") await driveScenarioSurface("rpc-route-dispatch", "rpc-route-dispatch-run", "rpc-route-dispatch-outcome");
+  if (golden.surface === "route-auth-rbac") await driveScenarioSurface("route-auth-rbac", "route-auth-rbac-run", "route-auth-rbac-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {

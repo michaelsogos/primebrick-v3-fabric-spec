@@ -39,6 +39,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "auth-gateway-identity", golden: "golden/auth-gateway-identity/vectors.json", testee: "harness/testees/ts/auth-gateway-identity-testee.ts" },
   { surface: "http-server-boot", golden: "golden/http-server-boot/vectors.json", testee: "harness/testees/ts/http-server-boot-testee.ts" },
   { surface: "rpc-route-dispatch", golden: "golden/rpc-route-dispatch/vectors.json", testee: "harness/testees/ts/rpc-route-dispatch-testee.ts" },
+  { surface: "route-auth-rbac", golden: "golden/route-auth-rbac/vectors.json", testee: "harness/testees/ts/route-auth-rbac-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -62,6 +63,7 @@ const PY_TESTEES: Record<string, string> = {
   "auth-gateway-identity": "harness/testees/py/auth-gateway-identity-testee.py",
   "http-server-boot": "harness/testees/py/http-server-boot-testee.py",
   "rpc-route-dispatch": "harness/testees/py/rpc-route-dispatch-testee.py",
+  "route-auth-rbac": "harness/testees/py/route-auth-rbac-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

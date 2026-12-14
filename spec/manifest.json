@@ -182,6 +182,17 @@
       "counts": {
         "cases": 13
       }
+    },
+    {
+      "surface": "route-auth-rbac",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-auth-rbac/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
     }
   ]
 }
