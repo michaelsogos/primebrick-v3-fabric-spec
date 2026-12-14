@@ -85,3 +85,30 @@ describe("route api_key auth contract — machine credentials enforced on routes
     expect(cells[2]).toBe("+");
   });
 });
+
+// ── W12b — the python port measured against the same oracle ───────────────
+const PY_TESTEE = "harness/testees/py/route-apikey-auth-testee.py";
+const PY_REPORT = "harness/out/report-route-apikey-auth-py.json";
+
+describe("route api_key auth python port — measured, never assumed (W12b)", () => {
+  test("the python testee exists", () => {
+    expect(existsSync(PY_TESTEE)).toBe(true);
+  });
+
+  test("the python oracle is measured green on every case", () => {
+    expect(existsSync(PY_REPORT), "run the harness against the python testee").toBe(true);
+    const r = JSON.parse(readFileSync(PY_REPORT, "utf8"));
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    expect(r.totals.fail).toBe(0);
+    expect(r.totals.pass).toBe(v.cases.length);
+    for (const c of r.cases) expect(c.verdict, `python case ${c.id} failed: ${c.detail ?? ""}`).toBe("pass");
+  });
+
+  test("the matrix wires the surface for BOTH languages — python cell measured", () => {
+    const matrix = readFileSync("compliance/matrix.md", "utf8");
+    const row = matrix.split(String.fromCharCode(10)).find((l) => l.startsWith("| route-apikey-auth"));
+    const cells = row!.split("|").map((c) => c.trim());
+    expect(cells[2]).toBe("+");
+    expect(cells[3]).toBe("+");
+  });
+});
