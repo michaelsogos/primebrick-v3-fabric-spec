@@ -1,0 +1,334 @@
+{
+  "surface": "boot-orchestration",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/boot-happy",
+      "input": {
+        "scenario": "boot-happy"
+      },
+      "outcome": {
+        "scenario": "boot-happy",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load",
+          "onready#1"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39881",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          }
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39881",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null
+      }
+    },
+    {
+      "id": "happy/graceful-shutdown",
+      "input": {
+        "scenario": "shutdown"
+      },
+      "outcome": {
+        "scenario": "shutdown",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load",
+          "onready#1",
+          "dal:close"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39882",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          }
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39882",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 143,
+        "spawn_error": null
+      }
+    },
+    {
+      "id": "happy/boot-degraded-migration",
+      "input": {
+        "scenario": "degraded"
+      },
+      "outcome": {
+        "scenario": "degraded",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "migration:run#1",
+          "config:findAll",
+          "auth:load",
+          "migration:retry-failed",
+          "migration:run#2"
+        ],
+        "onready_count": 0,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39883",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 503,
+            "content_type": "application/problem+json",
+            "body": {
+              "type": "https://primebrick.io/errors/db_migration_failed",
+              "title": "Service Unavailable",
+              "status": 503,
+              "detail": "service 'bootfixture' is degraded — a database migration failed; an admin can remediate via /api/v1/system/db-migration",
+              "internal_code": "DB_MIGRATION_FAILED"
+            }
+          }
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39883",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": false,
+            "error": "fixture-critical-failure"
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null
+      }
+    },
+    {
+      "id": "happy/migration-remediation-unlatches-onready",
+      "input": {
+        "scenario": "remediation"
+      },
+      "outcome": {
+        "scenario": "remediation",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "migration:run#1",
+          "config:findAll",
+          "auth:load",
+          "migration:retry-failed",
+          "migration:run#2",
+          "onready#1"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39884",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_after_recovery": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          }
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39884",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null
+      }
+    },
+    {
+      "id": "construction/unbranded-route-handler-rejected",
+      "input": {
+        "scenario": "unbranded"
+      },
+      "outcome": {
+        "scenario": "unbranded",
+        "boot_error": "composeRouteHandlers: every handler must be produced by an approved factory (makeRpcRouter / makeOpenApiHandler / composeRouteHandlers). Arbitrary route functions are rejected — migrate the route to an RpcRoute declaration.",
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load"
+        ],
+        "onready_count": 0,
+        "probes": {},
+        "register_payload": null,
+        "heartbeat_health": null,
+        "exit_code": 0,
+        "spawn_error": null
+      }
+    }
+  ]
+}

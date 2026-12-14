@@ -1,0 +1,7 @@
+{
+  "name": "primebrick-bootfixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "boot-orchestration conformance fixture service identity"
+}

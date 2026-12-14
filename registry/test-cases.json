@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 342,
+    "total": 347,
     "negative": 27
   },
   "cases": [
@@ -58,6 +58,36 @@
     {
       "name": "auth-gateway-identity/verify/resolved-user-pass-through",
       "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/construction/unbranded-route-handler-rejected",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/happy/boot-degraded-migration",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/happy/boot-happy",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/happy/graceful-shutdown",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/happy/migration-remediation-unlatches-onready",
+      "surface": "boot-orchestration",
       "kind": "vector-corpus",
       "negative": false
     },

@@ -1,0 +1,211 @@
+/** boot-orchestration fixture driver — shared execution path for extraction and testee.
+ *
+ * Spawns the boot-entry subprocess (the REAL createMicroservice) against the
+ * isolated fixture broker, playing the BE role: config.get responder,
+ * service.register ack responder, lifecycle frame capture. The measured
+ * outcome combines the subprocess self-report (trace, probes), the BE-wire
+ * frames and the exit behavior — the result as the system sees it.
+ */
+import { spawn, type ChildProcess } from "node:child_process";
+import { join } from "node:path";
+import { readFileSync, unlinkSync } from "node:fs";
+import { NatsClient } from "../../primebrick-v3-sdk/dist/nats/nats-client.js";
+import { MessageKeyProvider, setMessageKeyProvider } from "../../primebrick-v3-sdk/dist/nats/message-key-provider.js";
+import { decodeInboundMessage, encodeOutboundMessage } from "../../primebrick-v3-sdk/dist/nats/message-codec.js";
+import { LIFECYCLE_NATS_URL } from "./service-lifecycle-fixture.js";
+import { headers as natsHeaders } from "../../primebrick-v3-sdk/node_modules/@nats-io/transport-node/index.js";
+const FIXTURE_PART_B = "FIXTURE-FAKE-parteB-lifecycle-surface";
+const ENTRY_DIR = join(import.meta.dir, "fixtures", "boot-orchestration");
+
+interface CapturedFrame {
+  subject: string;
+  payload: unknown;
+}
+
+let wiringPromise: Promise<{ buffer: CapturedFrame[] }> | null = null;
+
+async function ensureWiring(): Promise<{ buffer: CapturedFrame[] }> {
+  if (wiringPromise) return wiringPromise;
+  wiringPromise = (async () => {
+    const provider = new MessageKeyProvider(async () => ({
+      generation: 1,
+      generations: { "1": FIXTURE_PART_B },
+    }));
+    await provider.refresh();
+    setMessageKeyProvider(provider);
+    const nc = await NatsClient.getConnection(LIFECYCLE_NATS_URL);
+    const buffer: CapturedFrame[] = [];
+    for (const subject of ["service.register", "service.heartbeat", "service.unregister", "config.get"]) {
+      const sub = nc.subscribe(subject);
+      void (async () => {
+        for await (const msg of sub) {
+          try {
+            const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
+            buffer.push({ subject, payload: decoded });
+            if (msg.reply) {
+              const answer = subject === "config.get" ? { telemetry: { enabled: false } } : { registered: true };
+              const outbound = encodeOutboundMessage(answer);
+              const hdrs = natsHeaders();
+              for (const [k, v] of Object.entries(outbound.transportHeaders)) hdrs.set(k, v);
+              nc.publish(msg.reply, outbound.payload, { headers: hdrs });
+            }
+          } catch (captureErr) {
+            process.stderr.write(`capture-drop ${subject}: ${String(captureErr)}\n`);
+          }
+        }
+      })();
+    }
+    return { buffer };
+  })();
+  return wiringPromise;
+}
+
+export interface BootScenarioOutcome {
+  scenario: string;
+  boot_error: string | null;
+  trace: string[];
+  onready_count: number;
+  probes: Record<string, unknown>;
+  register_payload: unknown;
+  heartbeat_health: unknown;
+  exit_code: number | null;
+  spawn_error: string | null;
+}
+
+function waitFor(buffer: CapturedFrame[], subject: string, timeoutMs: number): Promise<CapturedFrame | null> {
+  const deadline = Date.now() + timeoutMs;
+  return new Promise((resolve) => {
+    const tick = () => {
+      const found = buffer.find((f) => f.subject === subject);
+      if (found) return resolve(found);
+      if (Date.now() > deadline) return resolve(null);
+      setTimeout(tick, 50);
+    };
+    tick();
+  });
+}
+
+const SCENARIO_PORTS: Record<string, number> = {
+  "boot-happy": 39881,
+  shutdown: 39882,
+  degraded: 39883,
+  remediation: 39884,
+  unbranded: 39885,
+  "no-vault": 39886,
+};
+
+export async function executeBootScenario(input: { scenario: string }): Promise<BootScenarioOutcome> {
+  const scenario = input.scenario;
+  const { buffer } = await ensureWiring();
+  const port = SCENARIO_PORTS[scenario] ?? 39889;
+  const framesBefore = buffer.length;
+
+  const env: Record<string, string> = {
+    PATH: process.env.PATH ?? "",
+    SYSTEMROOT: process.env.SYSTEMROOT ?? "",
+    SYSTEMDRIVE: process.env.SYSTEMDRIVE ?? "",
+    TEMP: process.env.TEMP ?? "",
+    TMP: process.env.TMP ?? "",
+    BOOT_SCENARIO: scenario,
+    BOOT_HTTP_PORT: String(port),
+    BOOT_NATS_URL: LIFECYCLE_NATS_URL,
+  };
+
+  const child: ChildProcess = spawn("bun", ["boot-entry.ts"], {
+    cwd: ENTRY_DIR,
+    env,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+
+  let stdout = "";
+  let spawnError: string | null = null;
+  child.stdout?.on("data", (d) => (stdout += d.toString()));
+  child.stderr?.on("data", (d) => {
+    const line = d.toString();
+    if (!line.includes("[primebrick-bootfixture")) spawnError = (spawnError ?? "") + line.slice(0, 400);
+  });
+
+  const outcome: BootScenarioOutcome = await new Promise((resolve) => {
+    let outcomeJson: any = null;
+    let exited: number | null = null;
+    const tryFinish = async () => {
+      if (!outcomeJson) return;
+      if (scenario === "shutdown" && exited === null) return;
+      // let the wire settle so register/heartbeat/unregister frames land in the buffer
+      await new Promise((r) => setTimeout(r, scenario === "shutdown" ? 2500 : 1500));
+      const frames = buffer.slice(framesBefore);
+      const register = frames.find((f) => f.subject === "service.register");
+      const heartbeat = frames.find((f) => f.subject === "service.heartbeat");
+      const unregister = frames.find((f) => f.subject === "service.unregister");
+      let fileTrace: string[] = [];
+      try {
+        const raw = readFileSync(join(ENTRY_DIR, `trace-${port}.jsonl`), "utf-8");
+        fileTrace = raw.trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
+        unlinkSync(join(ENTRY_DIR, `trace-${port}.jsonl`));
+      } catch {
+        /* no trace file */
+      }
+      resolve({
+        scenario,
+        boot_error: outcomeJson.boot_error ?? null,
+        trace: fileTrace.length ? fileTrace : outcomeJson.trace ?? [],
+        onready_count: outcomeJson.onready_count ?? 0,
+        probes: outcomeJson.probes ?? {},
+        register_payload: register?.payload
+          ? {
+              code: (register.payload as any).code,
+              service_version: (register.payload as any).service_version,
+              base_url: (register.payload as any).base_url,
+              endpoint_keys: Object.keys((register.payload as any).endpoints ?? {}).sort(),
+              entities: (register.payload as any).endpoints?.entities ?? null,
+              event_subjects: ((register.payload as any).endpoints?.events?.emits ?? []).map((e: any) => e.subject),
+            }
+          : null,
+        heartbeat_health: (heartbeat?.payload as any)?.checks ?? null,
+        exit_code: exited,
+        spawn_error: spawnError,
+      });
+    };
+    child.on("exit", (code) => {
+      exited = code;
+      void tryFinish();
+    });
+    child.stdout?.on("data", (d) => {
+      const text = d.toString();
+      const marker = text.match(/BOOT-OUTCOME:(\{.*\})/);
+      if (marker && !outcomeJson) {
+        try {
+          outcomeJson = JSON.parse(marker[1]);
+        } catch {
+          outcomeJson = { parse_error: true };
+        }
+        if (scenario !== "shutdown" && child.exitCode === null) {
+          // non-shutdown scenarios self-exit; give them a moment, then force
+          setTimeout(() => {
+            if (child.exitCode === null) child.kill();
+          }, 800);
+        }
+        void tryFinish();
+      }
+    });
+    setTimeout(() => {
+      if (!outcomeJson) {
+        if (child.exitCode === null) child.kill();
+        resolve({
+          scenario,
+          boot_error: "TIMEOUT: no BOOT-OUTCOME within budget",
+          trace: [],
+          onready_count: 0,
+          probes: {},
+          register_payload: null,
+          heartbeat_health: null,
+          exit_code: null,
+          spawn_error: (spawnError ?? "") + stdout.slice(-600),
+        });
+      }
+    }, 45000);
+  });
+
+  if (child.exitCode === null) child.kill();
+  return outcome;
+}
