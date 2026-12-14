@@ -1,0 +1,303 @@
+{
+  "surface": "rpc-route-dispatch",
+  "version": 1,
+  "cases": [
+    {
+      "id": "match/params-extraction",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/things/abc-123/probe?q=hello"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "params": {
+            "uuid": "abc-123"
+          },
+          "q": "hello"
+        }
+      }
+    },
+    {
+      "id": "match/method-mismatch-405",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "PUT",
+          "path": "/api/v1/things/abc-123/probe"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 405,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "type": "https://primebrick.io/errors/METHOD_NOT_ALLOWED",
+          "title": "Method Not Allowed",
+          "status": 405,
+          "detail": "PUT not allowed on /api/v1/things/abc-123/probe",
+          "instance": "/api/v1/things/abc-123/probe",
+          "internal_code": "METHOD_NOT_ALLOWED",
+          "severity": "LOW"
+        }
+      }
+    },
+    {
+      "id": "match/no-path-fallthrough",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/nowhere"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 404,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "type": "https://primebrick.io/errors/ROUTE_NOT_FOUND",
+          "title": "Not Found",
+          "status": 404,
+          "detail": "No route matched GET /api/v1/nowhere",
+          "instance": "/api/v1/nowhere",
+          "internal_code": "ROUTE_NOT_FOUND",
+          "severity": "LOW"
+        }
+      }
+    },
+    {
+      "id": "success/object-envelope",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/envelope/object"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "answer": 42,
+          "nested": {
+            "ok": true
+          },
+          "list": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "success/null-result-literal-null",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/envelope/null"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": null
+      }
+    },
+    {
+      "id": "success/control-redirect",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/control/redirect"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 302,
+        "content_type": null,
+        "location": "/api/v1/envelope/object",
+        "body": ""
+      }
+    },
+    {
+      "id": "success/control-response-custom",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/control/response"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 201,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "made": true
+        }
+      }
+    },
+    {
+      "id": "validation/issues-normalization",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "POST",
+          "path": "/api/v1/validate/issues",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": "{}"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 400,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+          "title": "Validation Error",
+          "status": 400,
+          "detail": "name: name is required; address.zip: zip malformed",
+          "instance": "/api/v1/validate/issues",
+          "internal_code": "VALIDATION_ERROR",
+          "severity": "HIGH",
+          "extra": {
+            "issues": [
+              {
+                "path": "name",
+                "code": "too_small",
+                "message": "name is required"
+              },
+              {
+                "path": "address.zip",
+                "code": "invalid_string",
+                "message": "zip malformed"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "validation/plain-error",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "POST",
+          "path": "/api/v1/validate/plain",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": "{}"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 400,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+          "title": "Validation Error",
+          "status": 400,
+          "detail": "bad shape",
+          "instance": "/api/v1/validate/plain",
+          "internal_code": "VALIDATION_ERROR",
+          "severity": "HIGH"
+        }
+      }
+    },
+    {
+      "id": "error/auth-error-passthrough",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/crash/auth"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_USER_CONTEXT_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "no identity context",
+          "instance": "/api/v1/crash/auth",
+          "internal_code": "AUTH_USER_CONTEXT_MISSING",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "error/rbac-denied-exact",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/crash/rbac"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Insufficient permissions",
+          "instance": "/api/v1/crash/rbac",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "construction/no-permissions-throws",
+      "input": {
+        "op_kind": "construction",
+        "construction": "no-permissions"
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "makeRpcRouter: route GET /api/v1/secret has no permissions. Every non-public endpoint MUST declare RBAC permissions — use auth: \"public\" only for genuinely unauthenticated routes."
+      }
+    },
+    {
+      "id": "construction/mfa-non-user-throws",
+      "input": {
+        "op_kind": "construction",
+        "construction": "mfa-non-user"
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "makeRpcRouter: route GET /api/v1/public-mfa declares mfa but auth is \"public\". MFA step-up is bound to an authenticated user and is only legal on auth: \"user\" routes."
+      }
+    }
+  ]
+}

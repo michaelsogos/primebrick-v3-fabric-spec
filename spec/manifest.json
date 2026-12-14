@@ -171,6 +171,17 @@
       "counts": {
         "cases": 11
       }
+    },
+    {
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/rpc-route-dispatch/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 13
+      }
     }
   ]
 }
