@@ -20,3 +20,4 @@ for await (const line of rl) {
   }
   process.stdout.write(JSON.stringify(resp) + "\n");
 }
+process.exit(0);
