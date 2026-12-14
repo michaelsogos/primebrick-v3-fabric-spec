@@ -3,8 +3,8 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 321,
-    "negative": 15
+    "total": 330,
+    "negative": 22
   },
   "cases": [
     {
@@ -894,6 +894,60 @@
       "surface": "http-server-boot",
       "kind": "vector-corpus",
       "negative": false
+    },
+    {
+      "name": "microservice-boot-env/happy/pg-keyword-connstring",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "microservice-boot-env/happy/postgres-url-and-env-defaults",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "microservice-boot-env/neg/database-schema-reserved-env",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "microservice-boot-env/neg/dotenv-extra-key",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "microservice-boot-env/neg/empty-schema-list",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "microservice-boot-env/neg/invalid-database-url",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "microservice-boot-env/neg/malformed-schema-list",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "microservice-boot-env/neg/missing-database-url",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "microservice-boot-env/neg/missing-required-custom-env",
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "negative": true
     },
     {
       "name": "migration-outcomes/apply/fresh-boot",
