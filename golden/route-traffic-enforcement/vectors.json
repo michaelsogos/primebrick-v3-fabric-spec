@@ -1,0 +1,673 @@
+{
+  "surface": "route-traffic-enforcement",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/allowed-proceeds",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "allow"
+        },
+        "route": {
+          "ip_only": true
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"x\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "ok": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/429-exact-shape",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "deny",
+          "retry_after_sec": 42
+        },
+        "route": {
+          "ip_only": true
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "failopen/port-throws",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "throw"
+        },
+        "route": {
+          "ip_only": true
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "ok": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "extraction/user-key-from-json-body",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "match",
+          "deny_if": {
+            "user_key_equals": "fixture-client"
+          }
+        },
+        "route": {
+          "user_key_extractor": {
+            "kind": "body-field",
+            "field": "client_id"
+          }
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "extraction/form-body-visibility",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "match",
+          "deny_if": {
+            "user_key_equals": "form-client"
+          }
+        },
+        "route": {
+          "user_key_extractor": {
+            "kind": "body-field",
+            "field": "client_id"
+          },
+          "body_format": "form"
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "client_id=form-client&grant_type=password",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "extraction/extractor-throws-ip-only",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "match",
+          "deny_if": {
+            "user_key_null": true
+          }
+        },
+        "route": {
+          "user_key_extractor": {
+            "kind": "throw"
+          }
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "extraction/body-still-reaches-handler",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "allow"
+        },
+        "route": {
+          "user_key_extractor": {
+            "kind": "body-field",
+            "field": "client_id"
+          },
+          "echo_body": true
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\",\"extra\":1}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "echoed": {
+                "client_id": "fixture-client",
+                "extra": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipkey/trusted-proxy-composite-key",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "config": {
+          "behind_reverse_proxy": true,
+          "trusted_proxies": "127.0.0.1"
+        },
+        "port": {
+          "mode": "match",
+          "deny_if": {
+            "ip_key_equals": "127.0.0.1:203.0.113.7"
+          }
+        },
+        "route": {
+          "method": "GET"
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/login",
+            "headers": {
+              "x-forwarded-for": "203.0.113.7"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipkey/xff-ignored-untrusted",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "config": {
+          "behind_reverse_proxy": true,
+          "trusted_proxies": "10.0.0.0/8"
+        },
+        "port": {
+          "mode": "match",
+          "deny_if": {
+            "ip_key_equals": "127.0.0.1"
+          }
+        },
+        "route": {
+          "method": "GET"
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/login",
+            "headers": {
+              "x-forwarded-for": "203.0.113.7"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipkey/xff-ignored-proxy-off",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "config": {
+          "behind_reverse_proxy": false
+        },
+        "port": {
+          "mode": "match",
+          "deny_if": {
+            "ip_key_equals": "127.0.0.1"
+          }
+        },
+        "route": {
+          "method": "GET"
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/login",
+            "headers": {
+              "x-forwarded-for": "203.0.113.7"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "reward/success-reward-fires",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "reward-automaton"
+        },
+        "route": {
+          "user_key_extractor": {
+            "kind": "body-field",
+            "field": "client_id"
+          }
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "ok": true
+            }
+          },
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "ok": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "reward/suppressed-success-reward-false",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "reward-automaton"
+        },
+        "route": {
+          "user_key_extractor": {
+            "kind": "body-field",
+            "field": "client_id"
+          },
+          "success_reward": false
+        },
+        "probes": [
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/login",
+            "body": "{\"client_id\":\"fixture-client\"}",
+            "headers": {
+              "content-type": "application/json"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "ok": true
+            }
+          },
+          {
+            "status": 429,
+            "headers": {
+              "retry-after": "42",
+              "content-type": "application/json"
+            },
+            "body": {
+              "type": "https://primebrick.io/errors/rate_limited",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Rate limit exceeded",
+              "instance": "/api/v1/login",
+              "internal_code": "rate_limited",
+              "severity": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "class/authed-never-consumes",
+      "input": {
+        "op_kind": "traffic_scenario",
+        "port": {
+          "mode": "deny",
+          "retry_after_sec": 42
+        },
+        "route": {
+          "method": "GET",
+          "traffic_class": "authed"
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/login"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": {
+              "ok": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction/unknown-class-throws",
+      "input": {
+        "op_kind": "construct",
+        "route": {
+          "traffic_class": "alien"
+        }
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeRpcRouter: route POST /api/v1/login declares unknown traffic class \"alien\"."
+      }
+    },
+    {
+      "id": "construction/exempt-without-reason-throws",
+      "input": {
+        "op_kind": "construct",
+        "route": {
+          "traffic_class": "exempt"
+        }
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeRpcRouter: route POST /api/v1/login declares traffic class \"exempt\" without exempt_reason."
+      }
+    },
+    {
+      "id": "construction/body-capable-needs-keying-throws",
+      "input": {
+        "op_kind": "construct",
+        "route": {
+          "method": "POST"
+        }
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeRpcRouter: route POST /api/v1/login is auth-public and body-capable; it must declare traffic.user_key for credential keying or traffic.ip_only explicitly."
+      }
+    },
+    {
+      "id": "construction/user-key-plus-ip-only-throws",
+      "input": {
+        "op_kind": "construct",
+        "route": {
+          "method": "POST",
+          "user_key_extractor": {
+            "kind": "body-field",
+            "field": "client_id"
+          },
+          "ip_only": true
+        }
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeRpcRouter: route POST /api/v1/login declares both traffic.user_key and traffic.ip_only — invalid combination."
+      }
+    }
+  ]
+}
