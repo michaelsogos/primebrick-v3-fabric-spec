@@ -1,0 +1,74 @@
+{
+  "surface": "secret-vault-reader",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/read-window-two-generations",
+      "input": {
+        "scenario": "read-window-two-generations"
+      },
+      "outcome": {
+        "outcome": {
+          "generation": 2,
+          "generations": {
+            "1": "FIXTURE-FAKE-part-b-gen-1",
+            "2": "FIXTURE-FAKE-part-b-gen-2"
+          }
+        }
+      }
+    },
+    {
+      "id": "happy/read-single-generation",
+      "input": {
+        "scenario": "read-single-generation"
+      },
+      "outcome": {
+        "outcome": {
+          "generation": 1,
+          "generations": {
+            "1": "FIXTURE-FAKE-part-b-gen-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "happy/reader-feeds-message-key-provider",
+      "input": {
+        "scenario": "reader-feeds-message-key-provider"
+      },
+      "outcome": {
+        "ready": true,
+        "generation": 2,
+        "key": "Ee3MBL9PKlS6ImilocQcHxtNbpY6WbOcv0WMf6ywCTM"
+      }
+    },
+    {
+      "id": "neg/empty-vault-returns-null",
+      "input": {
+        "scenario": "empty-vault-returns-null"
+      },
+      "outcome": {
+        "outcome": null
+      }
+    },
+    {
+      "id": "neg/unknown-ref-returns-null",
+      "input": {
+        "scenario": "unknown-ref-returns-null"
+      },
+      "outcome": {
+        "outcome": null
+      }
+    },
+    {
+      "id": "construction/invalid-schema-throws",
+      "input": {
+        "scenario": "invalid-schema-throws"
+      },
+      "outcome": {
+        "threw": true,
+        "error_message": "SECRET_VAULT_SCHEMA_INVALID: \"bad;drop\" is not a safe SQL identifier"
+      }
+    }
+  ]
+}

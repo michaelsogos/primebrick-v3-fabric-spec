@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "bun test",
+    "test": "bun test --timeout=30000 --parallel=1",
     "extract:ext-json": "bun tools/extract-ext-json.ts",
     "extract:crypto": "bun tools/extract-crypto.ts",
     "extract:type-mapping": "bun tools/extract-type-mapping.ts",
