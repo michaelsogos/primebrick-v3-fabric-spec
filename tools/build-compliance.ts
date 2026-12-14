@@ -73,6 +73,7 @@ const PY_TESTEES: Record<string, string> = {
   "route-mfa-stepup": "harness/testees/py/route-mfa-stepup-testee.py",
   "route-sse-stream": "harness/testees/py/route-sse-stream-testee.py",
   "route-traffic-enforcement": "harness/testees/py/route-traffic-enforcement-testee.py",
+  "entity-crud-core": "harness/testees/py/entity-crud-core-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";
