@@ -15,9 +15,9 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     expect(existsSync("compliance/matrix.json")).toBe(true);
   });
 
-  test("ts column is green exactly on the twenty-three executed surfaces — honest blank elsewhere (W16b: entity-extended-ops joined)", () => {
+  test("ts column is green exactly on the twenty-four executed surfaces — honest blank elsewhere (W16c: entity-export-engine joined)", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
-    const green = ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "migration-outcomes", "entity-meta", "type-mapping", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops"];
+    const green = ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "migration-outcomes", "entity-meta", "type-mapping", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine"];
     const bySurface = new Map(matrix.surfaces.map((s: any) => [s.surface, s]));
     for (const surface of green) {
       const s: any = bySurface.get(surface);
@@ -45,7 +45,7 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
         for (const lang of ["cs", "rs"]) {
           expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
         }
-        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops"].includes(s.surface)) {
+        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine"].includes(s.surface)) {
           expect(c.py === true, `${c.name}/py must carry the measured truth (WP1.a/b, WP2)`).toBe(true);
         } else {
           expect(c.py == null, `${c.name}/py must be blank — no native testee exists`).toBe(true);

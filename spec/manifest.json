@@ -259,6 +259,17 @@
       "counts": {
         "cases": 21
       }
+    },
+    {
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-export-engine/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 5
+      }
     }
   ]
 }

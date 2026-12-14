@@ -1,0 +1,375 @@
+{
+  "surface": "entity-export-engine",
+  "version": 1,
+  "cases": [
+    {
+      "id": "denial/file-type-invalid",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=pdf"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 400,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
+              "title": "Validation Error",
+              "status": 400,
+              "detail": "Query param 'file_type' must be csv|xlsx|html",
+              "instance": "/api/v1/entities/fixture_entity/export",
+              "internal_code": "VALIDATION_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape/route-absent-without-permission",
+      "input": {
+        "op_kind": "entity_scenario",
+        "permissions": {
+          "export": false,
+          "get": false,
+          "update": false,
+          "delete": false
+        },
+        "rows": [],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 404,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/ROUTE_NOT_FOUND",
+              "title": "Not Found",
+              "status": 404,
+              "detail": "No route matched GET /api/v1/entities/fixture_entity/export",
+              "instance": "/api/v1/entities/fixture_entity/export",
+              "internal_code": "ROUTE_NOT_FOUND",
+              "severity": "LOW"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/csv-en-gb-quoting",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "UUID,Code,Display Name,Amount,Created At\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,\nu-2,B-002,\"Beta\nline\",,\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/html-it-it-formatting-escaping",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "<b>Alpha</b> & \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Codice",
+            "fixture.display_name": "Nome visualizzato",
+            "fixture.amount": "Importo",
+            "fixture.created_at": "Creato il",
+            "fixture_module.entities.fixture_entity.singular": "Entità fixture",
+            "fixture_module.entities.fixture_entity.plural": "Entità fixture"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=html&locale=it-IT"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
+            },
+            "body_kind": "text",
+            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1234,50</td><td>15/06/2026, 12:00:00</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/xlsx-en-gb-table-semantics",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=xlsx"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+            },
+            "body_kind": "xlsx_semantics",
+            "body": {
+              "sheet_names": [
+                "Fixture Entities"
+              ],
+              "worksheets": [
+                {
+                  "name": "Fixture Entities",
+                  "rows": [
+                    {
+                      "row": 1,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "UUID"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Code"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Display Name"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Amount"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Created At"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 2,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-1"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "A-001"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Alpha, \"quoted\""
+                        },
+                        {
+                          "kind": "number",
+                          "value": 1234.5
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-15T10:00:00",
+                          "number_format": "mm-dd-yy"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 3,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-2"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "B-002"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Beta\nline"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-16T10:00:00",
+                          "number_format": "mm-dd-yy"
+                        }
+                      ]
+                    }
+                  ],
+                  "tables": [
+                    {
+                      "name": "ExportTable",
+                      "display_name": "ExportTable",
+                      "ref": "A1:E3",
+                      "header_row": true,
+                      "totals_row": false,
+                      "auto_filter_ref": "A1:E3",
+                      "columns": [
+                        "UUID",
+                        "Code",
+                        "Display Name",
+                        "Amount",
+                        "Created At"
+                      ],
+                      "style": {
+                        "theme": "TableStyleMedium9",
+                        "show_first_column": false,
+                        "show_last_column": false,
+                        "show_row_stripes": true,
+                        "show_column_stripes": false
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

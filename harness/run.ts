@@ -15,6 +15,7 @@
  */
 import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
 import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
+import { maskExportVolatileDeep } from "../tools/entity-export-fixture.ts";
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -498,7 +499,7 @@ async function driveScenarioSurface(
     // outcomes (uuid/timestamp values random per run), the runner substitutes
     // <uuid-N>/<ts-N> in first-appearance order — positions are deterministic
     // because scenario execution is deterministic.
-    const masked = maskWriteVolatileDeep(out.v);
+    const masked = surface === "entity-export-engine" ? maskExportVolatileDeep(out.v) : maskWriteVolatileDeep(out.v);
     if (!deepEqual(masked, c.outcome)) {
       const exp = JSON.stringify(c.outcome);
       const got = JSON.stringify(masked);
@@ -550,6 +551,7 @@ if (golden.surface === "http-server-boot") await driveScenarioSurface("http-serv
   if (golden.surface === "route-traffic-enforcement") await driveScenarioSurface("route-traffic-enforcement", "route-traffic-enforcement-run", "route-traffic-enforcement-outcome");
   if (golden.surface === "entity-crud-core") await driveScenarioSurface("entity-crud-core", "entity-crud-core-run", "entity-crud-core-outcome");
   if (golden.surface === "entity-extended-ops") await driveScenarioSurface("entity-extended-ops", "entity-extended-ops-run", "entity-extended-ops-outcome");
+  if (golden.surface === "entity-export-engine") await driveScenarioSurface("entity-export-engine", "entity-export-engine-run", "entity-export-engine-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {
