@@ -1,0 +1,917 @@
+{
+  "surface": "service-routes-composition",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/composed-service-end-user-surface",
+      "input": {
+        "op_kind": "service_scenario",
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_item/meta"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/actions/fixture-items/u-1/review",
+            "body": {
+              "note": "check"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/actions/fixture-ping/abc"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/openapi.json"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "uid": "uuid",
+              "entities_ns": "fixture",
+              "display_field": "name",
+              "fields": [
+                {
+                  "key": "uuid",
+                  "type": "uuid",
+                  "label_key": "fixture.fields.uuid"
+                },
+                {
+                  "key": "name",
+                  "type": "string",
+                  "label_key": "fixture.fields.name"
+                }
+              ],
+              "columns": [
+                {
+                  "key": "uuid",
+                  "order": 1
+                },
+                {
+                  "key": "name",
+                  "order": 2
+                }
+              ],
+              "table": {
+                "row_custom_actions": [
+                  {
+                    "action_name": "review",
+                    "translation_key": "fixture.actions.review",
+                    "icon": "exec-start",
+                    "color": "success",
+                    "variant": "outline",
+                    "required_permission": [
+                      "fixture_item.review"
+                    ],
+                    "row_key": "uuid"
+                  }
+                ],
+                "bulk_custom_actions": []
+              },
+              "display_name": "${name}",
+              "collaboration": {
+                "enabled": false,
+                "expose_editing_value": true
+              },
+              "actions": [
+                {
+                  "op": "list",
+                  "permissions": [
+                    "fixture_item.list"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "meta",
+                  "permissions": [
+                    "fixture_item.meta"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "get",
+                  "permissions": [
+                    "fixture_item.get"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "create.single",
+                  "permissions": [
+                    "fixture_item.create"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "update.single",
+                  "permissions": [
+                    "fixture_item.update"
+                  ],
+                  "enabled": true,
+                  "color": "primary"
+                },
+                {
+                  "op": "delete.single",
+                  "permissions": [
+                    "fixture_item.delete"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "purge.single",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "restore.single",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "read.audit",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "export",
+                  "permissions": [
+                    "fixture_item.export"
+                  ],
+                  "enabled": true,
+                  "color": "primary",
+                  "variant": "outline"
+                },
+                {
+                  "op": "delete.bulk",
+                  "permissions": [
+                    "fixture_item.delete"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "restore.bulk",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "duplicate.bulk",
+                  "permissions": [],
+                  "enabled": false,
+                  "color": "violet",
+                  "icon": "copy"
+                },
+                {
+                  "op": "update.bulk",
+                  "permissions": [
+                    "fixture_item.update"
+                  ],
+                  "enabled": true,
+                  "color": "primary",
+                  "icon": "pencil",
+                  "confirm_key": "app.common.update_entities_confirm"
+                },
+                {
+                  "op": "review",
+                  "permissions": [
+                    "fixture_item.review"
+                  ],
+                  "enabled": true,
+                  "endpoint": {
+                    "method": "POST",
+                    "path": "/api/v1/actions/fixture-items/:uuid/review"
+                  },
+                  "icon": "exec-start",
+                  "color": "success",
+                  "variant": "outline"
+                }
+              ]
+            }
+          },
+          {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "reviewed": "u-1",
+              "note": "check"
+            }
+          },
+          {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          },
+          {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "openapi": "3.1.0",
+              "info": {
+                "title": "Fixture Service",
+                "version": "1.0.0",
+                "description": "Service-routes composition fixture"
+              },
+              "servers": [
+                {
+                  "url": "http://fixture-service.local",
+                  "description": "Local development server"
+                }
+              ],
+              "security": [
+                {
+                  "bearerAuth": []
+                },
+                {
+                  "apiKey": []
+                }
+              ],
+              "tags": [
+                {
+                  "name": "fixture",
+                  "description": "Fixture operations"
+                }
+              ],
+              "paths": {
+                "/api/v1/entities/fixture_item/meta": {
+                  "get": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "get_fixture_items_meta",
+                    "summary": "Get fixture item entity metadata",
+                    "description": "Field schema, supported operations and actions for the fixture_items entity.",
+                    "responses": {
+                      "200": {
+                        "description": "Entity metadata"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/entities/fixture_item/list": {
+                  "get": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "list_fixture_items",
+                    "summary": "List fixture_items",
+                    "description": "Paginated list of fixture_items. Supports search, search_in, sort_key, sort_dir, page, page_size, filters, deleted_records.",
+                    "responses": {
+                      "200": {
+                        "description": "fixture item list"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/entities/fixture_item/export": {
+                  "get": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "export_fixture_items",
+                    "summary": "Export fixture_items",
+                    "responses": {
+                      "200": {
+                        "description": "Export file stream"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/entities/fixture_item/{uuid}": {
+                  "get": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "get_fixture_item",
+                    "summary": "Get a fixture item by UUID",
+                    "parameters": [
+                      {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    ],
+                    "responses": {
+                      "200": {
+                        "description": "fixture item details"
+                      },
+                      "404": {
+                        "description": "Not found"
+                      }
+                    }
+                  },
+                  "put": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "update_fixture_item",
+                    "summary": "Update a fixture item by UUID",
+                    "parameters": [
+                      {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    ],
+                    "requestBody": {
+                      "required": true,
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "required": [
+                              "entity"
+                            ],
+                            "properties": {
+                              "entity": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "responses": {
+                      "200": {
+                        "description": "fixture item updated"
+                      },
+                      "404": {
+                        "description": "Not found"
+                      }
+                    }
+                  },
+                  "delete": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "delete_fixture_item",
+                    "summary": "Soft-delete a fixture item",
+                    "parameters": [
+                      {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    ],
+                    "responses": {
+                      "204": {
+                        "description": "fixture item deleted"
+                      },
+                      "404": {
+                        "description": "Not found"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/entities/fixture_item": {
+                  "post": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "create_fixture_item",
+                    "summary": "Create a fixture item",
+                    "requestBody": {
+                      "required": true,
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "required": [
+                              "entity"
+                            ],
+                            "properties": {
+                              "entity": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "responses": {
+                      "201": {
+                        "description": "fixture item created"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/entities/fixture_item/bulk-delete": {
+                  "post": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "bulk_delete_fixture_items",
+                    "summary": "Bulk soft-delete fixture_items",
+                    "responses": {
+                      "200": {
+                        "description": "Bulk delete result"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/entities/fixture_item/bulk-update": {
+                  "post": {
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      },
+                      {
+                        "apiKey": []
+                      }
+                    ],
+                    "operationId": "bulk_update_fixture_items",
+                    "summary": "Bulk update fixture_items",
+                    "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+                    "requestBody": {
+                      "required": true,
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "required": [
+                              "items",
+                              "set"
+                            ],
+                            "properties": {
+                              "items": {
+                                "type": "array",
+                                "maxItems": 100,
+                                "items": {
+                                  "type": "object",
+                                  "required": [
+                                    "uuid"
+                                  ],
+                                  "properties": {
+                                    "uuid": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "version": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              },
+                              "set": {
+                                "type": "object",
+                                "description": "Columns applied to every item — update-editable columns only"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "responses": {
+                      "200": {
+                        "description": "Bulk update result"
+                      },
+                      "400": {
+                        "description": "Validation error"
+                      },
+                      "404": {
+                        "description": "Rows vanished"
+                      },
+                      "409": {
+                        "description": "Version conflict — extra.issues carries the conflicting rows"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/actions/fixture-items/{uuid}/review": {
+                  "post": {
+                    "operationId": "create_actions_fixture_items_uuid_review",
+                    "summary": "Review a fixture item",
+                    "description": "Fixture custom operation used to measure entity_op composition.",
+                    "tags": [
+                      "fixture_items"
+                    ],
+                    "security": [
+                      {
+                        "bearerAuth": []
+                      }
+                    ],
+                    "parameters": [
+                      {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                          "type": "string"
+                        }
+                      }
+                    ],
+                    "requestBody": {
+                      "required": true,
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "responses": {
+                      "200": {
+                        "description": "Success",
+                        "content": {
+                          "application/json": {
+                            "schema": {
+                              "type": "object"
+                            }
+                          }
+                        }
+                      },
+                      "400": {
+                        "description": "Validation error"
+                      },
+                      "401": {
+                        "description": "Unauthorized"
+                      },
+                      "403": {
+                        "description": "Forbidden — insufficient permissions"
+                      }
+                    }
+                  }
+                },
+                "/api/v1/actions/fixture-ping/{code}": {
+                  "get": {
+                    "operationId": "get_actions_fixture_ping_code",
+                    "summary": "Ping the fixture service",
+                    "description": "Public fixture RPC route used to measure OpenAPI derivation.",
+                    "tags": [
+                      "fixture"
+                    ],
+                    "security": [],
+                    "parameters": [
+                      {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                          "type": "string"
+                        }
+                      }
+                    ],
+                    "responses": {
+                      "200": {
+                        "description": "Success",
+                        "content": {
+                          "application/json": {
+                            "schema": {
+                              "type": "object",
+                              "required": [
+                                "pong"
+                              ],
+                              "properties": {
+                                "pong": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "components": {
+                "securitySchemes": {
+                  "bearerAuth": {
+                    "type": "http",
+                    "scheme": "bearer",
+                    "bearerFormat": "JWT",
+                    "description": "OAuth 2.1 Bearer token from the Primebrick backend."
+                  },
+                  "apiKey": {
+                    "type": "apiKey",
+                    "in": "header",
+                    "name": "X-API-Key",
+                    "description": "API key for service-to-service authentication."
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/cta-authored-override-merge",
+      "input": {
+        "op_kind": "service_scenario",
+        "authored_cta_override": true,
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_item/meta"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "uid": "uuid",
+              "entities_ns": "fixture",
+              "display_field": "name",
+              "fields": [
+                {
+                  "key": "uuid",
+                  "type": "uuid",
+                  "label_key": "fixture.fields.uuid"
+                },
+                {
+                  "key": "name",
+                  "type": "string",
+                  "label_key": "fixture.fields.name"
+                }
+              ],
+              "columns": [
+                {
+                  "key": "uuid",
+                  "order": 1
+                },
+                {
+                  "key": "name",
+                  "order": 2
+                }
+              ],
+              "table": {
+                "row_custom_actions": [
+                  {
+                    "action_name": "review",
+                    "translation_key": "fixture.actions.review_override",
+                    "icon": "exec-start",
+                    "color": "success",
+                    "variant": "outline",
+                    "required_permission": [
+                      "fixture_item.review"
+                    ],
+                    "row_key": "uuid"
+                  }
+                ],
+                "bulk_custom_actions": []
+              },
+              "display_name": "${name}",
+              "collaboration": {
+                "enabled": false,
+                "expose_editing_value": true
+              },
+              "actions": [
+                {
+                  "op": "list",
+                  "permissions": [
+                    "fixture_item.list"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "meta",
+                  "permissions": [
+                    "fixture_item.meta"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "get",
+                  "permissions": [
+                    "fixture_item.get"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "create.single",
+                  "permissions": [
+                    "fixture_item.create"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "update.single",
+                  "permissions": [
+                    "fixture_item.update"
+                  ],
+                  "enabled": true,
+                  "color": "primary"
+                },
+                {
+                  "op": "delete.single",
+                  "permissions": [
+                    "fixture_item.delete"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "purge.single",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "restore.single",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "read.audit",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "export",
+                  "permissions": [
+                    "fixture_item.export"
+                  ],
+                  "enabled": true,
+                  "color": "primary",
+                  "variant": "outline"
+                },
+                {
+                  "op": "delete.bulk",
+                  "permissions": [
+                    "fixture_item.delete"
+                  ],
+                  "enabled": true
+                },
+                {
+                  "op": "restore.bulk",
+                  "permissions": [],
+                  "enabled": false
+                },
+                {
+                  "op": "duplicate.bulk",
+                  "permissions": [],
+                  "enabled": false,
+                  "color": "violet",
+                  "icon": "copy"
+                },
+                {
+                  "op": "update.bulk",
+                  "permissions": [
+                    "fixture_item.update"
+                  ],
+                  "enabled": true,
+                  "color": "primary",
+                  "icon": "pencil",
+                  "confirm_key": "app.common.update_entities_confirm"
+                },
+                {
+                  "op": "review",
+                  "permissions": [
+                    "fixture_item.review"
+                  ],
+                  "enabled": true,
+                  "endpoint": {
+                    "method": "POST",
+                    "path": "/api/v1/actions/fixture-items/:uuid/review"
+                  },
+                  "icon": "exec-start",
+                  "color": "success",
+                  "variant": "outline"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction/entity-op-unknown-entity-throws",
+      "input": {
+        "op_kind": "construct",
+        "construction": "unknown-entity"
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeServiceRoutes: route POST /api/v1/actions/fixture-items/:uuid/review declares entity_op on \"missing_entity\" which has no entity decl — the op can never be reached"
+      }
+    },
+    {
+      "id": "construction/duplicate-custom-op-throws",
+      "input": {
+        "op_kind": "construct",
+        "construction": "duplicate-op"
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeServiceRoutes: duplicate custom op \"review\" on entity \"fixture_item\" (POST /api/v1/actions/fixture-items/:uuid/review-copy)"
+      }
+    },
+    {
+      "id": "construction/cta-without-backing-route-throws",
+      "input": {
+        "op_kind": "construct",
+        "construction": "cta-without-route"
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "makeServiceRoutes: entity \"fixture_item\" declares custom action \"missing_op\" in meta.table with no backing route — declare entity_op: { entity: \"fixture_item\", op: \"missing_op\" } on its RpcRoute"
+      }
+    },
+    {
+      "id": "construction/invalid-cta-chrome-throws",
+      "input": {
+        "op_kind": "construct",
+        "construction": "invalid-chrome"
+      },
+      "outcome": {
+        "kind": "construction-error",
+        "error_name": "Error",
+        "message": "entity_op \"fixture_item.review\" cta: semantic icon \"exec-start\" binds to color \"success\", got \"destructive\" — icon and label can never diverge"
+      }
+    }
+  ]
+}
