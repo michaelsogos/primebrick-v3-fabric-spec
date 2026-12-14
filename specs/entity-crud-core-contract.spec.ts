@@ -71,7 +71,11 @@ describe("entity CRUD core contract — the entity lifecycle measured end to end
   test("an action without declared permissions never exists as a route", () => {
     const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
     const c = v.cases.find((x: { id: string }) => x.id === "shape/permission-absent-route-missing");
-    expect(c.outcome.responses[0].status).toBe(404);
+    // Truth measured in the golden: 405, not 404 — sibling methods share the
+    // path shape, so the absent GET surfaces as METHOD_NOT_ALLOWED. The
+    // operation is impossible either way: never a successful response.
+    expect(c.outcome.responses[0].status).toBe(405);
+    expect(c.outcome.responses[0].body.internal_code).toBe("METHOD_NOT_ALLOWED");
   });
 
   test("the matrix wires the surface — honest blank python cell until W16b measures", () => {

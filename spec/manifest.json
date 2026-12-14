@@ -237,6 +237,17 @@
       "counts": {
         "cases": 17
       }
+    },
+    {
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-crud-core/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 14
+      }
     }
   ]
 }

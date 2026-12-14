@@ -28,6 +28,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | route-mfa-stepup | + | + |  |  |
 | route-sse-stream | + | + |  |  |
 | route-traffic-enforcement | + | + |  |  |
+| entity-crud-core | + |  |  |  |
 
 ## Honest notes
 

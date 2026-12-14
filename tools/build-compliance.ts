@@ -44,6 +44,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "route-mfa-stepup", golden: "golden/route-mfa-stepup/vectors.json", testee: "harness/testees/ts/route-mfa-stepup-testee.ts" },
   { surface: "route-sse-stream", golden: "golden/route-sse-stream/vectors.json", testee: "harness/testees/ts/route-sse-stream-testee.ts" },
   { surface: "route-traffic-enforcement", golden: "golden/route-traffic-enforcement/vectors.json", testee: "harness/testees/ts/route-traffic-enforcement-testee.ts" },
+  { surface: "entity-crud-core", golden: "golden/entity-crud-core/vectors.json", testee: "harness/testees/ts/entity-crud-core-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
