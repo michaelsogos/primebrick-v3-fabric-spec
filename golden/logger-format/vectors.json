@@ -1,0 +1,248 @@
+{
+  "surface": "logger-format",
+  "version": 1,
+  "masking": {
+    "timestamps": "<ts> replaces ISO-8601 UTC — volatile in-line string mask, applied testee-side byte-identically in both languages"
+  },
+  "cases": [
+    {
+      "id": "levels/debug-plain",
+      "input": {
+        "layer": "host",
+        "level": "debug",
+        "msg": "probing subsystem state",
+        "meta": null,
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[90mdebug\u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         probing subsystem state\n"
+      }
+    },
+    {
+      "id": "levels/info-plain",
+      "input": {
+        "layer": "host",
+        "level": "info",
+        "msg": "boot sequence started",
+        "meta": null,
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[36minfo \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         boot sequence started\n"
+      }
+    },
+    {
+      "id": "levels/done-plain",
+      "input": {
+        "layer": "host",
+        "level": "done",
+        "msg": "migrations applied",
+        "meta": null,
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[32mdone \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         migrations applied\n"
+      }
+    },
+    {
+      "id": "levels/warn-plain",
+      "input": {
+        "layer": "host",
+        "level": "warn",
+        "msg": "key material not readable yet",
+        "meta": null,
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[33mwarn \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         key material not readable yet\n"
+      }
+    },
+    {
+      "id": "levels/error-plain",
+      "input": {
+        "layer": "host",
+        "level": "error",
+        "msg": "fatal boot failure",
+        "meta": null,
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[31merror\u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         fatal boot failure\n"
+      }
+    },
+    {
+      "id": "tags/info-single-tag",
+      "input": {
+        "layer": "host",
+        "level": "info",
+        "msg": "listening",
+        "meta": null,
+        "tags": [
+          "core"
+        ],
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[36minfo \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         \u001b[38;5;214m[core]\u001b[0m listening\n"
+      }
+    },
+    {
+      "id": "tags/warn-multi-tag",
+      "input": {
+        "layer": "host",
+        "level": "warn",
+        "msg": "retrying connection",
+        "meta": null,
+        "tags": [
+          "boot",
+          "nats"
+        ],
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[33mwarn \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         \u001b[38;5;214m[boot]\u001b[0m \u001b[38;5;214m[nats]\u001b[0m retrying connection\n"
+      }
+    },
+    {
+      "id": "meta/info-simple",
+      "input": {
+        "layer": "host",
+        "level": "info",
+        "msg": "http server up",
+        "meta": {
+          "port": 3010,
+          "host": "127.0.0.1"
+        },
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[36minfo \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         http server up\n  {\n    port: \u001b[33m3010\u001b[39m,\n    host: \u001b[32m'127.0.0.1'\u001b[39m\n  }\n"
+      }
+    },
+    {
+      "id": "meta/error-nested",
+      "input": {
+        "layer": "host",
+        "level": "error",
+        "msg": "write failed",
+        "meta": {
+          "entity": "test_item",
+          "detail": {
+            "code": "ERR01",
+            "retryable": false
+          },
+          "attempts": [
+            1,
+            2
+          ]
+        },
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[31merror\u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         write failed\n  {\n    entity: \u001b[32m'test_item'\u001b[39m,\n    detail: {\n      code: \u001b[32m'ERR01'\u001b[39m,\n      retryable: \u001b[33mfalse\u001b[39m\n    },\n    attempts: [\n      \u001b[33m1\u001b[39m,\n      \u001b[33m2\u001b[39m\n    ]\n  }\n"
+      }
+    },
+    {
+      "id": "meta/error-stack",
+      "input": {
+        "layer": "host",
+        "level": "error",
+        "msg": "fatal",
+        "meta": {
+          "stack": "Error: fatal\n    at serve (unknown)\n    at boot (app.ts:1:1)"
+        },
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[31merror\u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         fatal\n\u001b[90m  Error: fatal\n      at serve (unknown)\n      at boot (app.ts:1:1)\u001b[0m\n"
+      }
+    },
+    {
+      "id": "meta/warn-empty-object",
+      "input": {
+        "layer": "host",
+        "level": "warn",
+        "msg": "empty meta renders nothing",
+        "meta": {},
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[33mwarn \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m         empty meta renders nothing\n"
+      }
+    },
+    {
+      "id": "color-off/info-plain",
+      "input": {
+        "layer": "host",
+        "level": "info",
+        "msg": "boot sequence started",
+        "meta": null,
+        "tags": null,
+        "color": false
+      },
+      "outcome": {
+        "line": "<ts> info  [logfixture#1.0.0]         boot sequence started\n"
+      }
+    },
+    {
+      "id": "color-off/meta-nested",
+      "input": {
+        "layer": "host",
+        "level": "error",
+        "msg": "write failed",
+        "meta": {
+          "entity": "test_item",
+          "detail": {
+            "code": "ERR01",
+            "retryable": false
+          }
+        },
+        "tags": null,
+        "color": false
+      },
+      "outcome": {
+        "line": "<ts> error [logfixture#1.0.0]         write failed\n  {\n    entity: 'test_item',\n    detail: {\n      code: 'ERR01',\n      retryable: false\n    }\n  }\n"
+      }
+    },
+    {
+      "id": "floor/info-with-meta",
+      "input": {
+        "layer": "floor",
+        "level": "info",
+        "msg": "library diagnostic",
+        "meta": {
+          "key": "value",
+          "count": 3
+        },
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[36minfo \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m        library diagnostic\u001b[2m {\"key\":\"value\",\"count\":3}\u001b[0m\n"
+      }
+    },
+    {
+      "id": "floor/warn-no-meta",
+      "input": {
+        "layer": "floor",
+        "level": "warn",
+        "msg": "library warning",
+        "meta": null,
+        "tags": null,
+        "color": true
+      },
+      "outcome": {
+        "line": "\u001b[94m<ts>\u001b[0m \u001b[33mwarn \u001b[0m \u001b[95m[logfixture\u001b[0m\u001b[35m#1.0.0\u001b[0m\u001b[95m]\u001b[0m        library warning\n"
+      }
+    }
+  ]
+}
