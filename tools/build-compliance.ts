@@ -52,6 +52,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "message-key-provider", golden: "golden/message-key-provider/vectors.json", testee: "harness/testees/ts/message-key-provider-testee.ts" },
   { surface: "secret-vault-reader", golden: "golden/secret-vault-reader/vectors.json", testee: "harness/testees/ts/secret-vault-reader-testee.ts" },
   { surface: "boot-orchestration", golden: "golden/boot-orchestration/vectors.json", testee: "harness/testees/ts/boot-orchestration-testee.ts" },
+  { surface: "logger-format", golden: "golden/logger-format/vectors.json", testee: "harness/testees/ts/logger-format-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -88,6 +89,7 @@ const PY_TESTEES: Record<string, string> = {
   "message-key-provider": "harness/testees/py/message-key-provider-testee.py",
   "secret-vault-reader": "harness/testees/py/secret-vault-reader-testee.py",
   "boot-orchestration": "harness/testees/py/boot-orchestration-testee.py",
+  "logger-format": "harness/testees/py/logger-format-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

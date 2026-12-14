@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 347,
+    "total": 362,
     "negative": 27
   },
   "cases": [
@@ -922,6 +922,96 @@
     {
       "name": "http-server-boot/routing/no-match-404-exact-shape",
       "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/color-off/info-plain",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/color-off/meta-nested",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/floor/info-with-meta",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/floor/warn-no-meta",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/levels/debug-plain",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/levels/done-plain",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/levels/error-plain",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/levels/info-plain",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/levels/warn-plain",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/meta/error-nested",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/meta/error-stack",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/meta/info-simple",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/meta/warn-empty-object",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/tags/info-single-tag",
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "logger-format/tags/warn-multi-tag",
+      "surface": "logger-format",
       "kind": "vector-corpus",
       "negative": false
     },

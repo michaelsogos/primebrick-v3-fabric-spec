@@ -325,6 +325,17 @@
       "counts": {
         "cases": 5
       }
+    },
+    {
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/logger-format/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 15
+      }
     }
   ]
 }

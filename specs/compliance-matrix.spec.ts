@@ -61,7 +61,7 @@ describe("matrix artifacts — exist, machine-generated, schema-valid", () => {
 });
 
 describe("the OTel table — rows are surfaces, columns are languages", () => {
-  test("matrix.md table carries exactly the 29 surfaces as rows and ts/py/cs/rs as columns", () => {
+  test("matrix.md table carries exactly the 30 surfaces as rows and ts/py/cs/rs as columns", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration"]) {
       expect(md.includes(surface), `matrix.md missing row ${surface}`).toBe(true);
@@ -119,13 +119,13 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("ts passes exactly the 347 harness-executed cases — the twenty-nine-surface acceptance evidence", () => {
+  test("ts passes exactly the 362 harness-executed cases — the thirty-surface acceptance evidence", () => {
     const m = loadMatrix();
     const allCases = m.surfaces.flatMap((s) => s.cases);
     const tsPass = allCases.filter((c) => c.ts === true).length;
     const tsFail = allCases.filter((c) => c.ts === false).length;
     const tsUnknown = allCases.filter((c) => c.ts === null).length;
-    expect(tsPass).toBe(347);
+    expect(tsPass).toBe(362);
     expect(tsFail).toBe(0);
     expect(tsUnknown).toBe(0); // WP5: every contract case is now measured — none unknown
   });
