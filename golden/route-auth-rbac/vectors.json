@@ -1,0 +1,320 @@
+{
+  "surface": "route-auth-rbac",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/granted-permission-user-populated",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/profile"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "customer.read"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [
+              "customer.read"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/missing-permission-403-exact",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/profile"
+        },
+        "identity": {
+          "present": true,
+          "permissions": []
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Insufficient permissions",
+          "instance": "/api/v1/secure/profile",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "deny/missing-identity-401",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/profile"
+        },
+        "identity": {
+          "present": false
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_USER_CONTEXT_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "No user identity in the verified request — user context is required on this route",
+          "instance": "/api/v1/secure/profile",
+          "internal_code": "AUTH_USER_CONTEXT_MISSING",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "mode/all-requires-every-permission",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/multi-all"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "customer.read"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Insufficient permissions",
+          "instance": "/api/v1/secure/multi-all",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "mode/all-granted-passes",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/multi-all"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "customer.read",
+            "customer.write"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [
+              "customer.read",
+              "customer.write"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    },
+    {
+      "id": "mode/any-single-match-passes",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/any-of"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "customer.write"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [
+              "customer.write"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    },
+    {
+      "id": "bypass/is-admin-no-permissions",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/profile"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [],
+          "isAdmin": true
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [],
+            "isAdmin": true,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    },
+    {
+      "id": "wildcard/prefix-covers-specific",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/profile"
+        },
+        "identity": {
+          "present": true,
+          "permissions": [
+            "customer.*"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [
+              "customer.*"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    },
+    {
+      "id": "sentinel/authenticated-user-passes",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/secure/authed"
+        },
+        "identity": {
+          "present": true,
+          "permissions": []
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "u-fixture-1",
+            "idp_code": "loc",
+            "email": "fixture@example.com",
+            "name": "Fixture User",
+            "roles": [
+              "user"
+            ],
+            "permissions": [],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": "org-1",
+            "idp_username": "fixture.user"
+          }
+        }
+      }
+    }
+  ]
+}
