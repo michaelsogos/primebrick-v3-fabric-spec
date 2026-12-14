@@ -3,8 +3,8 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 330,
-    "negative": 22
+    "total": 336,
+    "negative": 25
   },
   "cases": [
     {
@@ -894,6 +894,42 @@
       "surface": "http-server-boot",
       "kind": "vector-corpus",
       "negative": false
+    },
+    {
+      "name": "message-key-provider/happy/boot-refresh-ready-current-key",
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "message-key-provider/happy/refresh-rotation-swaps-current",
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "message-key-provider/happy/window-old-generation-openable",
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "message-key-provider/neg/current-generation-absent-not-ready",
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "message-key-provider/neg/missing-material-not-ready",
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "message-key-provider/neg/unknown-generation-miss",
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "negative": true
     },
     {
       "name": "microservice-boot-env/happy/pg-keyword-connstring",

@@ -2702,6 +2702,63 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "message-key-provider",
+      "measured_at": "2026-12-14T17:08:31.549Z",
+      "totals": {
+        "pass": 6,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-14T17:08:32.592Z",
+      "totals_py": {
+        "pass": 6,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "message-key-provider/happy/boot-refresh-ready-current-key",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "message-key-provider/happy/refresh-rotation-swaps-current",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "message-key-provider/happy/window-old-generation-openable",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "message-key-provider/neg/current-generation-absent-not-ready",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "message-key-provider/neg/missing-material-not-ready",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "message-key-provider/neg/unknown-generation-miss",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }

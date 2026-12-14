@@ -292,6 +292,17 @@
       "counts": {
         "cases": 9
       }
+    },
+    {
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/message-key-provider/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 6
+      }
     }
   ]
 }
