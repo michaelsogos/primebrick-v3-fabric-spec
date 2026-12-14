@@ -554,6 +554,7 @@ if (golden.surface === "http-server-boot") await driveScenarioSurface("http-serv
   if (golden.surface === "entity-export-engine") await driveScenarioSurface("entity-export-engine", "entity-export-engine-run", "entity-export-engine-outcome");
   if (golden.surface === "service-routes-composition") await driveScenarioSurface("service-routes-composition", "service-routes-composition-run", "service-routes-composition-outcome");
   if (golden.surface === "microservice-boot-env") await driveScenarioSurface("microservice-boot-env", "microservice-boot-env-run", "microservice-boot-env-outcome");
+  if (golden.surface === "message-key-provider") await driveScenarioSurface("message-key-provider", "message-key-provider-run", "message-key-provider-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {

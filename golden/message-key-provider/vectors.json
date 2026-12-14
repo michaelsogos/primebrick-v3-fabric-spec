@@ -1,0 +1,79 @@
+{
+  "surface": "message-key-provider",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/boot-refresh-ready-current-key",
+      "input": {
+        "scenario": "boot-refresh-ready-current-key"
+      },
+      "outcome": {
+        "ready": true,
+        "current": {
+          "generation": 2,
+          "key": "4iVVlTImS---_Y2ag4DU-6BMQRuUJd4kHEsz7rwJf1w"
+        }
+      }
+    },
+    {
+      "id": "happy/window-old-generation-openable",
+      "input": {
+        "scenario": "window-old-generation-openable"
+      },
+      "outcome": {
+        "ready": true,
+        "generation": 1,
+        "key": "Oxt6w4r3I5OsQu-da5sMZXtxPfvzYqfOK9Ypo5E7eFw"
+      }
+    },
+    {
+      "id": "happy/refresh-rotation-swaps-current",
+      "input": {
+        "scenario": "refresh-rotation-swaps-current"
+      },
+      "outcome": {
+        "before": {
+          "generation": 2,
+          "key": "4iVVlTImS---_Y2ag4DU-6BMQRuUJd4kHEsz7rwJf1w"
+        },
+        "after": {
+          "generation": 3,
+          "key": "2suHhZLwQH_j7mF70AhufPbApQDcpdxmW9bQAs8i9js"
+        },
+        "old_generation_key": "4iVVlTImS---_Y2ag4DU-6BMQRuUJd4kHEsz7rwJf1w"
+      }
+    },
+    {
+      "id": "neg/missing-material-not-ready",
+      "input": {
+        "scenario": "missing-material-not-ready"
+      },
+      "outcome": {
+        "ready": false,
+        "current": null,
+        "key_for_generation": null
+      }
+    },
+    {
+      "id": "neg/current-generation-absent-not-ready",
+      "input": {
+        "scenario": "current-generation-absent-not-ready"
+      },
+      "outcome": {
+        "ready": false,
+        "current": null
+      }
+    },
+    {
+      "id": "neg/unknown-generation-miss",
+      "input": {
+        "scenario": "unknown-generation-miss"
+      },
+      "outcome": {
+        "ready": true,
+        "generation": 9,
+        "key": null
+      }
+    }
+  ]
+}
