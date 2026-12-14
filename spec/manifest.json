@@ -193,6 +193,17 @@
       "counts": {
         "cases": 9
       }
+    },
+    {
+      "surface": "route-apikey-auth",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-apikey-auth/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 10
+      }
     }
   ]
 }
