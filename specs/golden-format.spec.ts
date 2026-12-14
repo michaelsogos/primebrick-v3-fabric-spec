@@ -67,7 +67,7 @@ describe("spec/manifest.json is the machine-readable entry point", () => {
     expect(manifest).not.toBeNull();
     expect(manifest.manifest_version).toBe(1);
     const names = manifest.surfaces.map((s: { surface: string }) => s.surface).sort();
-    expect(names).toEqual(["entity-meta", "ext-json", "fabric-crypto", "http-crud", "migration-outcomes", "sql-generation", "type-mapping", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth"].sort());
+    expect(names).toEqual(["entity-meta", "ext-json", "fabric-crypto", "http-crud", "migration-outcomes", "sql-generation", "type-mapping", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup"].sort());
   });
 
   it("every declared surface points at real files and truthful content", () => {

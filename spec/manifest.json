@@ -204,6 +204,17 @@
       "counts": {
         "cases": 10
       }
+    },
+    {
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-mfa-stepup/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 8
+      }
     }
   ]
 }
