@@ -42,6 +42,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "route-auth-rbac", golden: "golden/route-auth-rbac/vectors.json", testee: "harness/testees/ts/route-auth-rbac-testee.ts" },
   { surface: "route-apikey-auth", golden: "golden/route-apikey-auth/vectors.json", testee: "harness/testees/ts/route-apikey-auth-testee.ts" },
   { surface: "route-mfa-stepup", golden: "golden/route-mfa-stepup/vectors.json", testee: "harness/testees/ts/route-mfa-stepup-testee.ts" },
+  { surface: "route-sse-stream", golden: "golden/route-sse-stream/vectors.json", testee: "harness/testees/ts/route-sse-stream-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation

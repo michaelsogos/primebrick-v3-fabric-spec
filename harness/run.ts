@@ -546,6 +546,7 @@ if (golden.surface === "http-server-boot") await driveScenarioSurface("http-serv
   if (golden.surface === "route-auth-rbac") await driveScenarioSurface("route-auth-rbac", "route-auth-rbac-run", "route-auth-rbac-outcome");
   if (golden.surface === "route-apikey-auth") await driveScenarioSurface("route-apikey-auth", "route-apikey-auth-run", "route-apikey-auth-outcome");
   if (golden.surface === "route-mfa-stepup") await driveScenarioSurface("route-mfa-stepup", "route-mfa-stepup-run", "route-mfa-stepup-outcome");
+  if (golden.surface === "route-sse-stream") await driveScenarioSurface("route-sse-stream", "route-sse-stream-run", "route-sse-stream-outcome");
 
 // ── sql-generation surface driver (additive — ext-json path below unchanged) ──
 if (golden.surface === "sql-generation") {

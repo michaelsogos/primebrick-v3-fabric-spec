@@ -1,0 +1,293 @@
+{
+  "surface": "route-sse-stream",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/events-wire-format",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "send",
+            "event": {
+              "id": "snapshot:1",
+              "event": "snapshot",
+              "data": {
+                "services": []
+              }
+            }
+          },
+          {
+            "op": "send",
+            "event": {
+              "event": "service.heartbeat",
+              "data": {
+                "name": "crm"
+              }
+            }
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff"
+        },
+        "body_text": "id: snapshot:1\nevent: snapshot\ndata: {\"services\":[]}\n\nevent: service.heartbeat\ndata: {\"name\":\"crm\"}\n\n"
+      }
+    },
+    {
+      "id": "happy/comment-wire-format",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "comment",
+            "text": "keep-alive"
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff"
+        },
+        "body_text": ": keep-alive\n\n"
+      }
+    },
+    {
+      "id": "happy/data-bigint-extjson",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "send",
+            "event": {
+              "event": "payload",
+              "data": {
+                "small": 42,
+                "big": {
+                  "k": "bigint",
+                  "v": "9007199254740993"
+                },
+                "nested": [
+                  {
+                    "k": "bigint",
+                    "v": "5"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff"
+        },
+        "body_text": "event: payload\ndata: {\"small\":42,\"big\":9007199254740993,\"nested\":[5]}\n\n"
+      }
+    },
+    {
+      "id": "happy/lazy-custom-header",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "set-header",
+            "name": "x-conversation-uuid",
+            "value": "conv-fixture-1"
+          },
+          {
+            "op": "send",
+            "event": {
+              "event": "text-delta",
+              "data": {
+                "text": "Hello"
+              }
+            }
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff",
+          "x-conversation-uuid": "conv-fixture-1"
+        },
+        "body_text": "event: text-delta\ndata: {\"text\":\"Hello\"}\n\n"
+      }
+    },
+    {
+      "id": "happy/close-noop-semantics",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "send",
+            "event": {
+              "event": "first",
+              "data": {
+                "n": 1
+              }
+            }
+          },
+          {
+            "op": "close"
+          },
+          {
+            "op": "send",
+            "event": {
+              "event": "after-close",
+              "data": {
+                "n": 2
+              }
+            }
+          },
+          {
+            "op": "comment",
+            "text": "after-close-comment"
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff"
+        },
+        "body_text": "event: first\ndata: {\"n\":1}\n\n"
+      }
+    },
+    {
+      "id": "shape/sse-headers-exact",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "send",
+            "event": {
+              "event": "e",
+              "data": {}
+            }
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff"
+        },
+        "body_text": "event: e\ndata: {}\n\n"
+      }
+    },
+    {
+      "id": "shape/no-json-envelope",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/stream/events"
+        },
+        "script": [
+          {
+            "op": "send",
+            "event": {
+              "event": "only",
+              "data": {
+                "x": 1
+              }
+            }
+          },
+          {
+            "op": "close"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "x-accel-buffering": "no",
+          "x-content-type-options": "nosniff"
+        },
+        "body_text": "event: only\ndata: {\"x\":1}\n\n"
+      }
+    }
+  ]
+}

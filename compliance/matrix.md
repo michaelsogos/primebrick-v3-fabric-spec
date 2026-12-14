@@ -26,6 +26,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | route-auth-rbac | + | + |  |  |
 | route-apikey-auth | + | + |  |  |
 | route-mfa-stepup | + | + |  |  |
+| route-sse-stream | + |  |  |  |
 
 ## Honest notes
 
