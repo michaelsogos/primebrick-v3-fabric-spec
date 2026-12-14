@@ -24,6 +24,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | http-server-boot | + | + |  |  |
 | rpc-route-dispatch | + | + |  |  |
 | route-auth-rbac | + | + |  |  |
+| route-apikey-auth | + |  |  |  |
 
 ## Honest notes
 

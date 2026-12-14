@@ -1,0 +1,277 @@
+{
+  "surface": "route-apikey-auth",
+  "version": 1,
+  "cases": [
+    {
+      "id": "happy/apikey-format-user-resolved",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_valid"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "apikey:uuid-fixture-valid",
+            "idp_code": "apikey:uuid-fixture-valid",
+            "email": null,
+            "name": "fixture-valid",
+            "roles": [],
+            "permissions": [
+              "customer.read"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": null,
+            "idp_username": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happy/bearer-pbk-format-equivalent",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "Bearer pbk_fixture_valid"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "apikey:uuid-fixture-valid",
+            "idp_code": "apikey:uuid-fixture-valid",
+            "email": null,
+            "name": "fixture-valid",
+            "roles": [],
+            "permissions": [
+              "customer.read"
+            ],
+            "isAdmin": false,
+            "isSystem": false,
+            "idp_org": null,
+            "idp_username": null
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/bearer-non-pbk-missing",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "Bearer not-a-pbk-key"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_API_KEY_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Missing API key in Authorization header",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "AUTH_API_KEY_MISSING",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "deny/missing-authorization-header",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_API_KEY_MISSING",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Missing Authorization header",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "AUTH_API_KEY_MISSING",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "deny/unknown-key-invalid",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_unknown"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_API_KEY_INVALID",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "Invalid API key",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "AUTH_API_KEY_INVALID",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "deny/inactive-key",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_inactive"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_API_KEY_INACTIVE",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "API key is inactive",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "AUTH_API_KEY_INACTIVE",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "deny/expired-key",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_expired"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 401,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_API_KEY_EXPIRED",
+          "title": "Unauthorized",
+          "status": 401,
+          "detail": "API key has expired",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "AUTH_API_KEY_EXPIRED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "happy/system-key-rbac-bypass",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_system"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "user": {
+            "id": "system",
+            "idp_code": "apikey:uuid-fixture-system",
+            "email": null,
+            "name": "fixture-system",
+            "roles": [],
+            "permissions": [
+              "*"
+            ],
+            "isAdmin": false,
+            "isSystem": true,
+            "idp_org": null,
+            "idp_username": null
+          }
+        }
+      }
+    },
+    {
+      "id": "deny/valid-key-insufficient-permissions",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_noperm"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 403,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/RBAC_PERMISSION_DENIED",
+          "title": "Forbidden",
+          "status": 403,
+          "detail": "Insufficient permissions",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "RBAC_PERMISSION_DENIED",
+          "severity": "MEDIUM"
+        }
+      }
+    },
+    {
+      "id": "deny/port-missing-500",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/s2s/data"
+        },
+        "authorization": "ApiKey pbk_fixture_valid",
+        "port_mode": "null"
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 500,
+        "content_type": "application/json",
+        "body": {
+          "type": "https://primebrick.io/errors/AUTH_NOT_INITIALIZED",
+          "title": "Auth Not Initialized",
+          "status": 500,
+          "detail": "Auth dependencies not initialized",
+          "instance": "/api/v1/s2s/data",
+          "internal_code": "AUTH_NOT_INITIALIZED",
+          "severity": "HIGH"
+        }
+      }
+    }
+  ]
+}
