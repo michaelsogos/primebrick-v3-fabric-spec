@@ -83,6 +83,10 @@ describe("entity-extended-ops contract — end-user behavior", () => {
   it("the compliance matrix carries entity-extended-ops green in both languages", () => {
     expect(existsSync(MATRIX)).toBe(true);
     const matrix = readFileSync(MATRIX, "utf8");
-    expect(matrix).toMatch(/\| entity-extended-ops \| + \| + \|/);
+    const row = matrix.split(String.fromCharCode(10)).find((l) => l.startsWith("| entity-extended-ops"));
+    expect(row, "matrix row for entity-extended-ops missing").toBeTruthy();
+    const cells = row!.split("|").map((c) => c.trim());
+    expect(cells[2]).toBe("+");
+    expect(cells[3]).toBe("+");
   });
 });

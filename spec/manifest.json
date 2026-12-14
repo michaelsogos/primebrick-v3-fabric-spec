@@ -248,6 +248,17 @@
       "counts": {
         "cases": 14
       }
+    },
+    {
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-extended-ops/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 21
+      }
     }
   ]
 }
