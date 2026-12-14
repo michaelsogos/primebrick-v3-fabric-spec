@@ -215,6 +215,17 @@
       "counts": {
         "cases": 8
       }
+    },
+    {
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-sse-stream/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 7
+      }
     }
   ]
 }

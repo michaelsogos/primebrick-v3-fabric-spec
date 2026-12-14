@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 251,
+    "total": 258,
     "negative": 15
   },
   "cases": [
@@ -982,6 +982,48 @@
     {
       "name": "route-mfa-stepup/happy/valid-token-action-authorized",
       "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/happy/close-noop-semantics",
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/happy/comment-wire-format",
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/happy/data-bigint-extjson",
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/happy/events-wire-format",
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/happy/lazy-custom-header",
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/shape/no-json-envelope",
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "route-sse-stream/shape/sse-headers-exact",
+      "surface": "route-sse-stream",
       "kind": "vector-corpus",
       "negative": false
     },
