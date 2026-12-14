@@ -47,6 +47,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "entity-crud-core", golden: "golden/entity-crud-core/vectors.json", testee: "harness/testees/ts/entity-crud-core-testee.ts" },
   { surface: "entity-extended-ops", golden: "golden/entity-extended-ops/vectors.json", testee: "harness/testees/ts/entity-extended-ops-testee.ts" },
   { surface: "entity-export-engine", golden: "golden/entity-export-engine/vectors.json", testee: "harness/testees/ts/entity-export-engine-testee.ts" },
+  { surface: "service-routes-composition", golden: "golden/service-routes-composition/vectors.json", testee: "harness/testees/ts/service-routes-composition-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -78,6 +79,7 @@ const PY_TESTEES: Record<string, string> = {
   "entity-crud-core": "harness/testees/py/entity-crud-core-testee.py",
   "entity-extended-ops": "harness/testees/py/entity-extended-ops-testee.py",
   "entity-export-engine": "harness/testees/py/entity-export-engine-testee.py",
+  "service-routes-composition": "harness/testees/py/service-routes-composition-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

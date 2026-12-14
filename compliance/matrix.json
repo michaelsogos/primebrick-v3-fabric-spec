@@ -2567,6 +2567,63 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "service-routes-composition",
+      "measured_at": "2026-12-14T16:38:31.666Z",
+      "totals": {
+        "pass": 6,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-14T16:38:32.819Z",
+      "totals_py": {
+        "pass": 6,
+        "fail": 0
+      },
+      "cases": [
+        {
+          "name": "service-routes-composition/construction/cta-without-backing-route-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "service-routes-composition/construction/duplicate-custom-op-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "service-routes-composition/construction/entity-op-unknown-entity-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "service-routes-composition/construction/invalid-cta-chrome-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "service-routes-composition/happy/composed-service-end-user-surface",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "service-routes-composition/happy/cta-authored-override-merge",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }
