@@ -904,86 +904,86 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-14T22:28:24.376Z",
+      "measured_at_py": "2026-12-14T23:37:55.823Z",
       "totals_py": {
-        "pass": 0,
-        "fail": 11
+        "pass": 11,
+        "fail": 0
       },
       "cases": [
         {
           "name": "migration-outcomes/apply/fresh-boot",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/guard/empty-registry-incomplete",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/guard/first-boot-refusal",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/tamper/manifest-missing",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -996,79 +996,79 @@
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-14T22:33:17.465Z",
+      "measured_at_py": "2026-12-14T23:37:04.789Z",
       "totals_py": {
-        "pass": 0,
-        "fail": 10
+        "pass": 10,
+        "fail": 0
       },
       "cases": [
         {
           "name": "write-path/add/empty-payload-validation",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/add/happy-path",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/add/unique-conflict-live",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/delete/happy-soft",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/delete/record-vanished",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/restore/happy-path",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/update/happy-path",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/update/missing-version",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/update/no-fields",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-path/update/stale-version",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -1081,128 +1081,128 @@
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-14T22:33:19.458Z",
+      "measured_at_py": "2026-12-14T23:37:25.879Z",
       "totals_py": {
-        "pass": 0,
-        "fail": 17
+        "pass": 17,
+        "fail": 0
       },
       "cases": [
         {
           "name": "read-path/exists/false",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/exists/true",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-all/default-excludes-deleted",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-all/filter-operators-combo",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-all/included-sees-all",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-all/only-deleted",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-all/sorting-multi-key",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-id/hit-bigint-key",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-page/happy-window-total",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-page/invalid-page-validation",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-uuid/hit-full-hydration",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-uuid/invalid-uuid-validation",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-uuid/missing-null",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find-by-uuid/missing-throw",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find/filter-hit",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find/no-match-null",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "read-path/find/no-match-throw",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }

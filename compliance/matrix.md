@@ -12,9 +12,9 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | type-mapping | + | + |  |  |
 | sql-generation | + | + |  |  |
 | http-crud | + | + |  |  |
-| migration-outcomes | + | - |  |  |
-| write-path | + | - |  |  |
-| read-path | + | - |  |  |
+| migration-outcomes | + | + |  |  |
+| write-path | + | + |  |  |
+| read-path | + | + |  |  |
 | events | + | + |  |  |
 | schema-domain | + | + |  |  |
 | service-lifecycle | + | + |  |  |
