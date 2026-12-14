@@ -72,7 +72,6 @@
             "ok": true
           }
         },
-        "unregister_seen": false,
         "exit_code": 0,
         "spawn_error": null
       }
@@ -148,7 +147,6 @@
             "ok": true
           }
         },
-        "unregister_seen": false,
         "exit_code": 143,
         "spawn_error": null
       }
@@ -230,7 +228,6 @@
             "error": "fixture-critical-failure"
           }
         },
-        "unregister_seen": false,
         "exit_code": 0,
         "spawn_error": null
       }
@@ -308,7 +305,6 @@
             "ok": true
           }
         },
-        "unregister_seen": false,
         "exit_code": 0,
         "spawn_error": null
       }
@@ -330,7 +326,6 @@
         "probes": {},
         "register_payload": null,
         "heartbeat_health": null,
-        "unregister_seen": false,
         "exit_code": 0,
         "spawn_error": null
       }

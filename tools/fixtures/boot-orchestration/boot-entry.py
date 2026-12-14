@@ -197,6 +197,13 @@ async def main() -> None:
     sys.stdout.write(f"BOOT-OUTCOME:{json.dumps(outcome)}\n")
     sys.stdout.flush()
 
+    if os.environ.get("BOOT_STAY_ALIVE") == "1" and not boot_error:
+        # long-running service mode — the end-user proof boots a real living
+        # microservice and probes it from the outside while it stays up.
+        sys.stdout.write("BOOT-ALIVE\n")
+        sys.stdout.flush()
+        while True:
+            await asyncio.sleep(1)
     if SCENARIO == "shutdown" and not boot_error:
         asyncio.ensure_future(ctx["shutdown"].shutdown("SIGTERM", 143))
         await asyncio.sleep(5)

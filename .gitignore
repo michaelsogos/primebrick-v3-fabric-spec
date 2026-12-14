@@ -3,3 +3,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 harness/out/
+
+# boot-orchestration fixture runtime artifacts
+tools/fixtures/boot-orchestration/dist/
+tools/fixtures/boot-orchestration/trace-*.jsonl
+tools/fixtures/boot-orchestration/__pycache__/

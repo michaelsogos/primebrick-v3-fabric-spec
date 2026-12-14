@@ -68,7 +68,6 @@ export interface BootScenarioOutcome {
   probes: Record<string, unknown>;
   register_payload: unknown;
   heartbeat_health: unknown;
-  unregister_seen: boolean;
   exit_code: number | null;
   spawn_error: string | null;
 }
@@ -163,7 +162,6 @@ export async function executeBootScenario(input: { scenario: string }): Promise<
             }
           : null,
         heartbeat_health: (heartbeat?.payload as any)?.checks ?? null,
-        unregister_seen: Boolean(unregister),
         exit_code: exited,
         spawn_error: spawnError,
       });
@@ -201,7 +199,6 @@ export async function executeBootScenario(input: { scenario: string }): Promise<
           probes: {},
           register_payload: null,
           heartbeat_health: null,
-          unregister_seen: false,
           exit_code: null,
           spawn_error: (spawnError ?? "") + stdout.slice(-600),
         });

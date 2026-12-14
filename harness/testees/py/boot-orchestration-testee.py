@@ -146,7 +146,6 @@ async def execute_boot_scenario(input_data, wiring):
             "probes": {},
             "register_payload": None,
             "heartbeat_health": None,
-            "unregister_seen": False,
             "exit_code": None,
             "spawn_error": stdout_buf[-600:],
         }
@@ -163,7 +162,6 @@ async def execute_boot_scenario(input_data, wiring):
     frames = buffer[frames_before:]
     register = next((f for f in frames if f["subject"] == "service.register"), None)
     heartbeat = next((f for f in frames if f["subject"] == "service.heartbeat"), None)
-    unregister = next((f for f in frames if f["subject"] == "service.unregister"), None)
 
     file_trace: list = []
     try:
@@ -193,7 +191,6 @@ async def execute_boot_scenario(input_data, wiring):
         "probes": outcome_json.get("probes", {}),
         "register_payload": reg_payload,
         "heartbeat_health": (heartbeat["payload"].get("checks") if heartbeat else None),
-        "unregister_seen": unregister is not None,
         "exit_code": proc.returncode,
         "spawn_error": None,
     }

@@ -1,5 +1,11 @@
 /** boot-orchestration TS testee — thin adapter over shared fixture. */
 import * as readline from "node:readline";
+
+// PROTOCOL HYGIENE: sdk lifecycle logger suppressed through its own legitimate
+// control — error/warn go to stderr by construction, stdout stays pristine.
+const { setLogOptions } = await import("../../../../primebrick-v3-sdk/dist/lifecycle/logger.js");
+setLogOptions({ level: "error" });
+
 const { executeBootScenario } = await import("../../../tools/boot-orchestration-fixture.ts");
 const rl = readline.createInterface({ input: process.stdin });
 for await (const line of rl) {
