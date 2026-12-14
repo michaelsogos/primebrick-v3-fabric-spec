@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 310,
+    "total": 315,
     "negative": 15
   },
   "cases": [
@@ -196,6 +196,36 @@
     {
       "name": "entity-crud-core/shape/permission-absent-route-missing",
       "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/file-type-invalid",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-quoting",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/html-it-it-formatting-escaping",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/shape/route-absent-without-permission",
+      "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
     },

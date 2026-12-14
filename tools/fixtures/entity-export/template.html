@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{?col_display_name}</title></head>
+<body>
+<table>
+<thead><tr><th>{?col_uuid}</th><th>{?col_code}</th><th>{?col_display_name}</th><th>{?col_amount}</th><th>{?col_created_at}</th></tr></thead>
+<tbody>
+{{#each data}}
+<tr><td>{#uuid}</td><td>{#code}</td><td>{#display_name}</td><td>{#amount}</td><td>{#created_at}</td></tr>
+{{/each}}
+</tbody>
+</table>
+</body>
+</html>
