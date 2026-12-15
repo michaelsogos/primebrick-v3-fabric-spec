@@ -43,7 +43,13 @@ async function ensureWiring(): Promise<{ buffer: CapturedFrame[] }> {
             const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
             buffer.push({ subject, payload: decoded });
             if (msg.reply) {
-              const answer = subject === "config.get" ? { telemetry: { enabled: false } } : { registered: true };
+              const registerError = subject === "service.register" ? validateRegisterPayload(decoded) : null;
+              const answer =
+                subject === "config.get"
+                  ? { telemetry: { enabled: false } }
+                  : registerError !== null
+                    ? { registered: false, error: registerError }
+                    : { registered: true };
               const outbound = encodeOutboundMessage(answer);
               const hdrs = natsHeaders();
               for (const [k, v] of Object.entries(outbound.transportHeaders)) hdrs.set(k, v);
@@ -58,6 +64,25 @@ async function ensureWiring(): Promise<{ buffer: CapturedFrame[] }> {
     return { buffer };
   })();
   return wiringPromise;
+}
+
+/** validateRegisterPayload — fixture-side mirror of the production BE register
+ * gate (service-lifecycle-subscriber.ts:55-60: non-empty code, base_url,
+ * part_of or the registration is refused). Returns null when valid, otherwise
+ * the exact error string the fixture publishes back — field names all listed
+ * so the operator never plays whack-a-mole. The real BE additionally enforces
+ * the service-code charset, namespace ownership and nav declaration shape;
+ * those gates are enrollment-time and out of scope for the boot fixture,
+ * whose contract is the required-field envelope.
+ */
+export function validateRegisterPayload(payload: unknown): string | null {
+  const p = (payload ?? {}) as Record<string, unknown>;
+  const missing: string[] = [];
+  if (typeof p.code !== "string" || p.code.length === 0) missing.push("code");
+  if (typeof p.base_url !== "string" || p.base_url.length === 0) missing.push("base_url");
+  if (typeof p.part_of !== "string" || p.part_of.length === 0) missing.push("part_of");
+  if (missing.length === 0) return null;
+  return `service.register rejected — missing required field(s): ${missing.join(", ")} — requires non-empty code, base_url and part_of`;
 }
 
 export interface BootScenarioOutcome {
@@ -156,6 +181,7 @@ export async function executeBootScenario(input: { scenario: string }): Promise<
               code: (register.payload as any).code,
               service_version: (register.payload as any).service_version,
               base_url: (register.payload as any).base_url,
+              part_of: (register.payload as any).part_of,
               endpoint_keys: Object.keys((register.payload as any).endpoints ?? {}).sort(),
               entities: (register.payload as any).endpoints?.entities ?? null,
               event_subjects: ((register.payload as any).endpoints?.events?.emits ?? []).map((e: any) => e.subject),
