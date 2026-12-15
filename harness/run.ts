@@ -18,7 +18,7 @@ import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
 import { maskExportVolatileDeep } from "../tools/entity-export-fixture.ts";
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, resolve, relative, join, sep } from "node:path";
 
 const [vectorsPath, testeeFile, outPath] = process.argv.slice(2);
 if (!vectorsPath || !testeeFile || !outPath) {
@@ -62,8 +62,70 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
   // at the venv python carrying the pinned deps, never at a system install
   // whose drift would be invisible. Default stays plain `python` for the
   // zero-dep surfaces (ext-json/crypto/sql/http/meta need no venv).
-  if (file.endsWith(".py")) return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
+  // PRIMEBRICK_PYTHON_TARGET=docker (W22 dev-container doctrine) overrides
+  // both: the testee executes inside the dev image — host-native dep blocks
+  // (SAC-class) never enter the conformance world's conversation.
+  if (file.endsWith(".py")) {
+    if (process.env.PRIMEBRICK_PYTHON_TARGET === "docker") return dockerTesteeCommand(file);
+    return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
+  }
   return { cmd: "bun", args: [file] };
+}
+
+// DATABASE_URL resolution shared by the host spawn env and the docker
+// target — the SAME documented source in both worlds (contract §6.7).
+function plumbedDatabaseUrl(): string | undefined {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  try {
+    const text = readFileSync("../primebrick-dal-v3/.env", "utf8");
+    const m = text.match(/DATABASE_URL\s*=\s*(\S+)/);
+    if (m) return m[1]!.trim().replace(/^["']|["']$/g, "");
+  } catch { /* absent env file — the testee will fail honestly */ }
+  return undefined;
+}
+
+// docker target: the testee runs inside the dev image via `docker run --rm -i`
+// (stdin batch protocol unchanged — the CLI forwards pipes byte-transparently).
+// The workspace layout is reproduced under /ws with read-only mounts, so the
+// testees' self-mounting (Path(__file__).parents[N] math) resolves identical
+// without a single testee edit.
+function dockerTesteeCommand(file: string): { cmd: string; args: string[] } {
+  const image = process.env.PRIMEBRICK_PYTHON_DOCKER_IMAGE ?? "primebrick-py-boilerplate:dev";
+  const root = resolve(".."); // same cwd convention as the .env plumbing (fabric-spec root)
+  const rel = relative(root, resolve(file));
+  if (rel.startsWith("..")) throw new Error(`docker target: testee ${file} escapes workspace root ${root}`);
+  const containerFile = "/ws/" + rel.split(sep).join("/");
+  // `--network host`: the conformance testee is a short-lived batch process,
+  // never a service — host networking makes loopback mean THE HOST inside
+  // the container, so the testees' hardcoded loopback defaults (NATS fixture
+  // :4229, dev PG :5432) resolve byte-identically without a single rewrite
+  // or testee edit. Requires Docker Desktop ≥4.29ish (verified on 29.8);
+  // on Linux docker it is native. Ledgered constraint of the docker target.
+  const args = ["run", "--rm", "-i", "--network", "host"];
+  for (const repo of ["primebrick-v3-fabric-spec", "primebrick-v3-sdk-py", "primebrick-v3-core-py", "primebrick-v3-dal-py"]) {
+    args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
+  }
+  // layered rw overlay: fixture runtime artifacts (gitignored trace-*.jsonl,
+  // dist/, __pycache__/) are written inside tools/fixtures on host runs too —
+  // the rw shadow-mount mirrors that exact write semantics while the rest of
+  // the tree stays read-only.
+  args.push("-v", `${join(root, "primebrick-v3-fabric-spec", "tools", "fixtures").replace(/\\/g, "/")}:/ws/primebrick-v3-fabric-spec/tools/fixtures:rw`);
+  // env forwarding — curated, never wholesale: only service-coordinate keys
+  // (suffix _URL/_HOST/_PORT — secrets are _KEY/_TOKEN/_SECRET shaped and
+  // never match by naming) cross the boundary. Wholesale forwarding would
+  // either hit command-length limits or (via --env-file) write host secrets
+  // to disk — both rejected. Keys outside the rule simply don't exist
+  // inside; a testee needing more fails honestly and the rule grows
+  // deliberately.
+  const forwarded = new Map<string, string>();
+  const plumbed = plumbedDatabaseUrl();
+  if (plumbed) forwarded.set("DATABASE_URL", plumbed);
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v && /(_URL|_HOST|_PORT)$/.test(k)) forwarded.set(k, v);
+  }
+  for (const [k, v] of forwarded) args.push("-e", `${k}=${v}`);
+  args.push(image, "python", containerFile);
+  return { cmd: "docker", args };
 }
 
 // DATABASE_URL plumbing for behavioral-on-real-DB surfaces (WP6 decision of
@@ -74,11 +136,8 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
 function pythonSubprocessEnv(): NodeJS.ProcessEnv {
   const env = { ...process.env };
   if (!env.DATABASE_URL) {
-    try {
-      const text = readFileSync("../primebrick-dal-v3/.env", "utf8");
-      const m = text.match(/DATABASE_URL\s*=\s*(\S+)/);
-      if (m) env.DATABASE_URL = m[1]!.trim().replace(/^["']|["']$/g, "");
-    } catch { /* absent env file — the testee will fail honestly */ }
+    const plumbed = plumbedDatabaseUrl();
+    if (plumbed) env.DATABASE_URL = plumbed;
   }
   return env;
 }
