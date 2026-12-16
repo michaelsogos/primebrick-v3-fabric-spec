@@ -118,9 +118,13 @@ if (!emitOnly) {
     const out = `${OUT_DIR}/${surface}.py.json`;
     spawnSync("bun", ["harness/run.ts", golden, testee, out], { encoding: "utf8", timeout: 300_000 });
     if (!existsSync(out)) {
-      // no python runtime / crashed before writing — cells stay honestly blank
-      console.warn(`  ${surface} [py]: no report — python measurement unavailable on this machine`);
-      continue;
+      // python conformance runs inside the dev container BY DOCTRINE — the
+      // measurement is always available on a correctly provisioned machine.
+      // A missing report is therefore never a blank cell: it is a broken
+      // environment or a crashing testee, and the matrix must not regenerate
+      // over it (docs/ai/conformance-environment.md).
+      console.error(`  ${surface} [py]: no report — python conformance is docker-executed by doctrine; a missing report means a broken environment or a crashing testee. Refusing to emit a matrix over absent evidence.`);
+      process.exit(1);
     }
     const report = JSON.parse(readFileSync(out, "utf8"));
     console.log(`  ${surface} [py]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);

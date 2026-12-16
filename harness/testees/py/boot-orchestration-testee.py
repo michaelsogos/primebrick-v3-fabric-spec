@@ -178,6 +178,7 @@ async def execute_boot_scenario(input_data, wiring):
             "code": payload.get("code"),
             "service_version": payload.get("service_version"),
             "base_url": payload.get("base_url"),
+            "part_of": payload.get("part_of"),
             "endpoint_keys": sorted(endpoints.keys()),
             "entities": endpoints.get("entities"),
             "event_subjects": [e.get("subject") for e in (endpoints.get("events", {}).get("emits") or [])],

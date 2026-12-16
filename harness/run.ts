@@ -16,7 +16,7 @@
 import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
 import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
 import { maskExportVolatileDeep } from "../tools/entity-export-fixture.ts";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve, relative, join, sep } from "node:path";
 
@@ -57,19 +57,38 @@ interface Response { id: string; ok: boolean; output?: never; error?: string }
 // (the typescript reference). Additive — never a per-language fork of the
 // comparison logic, judgment stays here regardless of testee language.
 function testeeCommand(file: string): { cmd: string; args: string[] } {
-  // PRIMEBRICK_PYTHON_BIN selects the interpreter — per-repo venvs are the
-  // ratified python isolation doctrine (WP6): the caller points the harness
-  // at the venv python carrying the pinned deps, never at a system install
-  // whose drift would be invisible. Default stays plain `python` for the
-  // zero-dep surfaces (ext-json/crypto/sql/http/meta need no venv).
-  // PRIMEBRICK_PYTHON_TARGET=docker (W22 dev-container doctrine) overrides
-  // both: the testee executes inside the dev image — host-native dep blocks
-  // (SAC-class) never enter the conformance world's conversation.
+  // PYTHON CONFORMANCE RUNS INSIDE THE DEV CONTAINER — doctrine, not option
+  // (docs/ai/conformance-environment.md, W22 dev-container doctrine). The
+  // testee executes in the same image the products run in, so host-native
+  // drift (missing deps, interpreter version, platform asyncio behavior)
+  // can never enter the conformance conversation — a host-python matrix
+  // run is a corrupted artifact by construction. The docker target is the
+  // DEFAULT: no env var is needed or wanted on the governed path.
+  // PRIMEBRICK_PYTHON_TARGET=host is the explicit escape hatch (emergency
+  // debugging only, never matrix regeneration); PRIMEBRICK_PYTHON_BIN then
+  // selects the interpreter, defaulting to plain `python`.
   if (file.endsWith(".py")) {
-    if (process.env.PRIMEBRICK_PYTHON_TARGET === "docker") return dockerTesteeCommand(file);
-    return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
+    if (process.env.PRIMEBRICK_PYTHON_TARGET === "host") {
+      return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
+    }
+    return dockerTesteeCommand(file);
   }
   return { cmd: "bun", args: [file] };
+}
+
+// Docker preflight — enforcement, not convenience. A missing daemon or image
+// must fail LOUD with the remediation, never degrade into protocol garbage or
+// silently blank matrix cells. Checked once per runner process.
+let dockerPreflightDone = false;
+function dockerPreflight(image: string): void {
+  if (dockerPreflightDone) return;
+  dockerPreflightDone = true;
+  const r = spawnSync("docker", ["image", "inspect", image], { encoding: "utf8", timeout: 30_000 });
+  if (r.error || r.status !== 0) {
+    console.error(`python conformance requires the dev container image '${image}' — doctrine: testees run inside the container, never on host python (docs/ai/conformance-environment.md).`);
+    console.error(`remediation: docker daemon running, then build the image — cd ../primebrick-us-v3/py-boilerplate && docker build -t ${image} .`);
+    process.exit(1);
+  }
 }
 
 // DATABASE_URL resolution shared by the host spawn env and the docker
@@ -91,6 +110,7 @@ function plumbedDatabaseUrl(): string | undefined {
 // without a single testee edit.
 function dockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const image = process.env.PRIMEBRICK_PYTHON_DOCKER_IMAGE ?? "primebrick-py-boilerplate:dev";
+  dockerPreflight(image);
   const root = resolve(".."); // same cwd convention as the .env plumbing (fabric-spec root)
   const rel = relative(root, resolve(file));
   if (rel.startsWith("..")) throw new Error(`docker target: testee ${file} escapes workspace root ${root}`);

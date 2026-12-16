@@ -12,7 +12,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | type-mapping | + | + |  |  |
 | sql-generation | + | + |  |  |
 | http-crud | + | + |  |  |
-| migration-outcomes | + | + |  |  |
+| migration-outcomes | + | - |  |  |
 | write-path | + | + |  |  |
 | read-path | + | + |  |  |
 | events | + | + |  |  |
@@ -30,7 +30,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | route-traffic-enforcement | + | + |  |  |
 | entity-crud-core | + | + |  |  |
 | entity-extended-ops | + | + |  |  |
-| entity-export-engine | + | + |  |  |
+| entity-export-engine | + | - |  |  |
 | service-routes-composition | + | + |  |  |
 | microservice-boot-env | + | + |  |  |
 | message-key-provider | + | + |  |  |
