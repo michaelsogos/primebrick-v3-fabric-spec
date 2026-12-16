@@ -9,6 +9,7 @@
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import { executeListScenario, makePool, type ListScenario } from "./list-composition-fixture.ts";
+import { maskWriteVolatileDeep } from "./write-fixture.ts";
 
 const U = (n: number) => `00000000-0000-7000-8000-00000000000${n}`;
 const TS = (d: number) => `2025-01-0${d}T00:00:00.000Z`;
@@ -79,7 +80,10 @@ const CASES: { id: string; scenario: ListScenario }[] = [
 const pool = makePool();
 const out: { id: string; input: unknown; outcome: unknown }[] = [];
 for (const c of CASES) {
-  const outcome = await executeListScenario(pool, c.scenario);
+  const raw = await executeListScenario(pool, c.scenario);
+  // golden capture applies the SAME positional masking the runner applies
+  // to testee outcomes — one rule, two call sites, never testee-side.
+  const outcome = raw.kind === "returned" ? { ...raw, result: maskWriteVolatileDeep((raw as { result: unknown }).result) } : raw;
   out.push({ id: c.id, input: { arrange: c.scenario.arrange ?? { sql: [] }, op: c.scenario.op }, outcome });
   console.log(`${outcome.kind === "returned" ? "ok" : "THROWN"} ${c.id}`);
 }

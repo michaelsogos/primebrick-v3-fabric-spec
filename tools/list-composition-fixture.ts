@@ -38,7 +38,6 @@ import {
   makePool as makeReadPool,
   describeValue,
 } from "./read-fixture.ts";
-import { maskWriteVolatileDeep } from "./write-fixture.ts";
 
 export const LIST_SCHEMA = "fabric_spec_list";
 export const LIST_ACTOR = "fixture-actor";
@@ -159,7 +158,10 @@ export async function executeListScenario(pool: pg.Pool, scenario: ListScenario)
       list: { meta: LIST_ITEM_META },
     } as never);
     const result = await service.list(scenario.op.query as never);
-    return { kind: "returned", result: maskWriteVolatileDeep(describeValue(result)) };
+    // RAW outcome — never masked here: positional volatile masking is
+    // runner-side (and extractor-side for golden capture) per the testee
+    // protocol; a testee that masks is a masking-drift channel.
+    return { kind: "returned", result: describeValue(result) };
   } catch (err) {
     const e = err as Error & { code?: string };
     return { kind: "thrown", error: `${e.name}: ${e.message}`, error_code: e.code ?? null };
