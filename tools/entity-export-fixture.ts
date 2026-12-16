@@ -258,9 +258,11 @@ async function captureResponse(response: Response): Promise<unknown> {
 }
 
 export async function executeExportScenario(input: ExportScenarioInput): Promise<unknown> {
-  // Timezone pinning (user-ratified multi-TZ doctrine 2026-12-16): xlsx date
-  // cells roundtrip through server-local time by product design, so the
-  // measurement is only meaningful under an explicit zone. Every scenario
+  // Timezone pinning (user-ratified multi-TZ doctrine 2026-12-16): since the
+  // xlsx-tz lane fix the pipeline is process-tz independent BY CONTRACT — the
+  // pinned variants exist to PROVE it: any future tz-leak into the write path
+  // surfaces as variant drift across the byte-identical expected values.
+  // Every scenario
   // pins input.tz — UTC when undeclared — for the whole execution; the
   // process value is restored afterwards. Extraction declares tz-variant
   // sets for the sensitive cases, so the golden measures the reference

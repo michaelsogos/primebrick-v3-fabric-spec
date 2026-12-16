@@ -477,7 +477,7 @@
                         },
                         {
                           "kind": "date",
-                          "value": "2026-06-15T10:00:00",
+                          "value": "2026-06-15T12:00:00",
                           "number_format": "mm-dd-yy"
                         }
                       ]
@@ -503,7 +503,7 @@
                         },
                         {
                           "kind": "date",
-                          "value": "2026-06-16T10:00:00",
+                          "value": "2026-06-16T12:00:00",
                           "number_format": "mm-dd-yy"
                         }
                       ]
@@ -645,7 +645,7 @@
                         },
                         {
                           "kind": "date",
-                          "value": "2026-06-15T16:00:00",
+                          "value": "2026-06-15T12:00:00",
                           "number_format": "mm-dd-yy"
                         }
                       ]
@@ -671,7 +671,7 @@
                         },
                         {
                           "kind": "date",
-                          "value": "2026-06-16T16:00:00",
+                          "value": "2026-06-16T12:00:00",
                           "number_format": "mm-dd-yy"
                         }
                       ]

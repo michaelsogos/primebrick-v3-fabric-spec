@@ -93,6 +93,31 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At"]);
   });
 
+  // RED-pinned 2026-12-16 (xlsx-tz lane, user-ratified fix-a): the export
+  // pipeline targets Europe/Rome by default (entity-export.ts:161 — query.timezone
+  // absent in these cases). An instant MUST surface in Excel as the target-zone
+  // wall-clock — identical under EVERY pinned process tz, because the process
+  // clock is never product semantics. 2026-06-15T10:00:00Z in June (CEST +2)
+  // is 12:00 Rome wall; row 2 same wall hour the next day. Pre-fix the serial
+  // carried wall_target − process_offset: correct-by-accident on UTC machines,
+  // wrong everywhere else.
+  it("xlsx datetime cells carry the target-zone wall-clock — process-tz deterministic across every pinned zone", () => {
+    const variants = ["utc", "europe-rome", "america-new-york"].map(
+      (tz) => `happy/xlsx-en-gb-table-semantics-${tz}`,
+    );
+    const rows1: unknown[] = [];
+    const rows2: unknown[] = [];
+    for (const id of variants) {
+      const c = goldenCases().find((x) => x.id === id);
+      const rows = c?.outcome?.responses?.[0]?.body?.worksheets?.[0]?.rows;
+      rows1.push(rows?.[1]?.cells?.[4]?.value);
+      rows2.push(rows?.[2]?.cells?.[4]?.value);
+    }
+    for (const v of rows1) expect(v, 'row1 created_at must be 12:00 Rome wall under every process tz').toBe("2026-06-15T12:00:00");
+    for (const v of rows2) expect(v, 'row2 created_at must be 12:00 Rome wall the next day under every process tz').toBe("2026-06-16T12:00:00");
+    expect(new Set(rows1).size, 'the three pinned variants must be byte-identical — process tz is never product semantics').toBe(1);
+  });
+
   it("the python implementation is measured against the same golden", () => {
     const totals = reportTotals(REPORT_PY);
     expect(totals).not.toBeNull();
