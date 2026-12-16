@@ -13,8 +13,8 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 
 const GOLDEN = "golden/entity-export-engine/vectors.json";
-const REPORT_TS = "harness/out/report-entity-export-engine-ts.json";
-const REPORT_PY = "harness/out/report-entity-export-engine-py.json";
+const REPORT_TS = "harness/out/compliance/entity-export-engine.json";
+const REPORT_PY = "harness/out/compliance/entity-export-engine.py.json";
 const MATRIX = "compliance/matrix.md";
 
 function goldenCases(): { id: string; outcome?: any }[] {
@@ -39,7 +39,9 @@ describe("entity-export-engine contract — end-user behavior", () => {
       "shape/route-absent-without-permission",
       "happy/csv-en-gb-quoting",
       "happy/html-it-it-formatting-escaping",
-      "happy/xlsx-en-gb-table-semantics",
+      "happy/xlsx-en-gb-table-semantics-utc",
+      "happy/xlsx-en-gb-table-semantics-europe-rome",
+      "happy/xlsx-en-gb-table-semantics-america-new-york",
     ]) {
       expect(ids).toContain(required);
     }
@@ -78,7 +80,7 @@ describe("entity-export-engine contract — end-user behavior", () => {
   });
 
   it("xlsx downloads carry stable workbook semantics — sheet, rows and table", () => {
-    const xlsx = goldenCases().find((c) => c.id === "happy/xlsx-en-gb-table-semantics");
+    const xlsx = goldenCases().find((c) => c.id === "happy/xlsx-en-gb-table-semantics-utc");
     const response = xlsx?.outcome?.responses?.[0];
     expect(response?.body_kind).toBe("xlsx_semantics");
     const body = response?.body;
@@ -86,7 +88,7 @@ describe("entity-export-engine contract — end-user behavior", () => {
     const sheet = body?.worksheets?.[0];
     expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At"]);
     expect(sheet?.rows?.[1]?.cells?.[3]).toEqual({ kind: "number", value: 1234.5 });
-    expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T10:00:00", number_format: "mm-dd-yy" });
+    expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T12:00:00", number_format: "mm-dd-yy" });
     expect(sheet?.tables?.[0]?.ref).toBe("A1:E3");
     expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At"]);
   });

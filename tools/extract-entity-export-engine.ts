@@ -126,7 +126,9 @@ async function main(): Promise<void> {
     const tzs = (def as { tzs?: string[] }).tzs ?? [undefined];
     for (const tz of tzs) {
       const input = tz ? { ...(def.input as object), tz } : def.input;
-      const id = tz ? `${def.id}@${tz.toLowerCase().replace(/\//g, "-")}` : def.id;
+      // suffix shape fits the canonical case-id namespace ^[a-z0-9-]+/[a-z0-9-]+$ —
+      // no separator characters outside the lowercase-dash alphabet
+      const id = tz ? `${def.id}-${tz.toLowerCase().replace(/[/_]/g, "-")}` : def.id;
       const outcome = await executeExportScenario(input as never);
       cases.push({ id, input, outcome: maskExportVolatileDeep(outcome) });
       console.log(`extracted ${id}`);

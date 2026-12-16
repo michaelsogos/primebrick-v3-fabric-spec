@@ -205,7 +205,7 @@
       }
     },
     {
-      "id": "happy/xlsx-en-gb-table-semantics@utc",
+      "id": "happy/xlsx-en-gb-table-semantics-utc",
       "input": {
         "op_kind": "entity_scenario",
         "rows": [
@@ -373,7 +373,7 @@
       }
     },
     {
-      "id": "happy/xlsx-en-gb-table-semantics@europe-rome",
+      "id": "happy/xlsx-en-gb-table-semantics-europe-rome",
       "input": {
         "op_kind": "entity_scenario",
         "rows": [
@@ -541,7 +541,7 @@
       }
     },
     {
-      "id": "happy/xlsx-en-gb-table-semantics@america-new_york",
+      "id": "happy/xlsx-en-gb-table-semantics-america-new-york",
       "input": {
         "op_kind": "entity_scenario",
         "rows": [

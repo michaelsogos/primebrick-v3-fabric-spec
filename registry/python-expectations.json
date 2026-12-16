@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "semantics": "The declared python conformance truth per measured surface. green = every canonical case passes, fail 0 exactly. designed-red = the surface is measured and the tribunal MUST still be condemning it (fail >= 1, at least one case false) because the implementation is a ratified pending wave — the note carries the wave reference. A designed-red surface going all-green FAILS the oracle until the expectation flips; a green surface going red FAILS immediately. Expectations are hand-maintained governance, machine-enforced by the oracle specs.",
+  "surfaces": {
+    "auth-gateway-identity": {
+      "verdict": "green"
+    },
+    "boot-orchestration": {
+      "verdict": "green"
+    },
+    "config-resolution": {
+      "verdict": "green"
+    },
+    "entity-crud-core": {
+      "verdict": "green"
+    },
+    "entity-export-engine": {
+      "verdict": "green"
+    },
+    "entity-extended-ops": {
+      "verdict": "green"
+    },
+    "entity-list-composition": {
+      "verdict": "designed-red",
+      "note": "W1.3 — composition module / merge machinery not yet implemented in the python libraries; extraction+wiring landed W1.2, implementation lands W1.3 (arch-polyglot-python-microservices.md)"
+    },
+    "entity-meta": {
+      "verdict": "green"
+    },
+    "entity-meta-merge": {
+      "verdict": "designed-red",
+      "note": "W1.3 — composition module / merge machinery not yet implemented in the python libraries; extraction+wiring landed W1.2, implementation lands W1.3 (arch-polyglot-python-microservices.md)"
+    },
+    "events": {
+      "verdict": "green"
+    },
+    "ext-json": {
+      "verdict": "green"
+    },
+    "fabric-crypto": {
+      "verdict": "green"
+    },
+    "http-crud": {
+      "verdict": "green"
+    },
+    "http-server-boot": {
+      "verdict": "green"
+    },
+    "logger-format": {
+      "verdict": "green"
+    },
+    "message-key-provider": {
+      "verdict": "green"
+    },
+    "microservice-boot-env": {
+      "verdict": "green"
+    },
+    "migration-outcomes": {
+      "verdict": "green"
+    },
+    "read-path": {
+      "verdict": "green"
+    },
+    "route-apikey-auth": {
+      "verdict": "green"
+    },
+    "route-auth-rbac": {
+      "verdict": "green"
+    },
+    "route-mfa-stepup": {
+      "verdict": "green"
+    },
+    "route-sse-stream": {
+      "verdict": "green"
+    },
+    "route-traffic-enforcement": {
+      "verdict": "green"
+    },
+    "rpc-route-dispatch": {
+      "verdict": "green"
+    },
+    "schema-domain": {
+      "verdict": "green"
+    },
+    "secret-vault-reader": {
+      "verdict": "green"
+    },
+    "service-lifecycle": {
+      "verdict": "green"
+    },
+    "service-routes-composition": {
+      "verdict": "green"
+    },
+    "sql-generation": {
+      "verdict": "green"
+    },
+    "type-mapping": {
+      "verdict": "green"
+    },
+    "write-path": {
+      "verdict": "green"
+    }
+  }
+}

@@ -2519,13 +2519,351 @@
       ]
     },
     {
+      "surface": "entity-list-composition",
+      "measured_at": "2026-12-16T13:31:52.914Z",
+      "totals": {
+        "pass": 39,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-16T13:32:33.169Z",
+      "totals_py": {
+        "pass": 0,
+        "fail": 39
+      },
+      "cases": [
+        {
+          "name": "entity-list-composition/deleted/default-excluded",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/deleted/included",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/deleted/invalid-rejected",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/deleted/lowercase-normalized",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/deleted/only",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/filters/eq-active",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/filters/ilike-name",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/filters/in-names",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/filters/invalid-field-rejected",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/filters/invalid-op-rejected",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/filters/is-null-description",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/defaults",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/empty-filter-page1",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/empty-filter-page2-no-throw",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/explicit-page2",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/invalid-page-negative",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/invalid-page-nonnumeric",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/invalid-page-size-zero",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/invalid-page-zero",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/out-of-range-probe",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/page-size-at-max",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/pagination/page-size-over-max",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/basic-ilike",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/case-insensitive",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/description-hit-default-scope",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/escaped-wildcard-literal",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/search-in-csv",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/search-in-invalid-fail-closed",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/search-in-nonsearchable-active",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/search-in-valid-name",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/wildcard-question",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/search/wildcard-star",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/shaping/nullable-null-projection",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/shaping/page-echo-exact",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/sorting/default-updated-desc",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/sorting/explicit-name-asc",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/sorting/explicit-name-desc-uppercase",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/sorting/invalid-key-rejected",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/sorting/version-key",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
+      "surface": "entity-meta-merge",
+      "measured_at": "2026-12-16T13:31:53.746Z",
+      "totals": {
+        "pass": 5,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-16T13:32:34.586Z",
+      "totals_py": {
+        "pass": 0,
+        "fail": 5
+      },
+      "cases": [
+        {
+          "name": "entity-meta-merge/merge/authored-default-override",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/canonical-audit-family",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/hidden-opt-out",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/order-rearranged",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/unknown-column-key",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-16T13:55:19.509Z",
+      "measured_at": "2026-12-16T15:18:29.566Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-16T13:55:21.903Z",
+      "measured_at_py": "2026-12-16T15:18:32.056Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
@@ -2553,9 +2891,23 @@
           "rs": null
         },
         {
-          "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics",
-          "ts": null,
-          "py": null,
+          "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-america-new-york",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-europe-rome",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-utc",
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
