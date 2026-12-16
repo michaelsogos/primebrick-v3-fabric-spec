@@ -88,6 +88,12 @@ const CASES = [
   },
   {
     id: "happy/xlsx-en-gb-table-semantics",
+    // Multi-TZ measurement (user-ratified 2026-12-16): xlsx date cells
+    // roundtrip through server-local time by product design, so this case is
+    // extracted under three pinned zones — zero offset, positive-DST and
+    // negative-DST representatives. The fixture pins input.tz per variant;
+    // testees honor the same input key. Case ids carry the zone suffix.
+    tzs: ["UTC", "Europe/Rome", "America/New_York"],
     input: {
       op_kind: "entity_scenario",
       rows: [
@@ -117,9 +123,14 @@ const CASES = [
 async function main(): Promise<void> {
   const cases = [];
   for (const def of CASES) {
-    const outcome = await executeExportScenario(def.input as never);
-    cases.push({ id: def.id, input: def.input, outcome: maskExportVolatileDeep(outcome) });
-    console.log(`extracted ${def.id}`);
+    const tzs = (def as { tzs?: string[] }).tzs ?? [undefined];
+    for (const tz of tzs) {
+      const input = tz ? { ...(def.input as object), tz } : def.input;
+      const id = tz ? `${def.id}@${tz.toLowerCase().replace(/\//g, "-")}` : def.id;
+      const outcome = await executeExportScenario(input as never);
+      cases.push({ id, input, outcome: maskExportVolatileDeep(outcome) });
+      console.log(`extracted ${id}`);
+    }
   }
   mkdirSync("golden/entity-export-engine", { recursive: true });
   writeFileSync(

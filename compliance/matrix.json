@@ -899,15 +899,15 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-16T13:31:15.085Z",
+      "measured_at": "2026-12-16T13:51:35.899Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-16T13:32:27.182Z",
+      "measured_at_py": "2026-12-16T13:51:38.057Z",
       "totals_py": {
-        "pass": 10,
-        "fail": 1
+        "pass": 11,
+        "fail": 0
       },
       "cases": [
         {
@@ -976,7 +976,7 @@
         {
           "name": "migration-outcomes/tamper/manifest-missing",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -2520,15 +2520,15 @@
     },
     {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-16T13:31:56.777Z",
+      "measured_at": "2026-12-16T13:55:19.509Z",
       "totals": {
-        "pass": 5,
+        "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-16T13:33:11.231Z",
+      "measured_at_py": "2026-12-16T13:55:21.903Z",
       "totals_py": {
-        "pass": 4,
-        "fail": 1
+        "pass": 7,
+        "fail": 0
       },
       "cases": [
         {
@@ -2554,8 +2554,8 @@
         },
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics",
-          "ts": true,
-          "py": false,
+          "ts": null,
+          "py": null,
           "cs": null,
           "rs": null
         },

@@ -205,7 +205,7 @@
       }
     },
     {
-      "id": "happy/xlsx-en-gb-table-semantics",
+      "id": "happy/xlsx-en-gb-table-semantics@utc",
       "input": {
         "op_kind": "entity_scenario",
         "rows": [
@@ -242,7 +242,176 @@
             "method": "GET",
             "path": "/api/v1/entities/fixture_entity/export?file_type=xlsx"
           }
+        ],
+        "tz": "UTC"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+            },
+            "body_kind": "xlsx_semantics",
+            "body": {
+              "sheet_names": [
+                "Fixture Entities"
+              ],
+              "worksheets": [
+                {
+                  "name": "Fixture Entities",
+                  "rows": [
+                    {
+                      "row": 1,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "UUID"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Code"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Display Name"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Amount"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Created At"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 2,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-1"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "A-001"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Alpha, \"quoted\""
+                        },
+                        {
+                          "kind": "number",
+                          "value": 1234.5
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-15T12:00:00",
+                          "number_format": "mm-dd-yy"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 3,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-2"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "B-002"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Beta\nline"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-16T12:00:00",
+                          "number_format": "mm-dd-yy"
+                        }
+                      ]
+                    }
+                  ],
+                  "tables": [
+                    {
+                      "name": "ExportTable",
+                      "display_name": "ExportTable",
+                      "ref": "A1:E3",
+                      "header_row": true,
+                      "totals_row": false,
+                      "auto_filter_ref": "A1:E3",
+                      "columns": [
+                        "UUID",
+                        "Code",
+                        "Display Name",
+                        "Amount",
+                        "Created At"
+                      ],
+                      "style": {
+                        "theme": "TableStyleMedium9",
+                        "show_first_column": false,
+                        "show_last_column": false,
+                        "show_row_stripes": true,
+                        "show_column_stripes": false
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         ]
+      }
+    },
+    {
+      "id": "happy/xlsx-en-gb-table-semantics@europe-rome",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=xlsx"
+          }
+        ],
+        "tz": "Europe/Rome"
       },
       "outcome": {
         "kind": "returned",
@@ -335,6 +504,174 @@
                         {
                           "kind": "date",
                           "value": "2026-06-16T10:00:00",
+                          "number_format": "mm-dd-yy"
+                        }
+                      ]
+                    }
+                  ],
+                  "tables": [
+                    {
+                      "name": "ExportTable",
+                      "display_name": "ExportTable",
+                      "ref": "A1:E3",
+                      "header_row": true,
+                      "totals_row": false,
+                      "auto_filter_ref": "A1:E3",
+                      "columns": [
+                        "UUID",
+                        "Code",
+                        "Display Name",
+                        "Amount",
+                        "Created At"
+                      ],
+                      "style": {
+                        "theme": "TableStyleMedium9",
+                        "show_first_column": false,
+                        "show_last_column": false,
+                        "show_row_stripes": true,
+                        "show_column_stripes": false
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/xlsx-en-gb-table-semantics@america-new_york",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T10:00:00Z",
+            "valid_tz": "Europe/Rome"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=xlsx"
+          }
+        ],
+        "tz": "America/New_York"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+            },
+            "body_kind": "xlsx_semantics",
+            "body": {
+              "sheet_names": [
+                "Fixture Entities"
+              ],
+              "worksheets": [
+                {
+                  "name": "Fixture Entities",
+                  "rows": [
+                    {
+                      "row": 1,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "UUID"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Code"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Display Name"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Amount"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Created At"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 2,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-1"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "A-001"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Alpha, \"quoted\""
+                        },
+                        {
+                          "kind": "number",
+                          "value": 1234.5
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-15T16:00:00",
+                          "number_format": "mm-dd-yy"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 3,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-2"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "B-002"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Beta\nline"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-16T16:00:00",
                           "number_format": "mm-dd-yy"
                         }
                       ]

@@ -258,6 +258,27 @@ async function captureResponse(response: Response): Promise<unknown> {
 }
 
 export async function executeExportScenario(input: ExportScenarioInput): Promise<unknown> {
+  // Timezone pinning (user-ratified multi-TZ doctrine 2026-12-16): xlsx date
+  // cells roundtrip through server-local time by product design, so the
+  // measurement is only meaningful under an explicit zone. Every scenario
+  // pins input.tz — UTC when undeclared — for the whole execution; the
+  // process value is restored afterwards. Extraction declares tz-variant
+  // sets for the sensitive cases, so the golden measures the reference
+  // under several zones, never whatever the extraction machine happened
+  // to be. Runtime mutation is the verified mechanism on both runtimes
+  // (bun process.env.TZ, python tzset in the testee).
+  const tz = (input as { tz?: string }).tz ?? "UTC";
+  const prevTz = process.env.TZ;
+  process.env.TZ = tz;
+  try {
+    return await executeExportScenarioInner(input);
+  } finally {
+    if (prevTz === undefined) delete process.env.TZ;
+    else process.env.TZ = prevTz;
+  }
+}
+
+async function executeExportScenarioInner(input: ExportScenarioInput): Promise<unknown> {
   await ensureAuthConfig();
   const identityHeaders = serializeAuthUserToHeaders(fixtureAdmin(), FIXTURE_AUTH_CONFIG as never);
   const server = await createHttpServer({

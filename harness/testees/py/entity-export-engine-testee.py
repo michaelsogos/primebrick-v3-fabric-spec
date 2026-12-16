@@ -5,6 +5,7 @@ fixture. Never masks, never judges."""
 import asyncio
 import http.client
 import json
+import os
 import sys
 from datetime import datetime
 from io import BytesIO
@@ -258,6 +259,26 @@ def fire_probe(port, probe, identity_headers):
 
 
 async def execute(inp):
+    # Timezone pinning — mirror of the TS fixture (user-ratified multi-TZ
+    # doctrine 2026-12-16): xlsx date cells roundtrip through server-local
+    # time by product design, so the measurement pins input.tz — UTC when
+    # undeclared — for the whole execution and restores afterwards.
+    import time as _time
+    tz = inp.get("tz") or "UTC"
+    prev_tz = os.environ.get("TZ")
+    os.environ["TZ"] = tz
+    _time.tzset()
+    try:
+        return await execute_inner(inp)
+    finally:
+        if prev_tz is None:
+            os.environ.pop("TZ", None)
+        else:
+            os.environ["TZ"] = prev_tz
+        _time.tzset()
+
+
+async def execute_inner(inp):
     await ensure_auth_config()
     identity_headers = serialize_auth_user_to_headers(fixture_admin(), FIXTURE_AUTH_CONFIG)
     server = await create_http_server(
