@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Composite conformance testee (plan §7.1) — harness tooling, never shipped.
+    References the sibling implementation projects for SOURCE, mirroring the
+    "implementation is the input, never a copy" doctrine. System.Text.Json is
+    admitted for the harness protocol TRANSPORT alone (plan §7.1 explicit
+    exemption) — it is never the implementation under test.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>PrimeBrick.FabricSpec.Testees</AssemblyName>
+    <!-- harness tooling is never published — SourceLink adds nothing here and
+         mishandles sha256-format repos inside worktrees (verified CS-W01). -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <DeterministicSourcePaths>false</DeterministicSourcePaths>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\primebrick-v3-core-cs\src\PrimeBrick.Core\PrimeBrick.Core.csproj" />
+  </ItemGroup>
+
+</Project>
