@@ -245,7 +245,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
             },
             "body_kind": "text",
-            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1234,50</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td>true</td><td>999,99</td><td>EUR</td><td>0,20</td><td>0,12</td><td>2026-06-15</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td><td></td><td>America/New_York</td><td>false</td><td>2500,00</td><td>USD</td><td>0,88</td><td></td><td></td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1234,50</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td>true</td><td>999,99 €</td><td>EUR</td><td>20,0000%</td><td>0,123</td><td>15/06/2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td><td></td><td>America/New_York</td><td>false</td><td>2500,00 USD</td><td>USD</td><td>87,5000%</td><td></td><td></td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
           }
         ]
       }
@@ -405,17 +405,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 1234.5
+                          "value": 1234.5,
+                          "number_format": "#,##0.00"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-15T12:00:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-15T16:30:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy"
                         },
                         {
                           "kind": "string",
@@ -427,7 +428,8 @@
                         },
                         {
                           "kind": "number",
-                          "value": 999.99
+                          "value": 999.99,
+                          "number_format": "\"€\"#,##0.00"
                         },
                         {
                           "kind": "string",
@@ -435,15 +437,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 0.2
+                          "value": 0.2,
+                          "number_format": "0.0000%"
                         },
                         {
                           "kind": "number",
-                          "value": 0.123
+                          "value": 0.123,
+                          "number_format": "#,##0.000"
                         },
                         {
-                          "kind": "string",
-                          "value": "2026-06-15"
+                          "kind": "date",
+                          "value": "2026-06-15T00:00:00",
+                          "number_format": "dd/mm/yyyy"
                         }
                       ]
                     },
@@ -464,16 +469,18 @@
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "#,##0.00"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-16T12:00:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "dd/mm/yyyy"
                         },
                         {
                           "kind": "string",
@@ -485,7 +492,8 @@
                         },
                         {
                           "kind": "number",
-                          "value": 2500
+                          "value": 2500,
+                          "number_format": "\"US$\"#,##0.00"
                         },
                         {
                           "kind": "string",
@@ -493,15 +501,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 0.875
+                          "value": 0.875,
+                          "number_format": "0.0000%"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "#,##0.000"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "dd/mm/yyyy"
                         }
                       ]
                     }
@@ -700,17 +711,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 1234.5
+                          "value": 1234.5,
+                          "number_format": "#,##0.00"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-15T12:00:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-15T16:30:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy"
                         },
                         {
                           "kind": "string",
@@ -722,7 +734,8 @@
                         },
                         {
                           "kind": "number",
-                          "value": 999.99
+                          "value": 999.99,
+                          "number_format": "\"€\"#,##0.00"
                         },
                         {
                           "kind": "string",
@@ -730,15 +743,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 0.2
+                          "value": 0.2,
+                          "number_format": "0.0000%"
                         },
                         {
                           "kind": "number",
-                          "value": 0.123
+                          "value": 0.123,
+                          "number_format": "#,##0.000"
                         },
                         {
-                          "kind": "string",
-                          "value": "2026-06-15"
+                          "kind": "date",
+                          "value": "2026-06-15T00:00:00",
+                          "number_format": "dd/mm/yyyy"
                         }
                       ]
                     },
@@ -759,16 +775,18 @@
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "#,##0.00"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-16T12:00:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "dd/mm/yyyy"
                         },
                         {
                           "kind": "string",
@@ -780,7 +798,8 @@
                         },
                         {
                           "kind": "number",
-                          "value": 2500
+                          "value": 2500,
+                          "number_format": "\"US$\"#,##0.00"
                         },
                         {
                           "kind": "string",
@@ -788,15 +807,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 0.875
+                          "value": 0.875,
+                          "number_format": "0.0000%"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "#,##0.000"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "dd/mm/yyyy"
                         }
                       ]
                     }
@@ -995,17 +1017,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 1234.5
+                          "value": 1234.5,
+                          "number_format": "#,##0.00"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-15T12:00:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-15T16:30:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy"
                         },
                         {
                           "kind": "string",
@@ -1017,7 +1040,8 @@
                         },
                         {
                           "kind": "number",
-                          "value": 999.99
+                          "value": 999.99,
+                          "number_format": "\"€\"#,##0.00"
                         },
                         {
                           "kind": "string",
@@ -1025,15 +1049,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 0.2
+                          "value": 0.2,
+                          "number_format": "0.0000%"
                         },
                         {
                           "kind": "number",
-                          "value": 0.123
+                          "value": 0.123,
+                          "number_format": "#,##0.000"
                         },
                         {
-                          "kind": "string",
-                          "value": "2026-06-15"
+                          "kind": "date",
+                          "value": "2026-06-15T00:00:00",
+                          "number_format": "dd/mm/yyyy"
                         }
                       ]
                     },
@@ -1054,16 +1081,18 @@
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "#,##0.00"
                         },
                         {
                           "kind": "date",
                           "value": "2026-06-16T12:00:00",
-                          "number_format": "mm-dd-yy"
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "dd/mm/yyyy"
                         },
                         {
                           "kind": "string",
@@ -1075,7 +1104,8 @@
                         },
                         {
                           "kind": "number",
-                          "value": 2500
+                          "value": 2500,
+                          "number_format": "\"US$\"#,##0.00"
                         },
                         {
                           "kind": "string",
@@ -1083,15 +1113,18 @@
                         },
                         {
                           "kind": "number",
-                          "value": 0.875
+                          "value": 0.875,
+                          "number_format": "0.0000%"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "#,##0.000"
                         },
                         {
                           "kind": "blank",
-                          "value": null
+                          "value": null,
+                          "number_format": "dd/mm/yyyy"
                         }
                       ]
                     }

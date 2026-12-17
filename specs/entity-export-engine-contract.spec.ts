@@ -127,7 +127,7 @@ describe("entity-export-engine contract — end-user behavior", () => {
     const sheet = body?.worksheets?.[0];
     expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz", "Enabled", "Price", "Currency", "Score", "Ratio", "Birthday"]);
     expect(sheet?.rows?.[1]?.cells?.[3]).toEqual({ kind: "number", value: 1234.5 });
-    expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T12:00:00", number_format: "mm-dd-yy" });
+    expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T12:00:00", number_format: "dd/mm/yyyy hh:mm:ss" });
     expect(sheet?.tables?.[0]?.ref).toBe("A1:M3");
     expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz", "Enabled", "Price", "Currency", "Score", "Ratio", "Birthday"]);
   });
@@ -182,7 +182,7 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(body, "boolean renders canonical lowercase — ratified F1-a, never localized").toContain("<td>true</td>");
     expect(body).toContain("<td>false</td>");
     expect(body, "price formats as it-IT currency with the row currency code").toContain("999,99");
-    expect(body, "score formats as it-IT percent of the canonical fraction").toContain("20,00%");
+    expect(body, "score formats as it-IT percent of the canonical fraction, precision 4 from numeric(5,4)").toContain("20,0000%");
     expect(body, "ratio formats precision-3 from pg_type").toContain("0,123");
     expect(body, "birthday renders as locale calendar date, never shifted").toContain("15/06/2026");
   });
