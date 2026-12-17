@@ -90,7 +90,15 @@ export async function executeSseScenario(input: SseScenarioInput): Promise<unkno
   try {
     const address = server.address();
     const port = typeof address === "object" && address ? address.port : 0;
-    const response = await fetch(`http://127.0.0.1:${port}${input.probe.path}`, { method: input.probe.method });
+    // The probe simulates EventSource — the surface under measurement is the
+    // wire format consumed by EventSource, and a real EventSource client
+    // ALWAYS carries Accept: text/event-stream (HTML spec). The SSE accept
+    // guard (sdk 210f4d4) made that fidelity mandatory: a probe without it
+    // measures a client that never existed.
+    const response = await fetch(`http://127.0.0.1:${port}${input.probe.path}`, {
+      method: input.probe.method,
+      headers: { accept: "text/event-stream" },
+    });
     const bodyText = await response.text();
     const headers: Record<string, string> = {};
     for (const name of ["content-type", "cache-control", "connection", "x-accel-buffering", "x-content-type-options", "x-conversation-uuid"]) {
