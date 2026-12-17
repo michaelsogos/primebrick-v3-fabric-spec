@@ -75,8 +75,8 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(response?.headers?.["content-type"]).toBe("text/csv");
     expect(response?.headers?.["content-disposition"]).toContain("fixture_entity-export-<export-ts-1>.csv");
     expect(response?.body?.startsWith(String.fromCharCode(0xfeff)), "csv body must open with the UTF-8 BOM").toBe(true);
-    expect(response?.body).toContain('u-1,A-001,"Alpha, ""quoted""",1234.5,,,\r\n');
-    expect(response?.body).toContain('u-2,B-002,"Beta\nline",,,,\r\n');
+    expect(response?.body).toContain('u-1,A-001,"Alpha, ""quoted""",1234.5,,,,,,,,,\r\n');
+    expect(response?.body).toContain('u-2,B-002,"Beta\nline",,,,,,,,,,\r\n');
   });
 
   // Canonical csv type serialization (same lane, B.2 ratified): csv is a
@@ -125,11 +125,66 @@ describe("entity-export-engine contract — end-user behavior", () => {
     const body = response?.body;
     expect(body?.sheet_names).toEqual(["Fixture Entities"]);
     const sheet = body?.worksheets?.[0];
-    expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz"]);
+    expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz", "Enabled", "Price", "Currency", "Score", "Ratio", "Birthday"]);
     expect(sheet?.rows?.[1]?.cells?.[3]).toEqual({ kind: "number", value: 1234.5 });
     expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T12:00:00", number_format: "mm-dd-yy" });
-    expect(sheet?.tables?.[0]?.ref).toBe("A1:G3");
-    expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz"]);
+    expect(sheet?.tables?.[0]?.ref).toBe("A1:M3");
+    expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz", "Enabled", "Price", "Currency", "Score", "Ratio", "Birthday"]);
+  });
+
+  // ── Fase 2 — meta-driven derivation (export-formatting-engine lane,
+  // user-ratified forks 2026-12-17: F1-a html bool canonical, F2-a date-only
+  // YYYY-MM-DD, F4 percent in scope). The meta KNOWS — the export never asks
+  // the dev: boolean/currency/percentage/precision/dateonly derive from
+  // type/uom/pg_type with zero declaration. ──────────────────────────────
+
+  it("csv derivation — canonical forms flow from meta types with zero dev declaration", () => {
+    const c = goldenCases().find((x) => x.id === "happy/csv-en-gb-canonical-utc");
+    const body = c?.outcome?.responses?.[0]?.body as string;
+    // positional exactness: enabled,price,price_currency,score,ratio,birthday
+    // are the trailing columns in template order.
+    expect(body, "u-1 derivation tail: bool canonical, numbers raw, iana-style currency verbatim, date-only YYYY-MM-DD").toContain(
+      ",true,999.99,EUR,0.2,0.123,2026-06-15\r\n",
+    );
+    expect(body, "u-2 derivation tail: false canonical, per-row USD verbatim, null ratio/birthday empty").toContain(
+      ",false,2500,USD,0.875,,\r\n",
+    );
+    expect(body, "birthday is NEVER instant-ized — a civil date is not midnight-anywhere").not.toContain("2026-06-15T00:00");
+  });
+
+  it("xlsx derivation — boolean/currency/percentage/precision/dateonly cells from meta", () => {
+    const variants = ["utc", "europe-rome", "america-new-york"].map(
+      (tz) => `happy/xlsx-en-gb-table-semantics-${tz}`,
+    );
+    const birthdays: string[] = [];
+    for (const id of variants) {
+      const xlsx = goldenCases().find((x) => x.id === id);
+      const sheet = xlsx?.outcome?.responses?.[0]?.body?.worksheets?.[0];
+      const cells = sheet?.rows?.[1]?.cells;
+      expect(cells?.[7], `${id}: enabled is a typed boolean cell`).toEqual({ kind: "boolean", value: true });
+      expect(cells?.[8]?.kind, `${id}: price numeric`).toBe("number");
+      expect(cells?.[8]?.number_format, `${id}: price carries the currency numFmt derived from uom linkage — zero dev declaration`).toContain("€");
+      expect(cells?.[10]?.number_format, `${id}: score carries the percent numFmt from uom percent`).toContain("%");
+      expect(cells?.[11]?.number_format, `${id}: ratio carries precision-3 from pg_type numeric(10,3)`).toContain("0.000");
+      expect(cells?.[12]?.kind, `${id}: birthday is a date cell, not a string`).toBe("date");
+      birthdays.push(String(cells?.[12]?.value));
+    }
+    expect(
+      new Set(birthdays).size,
+      "birthday face-value is identical under every process zone — a civil date is never zone-shifted",
+    ).toBe(1);
+    expect(birthdays[0], "birthday face value is the calendar date verbatim").toBe("2026-06-15T00:00:00");
+  });
+
+  it("html derivation — canonical bool, cultured currency/percent/number, unshifted date-only", () => {
+    const html = goldenCases().find((c) => c.id === "happy/html-it-it-formatting-escaping");
+    const body = html?.outcome?.responses?.[0]?.body;
+    expect(body, "boolean renders canonical lowercase — ratified F1-a, never localized").toContain("<td>true</td>");
+    expect(body).toContain("<td>false</td>");
+    expect(body, "price formats as it-IT currency with the row currency code").toContain("999,99");
+    expect(body, "score formats as it-IT percent of the canonical fraction").toContain("20,00%");
+    expect(body, "ratio formats precision-3 from pg_type").toContain("0,123");
+    expect(body, "birthday renders as locale calendar date, never shifted").toContain("15/06/2026");
   });
 
   // RED-pinned 2026-12-16 (xlsx-tz lane, user-ratified fix-a): the export

@@ -25,6 +25,12 @@ const FIELDS = [
   "created_at",
   "valid_at",
   "valid_tz",
+  "enabled",
+  "price",
+  "price_currency",
+  "score",
+  "ratio",
+  "birthday",
 ];
 
 async function main(): Promise<void> {

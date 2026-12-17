@@ -75,7 +75,30 @@ export function fixtureExportMeta() {
         datetime_iana_toggle: { record_iana_field: "valid_tz" },
       },
       { key: "valid_tz", type: "string", order: 7, label_key: "fixture.valid_tz" },
-      { key: "version", type: "number", order: 8, label_key: "fixture.version" },
+      // derivation-exercise surface (export-formatting-engine lane Fase 2):
+      // each column exercises ONE meta-driven derivation the export engine
+      // must perform with zero dev declaration.
+      { key: "enabled", type: "boolean", order: 8, label_key: "fixture.enabled" },
+      {
+        key: "price",
+        type: "number",
+        order: 9,
+        label_key: "fixture.price",
+        uom: { kind: "currency", field: "price_currency" },
+        pg_type: "numeric(12,2)",
+      },
+      { key: "price_currency", type: "string", order: 10, label_key: "fixture.price_currency" },
+      {
+        key: "score",
+        type: "number",
+        order: 11,
+        label_key: "fixture.score",
+        uom: { kind: "percent" },
+        pg_type: "numeric(5,4)",
+      },
+      { key: "ratio", type: "number", order: 12, label_key: "fixture.ratio", pg_type: "numeric(10,3)" },
+      { key: "birthday", type: "date", order: 13, label_key: "fixture.birthday" },
+      { key: "version", type: "number", order: 20, label_key: "fixture.version" },
       { key: "created_by", type: "string", order: 9, label_key: "fixture.created_by" },
     ],
   };
@@ -124,6 +147,7 @@ function buildHandler(input: ExportScenarioInput) {
       // overrides per-case.
       columns: input.export?.columns ?? [
         'uuid', 'code', 'display_name', 'amount', 'created_at', 'valid_at', 'valid_tz',
+        'enabled', 'price', 'price_currency', 'score', 'ratio', 'birthday',
       ],
       ...(input.export?.entity_labels ? { entityLabels: input.export.entity_labels } : {}),
       templates: { xlsx: xlsxTemplate, html: htmlTemplate },

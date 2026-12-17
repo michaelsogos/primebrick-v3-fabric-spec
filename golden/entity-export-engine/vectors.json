@@ -16,6 +16,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -69,6 +75,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -129,6 +141,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -150,7 +168,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
             "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,,,\r\nu-2,B-002,\"Beta\nline\",,,,\r\n"
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,,,,,,,,,\r\nu-2,B-002,\"Beta\nline\",,,,,,,,,,\r\n"
           }
         ]
       }
@@ -166,7 +184,14 @@
             "display_name": "<b>Alpha</b> & \"quoted\"",
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -174,7 +199,14 @@
             "display_name": "Beta\nline",
             "amount": null,
             "created_at": "2026-06-16T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": null,
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -186,6 +218,12 @@
             "fixture.created_at": "Creato il",
             "fixture.valid_at": "Valido dal",
             "fixture.valid_tz": "Fuso validità",
+            "fixture.enabled": "Attivo",
+            "fixture.price": "Prezzo",
+            "fixture.price_currency": "Valuta",
+            "fixture.score": "Punteggio",
+            "fixture.ratio": "Rapporto",
+            "fixture.birthday": "Compleanno",
             "fixture_module.entities.fixture_entity.singular": "Entità fixture",
             "fixture_module.entities.fixture_entity.plural": "Entità fixture"
           }
@@ -207,7 +245,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
             },
             "body_kind": "text",
-            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1234,50</td><td>15/06/2026, 12:00:00</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1234,50</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td>true</td><td>999,99</td><td>EUR</td><td>0,20</td><td>0,12</td><td>2026-06-15</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td><td></td><td>America/New_York</td><td>false</td><td>2500,00</td><td>USD</td><td>0,88</td><td></td><td></td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
           }
         ]
       }
@@ -223,7 +261,14 @@
             "display_name": "Alpha, \"quoted\"",
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -231,7 +276,14 @@
             "display_name": "Beta\nline",
             "amount": null,
             "created_at": "2026-06-16T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": null,
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -243,6 +295,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -303,6 +361,30 @@
                         {
                           "kind": "string",
                           "value": "Valid Tz"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Enabled"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Price"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Currency"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Score"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Ratio"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Birthday"
                         }
                       ]
                     },
@@ -331,12 +413,37 @@
                           "number_format": "mm-dd-yy"
                         },
                         {
-                          "kind": "blank",
-                          "value": null
+                          "kind": "date",
+                          "value": "2026-06-15T16:30:00",
+                          "number_format": "mm-dd-yy"
                         },
                         {
                           "kind": "string",
                           "value": "Europe/Rome"
+                        },
+                        {
+                          "kind": "boolean",
+                          "value": true
+                        },
+                        {
+                          "kind": "number",
+                          "value": 999.99
+                        },
+                        {
+                          "kind": "string",
+                          "value": "EUR"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.2
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.123
+                        },
+                        {
+                          "kind": "string",
+                          "value": "2026-06-15"
                         }
                       ]
                     },
@@ -370,7 +477,31 @@
                         },
                         {
                           "kind": "string",
-                          "value": "Europe/Rome"
+                          "value": "America/New_York"
+                        },
+                        {
+                          "kind": "boolean",
+                          "value": false
+                        },
+                        {
+                          "kind": "number",
+                          "value": 2500
+                        },
+                        {
+                          "kind": "string",
+                          "value": "USD"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.875
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
                         }
                       ]
                     }
@@ -379,10 +510,10 @@
                     {
                       "name": "ExportTable",
                       "display_name": "ExportTable",
-                      "ref": "A1:G3",
+                      "ref": "A1:M3",
                       "header_row": true,
                       "totals_row": false,
-                      "auto_filter_ref": "A1:G3",
+                      "auto_filter_ref": "A1:M3",
                       "columns": [
                         "UUID",
                         "Code",
@@ -390,7 +521,13 @@
                         "Amount",
                         "Created At",
                         "Valid At",
-                        "Valid Tz"
+                        "Valid Tz",
+                        "Enabled",
+                        "Price",
+                        "Currency",
+                        "Score",
+                        "Ratio",
+                        "Birthday"
                       ],
                       "style": {
                         "theme": "TableStyleMedium9",
@@ -419,7 +556,14 @@
             "display_name": "Alpha, \"quoted\"",
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -427,7 +571,14 @@
             "display_name": "Beta\nline",
             "amount": null,
             "created_at": "2026-06-16T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": null,
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -439,6 +590,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -499,6 +656,30 @@
                         {
                           "kind": "string",
                           "value": "Valid Tz"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Enabled"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Price"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Currency"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Score"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Ratio"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Birthday"
                         }
                       ]
                     },
@@ -527,12 +708,37 @@
                           "number_format": "mm-dd-yy"
                         },
                         {
-                          "kind": "blank",
-                          "value": null
+                          "kind": "date",
+                          "value": "2026-06-15T16:30:00",
+                          "number_format": "mm-dd-yy"
                         },
                         {
                           "kind": "string",
                           "value": "Europe/Rome"
+                        },
+                        {
+                          "kind": "boolean",
+                          "value": true
+                        },
+                        {
+                          "kind": "number",
+                          "value": 999.99
+                        },
+                        {
+                          "kind": "string",
+                          "value": "EUR"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.2
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.123
+                        },
+                        {
+                          "kind": "string",
+                          "value": "2026-06-15"
                         }
                       ]
                     },
@@ -566,7 +772,31 @@
                         },
                         {
                           "kind": "string",
-                          "value": "Europe/Rome"
+                          "value": "America/New_York"
+                        },
+                        {
+                          "kind": "boolean",
+                          "value": false
+                        },
+                        {
+                          "kind": "number",
+                          "value": 2500
+                        },
+                        {
+                          "kind": "string",
+                          "value": "USD"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.875
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
                         }
                       ]
                     }
@@ -575,10 +805,10 @@
                     {
                       "name": "ExportTable",
                       "display_name": "ExportTable",
-                      "ref": "A1:G3",
+                      "ref": "A1:M3",
                       "header_row": true,
                       "totals_row": false,
-                      "auto_filter_ref": "A1:G3",
+                      "auto_filter_ref": "A1:M3",
                       "columns": [
                         "UUID",
                         "Code",
@@ -586,7 +816,13 @@
                         "Amount",
                         "Created At",
                         "Valid At",
-                        "Valid Tz"
+                        "Valid Tz",
+                        "Enabled",
+                        "Price",
+                        "Currency",
+                        "Score",
+                        "Ratio",
+                        "Birthday"
                       ],
                       "style": {
                         "theme": "TableStyleMedium9",
@@ -615,7 +851,14 @@
             "display_name": "Alpha, \"quoted\"",
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -623,7 +866,14 @@
             "display_name": "Beta\nline",
             "amount": null,
             "created_at": "2026-06-16T10:00:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_at": null,
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -635,6 +885,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -695,6 +951,30 @@
                         {
                           "kind": "string",
                           "value": "Valid Tz"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Enabled"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Price"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Currency"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Score"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Ratio"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Birthday"
                         }
                       ]
                     },
@@ -723,12 +1003,37 @@
                           "number_format": "mm-dd-yy"
                         },
                         {
-                          "kind": "blank",
-                          "value": null
+                          "kind": "date",
+                          "value": "2026-06-15T16:30:00",
+                          "number_format": "mm-dd-yy"
                         },
                         {
                           "kind": "string",
                           "value": "Europe/Rome"
+                        },
+                        {
+                          "kind": "boolean",
+                          "value": true
+                        },
+                        {
+                          "kind": "number",
+                          "value": 999.99
+                        },
+                        {
+                          "kind": "string",
+                          "value": "EUR"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.2
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.123
+                        },
+                        {
+                          "kind": "string",
+                          "value": "2026-06-15"
                         }
                       ]
                     },
@@ -762,7 +1067,31 @@
                         },
                         {
                           "kind": "string",
-                          "value": "Europe/Rome"
+                          "value": "America/New_York"
+                        },
+                        {
+                          "kind": "boolean",
+                          "value": false
+                        },
+                        {
+                          "kind": "number",
+                          "value": 2500
+                        },
+                        {
+                          "kind": "string",
+                          "value": "USD"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.875
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
                         }
                       ]
                     }
@@ -771,10 +1100,10 @@
                     {
                       "name": "ExportTable",
                       "display_name": "ExportTable",
-                      "ref": "A1:G3",
+                      "ref": "A1:M3",
                       "header_row": true,
                       "totals_row": false,
-                      "auto_filter_ref": "A1:G3",
+                      "auto_filter_ref": "A1:M3",
                       "columns": [
                         "UUID",
                         "Code",
@@ -782,7 +1111,13 @@
                         "Amount",
                         "Created At",
                         "Valid At",
-                        "Valid Tz"
+                        "Valid Tz",
+                        "Enabled",
+                        "Price",
+                        "Currency",
+                        "Score",
+                        "Ratio",
+                        "Birthday"
                       ],
                       "style": {
                         "theme": "TableStyleMedium9",
@@ -812,7 +1147,13 @@
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
             "valid_at": "2026-06-15T14:30:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -821,7 +1162,13 @@
             "amount": null,
             "created_at": "2026-06-16T22:45:30Z",
             "valid_at": null,
-            "valid_tz": "America/New_York"
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -833,6 +1180,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -855,7 +1208,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
             "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York\r\n"
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,true,999.99,EUR,0.2,0.123,2026-06-15\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York,false,2500,USD,0.875,,\r\n"
           }
         ]
       }
@@ -872,7 +1225,13 @@
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
             "valid_at": "2026-06-15T14:30:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -881,7 +1240,13 @@
             "amount": null,
             "created_at": "2026-06-16T22:45:30Z",
             "valid_at": null,
-            "valid_tz": "America/New_York"
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -893,6 +1258,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -915,7 +1286,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
             "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York\r\n"
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,true,999.99,EUR,0.2,0.123,2026-06-15\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York,false,2500,USD,0.875,,\r\n"
           }
         ]
       }
@@ -932,7 +1303,13 @@
             "amount": 1234.5,
             "created_at": "2026-06-15T10:00:00Z",
             "valid_at": "2026-06-15T14:30:00Z",
-            "valid_tz": "Europe/Rome"
+            "valid_tz": "Europe/Rome",
+            "enabled": true,
+            "price": 999.99,
+            "price_currency": "EUR",
+            "score": 0.2,
+            "ratio": 0.123,
+            "birthday": "2026-06-15"
           },
           {
             "uuid": "u-2",
@@ -941,7 +1318,13 @@
             "amount": null,
             "created_at": "2026-06-16T22:45:30Z",
             "valid_at": null,
-            "valid_tz": "America/New_York"
+            "valid_tz": "America/New_York",
+            "enabled": false,
+            "price": 2500,
+            "price_currency": "USD",
+            "score": 0.875,
+            "ratio": null,
+            "birthday": null
           }
         ],
         "export": {
@@ -953,6 +1336,12 @@
             "fixture.created_at": "Created At",
             "fixture.valid_at": "Valid At",
             "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -975,7 +1364,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
             "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York\r\n"
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,true,999.99,EUR,0.2,0.123,2026-06-15\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York,false,2500,USD,0.875,,\r\n"
           }
         ]
       }
