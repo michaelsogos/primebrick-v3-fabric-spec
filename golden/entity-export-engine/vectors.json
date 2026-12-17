@@ -245,7 +245,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
             },
             "body_kind": "text",
-            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1234,50</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td>true</td><td>999,99 €</td><td>EUR</td><td>20,0000%</td><td>0,123</td><td>15/06/2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td><td></td><td>America/New_York</td><td>false</td><td>2500,00 USD</td><td>USD</td><td>87,5000%</td><td></td><td></td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1.234,5</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td>true</td><td>999,99 €</td><td>EUR</td><td>20%</td><td>0,123</td><td>15/06/2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td><td></td><td>America/New_York</td><td>false</td><td>2.500,00 USD</td><td>USD</td><td>87,5%</td><td></td><td></td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
           }
         ]
       }
@@ -406,7 +406,7 @@
                         {
                           "kind": "number",
                           "value": 1234.5,
-                          "number_format": "#,##0.00"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -438,12 +438,12 @@
                         {
                           "kind": "number",
                           "value": 0.2,
-                          "number_format": "0.0000%"
+                          "number_format": "0.#####%"
                         },
                         {
                           "kind": "number",
                           "value": 0.123,
-                          "number_format": "#,##0.000"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -470,7 +470,7 @@
                         {
                           "kind": "blank",
                           "value": null,
-                          "number_format": "#,##0.00"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -502,12 +502,12 @@
                         {
                           "kind": "number",
                           "value": 0.875,
-                          "number_format": "0.0000%"
+                          "number_format": "0.#####%"
                         },
                         {
                           "kind": "blank",
                           "value": null,
-                          "number_format": "#,##0.000"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "blank",
@@ -712,7 +712,7 @@
                         {
                           "kind": "number",
                           "value": 1234.5,
-                          "number_format": "#,##0.00"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -744,12 +744,12 @@
                         {
                           "kind": "number",
                           "value": 0.2,
-                          "number_format": "0.0000%"
+                          "number_format": "0.#####%"
                         },
                         {
                           "kind": "number",
                           "value": 0.123,
-                          "number_format": "#,##0.000"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -776,7 +776,7 @@
                         {
                           "kind": "blank",
                           "value": null,
-                          "number_format": "#,##0.00"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -808,12 +808,12 @@
                         {
                           "kind": "number",
                           "value": 0.875,
-                          "number_format": "0.0000%"
+                          "number_format": "0.#####%"
                         },
                         {
                           "kind": "blank",
                           "value": null,
-                          "number_format": "#,##0.000"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "blank",
@@ -1018,7 +1018,7 @@
                         {
                           "kind": "number",
                           "value": 1234.5,
-                          "number_format": "#,##0.00"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -1050,12 +1050,12 @@
                         {
                           "kind": "number",
                           "value": 0.2,
-                          "number_format": "0.0000%"
+                          "number_format": "0.#####%"
                         },
                         {
                           "kind": "number",
                           "value": 0.123,
-                          "number_format": "#,##0.000"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -1082,7 +1082,7 @@
                         {
                           "kind": "blank",
                           "value": null,
-                          "number_format": "#,##0.00"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "date",
@@ -1114,12 +1114,12 @@
                         {
                           "kind": "number",
                           "value": 0.875,
-                          "number_format": "0.0000%"
+                          "number_format": "0.#####%"
                         },
                         {
                           "kind": "blank",
                           "value": null,
-                          "number_format": "#,##0.000"
+                          "number_format": "#,##0.#####"
                         },
                         {
                           "kind": "blank",

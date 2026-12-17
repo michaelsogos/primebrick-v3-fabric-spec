@@ -114,7 +114,7 @@ describe("entity-export-engine contract — end-user behavior", () => {
     const html = goldenCases().find((c) => c.id === "happy/html-it-it-formatting-escaping");
     const body = html?.outcome?.responses?.[0]?.body;
     expect(body).toContain("&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;");
-    expect(body).toContain("<td>1234,50</td>");
+    expect(body, "plain number — no-padding quality standard (F5) + grouping-always (GROUP): 4-digit Italian groups like Excel/fiscal, never CLDR-sparse").toContain("<td>1.234,5</td>");
     expect(body).toContain("<td>15/06/2026, 12:00:00</td>");
   });
 
@@ -126,7 +126,7 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(body?.sheet_names).toEqual(["Fixture Entities"]);
     const sheet = body?.worksheets?.[0];
     expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz", "Enabled", "Price", "Currency", "Score", "Ratio", "Birthday"]);
-    expect(sheet?.rows?.[1]?.cells?.[3]).toEqual({ kind: "number", value: 1234.5 });
+    expect(sheet?.rows?.[1]?.cells?.[3]).toEqual({ kind: "number", value: 1234.5, number_format: "#,##0.#####" });
     expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T12:00:00", number_format: "dd/mm/yyyy hh:mm:ss" });
     expect(sheet?.tables?.[0]?.ref).toBe("A1:M3");
     expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz", "Enabled", "Price", "Currency", "Score", "Ratio", "Birthday"]);
@@ -164,8 +164,8 @@ describe("entity-export-engine contract — end-user behavior", () => {
       expect(cells?.[7], `${id}: enabled is a typed boolean cell`).toEqual({ kind: "boolean", value: true });
       expect(cells?.[8]?.kind, `${id}: price numeric`).toBe("number");
       expect(cells?.[8]?.number_format, `${id}: price carries the currency numFmt derived from uom linkage — zero dev declaration`).toContain("€");
-      expect(cells?.[10]?.number_format, `${id}: score carries the percent numFmt from uom percent`).toContain("%");
-      expect(cells?.[11]?.number_format, `${id}: ratio carries precision-3 from pg_type numeric(10,3)`).toContain("0.000");
+      expect(cells?.[10]?.number_format, `${id}: score percent — up-to-5 no-padding, ratified F5 quality-preserving standard`).toBe("0.#####%");
+      expect(cells?.[11]?.number_format, `${id}: ratio — up-to-5 no-padding optional digits, never invented zeros`).toBe("#,##0.#####");
       expect(cells?.[12]?.kind, `${id}: birthday is a date cell, not a string`).toBe("date");
       birthdays.push(String(cells?.[12]?.value));
     }
@@ -182,7 +182,8 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(body, "boolean renders canonical lowercase — ratified F1-a, never localized").toContain("<td>true</td>");
     expect(body).toContain("<td>false</td>");
     expect(body, "price formats as it-IT currency with the row currency code").toContain("999,99");
-    expect(body, "score formats as it-IT percent of the canonical fraction, precision 4 from numeric(5,4)").toContain("20,0000%");
+    expect(body, "per-row USD formats fiscal-padded AND grouping-always — 4-digit groups in Italian too (ratified GROUP)").toContain("2.500,00");
+    expect(body, "score formats as it-IT percent of the canonical fraction — no-padding: quality preserved, noise never").toContain("<td>20%</td>");
     expect(body, "ratio formats precision-3 from pg_type").toContain("0,123");
     expect(body, "birthday renders as locale calendar date, never shifted").toContain("15/06/2026");
   });
