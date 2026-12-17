@@ -44,6 +44,41 @@ const IT_DICT = {
   "fixture_module.entities.fixture_entity.plural": "Entità fixture",
 };
 
+const PATTERN_ROWS = [
+  {
+    uuid: "u-1",
+    code: "A-001",
+    display_name: "Alpha",
+    created_at: "2026-06-15T10:00:00Z",
+    valid_at: "2026-06-15T14:30:00Z",
+    valid_tz: "Europe/Rome",
+    birthday: "2026-09-15",
+  },
+  {
+    uuid: "u-2",
+    code: "B-002",
+    display_name: "Beta",
+    created_at: "2026-06-16T22:45:30Z",
+    // SAME instant as u-1 on purpose: the per-row iana proof — identical input,
+    // different rendered bytes driven purely by each row's own valid_tz.
+    valid_at: "2026-06-15T14:30:00Z",
+    valid_tz: "America/New_York",
+    birthday: "2026-09-15",
+  },
+];
+
+// Dev pattern overrides (export-formatting-engine lane Fase 3a — F6/F7
+// ratified): valid_at per-row source-iana conversion, created_at naked (UTC
+// components always — no arbitrary ambient zone), birthday textual month on
+// the civil date (September — exercises the en-GB `Sept` 4-letter trap).
+const PATTERN_FORMATS = {
+  fields: {
+    valid_at: { pattern: "dd/MM/yyyy HH:mm:{iana}" },
+    created_at: { pattern: "yyyy-MM-dd HH:mm" },
+    birthday: { pattern: "dd MMM yyyy" },
+  },
+};
+
 const CASES = [
   {
     id: "denial/file-type-invalid",
@@ -208,6 +243,81 @@ const CASES = [
         },
       ],
       export: { dict: EN_DICT },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "happy/csv-en-gb-pattern-zone-grammar",
+    // Multi-TZ: pattern rendering must be process-tz independent by
+    // construction — conversion comes ONLY from the declared zone suffix.
+    tzs: ["UTC", "Europe/Rome", "America/New_York"],
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: { dict: EN_DICT, formats: PATTERN_FORMATS },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "happy/xlsx-it-it-pattern-numfmt-culture",
+    // xlsx pattern conversion (F7 ratified): typed cells + LDML→numFmt
+    // conversion + culture pinning `[$-it-IT]` on textual-month formats —
+    // probe-proven on real Excel. Multi-TZ for process independence.
+    tzs: ["UTC", "Europe/Rome", "America/New_York"],
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: { dict: IT_DICT, formats: PATTERN_FORMATS },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=xlsx&locale=it-IT` }],
+    },
+  },
+  {
+    id: "happy/html-it-it-pattern-culture",
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: { dict: IT_DICT, formats: PATTERN_FORMATS },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=html&locale=it-IT` }],
+    },
+  },
+  {
+    id: "happy/csv-en-gb-pattern-offset",
+    // Fixed-offset conversion declared in the pattern: 10:00Z +02:00 = 12:00.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { created_at: { pattern: "dd/MM/yyyy HH:mm:{+02:00}" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/pattern-iana-without-sibling",
+    // `{iana}` on a column with no meta-derived timezoneField — construction
+    // error, never silent (F6 ratified). created_at has no iana sibling.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { created_at: { pattern: "dd/MM/yyyy HH:mm:{iana}" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/pattern-time-token-on-dateonly",
+    // The dev trap made loud: lowercase `mm` (minutes) on a civil-date column —
+    // time tokens on dateonly are a construction error, never a fake-midnight.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { birthday: { pattern: "dd/mm/yyyy" } } },
+      },
       probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
     },
   },

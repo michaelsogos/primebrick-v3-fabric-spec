@@ -50,6 +50,7 @@ export interface ExportScenarioInput {
     columns?: string[];
     entity_labels?: { singular: string; plural: string };
     dict?: Record<string, string>;
+    formats?: { fields?: Record<string, { pattern?: string }> };
   };
   probes?: { method: string; path: string; body?: unknown }[];
 }
@@ -150,6 +151,7 @@ function buildHandler(input: ExportScenarioInput) {
         'enabled', 'price', 'price_currency', 'score', 'ratio', 'birthday',
       ],
       ...(input.export?.entity_labels ? { entityLabels: input.export.entity_labels } : {}),
+      ...(input.export?.formats ? { formats: input.export.formats } : {}),
       templates: { xlsx: xlsxTemplate, html: htmlTemplate },
       dictResolver: async () => dict,
     } as never,

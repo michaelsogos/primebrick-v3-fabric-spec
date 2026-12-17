@@ -213,6 +213,103 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(new Set(rows1).size, 'the three pinned variants must be byte-identical — process tz is never product semantics').toBe(1);
   });
 
+  // ── Fase 3a — dev pattern overrides (F6/F7 ratificati 2026-12-18) ────────
+  // The end-user truths: the dev declares per-column patterns; conversion
+  // happens ONLY where declared (never ambient); xlsx keeps typed cells with
+  // culture-pinned numFmt; csv/html render byte-exact in request culture.
+
+  it("csv pattern — zone conversion happens ONLY where the dev declares it", () => {
+    const variants = ["utc", "europe-rome", "america-new-york"].map(
+      (tz) => `happy/csv-en-gb-pattern-zone-grammar-${tz}`,
+    );
+    const bodies: string[] = [];
+    for (const id of variants) {
+      const c = goldenCases().find((x) => x.id === id);
+      bodies.push(c?.outcome?.responses?.[0]?.body as string);
+    }
+    for (const [i, body] of bodies.entries()) {
+      // THE per-row proof: u-1 and u-2 carry the SAME valid_at instant
+      // (2026-06-15T14:30:00Z) — Rome row renders 16:30, New York row 10:30.
+      // The conversion is driven purely by each row's own declared data.
+      expect(body, `variant ${i}: u-1 valid_at renders the Rome wall via declared {iana}`).toContain(
+        ",15/06/2026 16:30,Europe/Rome,",
+      );
+      expect(body, `variant ${i}: u-2 SAME INSTANT renders the New York wall — per-row conversion made visible`).toContain(
+        ",15/06/2026 10:30,America/New_York,",
+      );
+      // Naked pattern = UTC components always (F6): 10:00Z stays 10:00 —
+      // nobody has the right to shift the value without a declaration.
+      expect(body, `variant ${i}: created_at naked pattern renders UTC components verbatim`).toContain(
+        ",2026-06-15 10:00,",
+      );
+      // birthday is September 15 — the en-GB short month is `Sept` (4 letters,
+      // byte-probed Intl fact), never `Sep`.
+      expect(body, `variant ${i}: birthday textual month renders the en-GB Sept trap correctly`).toContain(
+        "15 Sept 2026",
+      );
+    }
+    expect(
+      new Set(bodies).size,
+      "pattern rendering is byte-identical under every process zone — conversion is declared, never ambient",
+    ).toBe(1);
+  });
+
+  it("csv pattern offset — fixed-offset conversion declared in the pattern", () => {
+    const c = goldenCases().find((x) => x.id === "happy/csv-en-gb-pattern-offset");
+    const body = c?.outcome?.responses?.[0]?.body as string;
+    // 2026-06-15T10:00:00Z + 02:00 declared offset = 12:00 wall.
+    expect(body, "created_at with {+02:00} renders 12:00 — the declared conversion, byte-exact").toContain(
+      ",15/06/2026 12:00,",
+    );
+  });
+
+  it("xlsx pattern — typed cells preserved, numFmt converted with culture pinning", () => {
+    const variants = ["utc", "europe-rome", "america-new-york"].map(
+      (tz) => `happy/xlsx-it-it-pattern-numfmt-culture-${tz}`,
+    );
+    const facesValidAt: string[] = [];
+    for (const id of variants) {
+      const xlsx = goldenCases().find((x) => x.id === id);
+      const sheet = xlsx?.outcome?.responses?.[0]?.body?.worksheets?.[0];
+      const cells1 = sheet?.rows?.[1]?.cells;
+      const cells2 = sheet?.rows?.[2]?.cells;
+      // typed cells survive the override — the file stays a live data surface.
+      expect(cells1?.[5]?.kind, `${id}: valid_at stays a typed date cell under the dev pattern`).toBe("date");
+      expect(cells1?.[4]?.number_format, `${id}: created_at numFmt converted LDML→Excel`).toBe("yyyy-mm-dd hh:mm");
+      expect(cells1?.[5]?.number_format, `${id}: valid_at numFmt — no culture pin: no textual tokens`).toBe("dd/mm/yyyy hh:mm");
+      expect(
+        cells1?.[12]?.number_format,
+        `${id}: birthday numFmt carries the request-culture pin — F7: textual month renders Italian for EVERY reader`,
+      ).toBe("[$-it-IT]dd mmm yyyy");
+      facesValidAt.push(String(cells1?.[5]?.value), String(cells2?.[5]?.value));
+    }
+    // the per-row wall-clock baked into the serial — same instant, two walls.
+    expect(facesValidAt[0], "u-1 valid_at baked as the Rome wall").toBe("2026-06-15T16:30:00");
+    expect(facesValidAt[1], "u-2 valid_at SAME INSTANT baked as the New York wall").toBe("2026-06-15T10:30:00");
+  });
+
+  it("html pattern — byte-exact rendering in the request culture", () => {
+    const c = goldenCases().find((x) => x.id === "happy/html-it-it-pattern-culture");
+    const body = c?.outcome?.responses?.[0]?.body;
+    expect(body, "u-1 valid_at renders the Rome wall").toContain("<td>15/06/2026 16:30</td>");
+    expect(body, "u-2 SAME INSTANT renders the New York wall").toContain("<td>15/06/2026 10:30</td>");
+    expect(body, "birthday textual month renders Italian — giu-style short names").toContain("15 set 2026");
+    expect(body, "created_at naked UTC").toContain("<td>2026-06-15 10:00</td>");
+  });
+
+  it("pattern misuse is a loud construction error, never a silent degradation", () => {
+    const noSibling = goldenCases().find((x) => x.id === "denial/pattern-iana-without-sibling");
+    const timeOnDate = goldenCases().find((x) => x.id === "denial/pattern-time-token-on-dateonly");
+    const s1 = noSibling?.outcome?.responses?.[0]?.status;
+    const s2 = timeOnDate?.outcome?.responses?.[0]?.status;
+    expect(s1, "{iana} without a meta-derived timezoneField must REFUSE the export").not.toBe(200);
+    expect(s2, "time tokens on a civil-date column must REFUSE the export — never a fake midnight").not.toBe(200);
+    const body1 = JSON.stringify(noSibling?.outcome?.responses?.[0]?.body ?? "");
+    const body2 = JSON.stringify(timeOnDate?.outcome?.responses?.[0]?.body ?? "");
+    expect(body1, "the refusal names the problem — the dev reads what to fix").toMatch(/iana/i);
+    expect(body2, "the refusal names the dateonly violation").toMatch(/dateonly|date-only|civil/i);
+  });
+
   it("the python implementation is measured against the same golden", () => {
     const totals = reportTotals(REPORT_PY);
     expect(totals).not.toBeNull();
