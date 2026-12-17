@@ -375,7 +375,7 @@ describe("the language-neutral chapter — implementer-facing contract", () => {
       "Conformance",
       "Non-Goals",
     ]) {
-      expect(text, `chapter section missing: ${section}`).toMatch(new RegExp(`##\s*\d*\.?\s*${section}`, "i"));
+      expect(text, `chapter section missing: ${section}`).toMatch(new RegExp(`##\\s*\\d*\\.?\\s*${section}`, "i"));
     }
   });
 
@@ -383,7 +383,7 @@ describe("the language-neutral chapter — implementer-facing contract", () => {
     const text = chapterText();
     const golden = JSON.parse(require("node:fs").readFileSync("golden/entity-export-engine/vectors.json", "utf8"));
     const realIds = new Set(golden.cases.map((x: { id: string }) => x.id));
-    const cited = [...text.matchAll(/`((?:happy|denial)\/[a-z0-9-]+\/[a-z0-9-]+)`/g)].map((m) => m[1]);
+    const cited = [...text.matchAll(/`((?:happy|denial)\/[a-z0-9-]+)`/g)].map((m) => m[1]);
     expect(cited.length, "the chapter cites golden evidence — claims without measurement are lies").toBeGreaterThanOrEqual(8);
     for (const id of cited) expect(realIds.has(id), `cited id missing from golden: ${id}`).toBe(true);
   });

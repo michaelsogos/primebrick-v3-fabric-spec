@@ -2826,6 +2826,587 @@
       }
     },
     {
+      "id": "happy/csv-en-gb-pattern-token-forms-utc",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "created_at": {
+                "pattern": "yy/MM/dd"
+              },
+              "valid_at": {
+                "pattern": "MMMM dd yyyy 'at' HH 'o''clock':{-05:00}"
+              },
+              "birthday": {
+                "pattern": "dd MMMM yyyy"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ],
+        "tz": "UTC"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,26/06/15,June 15 2026 at 09 o'clock,Europe/Rome,,999.99,EUR,,,15 September 2026\r\nu-2,B-002,Beta,,26/06/16,June 15 2026 at 09 o'clock,America/New_York,,2500,USD,,,15 September 2026\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/csv-en-gb-pattern-token-forms-europe-rome",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "created_at": {
+                "pattern": "yy/MM/dd"
+              },
+              "valid_at": {
+                "pattern": "MMMM dd yyyy 'at' HH 'o''clock':{-05:00}"
+              },
+              "birthday": {
+                "pattern": "dd MMMM yyyy"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ],
+        "tz": "Europe/Rome"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,26/06/15,June 15 2026 at 09 o'clock,Europe/Rome,,999.99,EUR,,,15 September 2026\r\nu-2,B-002,Beta,,26/06/16,June 15 2026 at 09 o'clock,America/New_York,,2500,USD,,,15 September 2026\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/csv-en-gb-pattern-token-forms-america-new-york",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "created_at": {
+                "pattern": "yy/MM/dd"
+              },
+              "valid_at": {
+                "pattern": "MMMM dd yyyy 'at' HH 'o''clock':{-05:00}"
+              },
+              "birthday": {
+                "pattern": "dd MMMM yyyy"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ],
+        "tz": "America/New_York"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,26/06/15,June 15 2026 at 09 o'clock,Europe/Rome,,999.99,EUR,,,15 September 2026\r\nu-2,B-002,Beta,,26/06/16,June 15 2026 at 09 o'clock,America/New_York,,2500,USD,,,15 September 2026\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/pattern-invalid-iana",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "created_at": {
+                "pattern": "dd/MM/yyyy:{Not/AZone}"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 500,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
+              "title": "Error",
+              "status": 500,
+              "detail": "invalid IANA timezone \"Not/AZone\" in export pattern zone suffix",
+              "instance": "/api/v1/entities/fixture_entity/export",
+              "internal_code": "INTERNAL_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/pattern-on-string-column",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "code": {
+                "pattern": "dd/MM/yyyy"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 500,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
+              "title": "Error",
+              "status": 500,
+              "detail": "export pattern for column \"code\" declared on type \"string\" — datetime-family patterns are the Fase-3a surface (numeric patterns arrive with Fase 3b)",
+              "instance": "/api/v1/entities/fixture_entity/export",
+              "internal_code": "INTERNAL_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/pattern-no-tokens",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "created_at": {
+                "pattern": "//--"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 500,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
+              "title": "Error",
+              "status": 500,
+              "detail": "export pattern for column \"created_at\" carries no date tokens at all — \"//--\"",
+              "instance": "/api/v1/entities/fixture_entity/export",
+              "internal_code": "INTERNAL_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "denial/pattern-zone-on-dateonly",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha",
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome",
+            "birthday": "2026-09-15",
+            "price": 999.99,
+            "price_currency": "EUR"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta",
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "America/New_York",
+            "birthday": "2026-09-15",
+            "price": 2500,
+            "price_currency": "USD"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture.enabled": "Enabled",
+            "fixture.price": "Price",
+            "fixture.price_currency": "Currency",
+            "fixture.score": "Score",
+            "fixture.ratio": "Ratio",
+            "fixture.birthday": "Birthday",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          },
+          "formats": {
+            "fields": {
+              "birthday": {
+                "pattern": "dd/MM/yyyy:{Europe/Rome}"
+              }
+            }
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 500,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
+              "title": "Error",
+              "status": 500,
+              "detail": "export pattern for column \"birthday\": a zone suffix on a dateonly civil-date column is meaningless — a calendar date belongs to no timezone",
+              "instance": "/api/v1/entities/fixture_entity/export",
+              "internal_code": "INTERNAL_ERROR",
+              "severity": "HIGH"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "denial/pattern-time-token-on-dateonly",
       "input": {
         "op_kind": "entity_scenario",

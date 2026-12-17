@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 421,
+    "total": 428,
     "negative": 27
   },
   "cases": [
@@ -242,7 +242,31 @@
       "negative": false
     },
     {
+      "name": "entity-export-engine/denial/pattern-invalid-iana",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-no-tokens",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-on-string-column",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-export-engine/denial/pattern-time-token-on-dateonly",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-zone-on-dateonly",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
@@ -267,6 +291,24 @@
     },
     {
       "name": "entity-export-engine/happy/csv-en-gb-pattern-offset",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-utc",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false

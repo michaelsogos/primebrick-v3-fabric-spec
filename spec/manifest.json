@@ -285,12 +285,12 @@
     {
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
-      "spec_chapter": null,
-      "spec_version": null,
+      "spec_chapter": "spec/entity-export.md",
+      "spec_version": "0.1.0",
       "golden": "golden/entity-export-engine/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 20
+        "cases": 27
       }
     },
     {

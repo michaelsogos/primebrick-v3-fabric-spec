@@ -315,6 +315,87 @@ const CASES = [
     },
   },
   {
+    id: "happy/csv-en-gb-pattern-token-forms",
+    // The FULL token grammar measured, one case five facts (SPEC-CHAPTER
+    // coverage): year2 `yy`, long-month MMMM, negative fixed offset,
+    // quoted literals ('at' — letters that unquoted would be typo-guard
+    // errors), and the ICU '' escape inside quotes ('o''clock' renders
+    // o'clock — the apostrophe survives). Multi-TZ pinned: rendering is
+    // process-tz independent by construction.
+    tzs: ["UTC", "Europe/Rome", "America/New_York"],
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: {
+          fields: {
+            created_at: { pattern: "yy/MM/dd" },
+            valid_at: { pattern: "MMMM dd yyyy 'at' HH 'o''clock':{-05:00}" },
+            birthday: { pattern: "dd MMMM yyyy" },
+          },
+        },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/pattern-invalid-iana",
+    // A zone suffix that is not a real IANA name — construction error at
+    // export construction, never a mid-stream failure.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { created_at: { pattern: "dd/MM/yyyy:{Not/AZone}" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/pattern-on-string-column",
+    // Pattern declared on a non-datetime-family column (code is string) —
+    // the Fase-3a surface is datetime-family only, loudly.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { code: { pattern: "dd/MM/yyyy" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/pattern-no-tokens",
+    // Punctuation-only pattern — no date tokens at all is a construction
+    // error, never an echo of literals.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { created_at: { pattern: "//--" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/pattern-zone-on-dateonly",
+    // A zone suffix on a civil-date column is meaningless — a calendar date
+    // belongs to no timezone. Construction error, never silent.
+    input: {
+      op_kind: "entity_scenario",
+      rows: PATTERN_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { birthday: { pattern: "dd/MM/yyyy:{Europe/Rome}" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
     id: "denial/pattern-time-token-on-dateonly",
     // The dev trap made loud: lowercase `mm` (minutes) on a civil-date column —
     // time tokens on dateonly are a construction error, never a fake-midnight.
