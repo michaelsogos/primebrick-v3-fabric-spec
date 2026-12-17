@@ -149,8 +149,13 @@ def build_handler(inp):
         },
         "dict_resolver": dict_resolver,
     }
-    if export_in.get("columns"):
-        export_cfg["columns"] = export_in["columns"]
+    # Mirror of the reference fixture: the fixture entity's dev explicitly
+    # exports the full census INCLUDING the iana-helper valid_tz — the export
+    # exists to exercise the toggle surface end-to-end, so the tz column is a
+    # first-class export citizen here. input.export.columns still overrides.
+    export_cfg["columns"] = export_in.get("columns") or [
+        "uuid", "code", "display_name", "amount", "created_at", "valid_at", "valid_tz",
+    ]
     if export_in.get("entity_labels"):
         export_cfg["entity_labels"] = export_in["entity_labels"]
 
