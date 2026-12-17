@@ -44,6 +44,37 @@ const IT_DICT = {
   "fixture_module.entities.fixture_entity.plural": "Entità fixture",
 };
 
+const NUMERIC_ROWS = [
+  {
+    uuid: "u-1",
+    code: "A-001",
+    display_name: "Alpha",
+    created_at: "2026-06-15T10:00:00Z",
+    valid_at: "2026-06-15T14:30:00Z",
+    valid_tz: "Europe/Rome",
+    birthday: "2026-09-15",
+    amount: 1234.5,
+    ratio: 0.125,
+    score: 0.2,
+    price: 999.99,
+    price_currency: "EUR",
+  },
+  {
+    uuid: "u-2",
+    code: "B-002",
+    display_name: "Beta",
+    created_at: "2026-06-16T22:45:30Z",
+    valid_at: "2026-06-15T14:30:00Z",
+    valid_tz: "America/New_York",
+    birthday: "2026-09-15",
+    amount: 2500.75,
+    ratio: 0.5,
+    score: 0.075,
+    price: 2500,
+    price_currency: "USD",
+  },
+];
+
 const PATTERN_ROWS = [
   {
     uuid: "u-1",
@@ -391,6 +422,153 @@ const CASES = [
       export: {
         dict: EN_DICT,
         formats: { fields: { birthday: { pattern: "dd/MM/yyyy:{Europe/Rome}" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "happy/csv-pattern-numeric-invariant",
+    // THE F8 ratification proof: the probe carries locale=it-IT on purpose —
+    // naked numeric patterns in csv render CULTURE-INVARIANT regardless of
+    // the request culture. The bytes are the ETL truth: `#,##0.00` renders
+    // invariant en-shape (comma grouping — RFC4180 quoting carries it),
+    // `#0.00` is the bank-file shape, `0%` multiplies by 100 ICU-style.
+    // ratio 0.125 measures round-half-up explicitly (exact in binary FP).
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: IT_DICT,
+        formats: {
+          fields: {
+            amount: { pattern: "#,##0.00" },
+            ratio: { pattern: "#0.00" },
+            score: { pattern: "0%" },
+          },
+        },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv&locale=it-IT` }],
+    },
+  },
+  {
+    id: "happy/csv-pattern-numeric-declared-culture",
+    // The commercialista proof: `:{it-IT}` forces the declared culture even
+    // in csv and even in an en-GB request — amount renders `1.234,50` while
+    // the naked sibling column renders invariant alongside: declared culture
+    // owns exactly its own column, never the row.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: {
+          fields: {
+            amount: { pattern: "#,##0.00:{it-IT}" },
+            ratio: { pattern: "#0.00" },
+          },
+        },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "happy/html-pattern-numeric-culture",
+    // html is the human document: the naked pattern renders in the REQUEST
+    // culture (it-IT — comma decimal, dot grouping), and `:{raw}` forces
+    // invariant even here — price row u-2 proves invariant grouping `2,500.00`
+    // inside the Italian document. price is currency-meta: a pattern without
+    // the currency token renders it as a plain number — the dev owns the
+    // structure, always.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: IT_DICT,
+        formats: {
+          fields: {
+            amount: { pattern: "#,##0.00" },
+            price: { pattern: "#,##0.00:{raw}" },
+          },
+        },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=html&locale=it-IT` }],
+    },
+  },
+  {
+    id: "happy/xlsx-pattern-numeric-numfmt",
+    // xlsx conversion is mechanical: typed numeric cells always, the pattern
+    // becomes the numFmt byte-exactly; `0%` is a native numFmt; the currency
+    // token resolves per-row — naked in xlsx resolves INVARIANT = ISO code
+    // literals (the data-surface culture), EUR on u-1, USD on u-2.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: {
+          fields: {
+            amount: { pattern: "#,##0.00" },
+            score: { pattern: "0%" },
+            price: { pattern: "#,##0.00 ¤" },
+          },
+        },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=xlsx` }],
+    },
+  },
+  {
+    id: "denial/numeric-pattern-scientific",
+    // Scientific notation is outside the closed subset — construction error,
+    // never a silent pass-through.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { amount: { pattern: "0.00E0" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/numeric-pattern-currency-on-plain",
+    // The currency token on a column without currency meta — there is no
+    // per-row currency data to resolve, ever. Construction error.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { amount: { pattern: "#,##0.00 ¤" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/numeric-pattern-culture-not-measured",
+    // `de-DE` is a structurally valid BCP-47 tag but outside the measured
+    // culture set — the honest extensibility contract: adding a culture
+    // means measuring the reference, never a silent fallback.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { amount: { pattern: "#,##0.00:{de-DE}" } } },
+      },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
+    },
+  },
+  {
+    id: "denial/numeric-pattern-on-datetime-column",
+    // The inverse type-applicability proof: a numeric pattern on a datetime
+    // column — the grammar families are disjoint and the type decides loudly.
+    input: {
+      op_kind: "entity_scenario",
+      rows: NUMERIC_ROWS,
+      export: {
+        dict: EN_DICT,
+        formats: { fields: { created_at: { pattern: "#,##0.00" } } },
       },
       probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
     },

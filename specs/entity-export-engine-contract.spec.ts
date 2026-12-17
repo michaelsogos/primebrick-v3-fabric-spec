@@ -403,3 +403,104 @@ describe("the language-neutral chapter — implementer-facing contract", () => {
     }
   });
 });
+
+
+// ---------------------------------------------------------------------------
+// Fase 3b — numeric pattern override (B.8 + F8 ratificati 2026-12-18).
+// The end-user truths, byte-exact: naked patterns render CULTURE-INVARIANT
+// in csv (the DATA-ETL surface) regardless of request culture; html follows
+// the request culture because the surface IS culture; `:{raw}` and
+// `:{<bcp47>}` are the dev's explicit pins across every surface. Rounding is
+// half-up in the decimal domain, owned by the interpreter, never library luck.
+// ---------------------------------------------------------------------------
+
+describe("numeric pattern override — end-user behavior (Fase 3b)", () => {
+  const caseBody = (id: string): any =>
+    goldenCases().find((x) => x.id === id)?.outcome?.responses?.[0];
+
+  it("csv naked patterns render culture-invariant — even under an it-IT request", () => {
+    // THE F8 ratification proof: the probe carries locale=it-IT on purpose.
+    // The bytes must be the invariant en-shape — invariant is the "UTC of
+    // numbers": deterministic, never ambient, suitable for DATA-ETL surfaces.
+    const res = caseBody("happy/csv-pattern-numeric-invariant");
+    expect(res?.status, "the export succeeds").toBe(200);
+    const body = res?.body as string;
+    // amount `#,##0.00`: grouping comma inside the value — RFC4180 quoting
+    // carries it, invariant separators (comma grouping, dot decimal).
+    expect(body, "u-1 amount invariant grouped — quoted because the grouping comma is inside").toContain(
+      ',"1,234.50",',
+    );
+    expect(body, "u-2 amount invariant grouped").toContain(',"2,500.75",');
+    // ratio `#0.00`: the bank-file shape — no grouping, no quoting; 0.125
+    // measures round-half-up in the decimal domain (exact in binary FP).
+    expect(body, "u-1 ratio rounds half-up to 0.13 — never library-luck rounding").toContain(",0.13,");
+    expect(body, "u-2 ratio padded to the declared width").toContain(",0.50,");
+    // score `0%`: ICU percent multiplies by 100 — 0.2 renders 20%; and the
+    // decimal-domain rounding proof: 0.075 x100 = 7.5, half-up renders 8%
+    // (binary FP would say 7 — the interpreter rounds decimal digits).
+    expect(body, "u-1 score 0.2 renders 20% — the x100 ICU truth").toContain(",20%,");
+    expect(body, "u-2 score 0.075 renders 8% — decimal-domain half-up of exactly 7.5").toContain(",8%,");
+    // and the decisive negative: NO Italian-shaped number anywhere — the
+    // request culture must not leak into the csv surface.
+    expect(body, "no comma-decimal Italian shape leaks into csv — invariant is absolute").not.toContain("1.234,50");
+  });
+
+  it("csv declared culture — :{it-IT} forces Italian bytes in an en-GB request, per-column only", () => {
+    // The commercialista proof: the dev pins the culture explicitly; the
+    // naked sibling column renders invariant alongside — the declaration
+    // owns exactly its own column, never the row.
+    const res = caseBody("happy/csv-pattern-numeric-declared-culture");
+    expect(res?.status).toBe(200);
+    const body = res?.body as string;
+    expect(body, "u-1 amount declared-Italian — comma decimal, dot grouping").toContain(',"1.234,50",');
+    expect(body, "u-2 amount declared-Italian").toContain(',"2.500,75",');
+    expect(body, "u-1 ratio naked stays invariant in the same row — per-column resolution").toContain(",0.13,");
+  });
+
+  it("html naked patterns follow the request culture — :{raw} overrides even the human surface", () => {
+    const res = caseBody("happy/html-pattern-numeric-culture");
+    expect(res?.status).toBe(200);
+    const body = res?.body as string;
+    // amount `#,##0.00` naked in an it-IT html: the request culture shapes it.
+    expect(body, "u-1 amount renders Italian — the human surface IS culture").toContain("<td>1.234,50</td>");
+    expect(body, "u-2 amount renders Italian").toContain("<td>2.500,75</td>");
+    // price `#,##0.00:{raw}`: invariant even here — and the currency-meta
+    // column renders as a plain number because the dev's pattern carries no
+    // currency token: the dev owns the structure, always.
+    expect(body, "u-1 price raw — invariant inside the Italian document").toContain("<td>999.99</td>");
+    expect(body, "u-2 price raw — invariant grouping proof: 2,500.00").toContain("<td>2,500.00</td>");
+  });
+
+  it("xlsx numeric patterns — typed cells, mechanical numFmt, per-row invariant currency literals", () => {
+    const res = caseBody("happy/xlsx-pattern-numeric-numfmt");
+    expect(res?.status).toBe(200);
+    const sheet = res?.body?.worksheets?.[0];
+    const cells1 = sheet?.rows?.[1]?.cells;
+    const cells2 = sheet?.rows?.[2]?.cells;
+    // amount index 3 — typed number, mechanical numFmt conversion.
+    expect(cells1?.[3]?.kind, "amount stays a typed numeric cell — the data surface never dies").toBe("number");
+    expect(cells1?.[3]?.value, "the raw value is preserved — formatting is display-only").toBe(1234.5);
+    expect(cells1?.[3]?.number_format, "numFmt is the pattern byte-exactly — conversion is mechanical").toBe("#,##0.00");
+    // score index 10 — percent numFmt native.
+    expect(cells1?.[10]?.number_format, "percent pattern converts to native numFmt").toBe("0%");
+    // price index 8 — `¤` resolves per-row; naked in xlsx resolves INVARIANT
+    // (data surface) = ISO code literals: EUR on u-1, USD on u-2.
+    expect(cells1?.[8]?.number_format, "u-1 EUR row — invariant ISO literal").toBe('#,##0.00 "EUR"');
+    expect(cells2?.[8]?.number_format, "u-2 USD row — same column, per-row resolution").toBe('#,##0.00 "USD"');
+    expect(cells1?.[8]?.kind, "price stays a typed numeric cell").toBe("number");
+  });
+
+  it("numeric misuse is a loud construction error naming the violation", () => {
+    for (const [id, rx, why] of [
+      ["denial/numeric-pattern-scientific", /scientific|excluded|E\b/i, "scientific notation is outside the closed subset"],
+      ["denial/numeric-pattern-currency-on-plain", /currency/i, "currency token without currency meta — no per-row data exists"],
+      ["denial/numeric-pattern-culture-not-measured", /culture|measured|de-DE/i, "unmeasured culture — the honest extensibility contract"],
+      ["denial/numeric-pattern-on-datetime-column", /numeric|datetime|type/i, "numeric grammar on a datetime column — disjoint families"],
+    ] as const) {
+      const res = caseBody(id);
+      expect(res?.status, `${id}: the export must be refused — never silent degradation`).not.toBe(200);
+      const body = JSON.stringify(res?.body ?? "");
+      expect(body, `${id}: the refusal names what the dev must fix — ${why}`).toMatch(rx);
+    }
+  });
+});
