@@ -180,6 +180,8 @@ def build_handler(inp):
     ]
     if export_in.get("entity_labels"):
         export_cfg["entity_labels"] = export_in["entity_labels"]
+    if export_in.get("formats"):
+        export_cfg["formats"] = export_in["formats"]
 
     permissions = dict(EXPORT_PERMISSIONS)
     for key, value in (inp.get("permissions") or {}).items():

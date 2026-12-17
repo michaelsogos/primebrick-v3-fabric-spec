@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 411,
+    "total": 421,
     "negative": 27
   },
   "cases": [
@@ -236,6 +236,18 @@
       "negative": false
     },
     {
+      "name": "entity-export-engine/denial/pattern-iana-without-sibling",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-time-token-on-dateonly",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-export-engine/happy/csv-en-gb-canonical-america-new-york",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
@@ -254,6 +266,30 @@
       "negative": false
     },
     {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-offset",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-export-engine/happy/csv-en-gb-quoting",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
@@ -261,6 +297,12 @@
     },
     {
       "name": "entity-export-engine/happy/html-it-it-formatting-escaping",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/html-it-it-pattern-culture",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
@@ -279,6 +321,24 @@
     },
     {
       "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-utc",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
