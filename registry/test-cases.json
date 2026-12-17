@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 428,
+    "total": 436,
     "negative": 27
   },
   "cases": [
@@ -236,6 +236,30 @@
       "negative": false
     },
     {
+      "name": "entity-export-engine/denial/numeric-pattern-culture-not-measured",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/numeric-pattern-currency-on-plain",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/numeric-pattern-on-datetime-column",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/numeric-pattern-scientific",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-export-engine/denial/pattern-iana-without-sibling",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
@@ -338,6 +362,18 @@
       "negative": false
     },
     {
+      "name": "entity-export-engine/happy/csv-pattern-numeric-declared-culture",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-pattern-numeric-invariant",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-export-engine/happy/html-it-it-formatting-escaping",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
@@ -345,6 +381,12 @@
     },
     {
       "name": "entity-export-engine/happy/html-it-it-pattern-culture",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/html-pattern-numeric-culture",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
@@ -381,6 +423,12 @@
     },
     {
       "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-pattern-numeric-numfmt",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false

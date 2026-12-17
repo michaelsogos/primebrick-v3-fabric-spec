@@ -3231,7 +3231,7 @@
               "type": "https://primebrick.io/errors/INTERNAL_ERROR",
               "title": "Error",
               "status": 500,
-              "detail": "export pattern for column \"code\" declared on type \"string\" — datetime-family patterns are the Fase-3a surface (numeric patterns arrive with Fase 3b)",
+              "detail": "export pattern for column \"code\": datetime-family pattern on type \"string\" — the pattern family must match the column type family (datetime patterns apply to datetime/date/dateonly)",
               "instance": "/api/v1/entities/fixture_entity/export",
               "internal_code": "INTERNAL_ERROR",
               "severity": "HIGH"
@@ -3483,20 +3483,13 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 200,
             "headers": {
-              "content-type": "application/json"
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
-            "body_kind": "json",
-            "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"amount\" carries no date tokens at all — \"#,##0.00\"",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
-            }
+            "body_kind": "text",
+            "body": "﻿UUID,Codice,Nome visualizzato,Importo,Creato il,Valido dal,Fuso validità,Attivo,Prezzo,Valuta,Punteggio,Rapporto,Compleanno\r\nu-1,A-001,Alpha,\"1,234.50\",2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,,999.99,EUR,20%,0.13,2026-09-15\r\nu-2,B-002,Beta,\"2,500.75\",2026-06-16T22:45:30.000Z,2026-06-15T14:30:00.000Z,America/New_York,,2500,USD,8%,0.50,2026-09-15\r\n"
           }
         ]
       }
@@ -3575,20 +3568,13 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 200,
             "headers": {
-              "content-type": "application/json"
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
-            "body_kind": "json",
-            "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "invalid IANA timezone \"it-IT\" in export pattern zone suffix",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
-            }
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,\"1.234,50\",2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,,999.99,EUR,0.2,0.13,2026-09-15\r\nu-2,B-002,Beta,\"2.500,75\",2026-06-16T22:45:30.000Z,2026-06-15T14:30:00.000Z,America/New_York,,2500,USD,0.075,0.50,2026-09-15\r\n"
           }
         ]
       }
@@ -3667,20 +3653,13 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 200,
             "headers": {
-              "content-type": "application/json"
+              "content-type": "text/html",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
             },
-            "body_kind": "json",
-            "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"amount\" carries no date tokens at all — \"#,##0.00\"",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
-            }
+            "body_kind": "text",
+            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>Alpha</td><td>1.234,50</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td></td><td>999.99</td><td>EUR</td><td>20%</td><td>0,125</td><td>15/09/2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta</td><td>2.500,75</td><td>17/06/2026, 00:45:30</td><td>15/06/2026</td><td>America/New_York</td><td></td><td>2,500.00</td><td>USD</td><td>7,5%</td><td>0,5</td><td>15/09/2026</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
           }
         ]
       }
@@ -3762,19 +3741,240 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 200,
             "headers": {
-              "content-type": "application/json"
+              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
             },
-            "body_kind": "json",
+            "body_kind": "xlsx_semantics",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"amount\" carries no date tokens at all — \"#,##0.00\"",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "sheet_names": [
+                "Fixture Entities"
+              ],
+              "worksheets": [
+                {
+                  "name": "Fixture Entities",
+                  "rows": [
+                    {
+                      "row": 1,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "UUID"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Code"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Display Name"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Amount"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Created At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid Tz"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Enabled"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Price"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Currency"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Score"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Ratio"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Birthday"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 2,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-1"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "A-001"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Alpha"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 1234.5,
+                          "number_format": "#,##0.00"
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-15T12:00:00",
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-15T16:30:00",
+                          "number_format": "dd/mm/yyyy"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "number",
+                          "value": 999.99,
+                          "number_format": "#,##0.00 \"EUR\""
+                        },
+                        {
+                          "kind": "string",
+                          "value": "EUR"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.2,
+                          "number_format": "0%"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.125,
+                          "number_format": "#,##0.#####"
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-09-15T00:00:00",
+                          "number_format": "dd/mm/yyyy"
+                        }
+                      ]
+                    },
+                    {
+                      "row": 3,
+                      "cells": [
+                        {
+                          "kind": "string",
+                          "value": "u-2"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "B-002"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Beta"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 2500.75,
+                          "number_format": "#,##0.00"
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-17T00:45:30",
+                          "number_format": "dd/mm/yyyy hh:mm:ss"
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-06-15T10:30:00",
+                          "number_format": "dd/mm/yyyy"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "America/New_York"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "number",
+                          "value": 2500,
+                          "number_format": "#,##0.00 \"USD\""
+                        },
+                        {
+                          "kind": "string",
+                          "value": "USD"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.075,
+                          "number_format": "0%"
+                        },
+                        {
+                          "kind": "number",
+                          "value": 0.5,
+                          "number_format": "#,##0.#####"
+                        },
+                        {
+                          "kind": "date",
+                          "value": "2026-09-15T00:00:00",
+                          "number_format": "dd/mm/yyyy"
+                        }
+                      ]
+                    }
+                  ],
+                  "tables": [
+                    {
+                      "name": "ExportTable",
+                      "display_name": "ExportTable",
+                      "ref": "A1:M3",
+                      "header_row": true,
+                      "totals_row": false,
+                      "auto_filter_ref": "A1:M3",
+                      "columns": [
+                        "UUID",
+                        "Code",
+                        "Display Name",
+                        "Amount",
+                        "Created At",
+                        "Valid At",
+                        "Valid Tz",
+                        "Enabled",
+                        "Price",
+                        "Currency",
+                        "Score",
+                        "Ratio",
+                        "Birthday"
+                      ],
+                      "style": {
+                        "theme": "TableStyleMedium9",
+                        "show_first_column": false,
+                        "show_last_column": false,
+                        "show_row_stripes": true,
+                        "show_column_stripes": false
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -3860,7 +4060,7 @@
               "type": "https://primebrick.io/errors/INTERNAL_ERROR",
               "title": "Error",
               "status": 500,
-              "detail": "export pattern for column \"amount\": unknown token letter \"E\" in \"0.00E0\" — the supported subset is yyyy yy MMMM MMM MM dd HH mm ss (letters never pass silently: typo-guard)",
+              "detail": "export pattern for column \"amount\": scientific notation is outside the closed numeric subset — \"E\" in \"0.00E0\" is a construction error, never silent",
               "instance": "/api/v1/entities/fixture_entity/export",
               "internal_code": "INTERNAL_ERROR",
               "severity": "HIGH"
@@ -3949,7 +4149,7 @@
               "type": "https://primebrick.io/errors/INTERNAL_ERROR",
               "title": "Error",
               "status": 500,
-              "detail": "export pattern for column \"amount\" carries no date tokens at all — \"#,##0.00 ¤\"",
+              "detail": "export pattern for column \"amount\": the currency token ¤ requires currency meta — this column carries no per-row currency data to resolve (never silent)",
               "instance": "/api/v1/entities/fixture_entity/export",
               "internal_code": "INTERNAL_ERROR",
               "severity": "HIGH"
@@ -4038,7 +4238,7 @@
               "type": "https://primebrick.io/errors/INTERNAL_ERROR",
               "title": "Error",
               "status": 500,
-              "detail": "invalid IANA timezone \"de-DE\" in export pattern zone suffix",
+              "detail": "export pattern for column \"amount\": culture \"de-DE\" is outside the measured culture set [en-GB, it-IT, raw] — adding a culture means measuring the reference and extending the tables, never a silent fallback",
               "instance": "/api/v1/entities/fixture_entity/export",
               "internal_code": "INTERNAL_ERROR",
               "severity": "HIGH"
@@ -4127,7 +4327,7 @@
               "type": "https://primebrick.io/errors/INTERNAL_ERROR",
               "title": "Error",
               "status": 500,
-              "detail": "export pattern for column \"created_at\" carries no date tokens at all — \"#,##0.00\"",
+              "detail": "export pattern for column \"created_at\": numeric pattern on type \"datetime\" — the pattern family must match the column type family (numeric patterns apply to number/currency/percentage)",
               "instance": "/api/v1/entities/fixture_entity/export",
               "internal_code": "INTERNAL_ERROR",
               "severity": "HIGH"

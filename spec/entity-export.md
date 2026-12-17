@@ -1,6 +1,6 @@
 # Entity Export Engine
 
-Specification version: 0.1.0
+Specification version: 0.2.0
 
 Status: Draft — the golden vector format is frozen (`spec/golden-format.md`)
 
@@ -140,10 +140,16 @@ The dev MAY declare a per-column pattern at `formats.fields.<column>.pattern`.
 The pattern is the dev's voice and MUST win over every meta-derived rendering,
 in every format, transversally.
 
-### 7.1 Token grammar
+The pattern grammar is two **disjoint families** — datetime and numeric —
+classified by content, never by column type: a pattern carrying any unquoted
+digit token `0` or `#` is numeric; every other pattern is datetime. Each
+family validates against its own type family and carries its own
+construction-error surface. Evidence: `denial/numeric-pattern-on-datetime-column`.
 
-The pattern body is a sequence of tokens and literals. The supported token
-subset is closed:
+### 7.1 Datetime token grammar
+
+The datetime pattern body is a sequence of tokens and literals. The supported
+token subset is closed:
 
 ```
 yyyy  year, 4+ digits           yy    year, 2 digits
@@ -168,14 +174,92 @@ ss    second, 2 digits
 
 ### 7.2 Type applicability
 
-1. In this specification version patterns apply to datetime-family columns
-   only. A pattern declared on any other column type MUST be a construction
-   error. Evidence: `denial/pattern-on-string-column`.
+1. The pattern family MUST match the column type family. A datetime-family
+   pattern on a non-datetime column, or a numeric-family pattern on a
+   non-numeric column, MUST be a construction error. Evidence:
+   `denial/pattern-on-string-column`, `denial/numeric-pattern-on-datetime-column`.
 2. On civil-date columns, time tokens (`HH`, `mm`, `ss`) MUST be construction
    errors — a calendar date has no hours and is never a fake midnight.
    Evidence: `denial/pattern-time-token-on-dateonly`.
+3. Numeric patterns apply to `number`, `currency` and `percentage` columns.
+   The currency token `¤`/`¤¤` is valid ONLY on `currency` columns — it
+   resolves per-row from the row's own currency-meta sibling, and a currency
+   token on a plain numeric column MUST be a construction error (never silent,
+   because no per-row currency data exists to resolve). Evidence:
+   `denial/numeric-pattern-currency-on-plain`.
 
-### 7.3 Pattern rendering per format
+### 7.3 Numeric token grammar
+
+The numeric pattern body follows the closed ICU decimal subset:
+
+```
+0     digit-always              #     digit-if-significant
+.     decimal point             ,     grouping separator
+%     percent (value x100)      ;     negative subpattern separator
+¤     currency display symbol   ¤¤    currency ISO code
+```
+
+1. Digit tokens `0` and `#` MUST be present at least once — a numeric pattern
+   carrying no digit tokens is a construction error.
+2. `%` MUST appear at most once per subpattern; `¤` at most once per
+   subpattern. The currency position in the pattern is the dev's voice —
+   prefix or suffix, the pattern owns placement.
+3. LDML quoting rules are identical to the datetime family: `'...'` literal
+   sections, `''` apostrophe escape inside and outside quotes.
+4. Scientific notation (`E`) is outside the closed subset and MUST be a
+   construction error. Significant digits (`@`) and padding (`*`) are equally
+   excluded. Any unquoted ASCII letter is a typo-guard construction error.
+   Evidence: `denial/numeric-pattern-scientific`.
+5. An optional negative subpattern follows `;` — the digits are shared, only
+   the affixes differ; without it the minus sign prefixes the positive form.
+
+#### Percent arithmetic
+
+The percent token multiplies by 100 in the **decimal domain** — never in
+binary floating point, where `0.075 x 100` is not exactly 7.5. Rounding is
+**half-up on decimal digits** (never half-even, never library-dependent):
+a first dropped digit of 5 or more rounds up, with carry propagation into the
+integer digits. Evidence: `happy/csv-pattern-numeric-invariant` — the rows
+measure `0.125 -> 0.13` (exact in binary) and `0.075 -> 8%` (inexact in
+binary, correct in decimal).
+
+### 7.4 Culture grammar
+
+Rendering culture is a per-pattern explicit resolution — the numeric family
+carries no ambient culture and the suffix grammar is exactly two forms:
+
+```
+:{raw}        the invariant culture in EVERY surface — the explicit ETL pin
+:{<bcp47>}    the declared culture in every surface
+```
+
+1. The invariant culture is en-shaped separators (comma grouping, dot
+   decimal) with currency always rendered as the ISO code — the machine form,
+   not a human locale.
+2. **Naked pattern**: the resolution follows the surface nature. In csv and
+   xlsx (data surfaces) the naked pattern MUST render culture-invariant —
+   even when the request carries a human culture. In html (the human surface)
+   the naked pattern MUST render in the request culture. Evidence:
+   `happy/csv-pattern-numeric-invariant` — the probe carries an it-IT request
+   and the csv bytes are invariant en-shaped — and
+   `happy/html-pattern-numeric-culture`.
+3. A declared culture `:{<bcp47>}` MUST win in every surface and owns exactly
+   its own column — sibling columns resolve independently. Evidence:
+   `happy/csv-pattern-numeric-declared-culture` — the declared-Italian amount
+   renders `1.234,50` inside an en-GB request while the naked ratio column
+   renders invariant `0.13` in the same row.
+4. `:{raw}` pins the invariant culture even in html — the dev's explicit ETL
+   pin wins over the human surface. Evidence:
+   `happy/html-pattern-numeric-culture` — the raw-pinned price renders
+   invariant `2,500.00` inside the Italian document.
+5. The declared culture MUST belong to the measured culture set (§6). An
+   unmeasured culture MUST be a construction error — adding a culture means
+   measuring the reference and extending the tables, never a silent fallback.
+   Evidence: `denial/numeric-pattern-culture-not-measured`.
+6. Zone suffixes are meaningless on numbers: a zone-shaped suffix on a
+   numeric pattern MUST be a construction error, not a silent ignore.
+
+### 7.5 Pattern rendering per format
 
 1. **csv**: the pattern MUST render byte-exact in the request culture,
    replacing the canonical machine form for that column. Evidence:
@@ -195,9 +279,32 @@ ss    second, 2 digits
    textual month tokens, the number format MUST be culture-pinned with the
    `[$-<culture>]` prefix so the textual month renders in the pinned culture
    for every reader. Evidence: `happy/xlsx-it-it-pattern-numfmt-culture-utc`.
+4. **Numeric csv/html**: the pattern MUST render byte-exact in the resolved
+   culture (§7.4), replacing the machine form for that column. Grouping,
+   decimal separator, percent placement and currency symbol follow the
+   culture tables (§6); grouping inside a csv value is carried by RFC4180
+   quoting. Evidence: `happy/csv-pattern-numeric-invariant`,
+   `happy/html-pattern-numeric-culture`.
+5. **Numeric xlsx**: cells MUST remain typed numerics — the data surface
+   never dies into text. The conversion to Excel number format is mechanical:
+   digit tokens `0`, `#`, `.`, `,` carry identical meaning in Excel numFmt
+   and pass byte-exactly; `%` passes verbatim (Excel applies the same x100
+   natively); affix literals consisting only of whitespace and the
+   punctuation characters `/ . : - %` pass verbatim, any other literal MUST
+   be double-quoted the Excel way. The currency token MUST resolve to a
+   quoted literal of the per-row resolved symbol in the xlsx-resolved culture
+   — invariant ISO codes for naked patterns. Evidence:
+   `happy/xlsx-pattern-numeric-numfmt` — the EUR row carries numFmt
+   `#,##0.00 "EUR"` and the USD row `#,##0.00 "USD"` in the same column.
+6. **Numeric separators in xlsx are the reader's machine culture, always** —
+   probe-proven platform truth: Excel renders digit grouping and decimal
+   separators in the opening machine's locale regardless of any pinning, so
+   the file format is culture-neutral by construction and no culture work
+   exists for numeric xlsx beyond token conversion and affix literals.
 
 ## 8. Zone Grammar
 
+The zone grammar belongs to the datetime family only — numbers carry no zone.
 Zone conversion happens ONLY where the dev declares it — no ambient,
 arbitrary, or per-export implicit conversion is permitted:
 
@@ -230,7 +337,10 @@ arbitrary, or per-export implicit conversion is permitted:
    the violation: `denial/pattern-iana-without-sibling`,
    `denial/pattern-time-token-on-dateonly`, `denial/pattern-invalid-iana`,
    `denial/pattern-on-string-column`, `denial/pattern-no-tokens`,
-   `denial/pattern-zone-on-dateonly`.
+   `denial/pattern-zone-on-dateonly`, `denial/numeric-pattern-scientific`,
+   `denial/numeric-pattern-currency-on-plain`,
+   `denial/numeric-pattern-culture-not-measured`,
+   `denial/numeric-pattern-on-datetime-column`.
 2. Construction-error messages are contract surface: they name the column and
    state the violation in terms of what the dev must fix. The exact bytes are
    adjudicated by the golden vectors.
