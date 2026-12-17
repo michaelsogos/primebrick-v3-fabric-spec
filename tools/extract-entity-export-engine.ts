@@ -14,6 +14,8 @@ const EN_DICT = {
   "fixture.display_name": "Display Name",
   "fixture.amount": "Amount",
   "fixture.created_at": "Created At",
+  "fixture.valid_at": "Valid At",
+  "fixture.valid_tz": "Valid Tz",
   "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
   "fixture_module.entities.fixture_entity.plural": "Fixture Entities",
 };
@@ -24,6 +26,8 @@ const IT_DICT = {
   "fixture.display_name": "Nome visualizzato",
   "fixture.amount": "Importo",
   "fixture.created_at": "Creato il",
+  "fixture.valid_at": "Valido dal",
+  "fixture.valid_tz": "Fuso validità",
   "fixture_module.entities.fixture_entity.singular": "Entità fixture",
   "fixture_module.entities.fixture_entity.plural": "Entità fixture",
 };
@@ -116,6 +120,43 @@ const CASES = [
       ],
       export: { dict: EN_DICT },
       probes: [{ method: "GET", path: `${BASE}/export?file_type=xlsx` }],
+    },
+  },
+  {
+    id: "happy/csv-en-gb-canonical",
+    // Canonical csv serialization (export-formatting-engine lane, user-ratified
+    // 2026-12-17): csv is a data surface — datetime/date serialize ISO-UTC
+    // verbatim (the platform-canonical instant form, never zone-converted),
+    // numbers raw-machine, null empty, quoting RFC 4180, CRLF endings, UTF-8
+    // BOM. The case carries datetime-bearing rows INCLUDING an iana-toggle
+    // column (valid_at): the toggle drives wall-time conversion in xlsx/html,
+    // but csv never converts — the instant is the value. Multi-TZ variants
+    // prove process independence: identical bytes under every zone.
+    tzs: ["UTC", "Europe/Rome", "America/New_York"],
+    input: {
+      op_kind: "entity_scenario",
+      rows: [
+        {
+          uuid: "u-1",
+          code: "A-001",
+          display_name: "Alpha, \"quoted\"",
+          amount: 1234.5,
+          created_at: "2026-06-15T10:00:00Z",
+          valid_at: "2026-06-15T14:30:00Z",
+          valid_tz: "Europe/Rome",
+        },
+        {
+          uuid: "u-2",
+          code: "B-002",
+          display_name: "Beta\nline",
+          amount: null,
+          created_at: "2026-06-16T22:45:30Z",
+          valid_at: null,
+          valid_tz: "America/New_York",
+        },
+      ],
+      export: { dict: EN_DICT },
+      probes: [{ method: "GET", path: `${BASE}/export?file_type=csv` }],
     },
   },
 ];

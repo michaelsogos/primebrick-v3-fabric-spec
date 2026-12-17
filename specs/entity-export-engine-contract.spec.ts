@@ -42,6 +42,9 @@ describe("entity-export-engine contract — end-user behavior", () => {
       "happy/xlsx-en-gb-table-semantics-utc",
       "happy/xlsx-en-gb-table-semantics-europe-rome",
       "happy/xlsx-en-gb-table-semantics-america-new-york",
+      "happy/csv-en-gb-canonical-utc",
+      "happy/csv-en-gb-canonical-europe-rome",
+      "happy/csv-en-gb-canonical-america-new-york",
     ]) {
       expect(ids).toContain(required);
     }
@@ -61,14 +64,50 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(response?.body?.detail).toBe("Query param 'file_type' must be csv|xlsx|html");
   });
 
-  it("csv downloads expose download headers and exact RFC4180-like quoting", () => {
+  // Canonical csv dialect (export-formatting-engine lane, user-ratified
+  // 2026-12-17): UTF-8 BOM at stream start (Excel reads utf-8 correctly),
+  // CRLF record terminators (RFC 4180 §2.1), minimal quoting unchanged —
+  // the pre-existing LF/no-BOM shape was never a designed contract.
+  it("csv downloads expose download headers, BOM, CRLF and exact RFC4180 quoting", () => {
     const csv = goldenCases().find((c) => c.id === "happy/csv-en-gb-quoting");
     const response = csv?.outcome?.responses?.[0];
     expect(response?.status).toBe(200);
     expect(response?.headers?.["content-type"]).toBe("text/csv");
     expect(response?.headers?.["content-disposition"]).toContain("fixture_entity-export-<export-ts-1>.csv");
-    expect(response?.body).toContain('u-1,A-001,"Alpha, ""quoted""",1234.5,\n');
-    expect(response?.body).toContain('u-2,B-002,"Beta\nline",,\n');
+    expect(response?.body?.startsWith(String.fromCharCode(0xfeff)), "csv body must open with the UTF-8 BOM").toBe(true);
+    expect(response?.body).toContain('u-1,A-001,"Alpha, ""quoted""",1234.5,,,\r\n');
+    expect(response?.body).toContain('u-2,B-002,"Beta\nline",,,,\r\n');
+  });
+
+  // Canonical csv type serialization (same lane, B.2 ratified): csv is a
+  // data surface — datetime/date serialize ISO-UTC VERBATIM, the instant is
+  // the value. applyTimezone never runs in the csv path: the iana-toggle
+  // column valid_at renders in Rome wall in xlsx/html, but in csv it is the
+  // unconverted instant. Numbers raw-machine, nulls empty. Process-tz never
+  // enters: the three pinned variants must be byte-identical.
+  it("csv canonical — datetime serializes ISO-UTC verbatim, never zone-converted", () => {
+    const variants = ["utc", "europe-rome", "america-new-york"].map(
+      (tz) => `happy/csv-en-gb-canonical-${tz}`,
+    );
+    const bodies: string[] = [];
+    for (const id of variants) {
+      const c = goldenCases().find((x) => x.id === id);
+      const body = c?.outcome?.responses?.[0]?.body;
+      expect(typeof body, `${id} must carry a csv text body`).toBe("string");
+      bodies.push(body as string);
+    }
+    for (const [i, body] of bodies.entries()) {
+      const tz = variants[i];
+      expect(body.startsWith(String.fromCharCode(0xfeff)), `${tz}: UTF-8 BOM at stream start`).toBe(true);
+      expect(body, `${tz}: created_at is the exact ISO-UTC instant, never shifted`).toContain("2026-06-15T10:00:00.000Z");
+      expect(body, `${tz}: valid_at is the unconverted instant — the iana toggle never fires in csv`).toContain("2026-06-15T14:30:00.000Z");
+      expect(body, `${tz}: second-row created_at ISO-UTC verbatim`).toContain("2026-06-16T22:45:30.000Z");
+      expect(body, `${tz}: numbers raw-machine`).toContain("1234.5");
+      expect(body, `${tz}: records terminate CRLF`).toContain("\r\n");
+      expect(body, `${tz}: no JS-locale garbage may survive`).not.toContain("GMT+");
+      expect(body, `${tz}: no JS-locale garbage may survive`).not.toContain("Mon Jun");
+    }
+    expect(new Set(bodies).size, "the three pinned variants must be byte-identical — process tz is never csv semantics").toBe(1);
   });
 
   it("html escapes user values and applies the measured it-IT formats", () => {
@@ -86,11 +125,11 @@ describe("entity-export-engine contract — end-user behavior", () => {
     const body = response?.body;
     expect(body?.sheet_names).toEqual(["Fixture Entities"]);
     const sheet = body?.worksheets?.[0];
-    expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At"]);
+    expect(sheet?.rows?.[0]?.cells?.map((c: any) => c.value)).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz"]);
     expect(sheet?.rows?.[1]?.cells?.[3]).toEqual({ kind: "number", value: 1234.5 });
     expect(sheet?.rows?.[1]?.cells?.[4]).toEqual({ kind: "date", value: "2026-06-15T12:00:00", number_format: "mm-dd-yy" });
-    expect(sheet?.tables?.[0]?.ref).toBe("A1:E3");
-    expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At"]);
+    expect(sheet?.tables?.[0]?.ref).toBe("A1:G3");
+    expect(sheet?.tables?.[0]?.columns).toEqual(["UUID", "Code", "Display Name", "Amount", "Created At", "Valid At", "Valid Tz"]);
   });
 
   // RED-pinned 2026-12-16 (xlsx-tz lane, user-ratified fix-a): the export

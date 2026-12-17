@@ -117,7 +117,14 @@ function buildHandler(input: ExportScenarioInput) {
     permissions: { ...EXPORT_PERMISSIONS, ...(input.permissions ?? {}) } as never,
     meta: fixtureExportMeta() as never,
     export: {
-      ...(input.export?.columns ? { columns: input.export.columns } : {}),
+      // The fixture entity's dev explicitly exports the full census INCLUDING
+      // the iana-helper valid_tz — the export exists to exercise the toggle
+      // surface end-to-end, so the tz column is a first-class export citizen
+      // here (label resolution, verbatim values). input.export.columns still
+      // overrides per-case.
+      columns: input.export?.columns ?? [
+        'uuid', 'code', 'display_name', 'amount', 'created_at', 'valid_at', 'valid_tz',
+      ],
       ...(input.export?.entity_labels ? { entityLabels: input.export.entity_labels } : {}),
       templates: { xlsx: xlsxTemplate, html: htmlTemplate },
       dictResolver: async () => dict,

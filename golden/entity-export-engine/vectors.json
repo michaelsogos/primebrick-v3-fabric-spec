@@ -14,6 +14,8 @@
             "fixture.display_name": "Display Name",
             "fixture.amount": "Amount",
             "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -65,6 +67,8 @@
             "fixture.display_name": "Display Name",
             "fixture.amount": "Amount",
             "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -123,6 +127,8 @@
             "fixture.display_name": "Display Name",
             "fixture.amount": "Amount",
             "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -144,7 +150,7 @@
               "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
             },
             "body_kind": "text",
-            "body": "UUID,Code,Display Name,Amount,Created At\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,\nu-2,B-002,\"Beta\nline\",,\n"
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,,,\r\nu-2,B-002,\"Beta\nline\",,,,\r\n"
           }
         ]
       }
@@ -178,6 +184,8 @@
             "fixture.display_name": "Nome visualizzato",
             "fixture.amount": "Importo",
             "fixture.created_at": "Creato il",
+            "fixture.valid_at": "Valido dal",
+            "fixture.valid_tz": "Fuso validità",
             "fixture_module.entities.fixture_entity.singular": "Entità fixture",
             "fixture_module.entities.fixture_entity.plural": "Entità fixture"
           }
@@ -233,6 +241,8 @@
             "fixture.display_name": "Display Name",
             "fixture.amount": "Amount",
             "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -285,6 +295,14 @@
                         {
                           "kind": "string",
                           "value": "Created At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid Tz"
                         }
                       ]
                     },
@@ -311,6 +329,14 @@
                           "kind": "date",
                           "value": "2026-06-15T12:00:00",
                           "number_format": "mm-dd-yy"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
                         }
                       ]
                     },
@@ -337,6 +363,14 @@
                           "kind": "date",
                           "value": "2026-06-16T12:00:00",
                           "number_format": "mm-dd-yy"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
                         }
                       ]
                     }
@@ -345,16 +379,18 @@
                     {
                       "name": "ExportTable",
                       "display_name": "ExportTable",
-                      "ref": "A1:E3",
+                      "ref": "A1:G3",
                       "header_row": true,
                       "totals_row": false,
-                      "auto_filter_ref": "A1:E3",
+                      "auto_filter_ref": "A1:G3",
                       "columns": [
                         "UUID",
                         "Code",
                         "Display Name",
                         "Amount",
-                        "Created At"
+                        "Created At",
+                        "Valid At",
+                        "Valid Tz"
                       ],
                       "style": {
                         "theme": "TableStyleMedium9",
@@ -401,6 +437,8 @@
             "fixture.display_name": "Display Name",
             "fixture.amount": "Amount",
             "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -453,6 +491,14 @@
                         {
                           "kind": "string",
                           "value": "Created At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid Tz"
                         }
                       ]
                     },
@@ -479,6 +525,14 @@
                           "kind": "date",
                           "value": "2026-06-15T12:00:00",
                           "number_format": "mm-dd-yy"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
                         }
                       ]
                     },
@@ -505,6 +559,14 @@
                           "kind": "date",
                           "value": "2026-06-16T12:00:00",
                           "number_format": "mm-dd-yy"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
                         }
                       ]
                     }
@@ -513,16 +575,18 @@
                     {
                       "name": "ExportTable",
                       "display_name": "ExportTable",
-                      "ref": "A1:E3",
+                      "ref": "A1:G3",
                       "header_row": true,
                       "totals_row": false,
-                      "auto_filter_ref": "A1:E3",
+                      "auto_filter_ref": "A1:G3",
                       "columns": [
                         "UUID",
                         "Code",
                         "Display Name",
                         "Amount",
-                        "Created At"
+                        "Created At",
+                        "Valid At",
+                        "Valid Tz"
                       ],
                       "style": {
                         "theme": "TableStyleMedium9",
@@ -569,6 +633,8 @@
             "fixture.display_name": "Display Name",
             "fixture.amount": "Amount",
             "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
             "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
             "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
           }
@@ -621,6 +687,14 @@
                         {
                           "kind": "string",
                           "value": "Created At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid At"
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Valid Tz"
                         }
                       ]
                     },
@@ -647,6 +721,14 @@
                           "kind": "date",
                           "value": "2026-06-15T12:00:00",
                           "number_format": "mm-dd-yy"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
                         }
                       ]
                     },
@@ -673,6 +755,14 @@
                           "kind": "date",
                           "value": "2026-06-16T12:00:00",
                           "number_format": "mm-dd-yy"
+                        },
+                        {
+                          "kind": "blank",
+                          "value": null
+                        },
+                        {
+                          "kind": "string",
+                          "value": "Europe/Rome"
                         }
                       ]
                     }
@@ -681,16 +771,18 @@
                     {
                       "name": "ExportTable",
                       "display_name": "ExportTable",
-                      "ref": "A1:E3",
+                      "ref": "A1:G3",
                       "header_row": true,
                       "totals_row": false,
-                      "auto_filter_ref": "A1:E3",
+                      "auto_filter_ref": "A1:G3",
                       "columns": [
                         "UUID",
                         "Code",
                         "Display Name",
                         "Amount",
-                        "Created At"
+                        "Created At",
+                        "Valid At",
+                        "Valid Tz"
                       ],
                       "style": {
                         "theme": "TableStyleMedium9",
@@ -704,6 +796,186 @@
                 }
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/csv-en-gb-canonical-utc",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": null,
+            "valid_tz": "America/New_York"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ],
+        "tz": "UTC"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/csv-en-gb-canonical-europe-rome",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": null,
+            "valid_tz": "America/New_York"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ],
+        "tz": "Europe/Rome"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy/csv-en-gb-canonical-america-new-york",
+      "input": {
+        "op_kind": "entity_scenario",
+        "rows": [
+          {
+            "uuid": "u-1",
+            "code": "A-001",
+            "display_name": "Alpha, \"quoted\"",
+            "amount": 1234.5,
+            "created_at": "2026-06-15T10:00:00Z",
+            "valid_at": "2026-06-15T14:30:00Z",
+            "valid_tz": "Europe/Rome"
+          },
+          {
+            "uuid": "u-2",
+            "code": "B-002",
+            "display_name": "Beta\nline",
+            "amount": null,
+            "created_at": "2026-06-16T22:45:30Z",
+            "valid_at": null,
+            "valid_tz": "America/New_York"
+          }
+        ],
+        "export": {
+          "dict": {
+            "fixture.uuid": "UUID",
+            "fixture.code": "Code",
+            "fixture.display_name": "Display Name",
+            "fixture.amount": "Amount",
+            "fixture.created_at": "Created At",
+            "fixture.valid_at": "Valid At",
+            "fixture.valid_tz": "Valid Tz",
+            "fixture_module.entities.fixture_entity.singular": "Fixture Entity",
+            "fixture_module.entities.fixture_entity.plural": "Fixture Entities"
+          }
+        },
+        "probes": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entities/fixture_entity/export?file_type=csv"
+          }
+        ],
+        "tz": "America/New_York"
+      },
+      "outcome": {
+        "kind": "returned",
+        "responses": [
+          {
+            "status": 200,
+            "headers": {
+              "content-type": "text/csv",
+              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+            },
+            "body_kind": "text",
+            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York\r\n"
           }
         ]
       }
