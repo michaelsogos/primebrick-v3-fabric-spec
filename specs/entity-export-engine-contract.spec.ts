@@ -327,3 +327,79 @@ describe("entity-export-engine contract — end-user behavior", () => {
     expect(cells[3]).toBe("+");
   });
 });
+
+// ---------------------------------------------------------------------------
+// Fase SPEC-CHAPTER — the language-neutral prose specification chapter.
+// The end-user here is the IMPLEMENTER IN ANOTHER LANGUAGE (C#, Rust, …):
+// the chapter is what lets them implement without reading the TypeScript
+// reference. Every normative claim is enforcement-backed by golden evidence —
+// a claim without measurement is a lie waiting to happen.
+// ---------------------------------------------------------------------------
+
+describe("the language-neutral chapter — implementer-facing contract", () => {
+  const CHAPTER = "spec/entity-export.md";
+  const chapterText = (): string => {
+    try {
+      return require("node:fs").readFileSync(CHAPTER, "utf8");
+    } catch {
+      return "";
+    }
+  };
+
+  it("the chapter exists, is versioned, and declares RFC2119 keyword semantics", () => {
+    const text = chapterText();
+    expect(text.length, `${CHAPTER} missing — the implementer has no language-neutral contract`).toBeGreaterThan(0);
+    expect(text, "the chapter carries a Specification version header").toMatch(/Specification version:\s*\d+\.\d+\.\d+/);
+    expect(text, "RFC2119 keyword interpretation is declared").toMatch(/RFC2119/);
+  });
+
+  it("the manifest wires the chapter and the versions cohere", () => {
+    const manifest = JSON.parse(require("node:fs").readFileSync("spec/manifest.json", "utf8"));
+    const surface = manifest.surfaces.find((s: { surface: string }) => s.surface === "entity-export-engine");
+    expect(surface.spec_chapter, "manifest spec_chapter must point at the chapter").toBe(CHAPTER);
+    const m = chapterText().match(/Specification version:\s*(\d+\.\d+\.\d+)/);
+    expect(m, "chapter version header present").not.toBeNull();
+    expect(surface.spec_version, "manifest spec_version coheres with the chapter header").toBe(m?.[1]);
+  });
+
+  it("mandatory sections — everything an implementer needs without reading the reference", () => {
+    const text = chapterText();
+    for (const section of [
+      "Scope",
+      "Terminology",
+      "Canonical csv",
+      "Meta-Derived",
+      "Pattern Override",
+      "Zone Grammar",
+      "Error Contract",
+      "Conformance",
+      "Non-Goals",
+    ]) {
+      expect(text, `chapter section missing: ${section}`).toMatch(new RegExp(`##\s*\d*\.?\s*${section}`, "i"));
+    }
+  });
+
+  it("anti-drift — every happy/denial id cited in the chapter exists in the golden", () => {
+    const text = chapterText();
+    const golden = JSON.parse(require("node:fs").readFileSync("golden/entity-export-engine/vectors.json", "utf8"));
+    const realIds = new Set(golden.cases.map((x: { id: string }) => x.id));
+    const cited = [...text.matchAll(/`((?:happy|denial)\/[a-z0-9-]+\/[a-z0-9-]+)`/g)].map((m) => m[1]);
+    expect(cited.length, "the chapter cites golden evidence — claims without measurement are lies").toBeGreaterThanOrEqual(8);
+    for (const id of cited) expect(realIds.has(id), `cited id missing from golden: ${id}`).toBe(true);
+  });
+
+  it("grammar coverage — the golden measures the full implemented grammar, not a subset", () => {
+    const ids = goldenCases().map((x) => x.id);
+    // token forms: year2, long-month MMMM, quoted literals, escape, negative
+    // offset — implemented in both languages, unmeasured before this chapter.
+    expect(ids, "year2/quoted-literal/long-month/negative-offset token forms measured").toContain("happy/csv-en-gb-pattern-token-forms-utc");
+    for (const denial of [
+      "denial/pattern-invalid-iana",
+      "denial/pattern-on-string-column",
+      "denial/pattern-no-tokens",
+      "denial/pattern-zone-on-dateonly",
+    ]) {
+      expect(ids, `denial family measured: ${denial}`).toContain(denial);
+    }
+  });
+});
