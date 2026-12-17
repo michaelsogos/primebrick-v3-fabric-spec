@@ -53,6 +53,11 @@ const PATTERN_ROWS = [
     valid_at: "2026-06-15T14:30:00Z",
     valid_tz: "Europe/Rome",
     birthday: "2026-09-15",
+    // currency-sibling values present: the census includes the uom-linked
+    // price column and its derivation reads the row currency per-row —
+    // pattern rows are realistic complete rows, not minimal fragments.
+    price: 999.99,
+    price_currency: "EUR",
   },
   {
     uuid: "u-2",
@@ -64,6 +69,8 @@ const PATTERN_ROWS = [
     valid_at: "2026-06-15T14:30:00Z",
     valid_tz: "America/New_York",
     birthday: "2026-09-15",
+    price: 2500,
+    price_currency: "USD",
   },
 ];
 
