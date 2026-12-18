@@ -25,6 +25,9 @@
     <!-- fabric-crypto surface: the converted envelope/key-provider live in
          the sibling sdk-cs — same sibling-source doctrine, never a copy. -->
     <ProjectReference Include="..\..\..\..\primebrick-v3-sdk-cs\src\PrimeBrick.Sdk\PrimeBrick.Sdk.csproj" />
+    <!-- type-mapping surface: the shell module lives in the sibling dal-cs
+         (which itself references decimal-cs/core-cs) — additive per surface. -->
+    <ProjectReference Include="..\..\..\..\primebrick-v3-dal-cs\src\PrimeBrick.Dal.Pg\PrimeBrick.Dal.Pg.csproj" />
   </ItemGroup>
 
 </Project>

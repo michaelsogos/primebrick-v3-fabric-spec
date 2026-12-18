@@ -69,6 +69,9 @@ const CS_TESTEES: Record<string, string> = {
   // CS-W02 MG1 — registered after the fact: 16/16 real containerized
   // execution already green before this line existed (plan §7.2 doctrine).
   "fabric-crypto": "harness/testees/cs/fabric-crypto.cs",
+  // CS-W02 MG1 — shell-native surface (user-ratified 2026-12-18): 37/37 real
+  // containerized execution already green before this line existed.
+  "type-mapping": "harness/testees/cs/type-mapping.cs",
 };
 
 const PY_TESTEES: Record<string, string> = {

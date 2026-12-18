@@ -106,7 +106,7 @@ function csDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   // composite references. nuget-cache volume mirrors the chain invocations.
   // implementation repos the composite references — additive per surface:
   // sdk-cs entered with fabric-crypto (CS-W02 MG1), same sibling doctrine.
-  for (const repo of [testeeRepo, "primebrick-v3-core-cs", "primebrick-v3-sdk-cs"]) {
+  for (const repo of [testeeRepo, "primebrick-v3-core-cs", "primebrick-v3-sdk-cs", "primebrick-v3-dal-cs", "primebrick-decimal-cs"]) {
     args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
   }
   // rw overlay for build artifacts only — exact mirror of the fixtures
