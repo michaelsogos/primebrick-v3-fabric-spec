@@ -3,8 +3,8 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 440,
-    "negative": 27
+    "total": 459,
+    "negative": 29
   },
   "cases": [
     {
@@ -1636,6 +1636,120 @@
     {
       "name": "migration-outcomes/tamper/manifest-sha-mismatch",
       "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/authored-cosmetic-merge",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/createformfields-filtering",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/dict-reason-companion-vertical",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/dict-under-settings-enumerators",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/multi-entity-one-tree",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/nav-false-optout",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/no-list-permission-nothing-derives",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/placement-default-operational-group",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/placement-meta-group-path",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/placement-shared-system-root",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/relation-facet-never-leaf",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/standard-list-create-selfrooted",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/standard-readonly-no-create",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/suppressed-entity",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/neg/group-path-leaf-collision-throws",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "nav-derivation/neg/missing-table-name-throws",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "nav-derivation/shape/empty-decls-passthrough",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/shape/no-authored-nav-passthrough",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/shape/no-route-prefix-passthrough",
+      "surface": "nav-derivation",
       "kind": "vector-corpus",
       "negative": false
     },

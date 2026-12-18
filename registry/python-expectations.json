@@ -29,6 +29,9 @@
     "entity-meta-merge": {
       "verdict": "green"
     },
+    "nav-derivation": {
+      "verdict": "green"
+    },
     "events": {
       "verdict": "green"
     },
