@@ -104,7 +104,9 @@ function csDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const args = ["run", "--rm", "-i", "--network", "host"];
   // read-only source mounts — the lane repo and the implementation repos the
   // composite references. nuget-cache volume mirrors the chain invocations.
-  for (const repo of [testeeRepo, "primebrick-v3-core-cs"]) {
+  // implementation repos the composite references — additive per surface:
+  // sdk-cs entered with fabric-crypto (CS-W02 MG1), same sibling doctrine.
+  for (const repo of [testeeRepo, "primebrick-v3-core-cs", "primebrick-v3-sdk-cs"]) {
     args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
   }
   // rw overlay for build artifacts only — exact mirror of the fixtures

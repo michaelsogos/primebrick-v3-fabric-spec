@@ -66,6 +66,9 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
 // cells stay honestly blank, exactly like a missing python runtime.
 const CS_TESTEES: Record<string, string> = {
   "ext-json": "harness/testees/cs/ext-json.cs",
+  // CS-W02 MG1 — registered after the fact: 16/16 real containerized
+  // execution already green before this line existed (plan §7.2 doctrine).
+  "fabric-crypto": "harness/testees/cs/fabric-crypto.cs",
 };
 
 const PY_TESTEES: Record<string, string> = {

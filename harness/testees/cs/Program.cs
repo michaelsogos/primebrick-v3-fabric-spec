@@ -34,9 +34,10 @@ internal static class Program
         Console.OutputEncoding = new UTF8Encoding(false);
 
         var adapterId = args[0];
-        ExtJsonAdapter? adapter = adapterId switch
+        ITesteeAdapter? adapter = adapterId switch
         {
             "ext-json" => new ExtJsonAdapter(),
+            "fabric-crypto" => new FabricCryptoAdapter(),
             _ => null,
         };
         if (adapter is null)

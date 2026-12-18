@@ -22,6 +22,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\primebrick-v3-core-cs\src\PrimeBrick.Core\PrimeBrick.Core.csproj" />
+    <!-- fabric-crypto surface: the converted envelope/key-provider live in
+         the sibling sdk-cs — same sibling-source doctrine, never a copy. -->
+    <ProjectReference Include="..\..\..\..\primebrick-v3-sdk-cs\src\PrimeBrick.Sdk\PrimeBrick.Sdk.csproj" />
   </ItemGroup>
 
 </Project>

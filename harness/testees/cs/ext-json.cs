@@ -5,7 +5,7 @@ using System.Numerics;
 using System.Text.Json.Nodes;
 using PrimeBrick.Core;
 
-internal sealed class ExtJsonAdapter
+internal sealed class ExtJsonAdapter : ITesteeAdapter
 {
     public JsonNode? Execute(string op, JsonNode? input)
     {
