@@ -5,6 +5,14 @@ The fixture scaffolding (schema DDL, arrangement, projection) mirrors
 tools/list-composition-fixture.ts contractually; the implementation under
 test is the composition layer, imported from the sibling checkout SOURCE —
 never a copy. Reports raw outcomes — never masks, never judges.
+
+W1.3 fidelity repair (2026-12-18): the service under test requires the entity
+declaration + the authored meta fragment — the golden bytes prove it (the
+search_in rejection embeds the entity class name and the meta-derived
+allowlist, unreproducible otherwise). The mirror below declares the SAME
+shape the TS fixture carries, in the python declaration vocabulary — the
+exact doctrine the meta-merge testee already follows with fixture_entity().
+The golden never changes: extraction runs through the TS reference path.
 """
 import json
 import sys
@@ -27,6 +35,17 @@ sys.path.insert(0, str(_IMPL_SRC))
 # this wave exists to close: the import failure IS the conformance signal.
 try:
     from primebrick_dal.entity_service import make_entity_service  # noqa: E402
+    from primebrick_dal.entity import (  # noqa: E402
+        Column,
+        EntityDecl,
+        AUDIT_CREATED_AT,
+        AUDIT_CREATED_BY,
+        AUDIT_UPDATED_AT,
+        AUDIT_UPDATED_BY,
+        AUDIT_VERSION,
+        DELETABLE_DELETED_AT,
+        DELETABLE_DELETED_BY,
+    )
 except ImportError as exc:
     print(f"testee fatal: entity service composition layer missing — {exc}", file=sys.stderr)
     sys.exit(2)
@@ -37,12 +56,73 @@ LIST_SCHEMA = "fabric_spec_list"
 LIST_ACTOR = "fixture-actor"
 
 
+def fixture_entity():
+    """Mirror of tools/list-composition-fixture.ts ListItemEntity — canonical
+    audit+deletable family, declaration ORDER contractual (the read projection
+    emits physical columns in this order, minus the surrogate id)."""
+    return EntityDecl(
+        entity_class="ListItemEntity",
+        table="list_items",
+        schema=LIST_SCHEMA,
+        columns=(
+            Column("id", "bigint", key=True, nullable=False, identity=True),
+            Column("uuid", "text", unique=True, nullable=False),
+            Column("name", "varchar", length=255, nullable=False),
+            Column("description", "text", nullable=True),
+            Column("active", "boolean", nullable=False, default_sql="true"),
+            Column("created_at", "timestamptz", audit=AUDIT_CREATED_AT, nullable=False),
+            Column("created_by", "text", audit=AUDIT_CREATED_BY, nullable=False),
+            Column("updated_at", "timestamptz", audit=AUDIT_UPDATED_AT, nullable=False),
+            Column("updated_by", "text", audit=AUDIT_UPDATED_BY, nullable=False),
+            Column("version", "int4", audit=AUDIT_VERSION, nullable=False),
+            Column("deleted_at", "timestamptz", deletable=DELETABLE_DELETED_AT, nullable=True),
+            Column("deleted_by", "text", deletable=DELETABLE_DELETED_BY, nullable=True),
+        ),
+        domain_columns=(
+            Column("name", "varchar", length=255, nullable=False),
+            Column("description", "text", nullable=True),
+            Column("active", "boolean", nullable=False, default_sql="true"),
+        ),
+    )
+
+
+def fixture_meta():
+    """Mirror of LIST_ITEM_META — the authored UX fragment exactly as the TS
+    fixture carries it: domain columns only, active opted out of search."""
+    return {
+        "entity": "list_item",
+        "translation_key": "list_item",
+        "entities_ns": "fixture",
+        "uid": "uuid",
+        "display_field": "name",
+        "columns": [
+            {"key": "name", "label_key": "fixture.entities.list_item.fields.name", "type": "text", "order": 10},
+            {"key": "description", "label_key": "fixture.entities.list_item.fields.description", "type": "text", "order": 20, "nullable": True},
+            {"key": "active", "label_key": "fixture.entities.list_item.fields.active", "type": "boolean", "order": 30, "searchable": False},
+        ],
+        "table": {"default_view": "table", "default_sort": {"key": "updated_at", "dir": "desc"}, "default_page_size": 25, "page_size_options": [10, 25, 50]},
+    }
+
+
+# bigint representation doctrine (column-pg-io.ts:199): columns whose semantic
+# pin is bigint — the VERSION audit column — plus the window COUNT total are
+# bigint-tagged in the wire projection. Python ints are type-ambiguous, so the
+# tagging applies the caller's column knowledge here, at the projection edge.
+def bigint_keys(entity):
+    return {c.name for c in entity.columns if c.audit_type == AUDIT_VERSION}
+
+
 def read_connection_string() -> str:
-    env_text = (Path(__file__).resolve().parents[4] / "primebrick-dal-v3" / ".env").read_text(encoding="utf-8")
-    for line in env_text.splitlines():
-        if line.startswith("DATABASE_URL"):
-            return line.split("=", 1)[1].strip().strip('"').strip("'")
-    raise RuntimeError("DATABASE_URL missing in primebrick-dal-v3/.env")
+    import os
+    import re
+    env = os.environ.get("DATABASE_URL")
+    if env:
+        return env
+    env_path = Path(__file__).resolve().parents[4] / "primebrick-dal-v3" / ".env"
+    m = re.search(r"DATABASE_URL\s*=\s*(\S+)", env_path.read_text(encoding="utf-8"))
+    if m:
+        return m.group(1)
+    raise RuntimeError("DATABASE_URL missing — fixture env undocumented")
 
 
 def js_iso(dt: datetime) -> str:
@@ -77,21 +157,39 @@ def reset_schema(conn) -> None:
     )
 
 
-def describe_value(value):
-    """Row/value projection mirroring the TS describeValue semantics:
-    datetime → instant descriptor, int-valued count/version bigint tags are
-    applied by the caller's column knowledge — here plain values pass."""
-    if value is None or isinstance(value, bool):
+def make_describer(entity):
+    bigints = bigint_keys(entity)
+
+    def describe_value(value, key=None):
+        """Row/value projection mirroring the TS describeValue semantics —
+        plus the bigint column-knowledge tagging: TS gets the tag for free
+        from the runtime type, python applies the declaration fact."""
+        if key in bigints and isinstance(value, int) and not isinstance(value, bool):
+            return {"k": "bigint", "v": str(value)}
+        if value is None or isinstance(value, bool):
+            return value
+        if isinstance(value, datetime):
+            return {"k": "instant", "v": js_iso(value)}
+        if isinstance(value, Decimal):
+            return {"k": "decimal", "v": f"{value}d"}
+        if isinstance(value, dict):
+            return {k: describe_value(v, k) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [describe_value(x) for x in value]
         return value
-    if isinstance(value, datetime):
-        return {"k": "instant", "v": js_iso(value)}
-    if isinstance(value, Decimal):
-        return {"k": "decimal", "v": f"{value}d"}
-    if isinstance(value, dict):
-        return {k: describe_value(v) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [describe_value(x) for x in value]
-    return value
+
+    def describe_result(result):
+        out = {}
+        for k, v in result.items():
+            if k == "total" and isinstance(v, int):
+                out[k] = {"k": "bigint", "v": str(v)}
+            elif k == "rows":
+                out[k] = [{rk: describe_value(rv, rk) for rk, rv in row.items()} for row in v]
+            else:
+                out[k] = describe_value(v, k)
+        return out
+
+    return describe_result
 
 
 def format_error(exc: Exception):
@@ -117,14 +215,17 @@ def execute_scenario(scenario):
         for stmt in scenario.get("arrange", {}).get("sql", []):
             conn.execute(stmt.replace("__SCHEMA__", LIST_SCHEMA))
         conn.execute(f'SET search_path TO "{LIST_SCHEMA}"')
+        entity = fixture_entity()
         service = make_entity_service(
             conn,
-            schema=LIST_SCHEMA,
+            entity=entity,
+            meta=fixture_meta(),
             actor=lambda: LIST_ACTOR,
         )
+        describe_result = make_describer(entity)
         try:
             result = service.list(scenario["op"].get("query", {}))
-            return {"kind": "returned", "result": describe_value(result)}
+            return {"kind": "returned", "result": describe_result(result)}
         except Exception as exc:
             error_text, error_code = format_error(exc)
             return {"kind": "thrown", "error": error_text, "error_code": error_code}

@@ -30,8 +30,8 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | route-traffic-enforcement | + | + |  |  |
 | entity-crud-core | + | + |  |  |
 | entity-extended-ops | + | + |  |  |
-| entity-list-composition | + | - |  |  |
-| entity-meta-merge | + | - |  |  |
+| entity-list-composition | + | + |  |  |
+| entity-meta-merge | + | + |  |  |
 | entity-export-engine | + | + |  |  |
 | service-routes-composition | + | + |  |  |
 | microservice-boot-env | + | + |  |  |

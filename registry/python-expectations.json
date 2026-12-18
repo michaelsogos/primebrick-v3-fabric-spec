@@ -21,15 +21,13 @@
       "verdict": "green"
     },
     "entity-list-composition": {
-      "verdict": "designed-red",
-      "note": "W1.3 — composition module / merge machinery not yet implemented in the python libraries; extraction+wiring landed W1.2, implementation lands W1.3 (arch-polyglot-python-microservices.md)"
+      "verdict": "green"
     },
     "entity-meta": {
       "verdict": "green"
     },
     "entity-meta-merge": {
-      "verdict": "designed-red",
-      "note": "W1.3 — composition module / merge machinery not yet implemented in the python libraries; extraction+wiring landed W1.2, implementation lands W1.3 (arch-polyglot-python-microservices.md)"
+      "verdict": "green"
     },
     "events": {
       "verdict": "green"
