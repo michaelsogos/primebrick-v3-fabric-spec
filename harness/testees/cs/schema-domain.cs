@@ -38,9 +38,9 @@ internal sealed class SchemaDomainAdapter : ITesteeAdapter
                             inp?["sharedTables"] is null ? null : StringList(inp?["sharedTables"]));
                         return Returned(new JsonObject
                         {
-                            ["primary"] = domain.Primary,
-                            ["allowed"] = new JsonArray(domain.Allowed.Select(x => (JsonNode)JsonValue.Create(x)!).ToArray()),
-                            ["sharedTables"] = new JsonArray(domain.SharedTables.OrderBy(x => x, StringComparer.Ordinal).Select(x => (JsonNode)JsonValue.Create(x)!).ToArray()),
+                            ["primary"] = domain.primary,
+                            ["allowed"] = new JsonArray(domain.allowed.Select(x => (JsonNode)JsonValue.Create(x)!).ToArray()),
+                            ["sharedTables"] = new JsonArray(domain.sharedTables.OrderBy(x => x, StringComparer.Ordinal).Select(x => (JsonNode)JsonValue.Create(x)!).ToArray()),
                         });
                     }
                     catch (Exception ex)
@@ -64,8 +64,8 @@ internal sealed class SchemaDomainAdapter : ITesteeAdapter
                         }
                         var meta = new EntitySchemaMeta
                         {
-                            TableSchema = inp?["tableSchema"]?.GetValue<string>(),
-                            TableName = inp?["tableName"]?.GetValue<string>(),
+                            tableSchema = inp?["tableSchema"]?.GetValue<string>(),
+                            tableName = inp?["tableName"]?.GetValue<string>(),
                         };
                         var resolved = SchemaDomainOps.ResolveEntitySchema(meta);
                         return Returned(new JsonObject { ["resolved"] = resolved });
@@ -121,7 +121,7 @@ internal sealed class SchemaDomainAdapter : ITesteeAdapter
     // the generated class name IS the reference name byte-exactly.
     private static JsonObject FormatThrown(Exception ex)
     {
-        string? code = ex is SchemaDomainViolationError sdv ? sdv.Code : null;
+        string? code = ex is SchemaDomainViolationError sdv ? sdv.code : null;
         return new JsonObject
         {
             ["kind"] = "thrown",

@@ -53,10 +53,10 @@ internal sealed class FabricCryptoAdapter : ITesteeAdapter
             var tree = (ExtJsonObject)parsed!;
             var envelope = new MessageEnvelope
             {
-                Enc = AsDouble(tree.GetOrNull("enc")),
-                Gen = AsDouble(tree.GetOrNull("gen")),
-                Iv = (string)(tree.GetOrNull("iv") ?? ""),
-                Data = (string)(tree.GetOrNull("data") ?? ""),
+                enc = AsDouble(tree.GetOrNull("enc")),
+                gen = AsDouble(tree.GetOrNull("gen")),
+                iv = (string)(tree.GetOrNull("iv") ?? ""),
+                data = (string)(tree.GetOrNull("data") ?? ""),
             };
             var keys = new Dictionary<string, string>();
             if (input?["keys"] is JsonObject keysObj)
@@ -71,8 +71,8 @@ internal sealed class FabricCryptoAdapter : ITesteeAdapter
             var opened = MessageEnvelopeOps.OpenEnvelope(envelope, Resolver);
             var frame = new ExtJsonObject
             {
-                ["p"] = opened.Payload,
-                ["h"] = opened.Headers,
+                ["p"] = opened.payload,
+                ["h"] = opened.headers,
             };
             return new JsonObject { ["k"] = "wire", ["v"] = ExtJson.Stringify(frame) };
         }
