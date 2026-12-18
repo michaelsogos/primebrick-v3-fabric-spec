@@ -333,6 +333,342 @@
         "exit_code": 0,
         "spawn_error": null
       }
+    },
+    {
+      "id": "vault-rotation-hint/hint-matching-refresh",
+      "input": {
+        "scenario": "vault-hint-matching"
+      },
+      "outcome": {
+        "scenario": "vault-hint-matching",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load",
+          "onready#1"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39887",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          },
+          "vault_reads_after_rotation": 1
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39887",
+          "part_of": "system",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null,
+        "probe_frames": [
+          {
+            "gen": 2,
+            "payload": {
+              "probe": "post-rotation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vault-rotation-hint/hint-foreign-scope-ignored",
+      "input": {
+        "scenario": "vault-hint-foreign-scope"
+      },
+      "outcome": {
+        "scenario": "vault-hint-foreign-scope",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load",
+          "onready#1"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39888",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          },
+          "vault_reads_after_rotation": 0
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39888",
+          "part_of": "system",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null,
+        "probe_frames": [
+          {
+            "gen": 1,
+            "payload": {
+              "probe": "post-rotation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vault-rotation-hint/hint-foreign-name-ignored",
+      "input": {
+        "scenario": "vault-hint-foreign-name"
+      },
+      "outcome": {
+        "scenario": "vault-hint-foreign-name",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load",
+          "onready#1"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39890",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          },
+          "vault_reads_after_rotation": 0
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39890",
+          "part_of": "system",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null,
+        "probe_frames": [
+          {
+            "gen": 1,
+            "payload": {
+              "probe": "post-rotation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vault-rotation-hint/hint-loss-stays-stale",
+      "input": {
+        "scenario": "vault-hint-loss"
+      },
+      "outcome": {
+        "scenario": "vault-hint-loss",
+        "boot_error": null,
+        "trace": [
+          "dal:init",
+          "config:findAll",
+          "auth:load",
+          "onready#1"
+        ],
+        "onready_count": 1,
+        "probes": {
+          "health": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "ok": true,
+              "service": "bootfixture",
+              "version": "1.0.0",
+              "url": "http://127.0.0.1:39891",
+              "checks": {
+                "db": {
+                  "ok": true
+                },
+                "nats": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "ping_initial": {
+            "status": 200,
+            "content_type": "application/json",
+            "body": {
+              "pong": "abc"
+            }
+          },
+          "vault_reads_after_rotation": 0
+        },
+        "register_payload": {
+          "code": "bootfixture",
+          "service_version": "1.0.0",
+          "base_url": "http://127.0.0.1:39891",
+          "part_of": "system",
+          "endpoint_keys": [
+            "entities",
+            "events",
+            "health",
+            "ping"
+          ],
+          "entities": [
+            "fixture_item"
+          ],
+          "event_subjects": [
+            "events.bootfixture.fixture_item.>"
+          ]
+        },
+        "heartbeat_health": {
+          "db": {
+            "ok": true
+          },
+          "nats": {
+            "ok": true
+          },
+          "db_migration": {
+            "ok": true
+          }
+        },
+        "exit_code": 0,
+        "spawn_error": null,
+        "probe_frames": [
+          {
+            "gen": 1,
+            "payload": {
+              "probe": "post-rotation"
+            }
+          }
+        ]
+      }
     }
   ]
 }

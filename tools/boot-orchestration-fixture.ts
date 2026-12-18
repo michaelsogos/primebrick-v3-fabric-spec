@@ -15,11 +15,28 @@ import { decodeInboundMessage, encodeOutboundMessage } from "../../primebrick-v3
 import { LIFECYCLE_NATS_URL } from "./service-lifecycle-fixture.js";
 import { headers as natsHeaders } from "../../primebrick-v3-sdk/node_modules/@nats-io/transport-node/index.js";
 const FIXTURE_PART_B = "FIXTURE-FAKE-parteB-lifecycle-surface";
+// vault-hint scenarios: the scripted rotation flips the service-side vault to
+// generation 2 — the driver must decode frames sealed with EITHER generation,
+// exactly like a live BE inside the retained key window.
+const FIXTURE_PART_B_GEN2 = "FIXTURE-FAKE-parteB-gen2-vault-hint";
 const ENTRY_DIR = join(import.meta.dir, "fixtures", "boot-orchestration");
 
 interface CapturedFrame {
   subject: string;
   payload: unknown;
+  /** plaintext envelope generation tag — wire truth, readable without the key. */
+  gen?: number;
+}
+
+/** raw envelope gen read — the envelope is ext-json with plaintext metadata
+ *  (`{enc, gen, iv, data}`); the generation tag is number-shaped by contract. */
+function rawEnvelopeGen(data: Uint8Array): number | undefined {
+  try {
+    const parsed = JSON.parse(new TextDecoder().decode(data)) as { gen?: unknown };
+    return typeof parsed?.gen === "number" ? parsed.gen : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 let wiringPromise: Promise<{ buffer: CapturedFrame[] }> | null = null;
@@ -29,19 +46,19 @@ async function ensureWiring(): Promise<{ buffer: CapturedFrame[] }> {
   wiringPromise = (async () => {
     const provider = new MessageKeyProvider(async () => ({
       generation: 1,
-      generations: { "1": FIXTURE_PART_B },
+      generations: { "1": FIXTURE_PART_B, "2": FIXTURE_PART_B_GEN2 },
     }));
     await provider.refresh();
     setMessageKeyProvider(provider);
     const nc = await NatsClient.getConnection(LIFECYCLE_NATS_URL);
     const buffer: CapturedFrame[] = [];
-    for (const subject of ["service.register", "service.heartbeat", "service.unregister", "config.get"]) {
+    for (const subject of ["service.register", "service.heartbeat", "service.unregister", "config.get", "probe.vault-hint"]) {
       const sub = nc.subscribe(subject);
       void (async () => {
         for await (const msg of sub) {
           try {
             const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
-            buffer.push({ subject, payload: decoded });
+            buffer.push({ subject, payload: decoded, gen: rawEnvelopeGen(msg.data) });
             if (msg.reply) {
               const registerError = subject === "service.register" ? validateRegisterPayload(decoded) : null;
               const answer =
@@ -95,6 +112,10 @@ export interface BootScenarioOutcome {
   heartbeat_health: unknown;
   exit_code: number | null;
   spawn_error: string | null;
+  /** vault-hint scenarios only — wire generation tags + payloads of the probe
+   *  frames the service process published through its own sealing wiring.
+   *  Omitted (never empty) for every other scenario: zero golden churn. */
+  probe_frames?: { gen: number | undefined; payload: unknown }[];
 }
 
 function waitFor(buffer: CapturedFrame[], subject: string, timeoutMs: number): Promise<CapturedFrame | null> {
@@ -117,6 +138,10 @@ const SCENARIO_PORTS: Record<string, number> = {
   remediation: 39884,
   unbranded: 39885,
   "no-vault": 39886,
+  "vault-hint-matching": 39887,
+  "vault-hint-foreign-scope": 39888,
+  "vault-hint-foreign-name": 39890,
+  "vault-hint-loss": 39891,
 };
 
 export async function executeBootScenario(input: { scenario: string }): Promise<BootScenarioOutcome> {
@@ -190,6 +215,13 @@ export async function executeBootScenario(input: { scenario: string }): Promise<
         heartbeat_health: (heartbeat?.payload as any)?.checks ?? null,
         exit_code: exited,
         spawn_error: spawnError,
+        ...(scenario.startsWith("vault-hint")
+          ? {
+              probe_frames: frames
+                .filter((f) => f.subject === "probe.vault-hint")
+                .map((f) => ({ gen: f.gen, payload: f.payload })),
+            }
+          : {}),
       });
     };
     child.on("exit", (code) => {

@@ -345,7 +345,7 @@
       "golden": "golden/boot-orchestration/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 5
+        "cases": 9
       }
     },
     {

@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 436,
+    "total": 440,
     "negative": 27
   },
   "cases": [
@@ -87,6 +87,30 @@
     },
     {
       "name": "boot-orchestration/happy/migration-remediation-unlatches-onready",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-foreign-name-ignored",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-foreign-scope-ignored",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-loss-stays-stale",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-matching-refresh",
       "surface": "boot-orchestration",
       "kind": "vector-corpus",
       "negative": false
