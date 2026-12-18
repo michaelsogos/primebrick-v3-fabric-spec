@@ -39,6 +39,7 @@ internal static class Program
             "ext-json" => new ExtJsonAdapter(),
             "fabric-crypto" => new FabricCryptoAdapter(),
             "type-mapping" => new TypeMappingAdapter(),
+            "schema-domain" => new SchemaDomainAdapter(),
             _ => null,
         };
         if (adapter is null)

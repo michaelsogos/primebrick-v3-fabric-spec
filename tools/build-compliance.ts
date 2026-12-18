@@ -72,6 +72,9 @@ const CS_TESTEES: Record<string, string> = {
   // CS-W02 MG1 — shell-native surface (user-ratified 2026-12-18): 37/37 real
   // containerized execution already green before this line existed.
   "type-mapping": "harness/testees/cs/type-mapping.cs",
+  // CS-W02 MG1 — converted surface (class-A pipeline, coverage 0 unresolved):
+  // 13/13 real containerized execution already green before this line existed.
+  "schema-domain": "harness/testees/cs/schema-domain.cs",
 };
 
 const PY_TESTEES: Record<string, string> = {

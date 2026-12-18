@@ -350,7 +350,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-18T11:39:09.828Z",
+      "measured_at_cs": "2026-12-18T12:58:02.152Z",
       "totals_cs": {
         "pass": 16,
         "fail": 0
@@ -482,7 +482,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-18T12:04:53.854Z",
+      "measured_at_cs": "2026-12-18T12:58:07.174Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
@@ -1304,98 +1304,101 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": null,
-      "totals_cs": null,
+      "measured_at_cs": "2026-12-18T12:58:12.291Z",
+      "totals_cs": {
+        "pass": 13,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "schema-domain/configure/empty-schemas-throws",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/configure/happy-domain-shape",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/configure/invalid-schema-name-throws",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/configure/invalid-shared-table-throws",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/connection/multi-schema-search-path",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/connection/session-settings-live",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/custom-shared-table-exempt",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/no-domain-fallback-public",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-inside-domain",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-outside-domain-throws",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-primary-explicitly",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/platform-shared-table-exempt",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/unpinned-resolves-primary",
           "ts": true,
           "py": true,
-          "cs": null,
+          "cs": true,
           "rs": null
         }
       ]
