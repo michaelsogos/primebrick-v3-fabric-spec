@@ -3,10 +3,10 @@
 <head><meta charset="utf-8"><title>{?col_display_name}</title></head>
 <body>
 <table>
-<thead><tr><th>{?col_uuid}</th><th>{?col_code}</th><th>{?col_display_name}</th><th>{?col_amount}</th><th>{?col_created_at}</th></tr></thead>
+<thead><tr><th>{?col_uuid}</th><th>{?col_code}</th><th>{?col_display_name}</th><th>{?col_amount}</th><th>{?col_created_at}</th><th>{?col_valid_at}</th><th>{?col_valid_tz}</th><th>{?col_enabled}</th><th>{?col_price}</th><th>{?col_price_currency}</th><th>{?col_score}</th><th>{?col_ratio}</th><th>{?col_birthday}</th></tr></thead>
 <tbody>
 {{#each data}}
-<tr><td>{#uuid}</td><td>{#code}</td><td>{#display_name}</td><td>{#amount}</td><td>{#created_at}</td></tr>
+<tr><td>{#uuid}</td><td>{#code}</td><td>{#display_name}</td><td>{#amount}</td><td>{#created_at}</td><td>{#valid_at}</td><td>{#valid_tz}</td><td>{#enabled}</td><td>{#price}</td><td>{#price_currency}</td><td>{#score}</td><td>{#ratio}</td><td>{#birthday}</td></tr>
 {{/each}}
 </tbody>
 </table>

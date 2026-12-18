@@ -20,11 +20,32 @@ import { spawnSync } from "node:child_process";
 const MATRIX_MD = "compliance/matrix.md";
 const MATRIX_JSON = "compliance/matrix.json";
 
-// surfaces with a native python testee measured into the matrix (WP1.a+
-// slices extend this set — every entry is backed by a real harness
-// execution report, never by assumption)
-const PY_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"]);
-const PY_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "sql-generation": 8, "http-crud": 11, "entity-meta": 1, "type-mapping": 37, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6, "schema-domain": 13, "service-lifecycle": 7, "config-resolution": 9, "auth-gateway-identity": 9, "http-server-boot": 11, "rpc-route-dispatch": 13, "route-auth-rbac": 9, "route-apikey-auth": 10, "route-mfa-stepup": 8, "route-sse-stream": 7, "route-traffic-enforcement": 17, "entity-crud-core": 14, "entity-extended-ops": 21, "entity-export-engine": 5, "service-routes-composition": 6, "microservice-boot-env": 9, "message-key-provider": 6, "secret-vault-reader": 6, "boot-orchestration": 5, "logger-format": 15 };
+// Python conformance expectations derive from TWO independent canonical
+// sources, never hardcoded in this spec (W1 governance evolution 2026-12-16):
+//   registry/python-expectations.json — the DECLARED verdict per measured
+//     surface: green (every case passes) or designed-red (the tribunal must
+//     still condemn — implementation is a ratified pending wave; the note
+//     carries the wave). A designed-red surface going all-green fails this
+//     oracle until the expectation flips; a green surface drifting red fails
+//     immediately. Both directions are enforcement, never noise.
+//   spec/manifest.json counts — the per-surface case census, itself verified
+//     against the golden corpora by golden-format.spec.ts.
+// Hardcoding either here would duplicate truth and drift silently.
+interface PyExpectation { verdict: "green" | "designed-red"; note?: string }
+const PY_EXPECTATIONS = (JSON.parse(readFileSync("registry/python-expectations.json", "utf8")) as { surfaces: Record<string, PyExpectation> }).surfaces;
+// census source: registry/test-cases.json — the canonical logical census,
+// machine-generated from the golden corpora with harness semantics baked in
+// (crypto open-roundtrip replays count as logical cases; snapshot surfaces
+// count one). The manifest counts block is golden-SECTION metadata with a
+// different, physical meaning — conflating the two was the governance drift
+// this oracle exists to prevent.
+const REGISTRY_CASES = (JSON.parse(readFileSync("registry/test-cases.json", "utf8")) as { cases: { surface: string }[] }).cases;
+const MANIFEST_COUNTS = new Map<string, number>();
+for (const c of REGISTRY_CASES) MANIFEST_COUNTS.set(c.surface, (MANIFEST_COUNTS.get(c.surface) ?? 0) + 1);
+const PY_MEASURED_SURFACES = new Set(Object.keys(PY_EXPECTATIONS));
+const PY_MEASURED_CASE_COUNTS: Record<string, number> = Object.fromEntries([...PY_MEASURED_SURFACES].map((s) => [s, MANIFEST_COUNTS.get(s) ?? 0]));
+const PY_GREEN_SURFACES = new Set([...PY_MEASURED_SURFACES].filter((s) => PY_EXPECTATIONS[s].verdict === "green"));
+const PY_DESIGNED_RED_SURFACES = new Set([...PY_MEASURED_SURFACES].filter((s) => PY_EXPECTATIONS[s].verdict === "designed-red"));
 
 interface MatrixJson {
   matrix_version: number;
@@ -63,7 +84,7 @@ describe("matrix artifacts — exist, machine-generated, schema-valid", () => {
 describe("the OTel table — rows are surfaces, columns are languages", () => {
   test("matrix.md table carries exactly the 30 surfaces as rows and ts/py/cs/rs as columns", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"]) {
       expect(md.includes(surface), `matrix.md missing row ${surface}`).toBe(true);
     }
     const headerLine = md.split("\n").find((l) => l.includes("ts") && l.includes("py") && l.includes("cs") && l.includes("rs") && l.includes("|"));
@@ -74,7 +95,7 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     const rowOf = (surface: string) => rows.find((l) => l.includes(surface));
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"]) {
       const row = rowOf(surface);
       expect(row, `missing row ${surface}`).toBeTruthy();
       // the ts cell (first cell after the surface name) carries +
@@ -99,7 +120,10 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
       }
       // py: measured green ONLY where a native testee exists (WP1.a ext-json,
       // WP1.b fabric-crypto); blank elsewhere — honesty doctrine unchanged
-      if (PY_MEASURED_SURFACES.has(surface)) {
+      if (PY_DESIGNED_RED_SURFACES.has(surface)) {
+        // measured and failing — the tribunal's condemnation is public
+        expect(pyCell, `${surface} py cell must carry the designed-red -`).toBe("-");
+      } else if (PY_MEASURED_SURFACES.has(surface)) {
         expect(pyCell, `${surface} py cell must carry the measured +`).toBe("+");
       } else {
         expect(pyCell, `py cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
@@ -119,13 +143,14 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("ts passes exactly the 362 harness-executed cases — the thirty-surface acceptance evidence", () => {
+  test("ts passes exactly the canonical-registry case census — the harness-executed acceptance evidence", () => {
+    const registry = JSON.parse(readFileSync("registry/test-cases.json", "utf8"));
     const m = loadMatrix();
     const allCases = m.surfaces.flatMap((s) => s.cases);
     const tsPass = allCases.filter((c) => c.ts === true).length;
     const tsFail = allCases.filter((c) => c.ts === false).length;
     const tsUnknown = allCases.filter((c) => c.ts === null).length;
-    expect(tsPass).toBe(362);
+    expect(tsPass, 'ts pass count must equal the canonical census — derived from registry/test-cases.json, never hardcoded').toBe(registry.cases.length);
     expect(tsFail).toBe(0);
     expect(tsUnknown).toBe(0); // WP5: every contract case is now measured — none unknown
   });
@@ -146,8 +171,13 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       for (const c of s.cases) {
         expect(c.cs, `cs must be null on ${c.name}`).toBeNull();
         expect(c.rs, `rs must be null on ${c.name}`).toBeNull();
-        if (PY_MEASURED_SURFACES.has(s.surface)) {
-          expect(c.py, `py ${s.surface} case ${c.name} must be measured true`).toBe(true);
+        if (PY_GREEN_SURFACES.has(s.surface)) {
+          expect(c.py, `py ${s.surface} case ${c.name} must be measured true — green expectation`).toBe(true);
+          if (c.py === true) pyTrueBySurface[s.surface] = (pyTrueBySurface[s.surface] ?? 0) + 1;
+        } else if (PY_DESIGNED_RED_SURFACES.has(s.surface)) {
+          // measured, never blank — the tribunal records every case verdict;
+          // individual cases may pass or fail during the implementation wave
+          expect(c.py, `py ${s.surface} case ${c.name} must be MEASURED (non-null) — designed-red is never blank`).not.toBeNull();
           if (c.py === true) pyTrueBySurface[s.surface] = (pyTrueBySurface[s.surface] ?? 0) + 1;
         } else if (c.py !== null) {
           pyNonNullOutsideMeasured++;
@@ -155,6 +185,7 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       }
     }
     for (const [surface, count] of Object.entries(PY_MEASURED_CASE_COUNTS)) {
+      if (PY_DESIGNED_RED_SURFACES.has(surface)) continue; // wave transition states are honest progress, exact counts pinned only at green
       expect(pyTrueBySurface[surface] ?? 0, `py true count on ${surface}`).toBe(count);
     }
     expect(pyNonNullOutsideMeasured, "py measured outside a native-testee surface — impossible").toBe(0);
@@ -165,7 +196,16 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     for (const [surface, count] of Object.entries(PY_MEASURED_CASE_COUNTS)) {
       const s = m.surfaces.find((x) => x.surface === surface)!;
       const raw = s as unknown as { totals_py?: { pass: number; fail: number } | null; measured_at_py?: string | null };
-      expect(raw.totals_py, `${surface} must carry totals_py from the real python execution`).toEqual({ pass: count, fail: 0 });
+      if (PY_DESIGNED_RED_SURFACES.has(surface)) {
+        // the tribunal MUST still be condemning — when the implementation wave
+        // lands, fail hits 0, this assertion fails, and the expectation flip in
+        // registry/python-expectations.json becomes the governance record of the landing
+        expect(raw.totals_py, `${surface} designed-red must carry totals_py`).not.toBeNull();
+        expect(raw.totals_py!.fail, `${surface} designed-red must still condemn (fail >= 1) — if the wave landed, flip the expectation`).toBeGreaterThanOrEqual(1);
+        expect(raw.totals_py!.pass + raw.totals_py!.fail, `${surface} measured cases must equal the canonical census`).toBe(count);
+      } else {
+        expect(raw.totals_py, `${surface} must carry totals_py from the real python execution`).toEqual({ pass: count, fail: 0 });
+      }
       expect(typeof raw.measured_at_py, `${surface} must carry measured_at_py freshness evidence`).toBe("string");
     }
     for (const s of m.surfaces) {

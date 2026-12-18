@@ -1,0 +1,934 @@
+{
+ "surface": "entity-meta-merge",
+ "version": 1,
+ "generated_by": "extract-entity-meta-merge.ts — pure merge chain: authored UX fragment × fixture entity class → withColumnConstraints output; positional volatile masking",
+ "cases": [
+  {
+   "id": "merge/canonical-audit-family",
+   "input": {
+    "entity": "merge_item",
+    "authored": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "note",
+       "label_key": "fixture.entities.merge_item.fields.note",
+       "type": "text",
+       "order": 20
+      },
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 30
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10,
+       "nullable": false,
+       "max_length": 120,
+       "pg_type": "varchar(120)",
+       "sticky": true,
+       "hideable": false,
+       "min_length": 5
+      },
+      {
+       "key": "note",
+       "label_key": "fixture.entities.merge_item.fields.note",
+       "type": "text",
+       "order": 20,
+       "nullable": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 30,
+       "searchable": false,
+       "nullable": false,
+       "default": true,
+       "db_default": true,
+       "pg_type": "boolean"
+      },
+      {
+       "key": "uuid",
+       "label_key": "system.common.fields.uuid",
+       "type": "text",
+       "order": -1,
+       "sticky": true,
+       "default_visible": false,
+       "audited": null,
+       "searchable": null,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "pg_type": "text"
+      },
+      {
+       "key": "created_at",
+       "label_key": "system.common.fields.created_at",
+       "type": "datetime",
+       "order": 2110,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "created_by",
+       "label_key": "system.common.fields.created_by",
+       "type": "text",
+       "order": 2100,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "updated_at",
+       "label_key": "system.common.fields.updated_at",
+       "type": "datetime",
+       "order": 2130,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "updated_by",
+       "label_key": "system.common.fields.updated_by",
+       "type": "text",
+       "order": 2120,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "version",
+       "label_key": "system.common.fields.version",
+       "type": "number",
+       "order": 2900,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": false,
+       "options_source": null,
+       "nullable": false,
+       "default": 1,
+       "db_default": true,
+       "pg_type": "int4"
+      },
+      {
+       "key": "deleted_at",
+       "label_key": "system.common.fields.deleted_at",
+       "type": "datetime",
+       "order": 2150,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "deleted_by",
+       "label_key": "system.common.fields.deleted_by",
+       "type": "text",
+       "order": 2140,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": true,
+       "pg_type": "text"
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "merge/authored-default-override",
+   "input": {
+    "entity": "merge_item",
+    "authored": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "note",
+       "label_key": "fixture.entities.merge_item.fields.note",
+       "type": "text",
+       "order": 20
+      },
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 30,
+       "default": false
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10,
+       "nullable": false,
+       "max_length": 120,
+       "pg_type": "varchar(120)",
+       "sticky": true,
+       "hideable": false,
+       "min_length": 5
+      },
+      {
+       "key": "note",
+       "label_key": "fixture.entities.merge_item.fields.note",
+       "type": "text",
+       "order": 20,
+       "nullable": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 30,
+       "default": false,
+       "searchable": false,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "boolean"
+      },
+      {
+       "key": "uuid",
+       "label_key": "system.common.fields.uuid",
+       "type": "text",
+       "order": -1,
+       "sticky": true,
+       "default_visible": false,
+       "audited": null,
+       "searchable": null,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "pg_type": "text"
+      },
+      {
+       "key": "created_at",
+       "label_key": "system.common.fields.created_at",
+       "type": "datetime",
+       "order": 2110,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "created_by",
+       "label_key": "system.common.fields.created_by",
+       "type": "text",
+       "order": 2100,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "updated_at",
+       "label_key": "system.common.fields.updated_at",
+       "type": "datetime",
+       "order": 2130,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "updated_by",
+       "label_key": "system.common.fields.updated_by",
+       "type": "text",
+       "order": 2120,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "version",
+       "label_key": "system.common.fields.version",
+       "type": "number",
+       "order": 2900,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": false,
+       "options_source": null,
+       "nullable": false,
+       "default": 1,
+       "db_default": true,
+       "pg_type": "int4"
+      },
+      {
+       "key": "deleted_at",
+       "label_key": "system.common.fields.deleted_at",
+       "type": "datetime",
+       "order": 2150,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "deleted_by",
+       "label_key": "system.common.fields.deleted_by",
+       "type": "text",
+       "order": 2140,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": true,
+       "pg_type": "text"
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "merge/hidden-opt-out",
+   "input": {
+    "entity": "merge_item",
+    "authored": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "note",
+       "label_key": "fixture.entities.merge_item.fields.note",
+       "type": "text",
+       "order": 20,
+       "hidden": true
+      },
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 30
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10,
+       "nullable": false,
+       "max_length": 120,
+       "pg_type": "varchar(120)",
+       "sticky": true,
+       "hideable": false,
+       "min_length": 5
+      },
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 30,
+       "searchable": false,
+       "nullable": false,
+       "default": true,
+       "db_default": true,
+       "pg_type": "boolean"
+      },
+      {
+       "key": "uuid",
+       "label_key": "system.common.fields.uuid",
+       "type": "text",
+       "order": -1,
+       "sticky": true,
+       "default_visible": false,
+       "audited": null,
+       "searchable": null,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "pg_type": "text"
+      },
+      {
+       "key": "created_at",
+       "label_key": "system.common.fields.created_at",
+       "type": "datetime",
+       "order": 2110,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "created_by",
+       "label_key": "system.common.fields.created_by",
+       "type": "text",
+       "order": 2100,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "updated_at",
+       "label_key": "system.common.fields.updated_at",
+       "type": "datetime",
+       "order": 2130,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "updated_by",
+       "label_key": "system.common.fields.updated_by",
+       "type": "text",
+       "order": 2120,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "version",
+       "label_key": "system.common.fields.version",
+       "type": "number",
+       "order": 2900,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": false,
+       "options_source": null,
+       "nullable": false,
+       "default": 1,
+       "db_default": true,
+       "pg_type": "int4"
+      },
+      {
+       "key": "deleted_at",
+       "label_key": "system.common.fields.deleted_at",
+       "type": "datetime",
+       "order": 2150,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "deleted_by",
+       "label_key": "system.common.fields.deleted_by",
+       "type": "text",
+       "order": 2140,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": true,
+       "pg_type": "text"
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "merge/unknown-column-key",
+   "input": {
+    "entity": "merge_item",
+    "authored": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "ghost",
+       "label_key": "fixture.entities.merge_item.fields.ghost",
+       "type": "text",
+       "order": 15
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "Error: withColumnConstraints[MergeItemEntity]: meta column \"ghost\" has no matching column on the entity class — declare it on the class, or mark the column kind:\"calculated\" (@Calculated prop) / kind:\"virtual\" (decorate)",
+    "error_code": null
+   }
+  },
+  {
+   "id": "merge/order-rearranged",
+   "input": {
+    "entity": "merge_item",
+    "authored": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 5
+      },
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 40
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "entity": "merge_item",
+     "translation_key": "merge_item",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "enabled",
+       "label_key": "fixture.entities.merge_item.fields.enabled",
+       "type": "boolean",
+       "order": 5,
+       "searchable": false,
+       "nullable": false,
+       "default": true,
+       "db_default": true,
+       "pg_type": "boolean"
+      },
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_item.fields.name",
+       "type": "text",
+       "order": 40,
+       "nullable": false,
+       "max_length": 120,
+       "pg_type": "varchar(120)",
+       "sticky": true,
+       "hideable": false,
+       "min_length": 5
+      },
+      {
+       "key": "uuid",
+       "label_key": "system.common.fields.uuid",
+       "type": "text",
+       "order": -1,
+       "sticky": true,
+       "default_visible": false,
+       "audited": null,
+       "searchable": null,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "pg_type": "text"
+      },
+      {
+       "key": "note",
+       "label_key": "fixture.entities.merge_item.fields.note",
+       "type": "text",
+       "order": 1000,
+       "sticky": null,
+       "default_visible": false,
+       "audited": null,
+       "searchable": null,
+       "sortable": null,
+       "options_source": null,
+       "nullable": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "created_at",
+       "label_key": "system.common.fields.created_at",
+       "type": "datetime",
+       "order": 2110,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "created_by",
+       "label_key": "system.common.fields.created_by",
+       "type": "text",
+       "order": 2100,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "updated_at",
+       "label_key": "system.common.fields.updated_at",
+       "type": "datetime",
+       "order": 2130,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": false,
+       "db_default": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "updated_by",
+       "label_key": "system.common.fields.updated_by",
+       "type": "text",
+       "order": 2120,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": false,
+       "default": "system",
+       "db_default": true,
+       "pg_type": "text"
+      },
+      {
+       "key": "version",
+       "label_key": "system.common.fields.version",
+       "type": "number",
+       "order": 2900,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": false,
+       "options_source": null,
+       "nullable": false,
+       "default": 1,
+       "db_default": true,
+       "pg_type": "int4"
+      },
+      {
+       "key": "deleted_at",
+       "label_key": "system.common.fields.deleted_at",
+       "type": "datetime",
+       "order": 2150,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": false,
+       "sortable": null,
+       "options_source": null,
+       "nullable": true,
+       "pg_type": "timestamptz"
+      },
+      {
+       "key": "deleted_by",
+       "label_key": "system.common.fields.deleted_by",
+       "type": "text",
+       "order": 2140,
+       "sticky": null,
+       "default_visible": false,
+       "audited": true,
+       "searchable": null,
+       "sortable": null,
+       "options_source": "audit.actors",
+       "nullable": true,
+       "pg_type": "text"
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,11 +1,16 @@
 """logger-format python testee — replays golden cases through the python worker."""
 import sys, json, os, subprocess
+from pathlib import Path
 sys.stdout = sys.stdout
 
 MASK_TS = __import__("re").compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z")
 WORKER = os.path.join(os.path.dirname(__file__), "logger-format-worker.py")
 PYTHON = os.environ.get("PRIMEBRICK_PYTHON_BIN", sys.executable)
-ENV_PATHS = [r"D:\git\primebrick\primebrick-v3-sdk-py\src", r"D:\git\primebrick\primebrick-v3-core-py\src"]
+# self-mounting path math — harness/testees/py/<file> → workspace root, the
+# SAME parents[N] design every testee uses: resolves host-native on the host
+# target and /ws-correct inside the dev container, never machine-specific.
+_ROOT = Path(__file__).resolve().parents[4]
+ENV_PATHS = [str(_ROOT / "primebrick-v3-sdk-py" / "src"), str(_ROOT / "primebrick-v3-core-py" / "src")]
 
 for line in sys.stdin:
     line = line.strip()

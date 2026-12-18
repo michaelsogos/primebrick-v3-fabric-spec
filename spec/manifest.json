@@ -261,14 +261,36 @@
       }
     },
     {
-      "surface": "entity-export-engine",
+      "surface": "entity-list-composition",
       "kind": "vector-corpus",
       "spec_chapter": null,
       "spec_version": null,
-      "golden": "golden/entity-export-engine/vectors.json",
+      "golden": "golden/entity-list-composition/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 39
+      }
+    },
+    {
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-meta-merge/vectors.json",
       "golden_format_version": 1,
       "counts": {
         "cases": 5
+      }
+    },
+    {
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "spec_chapter": "spec/entity-export.md",
+      "spec_version": "0.2.0",
+      "golden": "golden/entity-export-engine/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 35
       }
     },
     {

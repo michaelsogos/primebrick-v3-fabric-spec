@@ -8,3 +8,7 @@ harness/out/
 tools/fixtures/boot-orchestration/dist/
 tools/fixtures/boot-orchestration/trace-*.jsonl
 tools/fixtures/boot-orchestration/__pycache__/
+
+# python bytecode artifacts — never contract
+__pycache__/
+harness/testees/py/__pycache__/

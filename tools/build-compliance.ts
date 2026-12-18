@@ -45,6 +45,8 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "route-sse-stream", golden: "golden/route-sse-stream/vectors.json", testee: "harness/testees/ts/route-sse-stream-testee.ts" },
   { surface: "route-traffic-enforcement", golden: "golden/route-traffic-enforcement/vectors.json", testee: "harness/testees/ts/route-traffic-enforcement-testee.ts" },
   { surface: "entity-crud-core", golden: "golden/entity-crud-core/vectors.json", testee: "harness/testees/ts/entity-crud-core-testee.ts" },
+  { surface: "entity-list-composition", golden: "golden/entity-list-composition/vectors.json", testee: "harness/testees/ts/entity-list-composition-testee.ts" },
+  { surface: "entity-meta-merge", golden: "golden/entity-meta-merge/vectors.json", testee: "harness/testees/ts/entity-meta-merge-testee.ts" },
   { surface: "entity-extended-ops", golden: "golden/entity-extended-ops/vectors.json", testee: "harness/testees/ts/entity-extended-ops-testee.ts" },
   { surface: "entity-export-engine", golden: "golden/entity-export-engine/vectors.json", testee: "harness/testees/ts/entity-export-engine-testee.ts" },
   { surface: "service-routes-composition", golden: "golden/service-routes-composition/vectors.json", testee: "harness/testees/ts/service-routes-composition-testee.ts" },
@@ -69,6 +71,8 @@ const PY_TESTEES: Record<string, string> = {
   "migration-outcomes": "harness/testees/py/migrations-testee.py",
   "write-path": "harness/testees/py/write-testee.py",
   "read-path": "harness/testees/py/read-testee.py",
+  "entity-list-composition": "harness/testees/py/entity-list-composition-testee.py",
+  "entity-meta-merge": "harness/testees/py/entity-meta-merge-testee.py",
   "events": "harness/testees/py/events-testee.py",
   "schema-domain": "harness/testees/py/schema-domain-testee.py",
   "service-lifecycle": "harness/testees/py/service-lifecycle-testee.py",
@@ -114,9 +118,13 @@ if (!emitOnly) {
     const out = `${OUT_DIR}/${surface}.py.json`;
     spawnSync("bun", ["harness/run.ts", golden, testee, out], { encoding: "utf8", timeout: 300_000 });
     if (!existsSync(out)) {
-      // no python runtime / crashed before writing — cells stay honestly blank
-      console.warn(`  ${surface} [py]: no report — python measurement unavailable on this machine`);
-      continue;
+      // python conformance runs inside the dev container BY DOCTRINE — the
+      // measurement is always available on a correctly provisioned machine.
+      // A missing report is therefore never a blank cell: it is a broken
+      // environment or a crashing testee, and the matrix must not regenerate
+      // over it (docs/ai/conformance-environment.md).
+      console.error(`  ${surface} [py]: no report — python conformance is docker-executed by doctrine; a missing report means a broken environment or a crashing testee. Refusing to emit a matrix over absent evidence.`);
+      process.exit(1);
     }
     const report = JSON.parse(readFileSync(out, "utf8"));
     console.log(`  ${surface} [py]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);

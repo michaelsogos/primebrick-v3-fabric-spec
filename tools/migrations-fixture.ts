@@ -186,8 +186,15 @@ export async function executeScenario(pool: pg.Pool, scenario: Scenario): Promis
 // by construction — the db-meta path is masked to <dbmeta-dir> wherever an
 // engine message embeds it. Applied by the extractor when writing the golden
 // and by the RUNNER when comparing testee output — never by the testee.
+// The path separator trailing the token is platform-volatile exactly like the
+// random suffix (user-ratified 2026-12-16): the reference is extracted on a
+// Windows host while python conformance executes in a Linux container — the
+// mask absorbs the separator and normalizes it to the POSIX form, so the
+// contract asserts the error-text shape, never the host's path flavor.
 export function maskMigVolatileDeep(value: unknown): unknown {
-  if (typeof value === "string") return value.replace(/[^\s"']*fabric-mig-[A-Za-z0-9_-]+/g, "<dbmeta-dir>");
+  if (typeof value === "string") {
+    return value.replace(/[^\s"']*fabric-mig-[A-Za-z0-9_-]+([/\\])?/g, (_m, sep) => `<dbmeta-dir>${sep ? "/" : ""}`);
+  }
   if (Array.isArray(value)) return value.map(maskMigVolatileDeep);
   if (value && typeof value === "object") {
     const out: Record<string, unknown> = {};
