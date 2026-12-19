@@ -1707,15 +1707,15 @@
     },
     {
       "surface": "rpc-route-dispatch",
-      "measured_at": "2026-12-19T21:28:12.064Z",
+      "measured_at": "2026-12-19T21:33:59.722Z",
       "totals": {
         "pass": 18,
         "fail": 0
       },
-      "measured_at_py": "2026-12-19T21:29:57.547Z",
+      "measured_at_py": "2026-12-19T21:50:44.062Z",
       "totals_py": {
-        "pass": 13,
-        "fail": 5
+        "pass": 18,
+        "fail": 0
       },
       "cases": [
         {
@@ -1735,7 +1735,7 @@
         {
           "name": "rpc-route-dispatch/construction/wildcard-not-last-throws",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -1777,28 +1777,28 @@
         {
           "name": "rpc-route-dispatch/match/wildcard-multi-segment",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "rpc-route-dispatch/match/wildcard-single-segment",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "rpc-route-dispatch/match/wildcard-trailing-slash",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "rpc-route-dispatch/match/wildcard-zero-segments",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
