@@ -78,7 +78,8 @@
       "verdict": "green"
     },
     "rpc-route-dispatch": {
-      "verdict": "green"
+      "verdict": "designed-red",
+      "note": "W3.3-prelude — trailing wildcard param (:file*) coverage extracted into the contract (5 new cases, 18 total); python compile_path wildcard port pending in the module-assets wave (arch-polyglot-python-microservices.md)"
     },
     "schema-domain": {
       "verdict": "green"

@@ -17,12 +17,12 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | read-path | + | + |  |  |
 | events | + | + |  |  |
 | schema-domain | + | + |  |  |
-| service-lifecycle | + | + |  |  |
+| service-lifecycle | - | + |  |  |
 | entity-meta | + | + |  |  |
 | config-resolution | + | + |  |  |
 | auth-gateway-identity | + | + |  |  |
-| http-server-boot | + | + |  |  |
-| rpc-route-dispatch | + | + |  |  |
+| http-server-boot | - | + |  |  |
+| rpc-route-dispatch | + | - |  |  |
 | route-auth-rbac | + | + |  |  |
 | route-apikey-auth | + | + |  |  |
 | route-mfa-stepup | + | + |  |  |
@@ -38,7 +38,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | microservice-boot-env | + | + |  |  |
 | message-key-provider | + | + |  |  |
 | secret-vault-reader | + | + |  |  |
-| boot-orchestration | + | + |  |  |
+| boot-orchestration | - | + |  |  |
 | logger-format | + | + |  |  |
 
 ## Honest notes

@@ -25,6 +25,14 @@ const CASES: CaseDef[] = [
   { id: "error/rbac-denied-exact", input: { op_kind: "http_probe", probe: { method: "GET", path: "/api/v1/crash/rbac" } } },
   { id: "construction/no-permissions-throws", input: { op_kind: "construction", construction: "no-permissions" } },
   { id: "construction/mfa-non-user-throws", input: { op_kind: "construction", construction: "mfa-non-user" } },
+  // trailing wildcard `:file*` — the compilePath semantics the module-assets
+  // serving stands on: multi-segment capture, single segment, zero segments
+  // (the wildcard is optional), the not-last construction error.
+  { id: "match/wildcard-multi-segment", input: { op_kind: "http_probe", probe: { method: "GET", path: "/api/v1/assets/css/themes/dark.css" } } },
+  { id: "match/wildcard-single-segment", input: { op_kind: "http_probe", probe: { method: "GET", path: "/api/v1/assets/photo.png" } } },
+  { id: "match/wildcard-zero-segments", input: { op_kind: "http_probe", probe: { method: "GET", path: "/api/v1/assets" } } },
+  { id: "match/wildcard-trailing-slash", input: { op_kind: "http_probe", probe: { method: "GET", path: "/api/v1/assets/" } } },
+  { id: "construction/wildcard-not-last-throws", input: { op_kind: "construction", construction: "wildcard-not-last" } },
 ];
 
 async function main(): Promise<void> {

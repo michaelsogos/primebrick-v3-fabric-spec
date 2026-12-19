@@ -180,7 +180,7 @@
       "golden": "golden/rpc-route-dispatch/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 13
+        "cases": 18
       }
     },
     {

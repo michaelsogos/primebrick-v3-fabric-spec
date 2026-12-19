@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 459,
+    "total": 464,
     "negative": 29
   },
   "cases": [
@@ -2174,6 +2174,12 @@
       "negative": false
     },
     {
+      "name": "rpc-route-dispatch/construction/wildcard-not-last-throws",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "rpc-route-dispatch/error/auth-error-passthrough",
       "surface": "rpc-route-dispatch",
       "kind": "vector-corpus",
@@ -2199,6 +2205,30 @@
     },
     {
       "name": "rpc-route-dispatch/match/params-extraction",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-multi-segment",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-single-segment",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-trailing-slash",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-zero-segments",
       "surface": "rpc-route-dispatch",
       "kind": "vector-corpus",
       "negative": false
