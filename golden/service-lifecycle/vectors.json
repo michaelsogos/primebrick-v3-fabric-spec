@@ -18,6 +18,7 @@
             "payload": {
               "code": "lifecycle_spec",
               "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
               "endpoints": {},
               "part_of": "spec",
               "service_version": "0.1.0",
@@ -76,6 +77,7 @@
             "payload": {
               "code": "lifecycle_spec",
               "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
               "endpoints": {
                 "http": "http://127.0.0.1:9999",
                 "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
@@ -161,6 +163,7 @@
             "payload": {
               "code": "lifecycle_spec",
               "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
               "endpoints": {
                 "http": "http://127.0.0.1:9999",
                 "openapi": "http://127.0.0.1:9999/api/v1/openapi.json"
@@ -235,6 +238,7 @@
             "payload": {
               "code": "lifecycle_spec",
               "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
               "service_version": "9.9.9-fixture",
               "name": "Lifecycle Spec Service",
               "description": "fixture-declared description",
@@ -272,6 +276,7 @@
             "payload": {
               "code": "lifecycle_spec",
               "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
               "service_version": "0.1.0",
               "name": "@primebrick/fabric-spec",
               "is_behind_scaler": false,
@@ -326,6 +331,7 @@
             "payload": {
               "code": "lifecycle_spec",
               "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
               "endpoints": {},
               "part_of": "spec",
               "service_version": "0.1.0",

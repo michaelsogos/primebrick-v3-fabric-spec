@@ -91,7 +91,7 @@ async function captureFixtureEvents(provider: MessageKeyProvider): Promise<Array
         count++;
         const text = new TextDecoder().decode(msg.data);
         const envelope = extJsonParse(text) as never;
-        const opened = openEnvelope(envelope, (g) => {
+        const opened = await openEnvelope(envelope, (g) => {
           const k = provider.keyForGeneration(g);
           if (!k) throw new Error(`fixture key generation ${g} unavailable`);
           return k;

@@ -57,7 +57,7 @@ async function ensureWiring(): Promise<{ buffer: CapturedFrame[] }> {
       void (async () => {
         for await (const msg of sub) {
           try {
-            const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
+            const decoded = (await decodeInboundMessage<unknown>(msg.data, msg.headers)).data;
             buffer.push({ subject, payload: decoded, gen: rawEnvelopeGen(msg.data) });
             if (msg.reply) {
               const registerError = subject === "service.register" ? validateRegisterPayload(decoded) : null;
@@ -67,7 +67,7 @@ async function ensureWiring(): Promise<{ buffer: CapturedFrame[] }> {
                   : registerError !== null
                     ? { registered: false, error: registerError }
                     : { registered: true };
-              const outbound = encodeOutboundMessage(answer);
+              const outbound = await encodeOutboundMessage(answer);
               const hdrs = natsHeaders();
               for (const [k, v] of Object.entries(outbound.transportHeaders)) hdrs.set(k, v);
               nc.publish(msg.reply, outbound.payload, { headers: hdrs });

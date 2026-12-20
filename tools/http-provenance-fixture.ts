@@ -27,12 +27,7 @@ import {
   resetHttpSigningForTest,
 } from "../../primebrick-v3-sdk/dist/auth/http-signing.js";
 import { isNonceReplay, resetNonceCacheForTest } from "../../primebrick-v3-sdk/dist/auth/nonce-cache.js";
-import {
-  MessageKeyProvider,
-  setMessageKeyProvider,
-  deriveMessageKey,
-  MESSAGE_KEY_PART_A,
-} from "../../primebrick-v3-sdk/dist/nats/message-key-provider.js";
+import { MessageKeyProvider, setMessageKeyProvider, MESSAGE_KEY_PART_A } from "../../primebrick-v3-sdk/dist/nats/message-key-provider.js";
 
 /** fixture-fake key material — labeled fake by construction, never a real
  *  secret (fabric-crypto doctrine). Generations 1 and 2 so rotation-window
@@ -61,7 +56,12 @@ export async function ensureProvenanceWiring(): Promise<void> {
 
 function independentMaterial(generation: number): Buffer {
   const partB = generation === 1 ? FIXTURE_PART_B_GEN1 : FIXTURE_PART_B_GEN2;
-  return deriveMessageKey(MESSAGE_KEY_PART_A, partB, generation);
+  // R.26 async ripple: the reference derivation went Web-Crypto async, but the
+  // three-way pin must stay INDEPENDENT of the units under test anyway —
+  // HMAC-SHA256 is byte-exact by algorithm definition, so node crypto here
+  // reproduces the identical digest synchronously (utf8 key, same message
+  // shape `${partB}:${generation}`) with zero dependency on the sdk units.
+  return createHmac("sha256", MESSAGE_KEY_PART_A).update(`${partB}:${generation}`).digest();
 }
 
 function independentSealingKey(generation: number): Buffer {
@@ -145,7 +145,7 @@ export async function executeProvenanceScenario(input: ProvenanceScenarioInput):
   await ensureProvenanceWiring();
 
   if (input.op_kind === "canonical") {
-    const canonical = buildCanonical({
+    const canonical = await buildCanonical({
       method: input.method ?? "GET",
       path: input.path ?? "/",
       timestamp: input.timestamp ?? "0",
@@ -160,7 +160,7 @@ export async function executeProvenanceScenario(input: ProvenanceScenarioInput):
     resetHttpSigningForTest();
     if (input.drop_keys) setMessageKeyProvider(null);
     try {
-      const headers = signInternalRequest({
+      const headers = await signInternalRequest({
         service: input.service ?? "spec",
         method: input.method ?? "GET",
         path: input.path ?? "/",
@@ -237,7 +237,7 @@ export async function executeProvenanceScenario(input: ProvenanceScenarioInput):
   if (input.op_kind === "open") {
     resetHttpSigningForTest();
     try {
-      const headers = openSensitiveHeaders(input.blob ?? "", input.generation ?? 2);
+      const headers = await openSensitiveHeaders(input.blob ?? "", input.generation ?? 2);
       return { kind: "returned", headers, error: null, error_code: null };
     } catch (e) {
       return { kind: "returned", headers: null, ...projectError(e) };
