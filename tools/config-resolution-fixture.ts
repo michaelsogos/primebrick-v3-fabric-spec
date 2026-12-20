@@ -228,7 +228,7 @@ async function executeConfigScenarioRaw(input: ConfigScenarioInput): Promise<unk
       void (async () => {
         for await (const msg of silent) {
           try {
-            const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
+            const decoded = (await decodeInboundMessage<unknown>(msg.data, msg.headers)).data;
             buffer.push({ subject: SHARED_CONFIG_SUBJECT, payload: decoded });
           } catch (captureErr) {
             process.stderr.write(`capture-drop config.get: ${String(captureErr)}\n`);
@@ -258,7 +258,7 @@ async function executeConfigScenarioRaw(input: ConfigScenarioInput): Promise<unk
       void (async () => {
         for await (const msg of capture) {
           try {
-            const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
+            const decoded = (await decodeInboundMessage<unknown>(msg.data, msg.headers)).data;
             buffer.push({ subject: SHARED_CONFIG_SUBJECT, payload: decoded });
           } catch (captureErr) {
             process.stderr.write(`capture-drop config.get: ${String(captureErr)}\n`);

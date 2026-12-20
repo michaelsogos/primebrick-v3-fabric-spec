@@ -6,7 +6,7 @@ const PART_A = "fixture-part-a";
 const MATERIAL_12 = { generation: 2, generations: { "1": "part-b-gen-1", "2": "part-b-gen-2" } };
 const MATERIAL_23 = { generation: 3, generations: { "2": "part-b-gen-2", "3": "part-b-gen-3" } };
 const MATERIAL_ABSENT_CURRENT = { generation: 4, generations: { "2": "part-b-gen-2", "3": "part-b-gen-3" } };
-function b64(key: Buffer | null): string | null { return key ? key.toString("base64url") : null; }
+function b64(key: Buffer | Uint8Array | null): string | null { return key ? Buffer.from(key).toString("base64url") : null; }
 function current(provider: MessageKeyProvider) {
   const c = provider.currentKey();
   return c ? { generation: c.generation, key: b64(c.key) } : null;

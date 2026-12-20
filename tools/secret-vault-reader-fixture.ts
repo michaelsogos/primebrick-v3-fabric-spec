@@ -34,7 +34,7 @@ async function insertRow(pool: pg.Pool, scope: string, name: string, generation:
   );
 }
 
-function b64(key: Buffer | null): string | null { return key ? key.toString("base64url") : null; }
+function b64(key: Buffer | Uint8Array | null): string | null { return key ? Buffer.from(key).toString("base64url") : null; }
 
 export async function executeVaultReaderScenario(input: { scenario: string }): Promise<unknown> {
   if (input.scenario === "invalid-schema-throws") {
