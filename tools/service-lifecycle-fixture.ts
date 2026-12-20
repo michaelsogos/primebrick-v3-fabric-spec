@@ -53,10 +53,10 @@ export async function ensureLifecycleWiring(): Promise<{ buffer: CapturedFrame[]
       void (async () => {
         for await (const msg of sub) {
           try {
-            const decoded = decodeInboundMessage<unknown>(msg.data, msg.headers).data;
+            const decoded = (await decodeInboundMessage<unknown>(msg.data, msg.headers)).data;
             buffer.push({ subject, payload: decoded });
             if (subject === "service.register" && msg.reply) {
-              const outbound = encodeOutboundMessage({ registered: true });
+              const outbound = await encodeOutboundMessage({ registered: true });
               const hdrs = natsHeaders();
               for (const [k, v] of Object.entries(outbound.transportHeaders)) hdrs.set(k, v);
               nc.publish(msg.reply, outbound.payload, { headers: hdrs });

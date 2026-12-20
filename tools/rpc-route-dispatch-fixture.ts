@@ -23,7 +23,7 @@ import { RbacDeniedError } from "../../primebrick-v3-sdk/dist/auth/rbac-enforce.
 export interface DispatchScenarioInput {
   op_kind: "http_probe" | "construction";
   probe?: { method: string; path: string; headers?: Record<string, string>; body?: string };
-  construction?: "no-permissions" | "mfa-non-user";
+  construction?: "no-permissions" | "mfa-non-user" | "wildcard-not-last";
 }
 
 const stubTrafficPort = {
@@ -41,6 +41,17 @@ function buildRouter() {
         handler: async (ctx) => ({
           params: ctx.params,
           q: ctx.query.get("q"),
+        }),
+      },
+      {
+        // trailing wildcard `:file*` — captures zero or more remaining
+        // segments (the module-assets serving shape; compilePath semantics
+        // measured here because serving depends on it).
+        method: "GET",
+        path: "/api/v1/assets/:file*",
+        auth: "public",
+        handler: async (ctx) => ({
+          file: ctx.params.file ?? null,
         }),
       },
       {
@@ -158,6 +169,19 @@ function construction(kind: string): unknown {
     if (kind === "no-permissions") {
       makeRpcRouter([
         { method: "GET", path: "/api/v1/secret", handler: async () => ({}) } as never,
+      ]);
+    } else if (kind === "wildcard-not-last") {
+      // The reference validation fires only when the LAST segment is a
+      // wildcard and an earlier segment also ends with '*' — a mid-path
+      // ':rest*' before a literal tail is silently compiled as a plain
+      // param named 'rest*' instead (extracted behavior, never assumed).
+      makeRpcRouter([
+        {
+          method: "GET",
+          path: "/api/v1/x/:rest*/:tail*",
+          auth: "public",
+          handler: async () => ({}),
+        } as never,
       ]);
     } else {
       makeRpcRouter([

@@ -180,7 +180,7 @@
       "golden": "golden/rpc-route-dispatch/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 13
+        "cases": 18
       }
     },
     {
@@ -283,6 +283,17 @@
       }
     },
     {
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/nav-derivation/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 19
+      }
+    },
+    {
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "spec_chapter": "spec/entity-export.md",
@@ -345,7 +356,7 @@
       "golden": "golden/boot-orchestration/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 5
+        "cases": 9
       }
     },
     {
@@ -357,6 +368,17 @@
       "golden_format_version": 1,
       "counts": {
         "cases": 15
+      }
+    },
+    {
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/http-provenance/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 25
       }
     }
   ]

@@ -6,7 +6,7 @@
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import { executeLifecycleScenario, type LifecycleScenarioInput } from "./service-lifecycle-fixture.ts";
-import { describeValue } from "./write-fixture.ts";
+import { describeValue, maskWriteVolatileDeep } from "./write-fixture.ts";
 
 const MINIMAL = {
   op_kind: "register",
@@ -69,7 +69,10 @@ const cases = [];
 for (const c of CATALOG) {
   // wire-truth encoding: ext-json revives integers as bigint — the golden
   // carries the tagged descriptors, same as every other surface.
-  const outcome = describeValue(await executeLifecycleScenario(c.input));
+  // post-pin the frames carry instance_id — volatile BY DESIGN (random boot
+  // suffix / container id): extraction masks it like every volatile contract
+  // value, the runner applies the identical rule to testee outcomes.
+  const outcome = maskWriteVolatileDeep(describeValue(await executeLifecycleScenario(c.input)));
   cases.push({ id: c.id, input: { op_kind: c.input.op_kind, config: c.input.config, with_health_check: !!c.input.with_health_check }, outcome });
   console.log(`extracted ${c.id}`);
 }

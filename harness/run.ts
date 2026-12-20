@@ -618,11 +618,13 @@ if (golden.surface === "write-path") await driveScenarioSurface("write-path", "w
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
 if (golden.surface === "entity-list-composition") await driveScenarioSurface("entity-list-composition", "list-composition-run", "list-composition-outcome");
 if (golden.surface === "entity-meta-merge") await driveScenarioSurface("entity-meta-merge", "meta-merge-run", "meta-merge-outcome");
+if (golden.surface === "nav-derivation") await driveScenarioSurface("nav-derivation", "nav-derivation-run", "nav-derivation-outcome");
 if (golden.surface === "events") await driveScenarioSurface("events", "events-run", "events-outcome");
 if (golden.surface === "schema-domain") await driveScenarioSurface("schema-domain", "schema-domain-run", "schema-domain-outcome");
 if (golden.surface === "service-lifecycle") await driveScenarioSurface("service-lifecycle", "service-lifecycle-run", "service-lifecycle-outcome");
 if (golden.surface === "config-resolution") await driveScenarioSurface("config-resolution", "config-resolution-run", "config-resolution-outcome");
 if (golden.surface === "auth-gateway-identity") await driveScenarioSurface("auth-gateway-identity", "auth-gateway-identity-run", "auth-gateway-identity-outcome");
+if (golden.surface === "http-provenance") await driveScenarioSurface("http-provenance", "http-provenance-run", "http-provenance-outcome");
 if (golden.surface === "http-server-boot") await driveScenarioSurface("http-server-boot", "http-server-boot-run", "http-server-boot-outcome");
   if (golden.surface === "rpc-route-dispatch") await driveScenarioSurface("rpc-route-dispatch", "rpc-route-dispatch-run", "rpc-route-dispatch-outcome");
   if (golden.surface === "route-auth-rbac") await driveScenarioSurface("route-auth-rbac", "route-auth-rbac-run", "route-auth-rbac-outcome");

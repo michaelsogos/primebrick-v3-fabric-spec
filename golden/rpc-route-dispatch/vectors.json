@@ -298,6 +298,94 @@
         "error_name": "Error",
         "message": "makeRpcRouter: route GET /api/v1/public-mfa declares mfa but auth is \"public\". MFA step-up is bound to an authenticated user and is only legal on auth: \"user\" routes."
       }
+    },
+    {
+      "id": "match/wildcard-multi-segment",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/assets/css/themes/dark.css"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "file": "css/themes/dark.css"
+        }
+      }
+    },
+    {
+      "id": "match/wildcard-single-segment",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/assets/photo.png"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "file": "photo.png"
+        }
+      }
+    },
+    {
+      "id": "match/wildcard-zero-segments",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/assets"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "file": null
+        }
+      }
+    },
+    {
+      "id": "match/wildcard-trailing-slash",
+      "input": {
+        "op_kind": "http_probe",
+        "probe": {
+          "method": "GET",
+          "path": "/api/v1/assets/"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "status": 200,
+        "content_type": "application/json",
+        "location": null,
+        "body": {
+          "file": ""
+        }
+      }
+    },
+    {
+      "id": "construction/wildcard-not-last-throws",
+      "input": {
+        "op_kind": "construction",
+        "construction": "wildcard-not-last"
+      },
+      "outcome": {
+        "kind": "threw",
+        "error_name": "Error",
+        "message": "compilePath: wildcard \":param*\" is only allowed as the last segment (/api/v1/x/:rest*/:tail*)"
+      }
     }
   ]
 }

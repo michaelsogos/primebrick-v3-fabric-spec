@@ -36,6 +36,10 @@ from primebrick_sdk.service_registrar import decode_inbound_message, encode_outb
 
 LIFECYCLE_NATS_URL = os.environ.get("LIFECYCLE_NATS_URL", "nats://127.0.0.1:4229")
 FIXTURE_PART_B = "FIXTURE-FAKE-parteB-lifecycle-surface"
+# vault-hint scenarios: the scripted rotation flips the service-side vault to
+# generation 2 — the driver must decode frames sealed with EITHER generation,
+# exactly like a live BE inside the retained key window.
+FIXTURE_PART_B_GEN2 = "FIXTURE-FAKE-parteB-gen2-vault-hint"
 ENTRY_DIR = Path(__file__).resolve().parents[3] / "tools" / "fixtures" / "boot-orchestration"
 
 SCENARIO_PORTS = {
@@ -45,12 +49,26 @@ SCENARIO_PORTS = {
     "remediation": 39884,
     "unbranded": 39885,
     "no-vault": 39886,
+    "vault-hint-matching": 39887,
+    "vault-hint-foreign-scope": 39888,
+    "vault-hint-foreign-name": 39890,
+    "vault-hint-loss": 39891,
 }
+
+
+def raw_envelope_gen(data):
+    """plaintext envelope generation tag — wire truth, readable without the key."""
+    try:
+        parsed = json.loads(bytes(data).decode("utf-8"))
+        gen = parsed.get("gen") if isinstance(parsed, dict) else None
+        return gen if isinstance(gen, int) else None
+    except Exception:
+        return None
 
 
 async def wire_driver(buffer):
     async def fixture_reader():
-        return {"generation": 1, "generations": {"1": FIXTURE_PART_B}}
+        return {"generation": 1, "generations": {"1": FIXTURE_PART_B, "2": FIXTURE_PART_B_GEN2}}
 
     provider = MessageKeyProvider(fixture_reader)
     await provider.refresh()
@@ -59,14 +77,14 @@ async def wire_driver(buffer):
     async def capture(msg):
         try:
             decoded = decode_inbound_message(provider, msg.data)
-            buffer.append({"subject": msg.subject, "payload": decoded})
+            buffer.append({"subject": msg.subject, "payload": decoded, "gen": raw_envelope_gen(msg.data)})
             if msg.reply:
                 answer = {"telemetry": {"enabled": False}} if msg.subject == "config.get" else {"registered": True}
                 await nc.publish(msg.reply, encode_outbound_message(provider, answer))
         except Exception as exc:
             print(f"capture-drop {msg.subject}: {exc}", file=sys.stderr)
 
-    for subject in ("service.register", "service.heartbeat", "service.unregister", "config.get"):
+    for subject in ("service.register", "service.heartbeat", "service.unregister", "config.get", "probe.vault-hint"):
         await nc.subscribe(subject, cb=capture)
     await nc.flush()
     return nc, provider
@@ -184,7 +202,7 @@ async def execute_boot_scenario(input_data, wiring):
             "event_subjects": [e.get("subject") for e in (endpoints.get("events", {}).get("emits") or [])],
         }
 
-    return {
+    result = {
         "scenario": scenario,
         "boot_error": outcome_json.get("boot_error"),
         "trace": file_trace or outcome_json.get("trace", []),
@@ -195,6 +213,11 @@ async def execute_boot_scenario(input_data, wiring):
         "exit_code": proc.returncode,
         "spawn_error": None,
     }
+    if scenario.startswith("vault-hint"):
+        result["probe_frames"] = [
+            {"gen": f.get("gen"), "payload": f["payload"]} for f in frames if f["subject"] == "probe.vault-hint"
+        ]
+    return result
 
 
 async def main() -> None:

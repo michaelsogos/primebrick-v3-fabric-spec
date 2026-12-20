@@ -26,10 +26,10 @@ const KEY_TABLE: Record<string, { name: string; permissions: string[]; is_system
   "pbk_fixture_noperm": { name: "fixture-noperm", permissions: [], is_system: false, is_active: true, expires_at: null },
 };
 
-function fixtureApiKeyPort() {
+async function fixtureApiKeyPort() {
   const byHash = new Map<string, { uuid: string; name: string; permissions: string[]; is_system: boolean; is_active: boolean; expires_at: Date | null }>();
   for (const [plaintext, rec] of Object.entries(KEY_TABLE)) {
-    byHash.set(hashApiKey(plaintext), { uuid: `uuid-${rec.name}`, ...rec });
+    byHash.set(await hashApiKey(plaintext), { uuid: `uuid-${rec.name}`, ...rec });
   }
   return {
     findByHash: async (hash: string) => byHash.get(hash) ?? null,
@@ -44,7 +44,7 @@ export interface ApiKeyScenarioInput {
   port_mode?: "normal" | "null";
 }
 
-function buildRouter(portMode: "normal" | "null") {
+async function buildRouter(portMode: "normal" | "null") {
   return makeRpcRouter(
     [
       {
@@ -57,7 +57,7 @@ function buildRouter(portMode: "normal" | "null") {
     ],
     {
       trafficPort: stubTrafficPort as never,
-      apiKeyPort: portMode === "null" ? (() => null) as never : (fixtureApiKeyPort() as never),
+      apiKeyPort: portMode === "null" ? (() => null) as never : ((await fixtureApiKeyPort()) as never),
     },
   );
 }
@@ -68,7 +68,7 @@ export async function executeApiKeyScenario(input: ApiKeyScenarioInput): Promise
     serviceName: "fixture-service",
     serviceVersion: "0.0.0-fixture",
     serviceUrl: "http://fixture-service.local",
-    routeHandler: buildRouter(input.port_mode ?? "normal") as never,
+    routeHandler: (await buildRouter(input.port_mode ?? "normal")) as never,
     internalProvenance: "off",
   });
   try {

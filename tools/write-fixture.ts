@@ -193,6 +193,11 @@ const TS_RE_G = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})
 export function maskWriteVolatileDeep(value: unknown): unknown {
   const uuids = new Map<string, string>();
   const tss = new Map<string, string>();
+  // instance_id (arch-dynamic-port-fabric S1) is volatile BY DESIGN — random
+  // boot suffix on host, container id in docker — and constant within one
+  // scenario execution (cached per process by the reference). Key-driven
+  // single-token masking, never positional: two distinct values in one case
+  // would be a fabric defect the golden MUST condemn, not mask away.
   const maskString = (v: string): string =>
     v
       .replace(UUID_RE_G, (m) => {
@@ -213,7 +218,8 @@ export function maskWriteVolatileDeep(value: unknown): unknown {
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === "object") {
       const o: Record<string, unknown> = {};
-      for (const [k, x] of Object.entries(v as object)) o[k] = walk(x);
+      for (const [k, x] of Object.entries(v as object))
+        o[k] = k === "instance_id" && typeof x === "string" && x.length > 0 ? "<instance-id>" : walk(x);
       return o;
     }
     return v;

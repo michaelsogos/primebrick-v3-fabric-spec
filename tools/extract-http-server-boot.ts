@@ -4,6 +4,7 @@
  * Real server, real HTTP on loopback fixture sockets. Never hand-edited.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
+import { maskWriteVolatileDeep } from "./write-fixture.ts";
 import { executeHttpScenario, type HttpScenarioInput } from "./http-server-boot-fixture.ts";
 
 const probe = (server: HttpScenarioInput["server"], request: HttpScenarioInput["request"]): HttpScenarioInput => ({
@@ -83,7 +84,7 @@ const CATALOG: Array<{ id: string; input: HttpScenarioInput }> = [
 
 const cases = [];
 for (const c of CATALOG) {
-  const outcome = await executeHttpScenario(c.input);
+  const outcome = maskWriteVolatileDeep(await executeHttpScenario(c.input));
   cases.push({ id: c.id, input: c.input, outcome });
   console.log(`extracted ${c.id}`);
 }
