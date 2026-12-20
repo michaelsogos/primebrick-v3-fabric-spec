@@ -63,6 +63,24 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
 // exists. The py/cs/rs cells fill ONLY from these executions — never from
 // assumption. If a language runtime is unavailable on the machine the
 // report simply never exists and the cells stay honestly blank.
+// CS-W01: the cs column fills only where a composite-testee adapter exists
+// AND a real containerized execution has already passed — registration after
+// the fact, never before (plan §7.2). The execution runs in the pinned dev
+// container (SAC doctrine); absent docker the report never exists and the
+// cells stay honestly blank, exactly like a missing python runtime.
+const CS_TESTEES: Record<string, string> = {
+  "ext-json": "harness/testees/cs/ext-json.cs",
+  // CS-W02 MG1 — registered after the fact: 16/16 real containerized
+  // execution already green before this line existed (plan §7.2 doctrine).
+  "fabric-crypto": "harness/testees/cs/fabric-crypto.cs",
+  // CS-W02 MG1 — shell-native surface (user-ratified 2026-12-18): 37/37 real
+  // containerized execution already green before this line existed.
+  "type-mapping": "harness/testees/cs/type-mapping.cs",
+  // CS-W02 MG1 — converted surface (class-A pipeline, coverage 0 unresolved):
+  // 13/13 real containerized execution already green before this line existed.
+  "schema-domain": "harness/testees/cs/schema-domain.cs",
+};
+
 const PY_TESTEES: Record<string, string> = {
   "ext-json": "harness/testees/py/ext-json-testee.py",
   "fabric-crypto": "harness/testees/py/crypto-testee.py",
@@ -133,6 +151,18 @@ if (!emitOnly) {
     const report = JSON.parse(readFileSync(out, "utf8"));
     console.log(`  ${surface} [py]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
   }
+  for (const [surface, testee] of Object.entries(CS_TESTEES)) {
+    const golden = HARNESS_SURFACES.find((h) => h.surface === surface)?.golden;
+    if (!golden) continue;
+    const out = `${OUT_DIR}/${surface}.cs.json`;
+    spawnSync("bun", ["harness/run.ts", golden, testee, out], { encoding: "utf8", timeout: 600_000 });
+    if (!existsSync(out)) {
+      console.warn(`  ${surface} [cs]: no report — dockerized cs measurement unavailable on this machine`);
+      continue;
+    }
+    const report = JSON.parse(readFileSync(out, "utf8"));
+    console.log(`  ${surface} [cs]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
+  }
 }
 
 // ── phase 2: deterministic emission from the reports ────────────────────────
@@ -170,6 +200,11 @@ for (const surface of Object.keys(PY_TESTEES)) {
   const p = `${OUT_DIR}/${surface}.py.json`;
   if (existsSync(p)) pyReports.set(surface, JSON.parse(readFileSync(p, "utf8")) as Report);
 }
+const csReports = new Map<string, Report>();
+for (const surface of Object.keys(CS_TESTEES)) {
+  const p = `${OUT_DIR}/${surface}.cs.json`;
+  if (existsSync(p)) csReports.set(surface, JSON.parse(readFileSync(p, "utf8")) as Report);
+}
 
 const surfaces: unknown[] = [];
 for (const surface of surfaceOrder) {
@@ -177,6 +212,8 @@ for (const surface of surfaceOrder) {
   const byId = new Map((report?.cases ?? []).map((c) => [c.id, c.verdict]));
   const pyReport = pyReports.get(surface) ?? null;
   const pyById = new Map((pyReport?.cases ?? []).map((c) => [c.id, c.verdict]));
+  const csReport = csReports.get(surface) ?? null;
+  const csById = new Map((csReport?.cases ?? []).map((c) => [c.id, c.verdict]));
   const cases = registry.cases
     .filter((c) => c.surface === surface)
     .map((c) => {
@@ -185,7 +222,9 @@ for (const surface of surfaceOrder) {
       const ts = verdict === undefined ? null : verdict === "pass";
       const pyVerdict = pyById.get(caseId);
       const py = pyVerdict === undefined ? null : pyVerdict === "pass";
-      return { name: c.name, ts, py, cs: null, rs: null };
+      const csVerdict = csById.get(caseId);
+      const cs = csVerdict === undefined ? null : csVerdict === "pass";
+      return { name: c.name, ts, py, cs, rs: null };
     });
   surfaces.push({
     surface,
@@ -193,6 +232,8 @@ for (const surface of surfaceOrder) {
     totals: report ? { pass: report.totals.pass, fail: report.totals.fail } : null,
     measured_at_py: pyReport?.started_at ?? null,
     totals_py: pyReport ? { pass: pyReport.totals.pass, fail: pyReport.totals.fail } : null,
+    measured_at_cs: csReport?.started_at ?? null,
+    totals_cs: csReport ? { pass: csReport.totals.pass, fail: csReport.totals.fail } : null,
     cases,
   });
 }
@@ -215,12 +256,14 @@ lines.push("cells: `+` conforming by harness execution · `-` measured and faili
 lines.push("");
 lines.push("| surface | ts | py | cs | rs |");
 lines.push("| --- | --- | --- | --- | --- |");
-for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; totals_py: { pass: number; fail: number } | null; measured_at: string | null }[]) {
+for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; totals_py: { pass: number; fail: number } | null; totals_cs: { pass: number; fail: number } | null; measured_at: string | null }[]) {
   let tsCell = "";
   if (s.totals) tsCell = s.totals.fail === 0 ? "+" : "-";
   let pyCell = "";
   if (s.totals_py) pyCell = s.totals_py.fail === 0 ? "+" : "-";
-  lines.push(`| ${s.surface} | ${tsCell} | ${pyCell} |  |  |`);
+  let csCell = "";
+  if (s.totals_cs) csCell = s.totals_cs.fail === 0 ? "+" : "-";
+  lines.push(`| ${s.surface} | ${tsCell} | ${pyCell} | ${csCell} |  |`);
 }
 lines.push("");
 lines.push("## Honest notes");
@@ -233,7 +276,9 @@ lines.push("");
   if (pyMeasured.length === 0) {
     lines.push("- **py/cs/rs are blank everywhere**: no native testee has ever been measured. Blank means unknown — never assumed green, never assumed red.");
   } else {
-    lines.push(`- **py is measured only where a native python testee exists** (currently: ${pyMeasured.join(", ")}); every other py cell and all cs/rs cells are blank — unknown, never assumed green, never assumed red.`);
+    const csMeasured = (surfaces as { surface: string; totals_cs: unknown }[]).filter((s) => s.totals_cs).map((s) => s.surface);
+    const csNote = csMeasured.length === 0 ? "all cs cells are blank" : `cs is measured only where a containerized testee exists (currently: ${csMeasured.join(", ")}); every other cs cell is blank`;
+    lines.push(`- **py is measured only where a native python testee exists** (currently: ${pyMeasured.join(", ")}); every other py cell is blank, ${csNote}, and all rs cells are blank — unknown, never assumed green, never assumed red.`);
   }
 }
 lines.push("- per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).");

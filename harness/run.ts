@@ -73,6 +73,16 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
     }
     return dockerTesteeCommand(file);
   }
+  // CSHARP CONFORMANCE — composite testee IN THE PINNED DEV CONTAINER.
+  // Compiled .NET lives in the container on Windows+SAC hosts — doctrine
+  // canon (decimal-cs AGENTS.md), never a workaround: freshly built unsigned
+  // assemblies are SAC-blocked on host deterministically (CS-W01 empirical
+  // evidence: 0x800711C7 across three probe paths), so OS-to-libs control
+  // happens where it is architecturally sanctioned. Build and execute both
+  // run inside: one spawn, incremental artifacts cached on the host mount.
+  if (file.endsWith(".cs")) {
+    return csDockerTesteeCommand(file);
+  }
   return { cmd: "bun", args: [file] };
 }
 
@@ -89,6 +99,56 @@ function dockerPreflight(image: string): void {
     console.error(`remediation: docker daemon running, then build the image — cd ../primebrick-us-v3/py-boilerplate && docker build -t ${image} .`);
     process.exit(1);
   }
+}
+
+// The verified artifacts pivot inside the container (CS-W01 — verified once
+// empirically, then fixed here per plan §7.2). release/ is the actual
+// layout of the artifacts path — never the guessed release_net10.0 shape.
+function csContainerDll(containerTesteeRepo: string): string {
+  return `/ws/${containerTesteeRepo}/harness/out/cs-artifacts/bin/PrimeBrick.FabricSpec.Testees/release/PrimeBrick.FabricSpec.Testees.dll`;
+}
+
+function csDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
+  const image = process.env.PRIMEBRICK_CS_DOCKER_IMAGE ?? "primebrick-v3-core-cs:dev";
+  const adapterId = file.replace(/\\/g, "/").split("/").pop()!.replace(/\.cs$/, "");
+  const root = resolve(".."); // workspace root — same cwd convention as the python target
+  const rel = relative(root, resolve(file));
+  if (rel.startsWith("..")) throw new Error(`docker target: testee ${file} escapes workspace root ${root}`);
+  // the testee repo dir name is derived, never hardcoded: lane worktrees
+  // (primebrick-v3-fabric-spec-<lane>) and the main checkout both resolve —
+  // the csproj sibling reference math holds at /ws depth in both shapes.
+  const testeeRepo = rel.split(sep)[0]!;
+  const containerRepo = `/ws/${testeeRepo}`;
+  const containerCsproj = `${containerRepo}/harness/testees/cs/PrimeBrick.FabricSpec.Testees.csproj`;
+  const args = ["run", "--rm", "-i", "--network", "host"];
+  // read-only source mounts — the lane repo and the implementation repos the
+  // composite references. nuget-cache volume mirrors the chain invocations.
+  // implementation repos the composite references — additive per surface:
+  // sdk-cs entered with fabric-crypto (CS-W02 MG1), same sibling doctrine.
+  for (const repo of [testeeRepo, "primebrick-v3-core-cs", "primebrick-v3-sdk-cs", "primebrick-v3-dal-cs", "primebrick-decimal-cs"]) {
+    args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
+  }
+  // rw overlay for build artifacts only — exact mirror of the fixtures
+  // overlay in the python docker target: writes land where host runs put
+  // them, the source tree stays read-only.
+  args.push("-v", `${join(root, testeeRepo, "harness", "out").replace(/\\/g, "/")}:${containerRepo}/harness/out:rw`);
+  args.push("-v", "primebrick-nuget-cache:/nuget-cache");
+  // env forwarding — curated, never wholesale: identical rule to the python
+  // target (service-coordinate suffixes only, secrets never match by naming).
+  const forwarded = new Map<string, string>();
+  const plumbed = plumbedDatabaseUrl();
+  if (plumbed) forwarded.set("DATABASE_URL", plumbed);
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v && /(_URL|_HOST|_PORT)$/.test(k)) forwarded.set(k, v);
+  }
+  for (const [k, v] of forwarded) args.push("-e", `${k}=${v}`);
+  // one spawn: incremental build then exec — build failure fails the run
+  // loud inside the same stream, never degrading into protocol garbage.
+  // stdout is the PROTOCOL channel — build noise must never reach it: the
+  // log surfaces on stderr only when the build fails, then the run dies loud.
+  const script = `dotnet build ${containerCsproj} --configuration Release --artifacts-path ${containerRepo}/harness/out/cs-artifacts --nologo --verbosity quiet > /tmp/cs-testee-build.log 2>&1 || { cat /tmp/cs-testee-build.log >&2; exit 1; }; exec dotnet ${csContainerDll(testeeRepo)} ${adapterId}`;
+  args.push(image, "bash", "-c", script);
+  return { cmd: "docker", args };
 }
 
 // DATABASE_URL resolution shared by the host spawn env and the docker
@@ -122,14 +182,18 @@ function dockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   // or testee edit. Requires Docker Desktop ≥4.29ish (verified on 29.8);
   // on Linux docker it is native. Ledgered constraint of the docker target.
   const args = ["run", "--rm", "-i", "--network", "host"];
-  for (const repo of ["primebrick-v3-fabric-spec", "primebrick-v3-sdk-py", "primebrick-v3-core-py", "primebrick-v3-dal-py"]) {
+  // lane-aware (CS-W01): the spec repo dir name is derived from the testee
+  // path — lane worktrees (primebrick-v3-fabric-spec-<lane>) mount at their
+  // own name so the computed container path actually exists inside.
+  const specRepo = rel.split(sep)[0]!;
+  for (const repo of [specRepo, "primebrick-v3-sdk-py", "primebrick-v3-core-py", "primebrick-v3-dal-py"]) {
     args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
   }
   // layered rw overlay: fixture runtime artifacts (gitignored trace-*.jsonl,
   // dist/, __pycache__/) are written inside tools/fixtures on host runs too —
   // the rw shadow-mount mirrors that exact write semantics while the rest of
   // the tree stays read-only.
-  args.push("-v", `${join(root, "primebrick-v3-fabric-spec", "tools", "fixtures").replace(/\\/g, "/")}:/ws/primebrick-v3-fabric-spec/tools/fixtures:rw`);
+  args.push("-v", `${join(root, specRepo, "tools", "fixtures").replace(/\\/g, "/")}:/ws/${specRepo}/tools/fixtures:rw`);
   // env forwarding — curated, never wholesale: only service-coordinate keys
   // (suffix _URL/_HOST/_PORT — secrets are _KEY/_TOKEN/_SECRET shaped and
   // never match by naming) cross the boundary. Wholesale forwarding would
@@ -164,7 +228,7 @@ function pythonSubprocessEnv(): NodeJS.ProcessEnv {
 
 async function drive(requests: { id: string; op: string; input: unknown }[]): Promise<Map<string, Response>> {
   const { cmd, args } = testeeCommand(testeeFile);
-  const proc = spawn(cmd, args, { stdio: ["pipe", "pipe", "inherit"], env: cmd === "bun" ? process.env : pythonSubprocessEnv() });
+  const proc = spawn(cmd, args, { stdio: ["pipe", "pipe", "inherit"], env: cmd === "bun" || cmd === "dotnet" || cmd === "docker" ? process.env : pythonSubprocessEnv() });
   const responses = new Map<string, Response>();
   let buffer = "";
   proc.stdout!.setEncoding("utf8");

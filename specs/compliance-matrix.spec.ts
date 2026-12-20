@@ -46,6 +46,12 @@ const PY_MEASURED_SURFACES = new Set(Object.keys(PY_EXPECTATIONS));
 const PY_MEASURED_CASE_COUNTS: Record<string, number> = Object.fromEntries([...PY_MEASURED_SURFACES].map((s) => [s, MANIFEST_COUNTS.get(s) ?? 0]));
 const PY_GREEN_SURFACES = new Set([...PY_MEASURED_SURFACES].filter((s) => PY_EXPECTATIONS[s].verdict === "green"));
 const PY_DESIGNED_RED_SURFACES = new Set([...PY_MEASURED_SURFACES].filter((s) => PY_EXPECTATIONS[s].verdict === "designed-red"));
+// CS-W01: cs is measured exactly where a composite-testee adapter exists AND
+// a real containerized execution has passed — registration-after-the-fact
+// mirroring build-compliance.ts CS_TESTEES. Everything else stays blank:
+// unknown, never assumed.
+const CS_MEASURED_SURFACES = new Set(["ext-json"]);
+const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -104,7 +110,7 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
     }
   });
 
-  test("cs/rs columns are blank everywhere; py is blank except where natively measured (WP1.a: ext-json)", () => {
+  test("cs is blank except where container-measured (CS-W01: ext-json); rs blank everywhere; py blank except where natively measured", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     for (const row of rows) {
@@ -114,9 +120,14 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
       const cells = raw.slice(1, raw.length - 1).map((c) => c.trim());
       const surface = cells[0];
       const [tsCell, pyCell, csCell, rsCell] = cells.slice(1);
-      // cs/rs: never any measurement yet — blank honestly
-      for (const cell of [csCell, rsCell]) {
-        expect(cell, `cs/rs cell not blank in row: ${row.slice(0, 60)}`).not.toMatch(/^[+-]$/);
+      // rs: never any measurement yet — blank honestly
+      expect(rsCell, `rs cell not blank in row: ${row.slice(0, 60)}`).not.toMatch(/^[+-]$/);
+      // cs: measured green ONLY where a composite testee exists (CS-W01
+      // ext-json); blank elsewhere — same honesty doctrine as py
+      if (CS_MEASURED_SURFACES.has(surface)) {
+        expect(csCell, `${surface} cs cell must carry the measured +`).toBe("+");
+      } else {
+        expect(csCell, `cs cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
       }
       // py: measured green ONLY where a native testee exists (WP1.a ext-json,
       // WP1.b fabric-crypto); blank elsewhere — honesty doctrine unchanged
@@ -163,14 +174,22 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
   });
 
-  test("py per-case: true on exactly the measured surfaces' canonical cases, null everywhere else; cs/rs null everywhere", () => {
+  test("py/cs per-case: true on exactly the measured surfaces' canonical cases, null everywhere else; rs null everywhere", () => {
     const m = loadMatrix();
     const pyTrueBySurface: Record<string, number> = {};
+    const csTrueBySurface: Record<string, number> = {};
     let pyNonNullOutsideMeasured = 0;
+    let csNonNullOutsideMeasured = 0;
     for (const s of m.surfaces) {
       for (const c of s.cases) {
-        expect(c.cs, `cs must be null on ${c.name}`).toBeNull();
         expect(c.rs, `rs must be null on ${c.name}`).toBeNull();
+
+        if (CS_MEASURED_SURFACES.has(s.surface)) {
+          expect(c.cs, `cs ${s.surface} case ${c.name} must be measured true`).toBe(true);
+          if (c.cs === true) csTrueBySurface[s.surface] = (csTrueBySurface[s.surface] ?? 0) + 1;
+        } else if (c.cs !== null) {
+          csNonNullOutsideMeasured++;
+        }
         if (PY_GREEN_SURFACES.has(s.surface)) {
           expect(c.py, `py ${s.surface} case ${c.name} must be measured true — green expectation`).toBe(true);
           if (c.py === true) pyTrueBySurface[s.surface] = (pyTrueBySurface[s.surface] ?? 0) + 1;
@@ -188,7 +207,11 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       if (PY_DESIGNED_RED_SURFACES.has(surface)) continue; // wave transition states are honest progress, exact counts pinned only at green
       expect(pyTrueBySurface[surface] ?? 0, `py true count on ${surface}`).toBe(count);
     }
+    for (const [surface, count] of Object.entries(CS_MEASURED_CASE_COUNTS)) {
+      expect(csTrueBySurface[surface] ?? 0, `cs true count on ${surface}`).toBe(count);
+    }
     expect(pyNonNullOutsideMeasured, "py measured outside a native-testee surface — impossible").toBe(0);
+    expect(csNonNullOutsideMeasured, "cs measured outside a composite-testee surface — impossible").toBe(0);
   });
 
   test("measured surfaces carry the python measurement evidence — totals and timestamps", () => {
@@ -212,6 +235,22 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       if (!PY_MEASURED_SURFACES.has(s.surface)) {
         const r = s as unknown as { totals_py?: unknown };
         expect(r.totals_py ?? null, `${s.surface} must honestly carry no python measurement`).toBeNull();
+      }
+    }
+  });
+
+  test("cs-measured surfaces carry the container measurement evidence — totals and timestamps", () => {
+    const m = loadMatrix();
+    for (const [surface, count] of Object.entries(CS_MEASURED_CASE_COUNTS)) {
+      const s = m.surfaces.find((x) => x.surface === surface)!;
+      const raw = s as unknown as { totals_cs?: { pass: number; fail: number } | null; measured_at_cs?: string | null };
+      expect(raw.totals_cs, `${surface} must carry totals_cs from the real container execution`).toEqual({ pass: count, fail: 0 });
+      expect(typeof raw.measured_at_cs, `${surface} must carry measured_at_cs freshness evidence`).toBe("string");
+    }
+    for (const s of m.surfaces) {
+      if (!CS_MEASURED_SURFACES.has(s.surface)) {
+        const r = s as unknown as { totals_cs?: unknown };
+        expect(r.totals_cs ?? null, `${s.surface} must honestly carry no cs measurement`).toBeNull();
       }
     }
   });
