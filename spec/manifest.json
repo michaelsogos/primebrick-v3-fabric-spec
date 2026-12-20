@@ -446,6 +446,17 @@
       "counts": {
         "cases": 9
       }
+    },
+    {
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/cache-runtime/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 8
+      }
     }
   ]
 }
