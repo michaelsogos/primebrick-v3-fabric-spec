@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 464,
+    "total": 489,
     "negative": 29
   },
   "cases": [
@@ -1324,6 +1324,156 @@
     {
       "name": "http-crud/update/success",
       "surface": "http-crud",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/empty-body-hashes-like-absent",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/get-no-body-no-sealed",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/method-lowercase-uppercased",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/post-with-body-and-sealed",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/nonce/first-false-repeat-true",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/malformed-no-dot",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/tampered-ciphertext",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/unknown-generation",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/valid-fixed-iv-gen2",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/valid-gen1-rotation-window",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/get-no-sensitive-byte-exact",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/no-key-material-fail-closed",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/post-no-sensitive-with-body",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/with-sensitive-behavioral-roundtrip",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/malformed-keygen",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/missing-headers",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/replay-get-never-consulted",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/replay-write-rejected",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/sealed-malformed-through-chain",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/sealed-tampered-through-chain",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/signature-mismatch",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/stale-timestamp",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/unknown-generation",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/valid-full-accept",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/valid-no-sealed-empty-sensitive",
+      "surface": "http-provenance",
       "kind": "vector-corpus",
       "negative": false
     },

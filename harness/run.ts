@@ -624,6 +624,7 @@ if (golden.surface === "schema-domain") await driveScenarioSurface("schema-domai
 if (golden.surface === "service-lifecycle") await driveScenarioSurface("service-lifecycle", "service-lifecycle-run", "service-lifecycle-outcome");
 if (golden.surface === "config-resolution") await driveScenarioSurface("config-resolution", "config-resolution-run", "config-resolution-outcome");
 if (golden.surface === "auth-gateway-identity") await driveScenarioSurface("auth-gateway-identity", "auth-gateway-identity-run", "auth-gateway-identity-outcome");
+if (golden.surface === "http-provenance") await driveScenarioSurface("http-provenance", "http-provenance-run", "http-provenance-outcome");
 if (golden.surface === "http-server-boot") await driveScenarioSurface("http-server-boot", "http-server-boot-run", "http-server-boot-outcome");
   if (golden.surface === "rpc-route-dispatch") await driveScenarioSurface("rpc-route-dispatch", "rpc-route-dispatch-run", "rpc-route-dispatch-outcome");
   if (golden.surface === "route-auth-rbac") await driveScenarioSurface("route-auth-rbac", "route-auth-rbac-run", "route-auth-rbac-outcome");

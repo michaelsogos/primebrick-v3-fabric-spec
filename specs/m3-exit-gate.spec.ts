@@ -15,7 +15,7 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     expect(existsSync("compliance/matrix.json")).toBe(true);
   });
 
-  test("ts column is green exactly on the thirty executed surfaces — honest blank elsewhere (W20a: logger-format joined)", () => {
+  test("ts column is green exactly on the executed surfaces declared in the manifest — honest blank elsewhere (W4: http-provenance joined)", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
     // ts-green surfaces derive from the canonical manifest — every registered
     // surface is harness-executed for the reference; hardcoding the list here
