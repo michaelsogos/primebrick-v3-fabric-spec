@@ -1,0 +1,483 @@
+{
+  "surface": "entity-meta-derivation",
+  "version": 1,
+  "generated_by": "extract-entity-meta-derivation.ts — real getEntityPersistenceMeta on materialized decorator classes; pure derivation, zero volatile content",
+  "invariants": [
+    "input is the language-neutral wire-shaped declaration; output is the full persistence meta derivation",
+    "bigint values carry tagged descriptors {k:bigint,v:decimal-digits} — the M1.5 frozen golden format",
+    "echo-proof by construction: the declaration space is open, no constant can be served"
+  ],
+  "cases": [
+    {
+      "id": "field-secured/personal-data-autoderive",
+      "input": {
+        "decl": {
+          "table_name": "probe_secured",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "secretNote",
+              "sql_name": "secret_note",
+              "pg_type": "text",
+              "field_secured": true,
+              "personal_data": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "anonymized_at": {
+            "inferredPgType": "timestamptz",
+            "isKey": false,
+            "isUnique": false,
+            "jsType": "instant",
+            "nullable": true,
+            "propertyKey": "anonymized_at",
+            "sqlName": "anonymized_at",
+            "usePostgresIdentity": false,
+            "writeMode": "once"
+          },
+          "secret_note": {
+            "fieldSecured": true,
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "personalData": true,
+            "pgType": "text",
+            "propertyKey": "secretNote",
+            "sqlName": "secret_note",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_secured",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "iana-pair/instant-zone-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_iana",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "startsAt",
+              "sql_name": "starts_at",
+              "pg_type": "timestamptz"
+            },
+            {
+              "property_key": "startsAtTz",
+              "sql_name": "starts_at_tz",
+              "pg_type": "text",
+              "iana_of": "startsAt"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "starts_at": {
+            "inferredPgType": "timestamptz",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "startsAt",
+            "sqlName": "starts_at",
+            "usePostgresIdentity": false
+          },
+          "starts_at_tz": {
+            "ianaOf": "starts_at",
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "startsAtTz",
+            "sqlName": "starts_at_tz",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_iana",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "sequence-field/counter-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_seq",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "sequence": {
+                "pattern": "PRB-{seq:4}",
+                "step": "1",
+                "start": "1"
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "code": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "code",
+            "seqBound": {
+              "name": "probe_seq.code",
+              "pattern": "PRB-{seq:4}",
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>"
+            },
+            "sqlName": "code",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_seq",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "write-once/write-mode-declared",
+      "input": {
+        "decl": {
+          "table_name": "probe_once",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "imprint",
+              "sql_name": "imprint",
+              "pg_type": "text",
+              "write_mode": "once"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "imprint": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "imprint",
+            "sqlName": "imprint",
+            "usePostgresIdentity": false,
+            "writeMode": "once"
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_once",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "calculated/expression-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_calc",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "note",
+              "sql_name": "note",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "upperNote",
+              "sql_name": "upper_note",
+              "calculated": "upper(note)"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {
+          "upperNote": {
+            "expr": "upper(note)",
+            "propertyKey": "upperNote",
+            "sqlName": "upperNote"
+          }
+        },
+        "columns": {
+          "note": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "note",
+            "sqlName": "note",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_calc",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "foreign-key/ref-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_fk",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ownerId",
+              "sql_name": "owner_id",
+              "pg_type": "uuid",
+              "ref": "probe_owner"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "owner_id": {
+            "inferredPgType": "uuid",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "ownerId",
+            "refEntity": "probe_owner",
+            "sqlName": "owner_id",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_fk",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "audit-autoderive/auditable-fields",
+      "input": {
+        "decl": {
+          "table_name": "probe_audit",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "createdAt",
+              "sql_name": "created_at",
+              "pg_type": "timestamptz",
+              "auditable": "created_at"
+            },
+            {
+              "property_key": "updatedAt",
+              "sql_name": "updated_at",
+              "pg_type": "timestamptz",
+              "auditable": "updated_at"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "created_at": {
+            "auditableType": "created_at",
+            "inferredPgType": "timestamptz",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "createdAt",
+            "sqlName": "created_at",
+            "usePostgresIdentity": false
+          },
+          "updated_at": {
+            "auditableType": "updated_at",
+            "inferredPgType": "timestamptz",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "updatedAt",
+            "sqlName": "updated_at",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_audit",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "unique-index/constraint-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_unique",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "email",
+              "sql_name": "email",
+              "pg_type": "text",
+              "unique": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "email": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": true,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "email",
+            "sqlName": "email",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_unique",
+        "tableSchema": "fixture"
+      }
+    }
+  ]
+}
