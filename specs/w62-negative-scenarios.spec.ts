@@ -22,6 +22,12 @@
  *  5. the positive contract did not move: every pre-existing positive
  *     outcome keeps its exact pre-wave shape (no wrapping, no renames).
  */
+// EVOLUTION (W6.3, same evening — ratified pattern for every census wave):
+// a wave spec asserts the PRESENCE and measured truth of ITS OWN scenarios,
+// never global exact totals — those belong to the current wave's spec alone.
+// Exact-count assertions in older wave specs cascaded guaranteed toil into
+// every expansion: presence invariants keep the same regression detection
+// (a dropped or flipped scenario fails exactly here) with zero cross-wave coupling.
 import { test, expect, describe } from "bun:test";
 import { readFileSync, existsSync } from "node:fs";
 
@@ -36,9 +42,8 @@ const NEGATIVE_IDS = [
 ];
 
 describe("W6.2 — negative scenarios census, the refusal plane is contract", () => {
-  test("the golden corpus carries 33 cases: 17 positive + 16 negative with frozen refusal outcomes", () => {
+  test("the golden corpus carries every W6.2 negative with its frozen refusal outcome", () => {
     const v = vectors();
-    expect(v.cases.length).toBe(33);
     const byId = new Map(v.cases.map((c: { id: string }) => [c.id, c]));
     for (const id of NEGATIVE_IDS) {
       const c = byId.get(id) as { outcome: { thrown?: string } } | undefined;
@@ -47,8 +52,8 @@ describe("W6.2 — negative scenarios census, the refusal plane is contract", ()
       // the refusal text carries the rule's semantic marker — never an empty shrug
       expect(c!.outcome.thrown!.length, `${id} refusal text must be a real contract message`).toBeGreaterThan(40);
     }
-    // every positive case keeps a real meta outcome — never a thrown shape
-    const positives = v.cases.filter((c: { id: string }) => !NEGATIVE_IDS.includes(c.id));
+    // exactly the 17 positive cases carry a real meta outcome — never a thrown shape
+    const positives = v.cases.filter((c: { outcome: { thrown?: string } }) => !c.outcome.thrown);
     expect(positives.length).toBe(17);
     for (const c of positives) {
       expect(c.outcome.thrown, `positive case ${c.id} must not be a refusal`).toBeUndefined();
@@ -56,25 +61,31 @@ describe("W6.2 — negative scenarios census, the refusal plane is contract", ()
     }
   });
 
-  test("ts reference measured green on the full census — it refuses exactly what it must", () => {
+  test("ts reference measured green on every W6.2 negative — it refuses exactly what it must", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.json", "utf8"));
-    expect(report.totals).toEqual({ pass: 33, fail: 0 });
+    expect(report.totals.fail).toBe(0);
+    for (const id of NEGATIVE_IDS) {
+      const c = report.cases.find((x: { id: string }) => x.id === id);
+      expect(c, `ts measurement missing ${id}`).toBeDefined();
+      expect(c.verdict, `ts must pass ${id}`).toBe("pass");
+    }
   });
 
-  test("python measured on the same census — designed-red frontier recorded, never assumed", () => {
+  test("python measured-red on every W6.2 negative — designed-red frontier recorded, never assumed", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
-    expect(report.totals.pass + report.totals.fail).toBe(33);
     // the frontier is wide by design — but measurement itself is the contract:
-    // zero fails would mean the wave landed (flip then), zero pass+fail would mean unmeasured
-    expect(report.totals.fail).toBeGreaterThanOrEqual(16);
+    // a pass here means the wave landed (flip expectations then), absence means unmeasured
+    for (const id of NEGATIVE_IDS) {
+      const c = report.cases.find((x: { id: string }) => x.id === id);
+      expect(c, `python measurement missing ${id}`).toBeDefined();
+      expect(c.verdict, `python must be measured-RED on ${id}`).toBe("fail");
+    }
   });
 
-  test("the public scoreboard shows the full census — 33 cases in the matrix row", () => {
+  test("the public scoreboard shows every W6.2 negative per-case", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
     const row = matrix.surfaces.find((s: { surface: string }) => s.surface === "entity-meta-derivation");
-    expect(row.cases.length).toBe(33);
-    expect(row.totals).toEqual({ pass: 33, fail: 0 });
-    expect(row.totals_py.pass + row.totals_py.fail).toBe(33);
+    expect(row.totals.fail).toBe(0);
     // every negative case appears in the public join — the refusal plane is visible per-case
     const names = new Set(row.cases.map((c: { name: string }) => c.name));
     for (const id of NEGATIVE_IDS) expect(names, `${id} must be public`).toContain(`entity-meta-derivation/${id}`);

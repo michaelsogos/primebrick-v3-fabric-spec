@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 522,
+    "total": 535,
     "negative": 29
   },
   "cases": [
@@ -836,6 +836,12 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/calculated/also-physical",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/calculated/expression-column",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
@@ -872,6 +878,12 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/foreign-key/no-target-key",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/foreign-key/physical-constraint",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
@@ -879,6 +891,12 @@
     },
     {
       "name": "entity-meta-derivation/foreign-key/ref-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/foreign-key/target-partitioned",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false
@@ -920,6 +938,12 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/iana-of/self-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/iana-pair/instant-zone-binding",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
@@ -927,6 +951,18 @@
     },
     {
       "name": "entity-meta-derivation/index/naming-derivation",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/index/spec-unknown-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/index/where-unknown-column",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false
@@ -986,6 +1022,12 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/sequence/invalid-tz",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/sequence/non-text-storage",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
@@ -998,7 +1040,43 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/sequence/zero-step",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/unique-index/alive-only-non-deletable",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/unique-index/constraint-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/unique-index/no-members",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/unique-index/where-references-deleted-at",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/unique-index/where-unknown-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/unique/named-without-class-spec",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false

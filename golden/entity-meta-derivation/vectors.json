@@ -1420,6 +1420,395 @@
       "outcome": {
         "thrown": "TypeError: FixtureEntity.zone: @IanaOf requires text/varchar storage, got \"int4\""
       }
+    },
+    {
+      "id": "sequence/zero-step",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_szstep",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "sequence": {
+                "pattern": "X-{seq}",
+                "step": "0",
+                "start": "0"
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.code: @SequenceField step must be a non-zero bigint"
+      }
+    },
+    {
+      "id": "sequence/invalid-tz",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_stz",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "sequence": {
+                "pattern": "X-{seq}",
+                "step": "1",
+                "start": "0"
+              },
+              "sequence_tz": "Marte/Olympus"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.code: @SequenceField tz must be an IANA zone or null"
+      }
+    },
+    {
+      "id": "iana-of/self-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_iself",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "zone",
+              "sql_name": "zone",
+              "pg_type": "text",
+              "iana_of": "zone"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.zone: @IanaOf cannot bind the column to itself"
+      }
+    },
+    {
+      "id": "calculated/also-physical",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_cphys",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "total",
+              "sql_name": "total",
+              "pg_type": "int4",
+              "calculated": "1+1",
+              "also_physical": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.total: @Calculated property is also registered as a physical column — remove the conflicting @Column/@Key/@Unique (or @IsNotColumn-style) registration"
+      }
+    },
+    {
+      "id": "unique-index/no-members",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_unomem",
+          "unique_indexes": [
+            {
+              "name": "probe_neg_unomem_uq"
+            }
+          ],
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @UniqueIndex(\"probe_neg_unomem_uq\") declares no member columns — add @Unique(\"probe_neg_unomem_uq\", <order>) on the participating column(s)"
+      }
+    },
+    {
+      "id": "unique/named-without-class-spec",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_unamed",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "unique_group": {
+                "name": "probe_neg_unamed_uq",
+                "order": 1
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.code: @Unique(\"probe_neg_unamed_uq\") has no matching class-level @UniqueIndex({name:\"probe_neg_unamed_uq\", …}) declaration — index options (where/aliveOnly/nullsNotDistinct) are declared once at class level, never per-column"
+      }
+    },
+    {
+      "id": "unique-index/alive-only-non-deletable",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_ualive",
+          "unique_indexes": [
+            {
+              "name": "probe_neg_ualive_uq",
+              "alive_only": true
+            }
+          ],
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "unique_group": {
+                "name": "probe_neg_ualive_uq",
+                "order": 1
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @UniqueIndex(\"probe_neg_ualive_uq\").aliveOnly is only meaningful on Deletable entities (no \"deleted_at\" column to predicate on)"
+      }
+    },
+    {
+      "id": "unique-index/where-unknown-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_uwhere",
+          "unique_indexes": [
+            {
+              "name": "probe_neg_uwhere_uq",
+              "where": "nonexistent_col IS NOT NULL"
+            }
+          ],
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "unique_group": {
+                "name": "probe_neg_uwhere_uq",
+                "order": 1
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @UniqueIndex(\"probe_neg_uwhere_uq\").where references column(s) not on the entity: nonexistent_col — partial-index predicates may only use the table's own columns"
+      }
+    },
+    {
+      "id": "unique-index/where-references-deleted-at",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_udel",
+          "unique_indexes": [
+            {
+              "name": "probe_neg_udel_uq",
+              "where": "deleted_at IS NULL"
+            }
+          ],
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "unique_group": {
+                "name": "probe_neg_udel_uq",
+                "order": 1
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @UniqueIndex(\"probe_neg_udel_uq\").where must not reference \"deleted_at\" — declare aliveOnly instead (tombstone semantics live in the option, not the predicate)"
+      }
+    },
+    {
+      "id": "index/spec-unknown-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_ixspec",
+          "index_specs": [
+            {
+              "name": "probe_neg_ixspec_idx",
+              "columns": [
+                {
+                  "name": "nonexistent"
+                }
+              ]
+            }
+          ],
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @Index spec \"probe_neg_ixspec_idx\" column \"nonexistent\" is not a column of the entity"
+      }
+    },
+    {
+      "id": "index/where-unknown-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_ixwhere",
+          "index_specs": [
+            {
+              "name": "probe_neg_ixwhere_idx",
+              "columns": [
+                {
+                  "name": "code"
+                }
+              ],
+              "where": "ghost_col > 0"
+            }
+          ],
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @Index spec \"probe_neg_ixwhere_idx\".where references column(s) not on the entity: ghost_col"
+      }
+    },
+    {
+      "id": "foreign-key/target-partitioned",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_fkpart",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "tgt_id",
+              "sql_name": "tgt_id",
+              "pg_type": "uuid",
+              "foreign_key": {
+                "table": "tgt_part",
+                "target_partitioned": true
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.tgt_id: @ForeignKey target \"fixture.tgt_part\" is a partitioned table — PostgreSQL requires every referenced unique constraint to include the partition key. Use @PartitionChildOf for partition-scoped children instead."
+      }
+    },
+    {
+      "id": "foreign-key/no-target-key",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_fknokey",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "tgt_id",
+              "sql_name": "tgt_id",
+              "pg_type": "uuid",
+              "foreign_key": {
+                "table": "tgt_nokey",
+                "target_no_key": true
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.tgt_id: @ForeignKey — target has no column marked @Key() to reference"
+      }
     }
   ]
 }
