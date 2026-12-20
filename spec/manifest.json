@@ -1,396 +1,396 @@
 {
- "version": "0.1.0",
- "manifest_version": 1,
- "surfaces": [
-  {
-   "surface": "ext-json",
-   "kind": "vector-corpus",
-   "spec_chapter": "spec/ext-json.md",
-   "spec_version": "0.2.0",
-   "golden": "golden/ext-json/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "ser": 20,
-    "des": 15,
-    "neg": 10
-   }
-  },
-  {
-   "surface": "fabric-crypto",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/crypto/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "key_derivation": 3,
-    "seal_fixed_iv": 5,
-    "neg": 3
-   }
-  },
-  {
-   "surface": "type-mapping",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/type-mapping/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "driver": 21,
-    "hydrate": 5,
-    "param": 5,
-    "wire": 4,
-    "neg": 2
-   }
-  },
-  {
-   "surface": "sql-generation",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/sql/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 8
-   }
-  },
-  {
-   "surface": "http-crud",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/http/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 11
-   }
-  },
-  {
-   "surface": "migration-outcomes",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/migrations/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 11
-   }
-  },
-  {
-   "surface": "write-path",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/write-path/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 10
-   }
-  },
-  {
-   "surface": "read-path",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/read-path/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 17
-   }
-  },
-  {
-   "surface": "events",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/events/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 6
-   }
-  },
-  {
-   "surface": "schema-domain",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/schema-domain/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 13
-   }
-  },
-  {
-   "surface": "service-lifecycle",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/service-lifecycle/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 7
-   }
-  },
-  {
-   "surface": "entity-meta",
-   "kind": "snapshot",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/meta/test_item.json",
-   "golden_format_version": 1
-  },
-  {
-   "surface": "config-resolution",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/config-resolution/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 9
-   }
-  },
-  {
-   "surface": "auth-gateway-identity",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/auth-gateway-identity/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 9
-   }
-  },
-  {
-   "surface": "http-server-boot",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/http-server-boot/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 11
-   }
-  },
-  {
-   "surface": "rpc-route-dispatch",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/rpc-route-dispatch/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 18
-   }
-  },
-  {
-   "surface": "route-auth-rbac",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/route-auth-rbac/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 9
-   }
-  },
-  {
-   "surface": "route-apikey-auth",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/route-apikey-auth/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 10
-   }
-  },
-  {
-   "surface": "route-mfa-stepup",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/route-mfa-stepup/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 8
-   }
-  },
-  {
-   "surface": "route-sse-stream",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/route-sse-stream/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 7
-   }
-  },
-  {
-   "surface": "route-traffic-enforcement",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/route-traffic-enforcement/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 17
-   }
-  },
-  {
-   "surface": "entity-crud-core",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/entity-crud-core/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 14
-   }
-  },
-  {
-   "surface": "entity-extended-ops",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/entity-extended-ops/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 21
-   }
-  },
-  {
-   "surface": "entity-list-composition",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/entity-list-composition/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 39
-   }
-  },
-  {
-   "surface": "entity-meta-merge",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/entity-meta-merge/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 5
-   }
-  },
-  {
-   "surface": "nav-derivation",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/nav-derivation/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 19
-   }
-  },
-  {
-   "surface": "entity-export-engine",
-   "kind": "vector-corpus",
-   "spec_chapter": "spec/entity-export.md",
-   "spec_version": "0.2.0",
-   "golden": "golden/entity-export-engine/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 35
-   }
-  },
-  {
-   "surface": "service-routes-composition",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/service-routes-composition/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 6
-   }
-  },
-  {
-   "surface": "microservice-boot-env",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/microservice-boot-env/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 9
-   }
-  },
-  {
-   "surface": "message-key-provider",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/message-key-provider/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 6
-   }
-  },
-  {
-   "surface": "secret-vault-reader",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/secret-vault-reader/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 6
-   }
-  },
-  {
-   "surface": "boot-orchestration",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/boot-orchestration/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 9
-   }
-  },
-  {
-   "surface": "logger-format",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/logger-format/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 15
-   }
-  },
-  {
-   "surface": "http-provenance",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/http-provenance/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 25
-   }
-  },
-  {
-   "surface": "entity-meta-derivation",
-   "kind": "vector-corpus",
-   "spec_chapter": null,
-   "spec_version": null,
-   "golden": "golden/entity-meta-derivation/vectors.json",
-   "golden_format_version": 1,
-   "counts": {
-    "cases": 8
-   }
-  }
- ]
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "surfaces": [
+    {
+      "surface": "ext-json",
+      "kind": "vector-corpus",
+      "spec_chapter": "spec/ext-json.md",
+      "spec_version": "0.2.0",
+      "golden": "golden/ext-json/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "ser": 20,
+        "des": 15,
+        "neg": 10
+      }
+    },
+    {
+      "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/crypto/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "key_derivation": 3,
+        "seal_fixed_iv": 5,
+        "neg": 3
+      }
+    },
+    {
+      "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/type-mapping/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "driver": 21,
+        "hydrate": 5,
+        "param": 5,
+        "wire": 4,
+        "neg": 2
+      }
+    },
+    {
+      "surface": "sql-generation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/sql/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 8
+      }
+    },
+    {
+      "surface": "http-crud",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/http/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 11
+      }
+    },
+    {
+      "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/migrations/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 11
+      }
+    },
+    {
+      "surface": "write-path",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/write-path/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 10
+      }
+    },
+    {
+      "surface": "read-path",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/read-path/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 17
+      }
+    },
+    {
+      "surface": "events",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/events/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 6
+      }
+    },
+    {
+      "surface": "schema-domain",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/schema-domain/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 13
+      }
+    },
+    {
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/service-lifecycle/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 7
+      }
+    },
+    {
+      "surface": "entity-meta",
+      "kind": "snapshot",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/meta/test_item.json",
+      "golden_format_version": 1
+    },
+    {
+      "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/config-resolution/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
+    },
+    {
+      "surface": "auth-gateway-identity",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/auth-gateway-identity/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
+    },
+    {
+      "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/http-server-boot/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 11
+      }
+    },
+    {
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/rpc-route-dispatch/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 18
+      }
+    },
+    {
+      "surface": "route-auth-rbac",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-auth-rbac/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
+    },
+    {
+      "surface": "route-apikey-auth",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-apikey-auth/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 10
+      }
+    },
+    {
+      "surface": "route-mfa-stepup",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-mfa-stepup/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 8
+      }
+    },
+    {
+      "surface": "route-sse-stream",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-sse-stream/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 7
+      }
+    },
+    {
+      "surface": "route-traffic-enforcement",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/route-traffic-enforcement/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 17
+      }
+    },
+    {
+      "surface": "entity-crud-core",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-crud-core/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 14
+      }
+    },
+    {
+      "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-extended-ops/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 21
+      }
+    },
+    {
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-list-composition/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 39
+      }
+    },
+    {
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-meta-merge/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 5
+      }
+    },
+    {
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/nav-derivation/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 19
+      }
+    },
+    {
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "spec_chapter": "spec/entity-export.md",
+      "spec_version": "0.2.0",
+      "golden": "golden/entity-export-engine/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 35
+      }
+    },
+    {
+      "surface": "service-routes-composition",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/service-routes-composition/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 6
+      }
+    },
+    {
+      "surface": "microservice-boot-env",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/microservice-boot-env/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
+    },
+    {
+      "surface": "message-key-provider",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/message-key-provider/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 6
+      }
+    },
+    {
+      "surface": "secret-vault-reader",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/secret-vault-reader/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 6
+      }
+    },
+    {
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/boot-orchestration/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
+    },
+    {
+      "surface": "logger-format",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/logger-format/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 15
+      }
+    },
+    {
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/http-provenance/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 25
+      }
+    },
+    {
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-meta-derivation/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 17
+      }
+    }
+  ]
 }

@@ -17,6 +17,8 @@
 import {
   Entity, Column, Key, Unique, Calculated, Ref,
   FieldSecured, IanaOf, SequenceField, AuditableField,
+  CloneField, DeletableField, OwnershipEdge, Partition, Retention,
+  Index, ForeignKey, AuditTrail,
   getEntityPersistenceMeta,
 } from "../../primebrick-dal-v3/src/meta/entity-decorators.ts";
 
@@ -36,11 +38,20 @@ export interface ColumnDeclDoc {
   calculated?: string;
   ref?: string;
   auditable?: string;
+  clone?: boolean;
+  deletable?: boolean;
+  ownership_edge?: string;
+  partition?: boolean;
+  retention?: string;
+  index?: boolean;
+  foreign_key?: string;
 }
 
 export interface EntityDeclDoc {
   table_name: string;
   schema?: string;
+  audit_trail?: boolean;
+  events?: false | { except: string[] };
   columns: ColumnDeclDoc[];
 }
 
@@ -63,10 +74,22 @@ export function serializeMeta(value: unknown): unknown {
 
 /** Materialize a decorator class from the wire-shaped declaration and run
  *  the real derivation. THIS is the measured contract seam. */
+/** FK targets materialize once per table name — the decorator references a
+ *  class, the wire document references a table name; the fixture bridges. */
+function materializeFkTarget(tableName: string, schema: string): Function {
+  const target = function (this: unknown) {} as never;
+  Object.defineProperty(target, "name", { value: `Target_${tableName}` });
+  Key({ sqlName: "uuid", pgType: "uuid" } as never)(target.prototype as object, "uuid");
+  Entity(tableName, schema)(target as never);
+  return target as unknown as Function;
+}
+
 export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
   const ctor = function (this: unknown) {} as never;
   Object.defineProperty(ctor, "name", { value: "FixtureEntity" });
   const proto = ctor.prototype as object;
+  const schema = doc.schema ?? "fixture";
+  const fkTargets = new Map<string, Function>();
   for (const col of doc.columns) {
     if (col.calculated) {
       Calculated(col.calculated)(proto, col.property_key);
@@ -94,8 +117,24 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
     }
     if (col.ref) Ref(col.ref)(proto, col.property_key);
     if (col.auditable) AuditableField(col.auditable as never)(proto, col.property_key);
+    if (col.clone) CloneField()(proto, col.property_key);
+    if (col.deletable) DeletableField()(proto, col.property_key);
+    if (col.ownership_edge) OwnershipEdge(col.ownership_edge)(proto, col.property_key);
+    if (col.partition) Partition()(proto, col.property_key);
+    if (col.retention) Retention(col.retention)(proto, col.property_key);
+    if (col.index) Index()(proto, col.property_key);
+    if (col.foreign_key) {
+      if (!fkTargets.has(col.foreign_key)) fkTargets.set(col.foreign_key, materializeFkTarget(col.foreign_key, schema));
+      const target = fkTargets.get(col.foreign_key)!;
+      ForeignKey(() => target as never)(proto, col.property_key);
+    }
   }
-  Entity(doc.table_name, doc.schema ?? "fixture")(ctor as never);
+  if (doc.audit_trail) AuditTrail()(ctor as never);
+  if (doc.events !== undefined) {
+    Entity(doc.table_name, { schema, events: doc.events } as never)(ctor as never);
+  } else {
+    Entity(doc.table_name, schema)(ctor as never);
+  }
   const meta = getEntityPersistenceMeta(ctor as never);
   return serializeMeta(meta);
 }
@@ -183,6 +222,98 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
         { property_key: "email", sql_name: "email", pg_type: "text", unique: true },
+      ],
+    },
+  },
+  // ── W6.1 — declaration-plane census completion ────────────────────────────
+  {
+    id: "clone-field/clone-type-binding",
+    decl: {
+      table_name: "probe_clone",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "title", sql_name: "title", pg_type: "text", clone: true },
+      ],
+    },
+  },
+  {
+    id: "deletable-field/deletion-tracking",
+    decl: {
+      table_name: "probe_deletable",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "deletedAt", sql_name: "deleted_at", pg_type: "timestamptz", nullable: true, deletable: true },
+      ],
+    },
+  },
+  {
+    id: "ownership-edge/user-binding",
+    decl: {
+      table_name: "probe_ownership",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ownerUuid", sql_name: "owner_uuid", pg_type: "uuid", ownership_edge: "user" },
+      ],
+    },
+  },
+  {
+    id: "partition-retention/time-axis-lifecycle",
+    decl: {
+      table_name: "probe_partitioned",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "createdAt", sql_name: "created_at", pg_type: "timestamptz", partition: true, retention: "90 days" },
+      ],
+    },
+  },
+  {
+    id: "index/naming-derivation",
+    decl: {
+      table_name: "probe_indexed",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "email", sql_name: "email", pg_type: "text", index: true },
+      ],
+    },
+  },
+  {
+    id: "foreign-key/physical-constraint",
+    decl: {
+      table_name: "probe_fkowner",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "targetUuid", sql_name: "target_uuid", pg_type: "uuid", foreign_key: "probe_target" },
+      ],
+    },
+  },
+  {
+    id: "audit-trail/class-level-facts",
+    decl: {
+      table_name: "probe_trail",
+      audit_trail: true,
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "payload", sql_name: "payload", pg_type: "text" },
+      ],
+    },
+  },
+  {
+    id: "events-config/except-list",
+    decl: {
+      table_name: "probe_evt_except",
+      events: { except: ["delete"] },
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+      ],
+    },
+  },
+  {
+    id: "events-config/full-opt-out",
+    decl: {
+      table_name: "probe_evt_off",
+      events: false,
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
       ],
     },
   },

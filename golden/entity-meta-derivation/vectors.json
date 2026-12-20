@@ -478,6 +478,471 @@
         "tableName": "probe_unique",
         "tableSchema": "fixture"
       }
+    },
+    {
+      "id": "clone-field/clone-type-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_clone",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "title",
+              "sql_name": "title",
+              "pg_type": "text",
+              "clone": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "title": {
+            "cloneType": "CLONED_FROM",
+            "inferredPgType": "text",
+            "isClone": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": true,
+            "pgType": "text",
+            "propertyKey": "title",
+            "sqlName": "title",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_clone",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "deletable-field/deletion-tracking",
+      "input": {
+        "decl": {
+          "table_name": "probe_deletable",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "deletedAt",
+              "sql_name": "deleted_at",
+              "pg_type": "timestamptz",
+              "nullable": true,
+              "deletable": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "deleted_at": {
+            "deletableType": "DELETED_AT",
+            "inferredPgType": "timestamptz",
+            "isDeletable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": true,
+            "nullableAuthored": true,
+            "pgType": "timestamptz",
+            "propertyKey": "deletedAt",
+            "sqlName": "deleted_at",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_deletable",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "ownership-edge/user-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_ownership",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ownerUuid",
+              "sql_name": "owner_uuid",
+              "pg_type": "uuid",
+              "ownership_edge": "user"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "owner_uuid": {
+            "inferredPgType": "uuid",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "ownershipEdge": "user",
+            "pgType": "uuid",
+            "propertyKey": "ownerUuid",
+            "sqlName": "owner_uuid",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_ownership",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "partition-retention/time-axis-lifecycle",
+      "input": {
+        "decl": {
+          "table_name": "probe_partitioned",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "createdAt",
+              "sql_name": "created_at",
+              "pg_type": "timestamptz",
+              "partition": true,
+              "retention": "90 days"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "created_at": {
+            "inferredPgType": "timestamptz",
+            "isKey": false,
+            "isPartition": true,
+            "isRetention": true,
+            "isUnique": false,
+            "nullable": false,
+            "partitionOpts": {},
+            "pgType": "timestamptz",
+            "propertyKey": "createdAt",
+            "retentionOpts": {
+              "duration": "90 days"
+            },
+            "sqlName": "created_at",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "partition": {
+          "column": "created_at",
+          "interval": "1 month",
+          "keepTable": false
+        },
+        "retention": {
+          "column": "created_at",
+          "duration": "90 days"
+        },
+        "tableName": "probe_partitioned",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "index/naming-derivation",
+      "input": {
+        "decl": {
+          "table_name": "probe_indexed",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "email",
+              "sql_name": "email",
+              "pg_type": "text",
+              "index": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "email": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "email",
+            "sqlName": "email",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "indexes": [
+          {
+            "columns": [
+              "email"
+            ],
+            "name": "probe_indexed_email_idx",
+            "using": "btree"
+          }
+        ],
+        "tableName": "probe_indexed",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "foreign-key/physical-constraint",
+      "input": {
+        "decl": {
+          "table_name": "probe_fkowner",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "targetUuid",
+              "sql_name": "target_uuid",
+              "pg_type": "uuid",
+              "foreign_key": "probe_target"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "target_uuid": {
+            "inferredPgType": "uuid",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "targetUuid",
+            "sqlName": "target_uuid",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "foreignKeys": [
+          {
+            "column": "target_uuid",
+            "name": "probe_fkowner_target_uuid_fkey",
+            "onDelete": "restrict",
+            "onUpdate": "no_action",
+            "refColumn": "uuid",
+            "refSchema": "fixture",
+            "refTable": "probe_target"
+          }
+        ],
+        "tableName": "probe_fkowner",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "audit-trail/class-level-facts",
+      "input": {
+        "decl": {
+          "table_name": "probe_trail",
+          "audit_trail": true,
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "payload",
+              "sql_name": "payload",
+              "pg_type": "text"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "payload": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "payload",
+            "sqlName": "payload",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "isAuditable": true,
+        "tableName": "probe_trail",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "events-config/except-list",
+      "input": {
+        "decl": {
+          "table_name": "probe_evt_except",
+          "events": {
+            "except": [
+              "delete"
+            ]
+          },
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "events": {
+          "except": [
+            "delete"
+          ]
+        },
+        "tableName": "probe_evt_except",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "events-config/full-opt-out",
+      "input": {
+        "decl": {
+          "table_name": "probe_evt_off",
+          "events": false,
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "events": false,
+        "tableName": "probe_evt_off",
+        "tableSchema": "fixture"
+      }
     }
   ]
 }

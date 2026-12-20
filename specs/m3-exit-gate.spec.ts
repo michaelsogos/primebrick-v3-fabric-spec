@@ -43,11 +43,17 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     // unmeasured languages are unknown everywhere — never presumed.
     // WP1.a evolution (2026-12-13): py is MEASURED on ext-json — the first
     // native conformance execution. Blank doctrine unchanged everywhere else:
-    // cs/rs null on every case, py null outside the measured surface.
+    // rs null on every case, py null outside the measured surface.
+    // CS-W02 evolution (ratified, build-compliance.ts CS_TESTEES): cs is
+    // container-measured on four surfaces — null only outside them.
+    const CS_MEASURED = new Set(["ext-json", "fabric-crypto", "type-mapping", "schema-domain"]);
     for (const s of matrix.surfaces) {
       for (const c of s.cases) {
-        for (const lang of ["cs", "rs"]) {
-          expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
+        expect(c.rs == null, `${c.name}/rs must be blank`).toBe(true);
+        if (CS_MEASURED.has(s.surface)) {
+          expect(c.cs !== null, `${c.name}/cs must be MEASURED — never blank on the ratified container surfaces`).toBe(true);
+        } else {
+          expect(c.cs == null, `${c.name}/cs must be blank`).toBe(true);
         }
         const pyExpect = PY_EXPECT[s.surface];
         if (pyExpect?.verdict === "green") {
