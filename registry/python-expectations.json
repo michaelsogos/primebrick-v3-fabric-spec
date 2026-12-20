@@ -119,6 +119,10 @@
     "ref-display-joins": {
       "verdict": "designed-red",
       "note": "W8.2 surface: python has no reference-display machinery at all — no entity registry, no display templates, no @Ref join composition (MP-01 evidence). Composed reads carry raw uuids with no _name projection. The measured red IS the port frontier; flips green as the display-join port wave lands"
+    },
+    "iana-pair-validation": {
+      "verdict": "designed-red",
+      "note": "W8.3 surface: python has no field-validation machinery at all — zero hits for check_entity_fields/incomplete_pair/entity_field_validator in dal-py and sdk-py (MP-06 evidence). Every incomplete pair write is silently accepted. The measured red IS the port frontier; flips green as the validation port wave lands"
     }
   }
 }

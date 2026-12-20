@@ -1,0 +1,253 @@
+{
+ "surface": "iana-pair-validation",
+ "version": 1,
+ "generated_by": "tools/extract-iana-pair-validation.ts — extraction output, never hand-edit",
+ "cases": [
+  {
+   "id": "create/complete-pair-accepted",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "create",
+     "entity": {
+      "title": "valid-title",
+      "starts_at": "2026-03-15T10:00:00.000Z",
+      "starts_at_tz": "Europe/Rome"
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": []
+    },
+    "http": {
+     "kind": "returned",
+     "result": {
+      "entity": {
+       "title": "valid-title",
+       "starts_at": "<ts-1>",
+       "starts_at_tz": "Europe/Rome"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "create/instant-alone-refused-on-zone",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "create",
+     "entity": {
+      "title": "valid-title",
+      "starts_at": "2026-03-15T10:00:00.000Z"
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": [
+      {
+       "path": "starts_at_tz",
+       "code": "incomplete_pair",
+       "message": "app.common.validation.incomplete_pair"
+      }
+     ]
+    },
+    "http": {
+     "kind": "thrown",
+     "error": "ValidationError: Entity validation failed: starts_at_tz: app.common.validation.incomplete_pair",
+     "error_code": "VALIDATION_ERROR",
+     "issues": [
+      {
+       "path": "starts_at_tz",
+       "code": "incomplete_pair",
+       "message": "app.common.validation.incomplete_pair"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "create/zone-alone-refused-on-instant",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "create",
+     "entity": {
+      "title": "valid-title",
+      "starts_at_tz": "Europe/Rome"
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": [
+      {
+       "path": "starts_at",
+       "code": "incomplete_pair",
+       "message": "app.common.validation.incomplete_pair"
+      }
+     ]
+    },
+    "http": {
+     "kind": "thrown",
+     "error": "ValidationError: Entity validation failed: starts_at: app.common.validation.incomplete_pair",
+     "error_code": "VALIDATION_ERROR",
+     "issues": [
+      {
+       "path": "starts_at",
+       "code": "incomplete_pair",
+       "message": "app.common.validation.incomplete_pair"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "create/neither-present-coherent",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "create",
+     "entity": {
+      "title": "valid-title"
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": []
+    },
+    "http": {
+     "kind": "returned",
+     "result": {
+      "entity": {
+       "title": "valid-title"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "create/both-null-coherent",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "create",
+     "entity": {
+      "title": "valid-title",
+      "starts_at": null,
+      "starts_at_tz": null
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": []
+    },
+    "http": {
+     "kind": "returned",
+     "result": {
+      "entity": {
+       "title": "valid-title",
+       "starts_at": null,
+       "starts_at_tz": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "create/instant-with-null-zone-coherent",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "create",
+     "entity": {
+      "title": "valid-title",
+      "starts_at": "2026-03-15T10:00:00.000Z",
+      "starts_at_tz": null
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": []
+    },
+    "http": {
+     "kind": "returned",
+     "result": {
+      "entity": {
+       "title": "valid-title",
+       "starts_at": "<ts-1>",
+       "starts_at_tz": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "update/instant-alone-still-refused",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "update",
+     "entity": {
+      "starts_at": "2026-03-15T10:00:00.000Z"
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": [
+      {
+       "path": "starts_at_tz",
+       "code": "incomplete_pair",
+       "message": "app.common.validation.incomplete_pair"
+      }
+     ]
+    },
+    "http": {
+     "kind": "thrown",
+     "error": "ValidationError: Entity validation failed: starts_at_tz: app.common.validation.incomplete_pair",
+     "error_code": "VALIDATION_ERROR",
+     "issues": [
+      {
+       "path": "starts_at_tz",
+       "code": "incomplete_pair",
+       "message": "app.common.validation.incomplete_pair"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "update/complete-pair-accepted",
+   "input": {
+    "op": {
+     "kind": "validate",
+     "phase": "update",
+     "entity": {
+      "starts_at": "2026-03-15T10:00:00.000Z",
+      "starts_at_tz": "Europe/Rome"
+     }
+    }
+   },
+   "outcome": {
+    "core": {
+     "issues": []
+    },
+    "http": {
+     "kind": "returned",
+     "result": {
+      "entity": {
+       "starts_at": "<ts-1>",
+       "starts_at_tz": "Europe/Rome"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

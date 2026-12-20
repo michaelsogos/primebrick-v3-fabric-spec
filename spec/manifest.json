@@ -424,6 +424,17 @@
       "counts": {
         "cases": 7
       }
+    },
+    {
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/iana-pair-validation/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 8
+      }
     }
   ]
 }
