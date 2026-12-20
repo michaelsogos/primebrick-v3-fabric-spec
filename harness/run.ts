@@ -679,6 +679,7 @@ async function driveScenarioSurface(
 // ── behavioral scenario surface dispatch — write-path and read-path share
 //    the ONE driver above; only the op/outcome vocabulary differs. ────────
 if (golden.surface === "write-path") await driveScenarioSurface("write-path", "write-run", "write-outcome");
+if (golden.surface === "write-modes-runtime") await driveScenarioSurface("write-modes-runtime", "write-modes-run", "write-modes-outcome");
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
 if (golden.surface === "entity-list-composition") await driveScenarioSurface("entity-list-composition", "list-composition-run", "list-composition-outcome");
 if (golden.surface === "entity-meta-merge") await driveScenarioSurface("entity-meta-merge", "meta-merge-run", "meta-merge-outcome");

@@ -402,6 +402,17 @@
       "counts": {
         "cases": 8
       }
+    },
+    {
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/write-modes-runtime/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 13
+      }
     }
   ]
 }

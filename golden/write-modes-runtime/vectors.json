@@ -1,0 +1,1032 @@
+{
+  "surface": "write-modes-runtime",
+  "version": 1,
+  "generated_by": "extract-write-modes-runtime.ts — real Dal/entityService execution on live PG (fixture schema), positional volatile masking",
+  "invariants": [
+    "extraction env is the documented dev-machine PG (same DATABASE_URL as the dal suite) — behavioral-on-real-DB by definition",
+    "uuid/timestamp values are positional-masked (<uuid-N>/<ts-N> in first-appearance order) — volatile by construction, positions deterministic",
+    "bigint values carry tagged descriptors {k:bigint,v:decimal-digits} — the M1.5 frozen golden format",
+    "thrown outcomes carry error name+message verbatim — the absolute freeze vocabulary is contract",
+    "write-only audit delta entries are EMPTY objects — fact-of-change without values is the censused funnel",
+    "the leaf-read case returning the write-only column is the DESIGNED escape — censused honestly, never hidden"
+  ],
+  "cases": [
+    {
+      "id": "write-only/add-echo-excluded",
+      "input": {
+        "arrange": {
+          "sql": []
+        },
+        "op": {
+          "kind": "add",
+          "payload": {
+            "name": "alpha",
+            "codice": "CODE-1",
+            "secret_note": "echo-hidden-secret"
+          }
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "alpha",
+          "codice": "CODE-1",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-actor",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "alpha",
+              "codice": "CODE-1",
+              "secret_note": "echo-hidden-secret",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "INSERT",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 1,
+              "delta": {
+                "id": {
+                  "new": 1
+                },
+                "name": {
+                  "new": "alpha"
+                },
+                "uuid": {
+                  "new": "<uuid-1>"
+                },
+                "codice": {
+                  "new": "CODE-1"
+                },
+                "version": {
+                  "new": 1
+                },
+                "created_at": {
+                  "new": "<ts-1>"
+                },
+                "created_by": {
+                  "new": "fixture-actor"
+                },
+                "updated_at": {
+                  "new": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor"
+                },
+                "secret_note": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-only/update-echo-excluded",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original',NULL,'initial-secret','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "secret_note": "rotated-secret"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "arranged-original",
+          "codice": null,
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": null,
+              "secret_note": "rotated-secret",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2
+            }
+          ],
+          "write_mode_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "UPDATE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                },
+                "secret_note": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-only/leaf-read-returns-by-design",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original',NULL,'leaf-visible-secret','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "find-by-uuid",
+          "uuid": "00000000-0000-7000-8000-0000000000aa"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "id": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "uuid": "<uuid-1>",
+          "name": "arranged-original",
+          "codice": null,
+          "secret_note": "leaf-visible-secret",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-seed",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": null,
+              "secret_note": "leaf-visible-secret",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-only/service-list-excluded",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original',NULL,'service-hidden-secret','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "svc-list"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "rows": [
+            {
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": null,
+              "created_at": "<ts-1>",
+              "created_by": "fixture-seed",
+              "updated_at": "<ts-1>",
+              "updated_by": "fixture-seed",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "created_by_name": "fixture-seed",
+              "created_by_ref_entity": null,
+              "created_by_ref_key": null,
+              "updated_by_name": "fixture-seed",
+              "updated_by_ref_entity": null,
+              "updated_by_ref_key": null
+            }
+          ],
+          "page": 1,
+          "page_size": 25,
+          "total": {
+            "k": "bigint",
+            "v": "1"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": null,
+              "secret_note": "service-hidden-secret",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-only/service-get-excluded",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original',NULL,'service-hidden-secret','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "svc-get",
+          "uuid": "00000000-0000-7000-8000-0000000000aa"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "arranged-original",
+          "codice": null,
+          "created_at": "<ts-1>",
+          "created_by": "fixture-seed",
+          "updated_at": "<ts-1>",
+          "updated_by": "fixture-seed",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          },
+          "created_by_name": "fixture-seed",
+          "created_by_ref_entity": null,
+          "created_by_ref_key": null,
+          "updated_by_name": "fixture-seed",
+          "updated_by_ref_entity": null,
+          "updated_by_ref_key": null
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": null,
+              "secret_note": "service-hidden-secret",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-only/audit-fact-of-change-insert",
+      "input": {
+        "arrange": {
+          "sql": []
+        },
+        "op": {
+          "kind": "add",
+          "payload": {
+            "name": "audited",
+            "secret_note": "audit-hidden-secret"
+          }
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "audited",
+          "codice": null,
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-actor",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "1"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "audited",
+              "codice": null,
+              "secret_note": "audit-hidden-secret",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "INSERT",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 1,
+              "delta": {
+                "id": {
+                  "new": 1
+                },
+                "name": {
+                  "new": "audited"
+                },
+                "uuid": {
+                  "new": "<uuid-1>"
+                },
+                "codice": {
+                  "new": null
+                },
+                "version": {
+                  "new": 1
+                },
+                "created_at": {
+                  "new": "<ts-1>"
+                },
+                "created_by": {
+                  "new": "fixture-actor"
+                },
+                "updated_at": {
+                  "new": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor"
+                },
+                "secret_note": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-only/audit-fact-of-change-update",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original',NULL,'before-rotation','2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "name": "renamed",
+            "secret_note": "after-rotation"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "renamed",
+          "codice": null,
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "renamed",
+              "codice": null,
+              "secret_note": "after-rotation",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2
+            }
+          ],
+          "write_mode_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "UPDATE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "name": {
+                  "new": "renamed",
+                  "old": "arranged-original"
+                },
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                },
+                "secret_note": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-once/frozen-after-create",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original','FROZEN-1',NULL,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "codice": "FROZEN-2"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: update: write-once column WriteModeItemEntity.codice already holds a value — the write-once lifecycle is absolute (no correction path)",
+        "error_code": "VALIDATION",
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": "FROZEN-1",
+              "secret_note": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-once/same-value-resend-refused",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original','FROZEN-1',NULL,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "codice": "FROZEN-1"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: update: write-once column WriteModeItemEntity.codice already holds a value — the write-once lifecycle is absolute (no correction path)",
+        "error_code": "VALIDATION",
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": "FROZEN-1",
+              "secret_note": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-once/null-out-refused",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original','FROZEN-1',NULL,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "codice": null
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: update: write-once column WriteModeItemEntity.codice already holds a value — the write-once lifecycle is absolute (no correction path)",
+        "error_code": "VALIDATION",
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": "FROZEN-1",
+              "secret_note": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-once/first-set-from-null-allowed",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original',NULL,NULL,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "codice": "LATE-SET"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "arranged-original",
+          "codice": "LATE-SET",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": "LATE-SET",
+              "secret_note": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2
+            }
+          ],
+          "write_mode_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "UPDATE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "codice": {
+                  "new": "LATE-SET",
+                  "old": null
+                },
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "write-once/freeze-atomic-normal-untouched",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original','FROZEN-1',NULL,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "name": "changed-name",
+            "codice": "FROZEN-2"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "thrown",
+        "error": "ValidationError: update: write-once column WriteModeItemEntity.codice already holds a value — the write-once lifecycle is absolute (no correction path)",
+        "error_code": "VALIDATION",
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "arranged-original",
+              "codice": "FROZEN-1",
+              "secret_note": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-seed",
+              "version": 1
+            }
+          ],
+          "write_mode_items_audit": []
+        }
+      }
+    },
+    {
+      "id": "write-once/update-without-key-succeeds",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".write_mode_items (uuid, name, codice, secret_note, created_at, created_by, updated_at, updated_by, version) VALUES ('00000000-0000-7000-8000-0000000000aa','arranged-original','FROZEN-1',NULL,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1)"
+          ]
+        },
+        "op": {
+          "kind": "update",
+          "payload": {
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "version": 1,
+            "name": "renamed-cleanly"
+          },
+          "matchBy": "uuid"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "result": {
+          "uuid": "<uuid-1>",
+          "name": "renamed-cleanly",
+          "codice": "FROZEN-1",
+          "created_at": {
+            "k": "instant",
+            "v": "<ts-1>"
+          },
+          "created_by": "fixture-seed",
+          "updated_at": {
+            "k": "instant",
+            "v": "<ts-2>"
+          },
+          "updated_by": "fixture-actor",
+          "version": {
+            "k": "bigint",
+            "v": "2"
+          }
+        },
+        "tables": {
+          "write_mode_items": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "name": "renamed-cleanly",
+              "codice": "FROZEN-1",
+              "secret_note": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-seed",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2
+            }
+          ],
+          "write_mode_items_audit": [
+            {
+              "entity_id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "entity_uuid": "<uuid-1>",
+              "action": "UPDATE",
+              "changed_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "changed_by": "fixture-actor",
+              "version": 2,
+              "delta": {
+                "name": {
+                  "new": "renamed-cleanly",
+                  "old": "arranged-original"
+                },
+                "version": {
+                  "new": 2,
+                  "old": 1
+                },
+                "updated_at": {
+                  "new": "<ts-2>",
+                  "old": "<ts-1>"
+                },
+                "updated_by": {
+                  "new": "fixture-actor",
+                  "old": "fixture-seed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

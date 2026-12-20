@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 563,
+    "total": 576,
     "negative": 29
   },
   "cases": [
@@ -3322,6 +3322,84 @@
     {
       "name": "type-mapping/wire/vector-erased-array",
       "surface": "type-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-once/first-set-from-null-allowed",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-once/freeze-atomic-normal-untouched",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-once/frozen-after-create",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-once/null-out-refused",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-once/same-value-resend-refused",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-once/update-without-key-succeeds",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/add-echo-excluded",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/audit-fact-of-change-insert",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/audit-fact-of-change-update",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/leaf-read-returns-by-design",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/service-get-excluded",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/service-list-excluded",
+      "surface": "write-modes-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "write-modes-runtime/write-only/update-echo-excluded",
+      "surface": "write-modes-runtime",
       "kind": "vector-corpus",
       "negative": false
     },

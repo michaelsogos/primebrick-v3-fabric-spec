@@ -350,7 +350,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T19:12:36.076Z",
+      "measured_at_cs": "2026-12-20T20:03:46.945Z",
       "totals_cs": {
         "pass": 16,
         "fail": 0
@@ -482,7 +482,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T19:12:43.520Z",
+      "measured_at_cs": "2026-12-20T20:03:55.617Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
@@ -1304,7 +1304,7 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T19:12:51.259Z",
+      "measured_at_cs": "2026-12-20T20:04:06.422Z",
       "totals_cs": {
         "pass": 13,
         "fail": 0
@@ -4561,6 +4561,114 @@
         },
         {
           "name": "schema-ddl-generation/create/unique-singles-and-groups",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
+      "surface": "write-modes-runtime",
+      "measured_at": "2026-12-20T20:38:41.750Z",
+      "totals": {
+        "pass": 13,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-20T20:40:04.334Z",
+      "totals_py": {
+        "pass": 1,
+        "fail": 12
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "cases": [
+        {
+          "name": "write-modes-runtime/write-once/first-set-from-null-allowed",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-once/freeze-atomic-normal-untouched",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-once/frozen-after-create",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-once/null-out-refused",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-once/same-value-resend-refused",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-once/update-without-key-succeeds",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/add-echo-excluded",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/audit-fact-of-change-insert",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/audit-fact-of-change-update",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/leaf-read-returns-by-design",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/service-get-excluded",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/service-list-excluded",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "write-modes-runtime/write-only/update-echo-excluded",
           "ts": true,
           "py": false,
           "cs": null,
