@@ -40,6 +40,7 @@ internal static class Program
             "fabric-crypto" => new FabricCryptoAdapter(),
             "type-mapping" => new TypeMappingAdapter(),
             "schema-domain" => new SchemaDomainAdapter(),
+            "sql-generation" => new SqlGenerationAdapter(),
             _ => null,
         };
         if (adapter is null)
