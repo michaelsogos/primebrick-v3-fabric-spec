@@ -42,9 +42,14 @@ describe("logger-fix wave — the inversion closed, contract unmoved", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
     const row = matrix.surfaces.find((s: { surface?: string; name?: string }) => (s.surface ?? s.name) === "logger-format");
     expect(row).toBeDefined();
-    // both cells measured-green — the inversion row `- | +` is closed
-    expect(row.ts).toBe("+");
-    expect(row.py ?? row.python).toBe("+");
+    // both measurements green in the machine-readable matrix — inversion closed
+    expect(row.totals).toEqual({ pass: 15, fail: 0 });
+    expect(row.totals_py).toEqual({ pass: 15, fail: 0 });
+    // and the public markdown scoreboard — what a lane actually reads — carries +/+
+    const md = readFileSync("compliance/matrix.md", "utf8");
+    const mdRow = md.split("\n").find((l) => l.startsWith("| logger-format"));
+    expect(mdRow).toBeDefined();
+    expect(mdRow).toMatch(/^\| logger-format \| \+ \| \+ \|/);
   });
 
   test("the golden corpus is byte-untouched by the wave — contract continuity proof", () => {
