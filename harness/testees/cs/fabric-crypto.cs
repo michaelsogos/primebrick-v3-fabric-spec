@@ -18,11 +18,13 @@ internal sealed class FabricCryptoAdapter : ITesteeAdapter
             var partA = input?["partA"]?.GetValue<string>() ?? "";
             var partB = input?["partB"]?.GetValue<string>() ?? "";
             var generation = input?["generation"]?.GetValue<double>() ?? 0;
-            var key = MessageKeyDerivation.DeriveMessageKey(partA, partB, generation);
+            var key = MessageKeyDerivation.DeriveMessageKey(partA, partB, generation).GetAwaiter().GetResult();
             return new JsonObject { ["k"] = "hex", ["v"] = ByteBuf.ToHex(key) };
         }
         if (op == "seal")
         {
+            // async shell seams complete synchronously (Task.FromResult crypto) —
+            // GetResult is exact plumbing here, never a sync-over-async hazard.
             // fixed-iv deterministic sealing — the reference testee composes
             // the primitive manually exactly the same way (sealEnvelope proper
             // randomizes the iv by contract, so the oracle exercises the
@@ -68,7 +70,7 @@ internal sealed class FabricCryptoAdapter : ITesteeAdapter
                 var key = generation.ToString("0", System.Globalization.CultureInfo.InvariantCulture);
                 return keys.TryGetValue(key, out var hex) ? ByteBuf.FromHex(hex) : null;
             }
-            var opened = MessageEnvelopeOps.OpenEnvelope(envelope, Resolver);
+            var opened = MessageEnvelopeOps.OpenEnvelope(envelope, Resolver).GetAwaiter().GetResult();
             var frame = new ExtJsonObject
             {
                 ["p"] = opened.payload,
