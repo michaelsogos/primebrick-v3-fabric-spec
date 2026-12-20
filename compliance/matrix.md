@@ -35,7 +35,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | nav-derivation | + | + |  |  |
 | entity-export-engine | + | + |  |  |
 | service-routes-composition | + | + |  |  |
-| microservice-boot-env | - | + |  |  |
+| microservice-boot-env | + | + |  |  |
 | message-key-provider | + | + |  |  |
 | secret-vault-reader | + | + |  |  |
 | boot-orchestration | + | + |  |  |

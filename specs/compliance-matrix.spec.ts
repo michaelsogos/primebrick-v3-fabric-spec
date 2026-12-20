@@ -50,8 +50,11 @@ const PY_DESIGNED_RED_SURFACES = new Set([...PY_MEASURED_SURFACES].filter((s) =>
 // a real containerized execution has passed — registration-after-the-fact
 // mirroring build-compliance.ts CS_TESTEES. Everything else stays blank:
 // unknown, never assumed.
-const CS_MEASURED_SURFACES = new Set(["ext-json"]);
-const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45 };
+const CS_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "type-mapping", "schema-domain"]);
+// CS-W02 MG1 expansion (ratified, build-compliance.ts CS_TESTEES): the oracle
+// had stayed behind at CS-W01 — the registration-after-the-fact record now
+// matches the real containerized measurements. Counts mirror the canonical census.
+const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "type-mapping": 37, "schema-domain": 13 };
 
 interface MatrixJson {
   matrix_version: number;

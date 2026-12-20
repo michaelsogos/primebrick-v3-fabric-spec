@@ -3426,12 +3426,12 @@
     },
     {
       "surface": "microservice-boot-env",
-      "measured_at": "2026-12-20T15:56:53.508Z",
+      "measured_at": "2026-12-20T17:18:46.690Z",
       "totals": {
-        "pass": 3,
-        "fail": 6
+        "pass": 9,
+        "fail": 0
       },
-      "measured_at_py": "2026-12-20T15:58:56.054Z",
+      "measured_at_py": "2026-12-20T17:19:51.374Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3441,28 +3441,28 @@
       "cases": [
         {
           "name": "microservice-boot-env/happy/pg-keyword-connstring",
-          "ts": false,
+          "ts": true,
           "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "microservice-boot-env/happy/postgres-url-and-env-defaults",
-          "ts": false,
+          "ts": true,
           "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "microservice-boot-env/neg/database-schema-reserved-env",
-          "ts": false,
+          "ts": true,
           "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "microservice-boot-env/neg/dotenv-extra-key",
-          "ts": false,
+          "ts": true,
           "py": true,
           "cs": null,
           "rs": null
@@ -3476,7 +3476,7 @@
         },
         {
           "name": "microservice-boot-env/neg/invalid-database-url",
-          "ts": false,
+          "ts": true,
           "py": true,
           "cs": null,
           "rs": null
@@ -3490,7 +3490,7 @@
         },
         {
           "name": "microservice-boot-env/neg/missing-database-url",
-          "ts": false,
+          "ts": true,
           "py": true,
           "cs": null,
           "rs": null
@@ -3704,12 +3704,12 @@
     },
     {
       "surface": "logger-format",
-      "measured_at": "2026-12-20T15:57:31.695Z",
+      "measured_at": "2026-12-20T17:25:21.069Z",
       "totals": {
         "pass": 12,
         "fail": 3
       },
-      "measured_at_py": "2026-12-20T15:59:48.326Z",
+      "measured_at_py": "2026-12-20T17:25:38.126Z",
       "totals_py": {
         "pass": 15,
         "fail": 0

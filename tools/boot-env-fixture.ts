@@ -27,7 +27,7 @@ export async function executeBootEnvScenario(input: BootEnvInput): Promise<unkno
     for (const [k,v] of Object.entries(input.process_extra??{})) process.env[k]=v;
     if (input.dotenv !== undefined) writeFileSync(join(cwd,".env"),input.dotenv);
     try {
-      const db=assertDbEnv(cwd);
+      const db=await assertDbEnv(cwd);
       const env=requireEnv(ENV_SCHEMA);
       const schemas=assertValidSchemaList(input.schemas);
       return {kind:"resolved",database_url:db.url,env,schemas};
