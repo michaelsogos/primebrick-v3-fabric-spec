@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 489,
+    "total": 497,
     "negative": 29
   },
   "cases": [
@@ -820,6 +820,54 @@
     {
       "name": "entity-list-composition/sorting/version-key",
       "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/audit-autoderive/auditable-fields",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/calculated/expression-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/field-secured/personal-data-autoderive",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/foreign-key/ref-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/iana-pair/instant-zone-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/sequence-field/counter-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/unique-index/constraint-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/write-once/write-mode-declared",
+      "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false
     },
