@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 583,
+    "total": 591,
     "negative": 29
   },
   "cases": [
@@ -1936,6 +1936,54 @@
     {
       "name": "http-server-boot/routing/no-match-404-exact-shape",
       "surface": "http-server-boot",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/create/both-null-coherent",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/create/complete-pair-accepted",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/create/instant-alone-refused-on-zone",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/create/instant-with-null-zone-coherent",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/create/neither-present-coherent",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/create/zone-alone-refused-on-instant",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/update/complete-pair-accepted",
+      "surface": "iana-pair-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "iana-pair-validation/update/instant-alone-still-refused",
+      "surface": "iana-pair-validation",
       "kind": "vector-corpus",
       "negative": false
     },
