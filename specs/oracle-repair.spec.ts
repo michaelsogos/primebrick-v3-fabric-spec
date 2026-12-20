@@ -16,6 +16,13 @@
  *   implement sanely). python conforms to the designed contract byte-exact;
  *   the ts reference currently does not. The inversion is the tribunal
  *   working, never noise to silence.
+ *
+ * EVOLUTION (same-day, logger-fix wave §13.98): the inversion is CLOSED.
+ * The sdk logger gained the deterministic formatter (port of the python
+ * reference) and ts is measured green 15/15 — the assertions below encode
+ * the post-closure truth. The cs all-green assertion is unchanged: it is
+ * correct enforcement, currently red on the cs lane's schema-domain
+ * testee regression (foreign debt, never silenced here).
  */
 import { test, expect, describe } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -37,23 +44,20 @@ describe("oracle repair — noise eliminated, truth visible", () => {
     }
   });
 
-  test("logger-format inversion — the true positive stands: py conforms byte-exact, ts measured-red on exactly the three meta-inspect cases", () => {
+  test("logger-format inversion CLOSED by the logger-fix wave — ts measured green byte-exact like python", () => {
     const s = matrix().surfaces.find((x: { surface: string }) => x.surface === "logger-format");
     expect(s.totals_py).toEqual({ pass: 15, fail: 0 });
-    const tsFailCases = s.cases.filter((c: { ts: boolean | null }) => c.ts === false).map((c: { name: string }) => c.name).sort();
-    expect(tsFailCases).toEqual(["logger-format/color-off/meta-nested", "logger-format/meta/error-nested", "logger-format/meta/info-simple"].sort());
-    // every non-meta case still conforms — the migration damage is exactly
-    // scoped to object inspection, never to levels/tags/colors
-    const tsPassCount = s.cases.filter((c: { ts: boolean | null }) => c.ts === true).length;
-    expect(tsPassCount).toBe(12);
+    expect(s.totals).toEqual({ pass: 15, fail: 0 });
+    const tsFailCases = s.cases.filter((c: { ts: boolean | null }) => c.ts === false).map((c: { name: string }) => c.name);
+    expect(tsFailCases).toEqual([]);
   });
 
-  test("matrix.md shows the inversion publicly — the scoreboard never lies", () => {
+  test("matrix.md shows the closure publicly — the scoreboard never lies", () => {
     const md = readFileSync("compliance/matrix.md", "utf8");
     const row = md.split("\n").find((l) => l.includes("logger-format") && l.startsWith("|"));
     expect(row).toBeTruthy();
     const cells = row!.split("|").map((c) => c.trim()).filter((c) => c !== "");
-    expect(cells[1], "ts cell must carry the honest measured-red").toBe("-");
+    expect(cells[1], "ts cell must carry the measured green — inversion closed").toBe("+");
     expect(cells[2], "py cell must carry the conforming green").toBe("+");
     const bootRow = md.split("\n").find((l) => l.includes("microservice-boot-env") && l.startsWith("|"));
     const bootCells = bootRow!.split("|").map((c) => c.trim()).filter((c) => c !== "");

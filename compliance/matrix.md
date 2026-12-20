@@ -16,7 +16,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | write-path | + | + |  |  |
 | read-path | + | + |  |  |
 | events | + | + |  |  |
-| schema-domain | + | + | + |  |
+| schema-domain | + | + | - |  |
 | service-lifecycle | + | + |  |  |
 | entity-meta | + | + |  |  |
 | config-resolution | + | + |  |  |
