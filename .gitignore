@@ -12,3 +12,6 @@ tools/fixtures/boot-orchestration/__pycache__/
 # python bytecode artifacts — never contract
 __pycache__/
 harness/testees/py/__pycache__/
+
+# tribunal run artifacts — regenerable measurement output, never contract
+reports/
