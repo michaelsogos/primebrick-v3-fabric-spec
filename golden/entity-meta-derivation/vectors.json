@@ -943,6 +943,483 @@
         "tableName": "probe_evt_off",
         "tableSchema": "fixture"
       }
+    },
+    {
+      "id": "partition/non-time-axis",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_ptype",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "label",
+              "sql_name": "label",
+              "pg_type": "text",
+              "partition": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.label: @PartitionField column must be date/timestamp/timestamptz (RANGE-time axis), got \"text\""
+      }
+    },
+    {
+      "id": "partition/multi-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_pmulti",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz",
+              "partition": true
+            },
+            {
+              "property_key": "ts2",
+              "sql_name": "ts2",
+              "pg_type": "timestamptz",
+              "partition": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: multiple @PartitionField columns (ts, ts2) — exactly one is allowed"
+      }
+    },
+    {
+      "id": "partition/unique-missing-key",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_puq",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz",
+              "partition": true
+            },
+            {
+              "property_key": "code",
+              "sql_name": "code",
+              "pg_type": "text",
+              "unique": true
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: unique constraint \"__single__:code\" (code) does not include the partition key \"ts\" — PostgreSQL rejects partitioned tables whose unique constraints lack the partition column. Add @PartitionField's column to the @Unique group (e.g. @Unique(\"__single__:code\", 1))."
+      }
+    },
+    {
+      "id": "retention/off-partition-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_roff",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz",
+              "partition": true
+            },
+            {
+              "property_key": "ts2",
+              "sql_name": "ts2",
+              "pg_type": "timestamptz",
+              "retention": "90 days"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @Retention must sit on the @Partition column \"ts\" — retention drops aged partitions, got \"ts2\""
+      }
+    },
+    {
+      "id": "retention/non-time-axis",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_rtype",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "label",
+              "sql_name": "label",
+              "pg_type": "text",
+              "retention": "90 days"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.label: @Retention column must be date/timestamp/timestamptz (expiry is a time axis), got \"text\""
+      }
+    },
+    {
+      "id": "retention/multi-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_rmulti",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz",
+              "retention": "90 days"
+            },
+            {
+              "property_key": "ts2",
+              "sql_name": "ts2",
+              "pg_type": "timestamptz",
+              "retention": "30 days"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: multiple @Retention columns (ts, ts2) — exactly one is allowed"
+      }
+    },
+    {
+      "id": "write-mode/on-audit-facet",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_waudit",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "created_at",
+              "sql_name": "created_at",
+              "pg_type": "timestamptz",
+              "auditable": "created_at",
+              "write_mode": "once"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.created_at: writeMode:\"once\" on a auditable column — write lifecycles are user-write contracts on plain business columns"
+      }
+    },
+    {
+      "id": "write-mode/on-partition-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_wpart",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz",
+              "partition": true,
+              "write_mode": "once"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.ts: writeMode:\"once\" on a partition column — write lifecycles are user-write contracts on plain business columns"
+      }
+    },
+    {
+      "id": "sequence/on-facet-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_sfacet",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "created_by",
+              "sql_name": "created_by",
+              "pg_type": "text",
+              "auditable": "created_by",
+              "sequence": {
+                "pattern": "X-{seq}",
+                "step": "1",
+                "start": "0"
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.created_by: @SequenceField on a auditable column — seq-bound columns are plain business text columns"
+      }
+    },
+    {
+      "id": "sequence/non-text-storage",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_stype",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "num",
+              "sql_name": "num",
+              "pg_type": "int4",
+              "sequence": {
+                "pattern": "X-{seq}",
+                "step": "1",
+                "start": "0"
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.num: @SequenceField requires text/varchar storage, got \"int4\""
+      }
+    },
+    {
+      "id": "iana-of/partner-missing",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_imiss",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "zone",
+              "sql_name": "zone",
+              "pg_type": "text",
+              "iana_of": "nonexistent"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.zone: @IanaOf(\"nonexistent\") names no column on the entity class — the partner is referenced by its class property name"
+      }
+    },
+    {
+      "id": "iana-of/partner-not-instant",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_itype",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "zone",
+              "sql_name": "zone",
+              "pg_type": "text",
+              "iana_of": "label"
+            },
+            {
+              "property_key": "label",
+              "sql_name": "label",
+              "pg_type": "text"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.zone: @IanaOf partner \"label\" must be a timestamptz instant column, got \"text\" — a wall-clock pick resolves to a UTC instant"
+      }
+    },
+    {
+      "id": "iana-of/combined-with-sequence",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_icombo",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "zone",
+              "sql_name": "zone",
+              "pg_type": "text",
+              "iana_of": "ts",
+              "sequence": {
+                "pattern": "X-{seq}",
+                "step": "1",
+                "start": "0"
+              }
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.zone: @IanaOf cannot combine with @SequenceField — a column is either sequence-generated or a user-picked zone, never both"
+      }
+    },
+    {
+      "id": "iana-of/double-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_idouble",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "zone1",
+              "sql_name": "zone1",
+              "pg_type": "text",
+              "iana_of": "ts"
+            },
+            {
+              "property_key": "zone2",
+              "sql_name": "zone2",
+              "pg_type": "text",
+              "iana_of": "ts"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.zone2: instant column \"ts\" is already bound to IANA column \"zone1\" — one zone partner per instant"
+      }
+    },
+    {
+      "id": "iana-of/on-facet-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_ifacet",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "created_by",
+              "sql_name": "created_by",
+              "pg_type": "text",
+              "auditable": "created_by",
+              "iana_of": "ts"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.created_by: @IanaOf on a auditable column — iana-partner columns are plain business text columns"
+      }
+    },
+    {
+      "id": "iana-of/non-text-storage",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_istorage",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "zone",
+              "sql_name": "zone",
+              "pg_type": "int4",
+              "iana_of": "ts"
+            },
+            {
+              "property_key": "ts",
+              "sql_name": "ts",
+              "pg_type": "timestamptz"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.zone: @IanaOf requires text/varchar storage, got \"int4\""
+      }
     }
   ]
 }

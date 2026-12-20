@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 506,
+    "total": 522,
     "negative": 29
   },
   "cases": [
@@ -884,6 +884,42 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/iana-of/combined-with-sequence",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/iana-of/double-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/iana-of/non-text-storage",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/iana-of/on-facet-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/iana-of/partner-missing",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/iana-of/partner-not-instant",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/iana-pair/instant-zone-binding",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
@@ -908,13 +944,73 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/partition/multi-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/partition/non-time-axis",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/partition/unique-missing-key",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/retention/multi-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/retention/non-time-axis",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/retention/off-partition-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/sequence-field/counter-binding",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/sequence/non-text-storage",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/sequence/on-facet-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/unique-index/constraint-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/write-mode/on-audit-facet",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/write-mode/on-partition-column",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false

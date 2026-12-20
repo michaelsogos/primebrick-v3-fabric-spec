@@ -4,13 +4,13 @@
  * volatile content: same input document → same output bytes, forever.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
-import { deriveFromDeclDoc, SCENARIOS } from "./entity-meta-derivation-fixture.ts";
+import { deriveOutcomeFromDeclDoc, SCENARIOS } from "./entity-meta-derivation-fixture.ts";
 import { maskWriteVolatileDeep } from "./write-fixture.ts";
 
 const cases = SCENARIOS.map((s) => ({
   id: s.id,
   input: { decl: s.decl },
-  outcome: maskWriteVolatileDeep(deriveFromDeclDoc(s.decl)),
+  outcome: maskWriteVolatileDeep(deriveOutcomeFromDeclDoc(s.decl)),
 }));
 
 const out = {
