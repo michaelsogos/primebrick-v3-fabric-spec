@@ -59,6 +59,9 @@ export interface ColumnDeclDoc {
   default_sql?: string;
   /** W6.5 — closed-set uuid default: the ColumnDefault enum member name. */
   default_enum?: "UUID_V4_DEFAULT_GENERATED" | "UUID_V7_DEFAULT_GENERATED";
+  /** W7.1 — numeric type modifiers (never in the pg_type string by contract). */
+  precision?: number;
+  scale?: number;
 }
 
 export interface EntityDeclDoc {
@@ -151,6 +154,8 @@ export function materializeEntityClass(doc: EntityDeclDoc): Function {
     if (col.nullable !== undefined) opts.nullable = col.nullable;
     if (col.length !== undefined) opts.length = col.length;
     if (col.write_mode) opts.writeMode = col.write_mode;
+    if (col.precision !== undefined) opts.precision = col.precision;
+    if (col.scale !== undefined) opts.scale = col.scale;
     if (col.default_sql !== undefined) opts.defaultSql = col.default_sql;
     if (col.default_enum !== undefined) opts.default = ColumnDefault[col.default_enum];
     // W6.5 fidelity correction — @Key() accepts ONLY generated/defaultSql by

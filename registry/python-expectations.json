@@ -107,6 +107,10 @@
     "entity-meta-derivation": {
       "verdict": "designed-red",
       "note": "W6 visibility wave: python has no declaration-level meta-derivation (BLIND-E) — the red tiles ARE the non-conformity signal the lanes asked for; flips green as the derivation wave lands"
+    },
+    "schema-ddl-generation": {
+      "verdict": "designed-red",
+      "note": "W7.1 surface: python has no schema-diff pipeline at all — no snapshot, no compare, no emitter; the empty-patch drift IS the non-conformity signal; flips green as the emission wave lands"
     }
   }
 }

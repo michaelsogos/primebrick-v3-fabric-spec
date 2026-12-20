@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 555,
+    "total": 563,
     "negative": 29
   },
   "cases": [
@@ -2812,6 +2812,54 @@
     {
       "name": "rpc-route-dispatch/validation/plain-error",
       "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/audit-trail-artifact",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/defaults-family",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/field-secured-pii-extension",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/foreign-keys-inline",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/indexes-class-and-column",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/partition-retention-partman",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/plain-columns-type-inventory",
+      "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-ddl-generation/create/unique-singles-and-groups",
+      "surface": "schema-ddl-generation",
       "kind": "vector-corpus",
       "negative": false
     },

@@ -4494,6 +4494,79 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "schema-ddl-generation",
+      "measured_at": "2026-12-20T19:58:01.513Z",
+      "totals": {
+        "pass": 8,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-20T19:58:11.126Z",
+      "totals_py": {
+        "pass": 0,
+        "fail": 8
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "cases": [
+        {
+          "name": "schema-ddl-generation/create/audit-trail-artifact",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/defaults-family",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/field-secured-pii-extension",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/foreign-keys-inline",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/indexes-class-and-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/partition-retention-partman",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/plain-columns-type-inventory",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "schema-ddl-generation/create/unique-singles-and-groups",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }

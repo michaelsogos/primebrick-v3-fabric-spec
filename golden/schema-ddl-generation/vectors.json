@@ -1,0 +1,331 @@
+{
+  "surface": "schema-ddl-generation",
+  "version": 1,
+  "generated_by": "extract-schema-ddl-generation.ts — real buildEntitySnapshot/compareSnapshots/buildSqlPatchFromMetaDiff on materialized decorator classes against the synthetic empty database; generatedAt normalized, zero volatile content",
+  "invariants": [
+    "input is the language-neutral wire-shaped declaration set; output is the exact SQL patch bytes the production pipeline emits",
+    "creation plane only: invalid declarations never reach this surface — refusals are censused upstream in entity-meta-derivation",
+    "echo-proof by construction: the declaration space is open, no constant can be served"
+  ],
+  "cases": [
+    {
+      "id": "create/plain-columns-type-inventory",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_types",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "label",
+                "sql_name": "label",
+                "pg_type": "text"
+              },
+              {
+                "property_key": "count",
+                "sql_name": "count",
+                "pg_type": "int8"
+              },
+              {
+                "property_key": "code",
+                "sql_name": "code",
+                "pg_type": "varchar",
+                "length": 100
+              },
+              {
+                "property_key": "amount",
+                "sql_name": "amount",
+                "pg_type": "numeric",
+                "precision": 10,
+                "scale": 2
+              },
+              {
+                "property_key": "happenedAt",
+                "sql_name": "happened_at",
+                "pg_type": "timestamptz"
+              },
+              {
+                "property_key": "active",
+                "sql_name": "active",
+                "pg_type": "boolean"
+              },
+              {
+                "property_key": "notes",
+                "sql_name": "notes",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_types\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"label\" text NOT NULL,\n  \"count\" int8 NOT NULL,\n  \"code\" varchar(100) NOT NULL,\n  \"amount\" numeric(10,2) NOT NULL,\n  \"happened_at\" timestamptz NOT NULL,\n  \"active\" boolean NOT NULL,\n  \"notes\" text,\n  PRIMARY KEY (\"uuid\")\n);\n"
+      }
+    },
+    {
+      "id": "create/defaults-family",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_defaults",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "createdAt",
+                "sql_name": "created_at",
+                "pg_type": "timestamptz",
+                "auditable": "CREATED_AT"
+              },
+              {
+                "property_key": "createdBy",
+                "sql_name": "created_by",
+                "pg_type": "text",
+                "auditable": "CREATED_BY"
+              },
+              {
+                "property_key": "version",
+                "sql_name": "version",
+                "pg_type": "int8",
+                "auditable": "VERSION"
+              },
+              {
+                "property_key": "status",
+                "sql_name": "status",
+                "pg_type": "text",
+                "default_sql": "'draft'"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_defaults\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"created_at\" timestamptz DEFAULT clock_timestamp() NOT NULL,\n  \"created_by\" text DEFAULT 'system' NOT NULL,\n  \"version\" int8 DEFAULT 1 NOT NULL,\n  \"status\" text DEFAULT 'draft' NOT NULL,\n  PRIMARY KEY (\"uuid\")\n);\n"
+      }
+    },
+    {
+      "id": "create/unique-singles-and-groups",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_unique",
+            "unique_indexes": [
+              {
+                "name": "ddl_unique_pair_uq"
+              }
+            ],
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "email",
+                "sql_name": "email",
+                "pg_type": "text",
+                "unique": true
+              },
+              {
+                "property_key": "tenant",
+                "sql_name": "tenant",
+                "pg_type": "text",
+                "unique_group": {
+                  "name": "ddl_unique_pair_uq",
+                  "order": 1
+                }
+              },
+              {
+                "property_key": "code",
+                "sql_name": "code",
+                "pg_type": "text",
+                "unique_group": {
+                  "name": "ddl_unique_pair_uq",
+                  "order": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_unique\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"email\" text NOT NULL,\n  \"tenant\" text NOT NULL,\n  \"code\" text NOT NULL,\n  PRIMARY KEY (\"uuid\")\n);\n\nCREATE UNIQUE INDEX IF NOT EXISTS \"ddl_unique_email_uq\" ON \"fixture\".\"ddl_unique\" (\"email\");\nCREATE UNIQUE INDEX IF NOT EXISTS \"ddl_unique_pair_uq\" ON \"fixture\".\"ddl_unique\" (\"tenant\", \"code\");\n"
+      }
+    },
+    {
+      "id": "create/indexes-class-and-column",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_indexed",
+            "index_specs": [
+              {
+                "name": "ddl_indexed_active_idx",
+                "columns": [
+                  {
+                    "name": "email"
+                  }
+                ],
+                "where": "active IS TRUE"
+              }
+            ],
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "email",
+                "sql_name": "email",
+                "pg_type": "text",
+                "index": true
+              },
+              {
+                "property_key": "active",
+                "sql_name": "active",
+                "pg_type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_indexed\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"email\" text NOT NULL,\n  \"active\" boolean NOT NULL,\n  PRIMARY KEY (\"uuid\")\n);\n\nCREATE INDEX IF NOT EXISTS \"ddl_indexed_email_idx\" ON \"fixture\".\"ddl_indexed\" (\"email\");\nCREATE INDEX IF NOT EXISTS \"ddl_indexed_active_idx\" ON \"fixture\".\"ddl_indexed\" (\"email\") WHERE active IS TRUE;\n"
+      }
+    },
+    {
+      "id": "create/partition-retention-partman",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_part",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "createdAt",
+                "sql_name": "created_at",
+                "pg_type": "timestamptz",
+                "partition": true,
+                "retention": "90 days"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_part\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"created_at\" timestamptz NOT NULL,\n  PRIMARY KEY (\"uuid\", \"created_at\")\n) PARTITION BY RANGE (\"created_at\");\n\nSELECT partman.create_parent('fixture.ddl_part', 'created_at', '1 month', 'range');\nUPDATE partman.part_config SET retention = '90 days', retention_keep_table = false WHERE parent_table = 'fixture.ddl_part';\n"
+      }
+    },
+    {
+      "id": "create/audit-trail-artifact",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_audit",
+            "audit_trail": true,
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "payload",
+                "sql_name": "payload",
+                "pg_type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_audit\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"payload\" text NOT NULL,\n  PRIMARY KEY (\"uuid\")\n);\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_audit_audit\" (\n  \"uuid\" uuid NOT NULL DEFAULT uuidv7(),\n  \"entity_uuid\" uuid NOT NULL,\n  \"action\" text NOT NULL,\n  \"changed_at\" timestamptz NOT NULL,\n  \"changed_by\" text NOT NULL DEFAULT 'system',\n  \"version\" integer NOT NULL,\n  \"delta\" jsonb NOT NULL,\n  PRIMARY KEY (\"uuid\", \"changed_at\")\n) PARTITION BY RANGE (\"changed_at\");\n\nSELECT partman.create_parent('fixture.ddl_audit_audit', 'changed_at', '1 month', 'range');\nUPDATE partman.part_config SET retention = '12 months', retention_keep_table = false WHERE parent_table = 'fixture.ddl_audit_audit';\n\nCREATE INDEX IF NOT EXISTS \"ddl_audit_audit_entity_uuid_idx\" ON \"fixture\".\"ddl_audit_audit\" (\"entity_uuid\");\nCREATE INDEX IF NOT EXISTS \"ddl_audit_audit_action_idx\" ON \"fixture\".\"ddl_audit_audit\" (\"action\");\n"
+      }
+    },
+    {
+      "id": "create/foreign-keys-inline",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_target",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              }
+            ]
+          },
+          {
+            "table_name": "ddl_fk",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "targetUuid",
+                "sql_name": "target_uuid",
+                "pg_type": "uuid",
+                "foreign_key": "ddl_target"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_target\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  PRIMARY KEY (\"uuid\")\n);\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_fk\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"target_uuid\" uuid NOT NULL,\n  PRIMARY KEY (\"uuid\"),\n  CONSTRAINT \"ddl_fk_target_uuid_fkey\" FOREIGN KEY (\"target_uuid\") REFERENCES \"fixture\".\"ddl_target\" (\"uuid\") ON DELETE RESTRICT ON UPDATE NO ACTION\n);\n"
+      }
+    },
+    {
+      "id": "create/field-secured-pii-extension",
+      "input": {
+        "decls": [
+          {
+            "table_name": "ddl_pii",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "secretNote",
+                "sql_name": "secret_note",
+                "pg_type": "text",
+                "field_secured": true,
+                "personal_data": true
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_pii\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"anonymized_at\" timestamptz,\n  PRIMARY KEY (\"uuid\")\n);\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"ddl_pii_pii\" (\n  \"entity_uuid\" uuid NOT NULL,\n  \"secret_note\" text,\n  PRIMARY KEY (\"entity_uuid\")\n);\n\nCREATE SCHEMA IF NOT EXISTS \"fixture\";\n\nCREATE TABLE IF NOT EXISTS \"fixture\".\"crypto_keys\" (\n  \"subject_id\" text NOT NULL,\n  \"wrapped_dek\" text,\n  \"created_at\" timestamptz DEFAULT clock_timestamp() NOT NULL,\n  \"destroyed_at\" timestamptz,\n  PRIMARY KEY (\"subject_id\")\n);\n"
+      }
+    }
+  ]
+}
