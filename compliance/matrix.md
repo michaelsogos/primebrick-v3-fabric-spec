@@ -40,7 +40,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | secret-vault-reader | + | + |  |  |
 | boot-orchestration | - | + |  |  |
 | logger-format | + | + |  |  |
-| http-provenance | + | - |  |  |
+| http-provenance | + | + |  |  |
 
 ## Honest notes
 
