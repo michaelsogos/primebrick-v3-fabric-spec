@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 549,
+    "total": 555,
     "negative": 29
   },
   "cases": [
@@ -849,6 +849,42 @@
     },
     {
       "name": "entity-meta-derivation/clone-field/clone-type-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/default/auditable-autoderive",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/default/auto-uuidv7-key",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/default/enum-v4-on-uuid-key",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/default/explicit-overrides-auditable",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/default/mutually-exclusive",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/default/raw-sql-expression",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false

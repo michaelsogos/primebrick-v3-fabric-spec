@@ -389,7 +389,7 @@
       "golden": "golden/entity-meta-derivation/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 60
+        "cases": 66
       }
     }
   ]
