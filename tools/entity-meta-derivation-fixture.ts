@@ -139,6 +139,20 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
   return serializeMeta(meta);
 }
 
+
+/** Derivation outcome capture — the refusal plane is contract (W6.2).
+ *  Positive scenarios yield the meta object unchanged (byte-identical to the
+ *  pre-W6.2 shape); a fail-closed validation refusal yields {thrown} with the
+ *  exact error text. The harness never sees a testee error for an expected
+ *  refusal — the refusal IS the outcome, measured like any other contract. */
+export function deriveOutcomeFromDeclDoc(doc: EntityDeclDoc): unknown {
+  try {
+    return deriveFromDeclDoc(doc);
+  } catch (e) {
+    return { thrown: String(e) };
+  }
+}
+
 /** The census of vocabulary scenarios — the MP families made measurable.
  *  Each id carries its marker so the matrix row is self-documenting. */
 export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
@@ -314,6 +328,177 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       events: false,
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+      ],
+    },
+  },
+  {
+    id: "partition/non-time-axis",
+    decl: {
+      table_name: "probe_neg_ptype",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "label", sql_name: "label", pg_type: "text", partition: true },
+      ],
+    },
+  },
+  {
+    id: "partition/multi-column",
+    decl: {
+      table_name: "probe_neg_pmulti",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz", partition: true },
+        { property_key: "ts2", sql_name: "ts2", pg_type: "timestamptz", partition: true },
+      ],
+    },
+  },
+  {
+    id: "partition/unique-missing-key",
+    decl: {
+      table_name: "probe_neg_puq",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz", partition: true },
+        { property_key: "code", sql_name: "code", pg_type: "text", unique: true },
+      ],
+    },
+  },
+  {
+    id: "retention/off-partition-column",
+    decl: {
+      table_name: "probe_neg_roff",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz", partition: true },
+        { property_key: "ts2", sql_name: "ts2", pg_type: "timestamptz", retention: "90 days" },
+      ],
+    },
+  },
+  {
+    id: "retention/non-time-axis",
+    decl: {
+      table_name: "probe_neg_rtype",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "label", sql_name: "label", pg_type: "text", retention: "90 days" },
+      ],
+    },
+  },
+  {
+    id: "retention/multi-column",
+    decl: {
+      table_name: "probe_neg_rmulti",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz", retention: "90 days" },
+        { property_key: "ts2", sql_name: "ts2", pg_type: "timestamptz", retention: "30 days" },
+      ],
+    },
+  },
+  {
+    id: "write-mode/on-audit-facet",
+    decl: {
+      table_name: "probe_neg_waudit",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "created_at", sql_name: "created_at", pg_type: "timestamptz", auditable: "created_at", write_mode: "once" },
+      ],
+    },
+  },
+  {
+    id: "write-mode/on-partition-column",
+    decl: {
+      table_name: "probe_neg_wpart",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz", partition: true, write_mode: "once" },
+      ],
+    },
+  },
+  {
+    id: "sequence/on-facet-column",
+    decl: {
+      table_name: "probe_neg_sfacet",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "created_by", sql_name: "created_by", pg_type: "text", auditable: "created_by", sequence: { pattern: "X-{seq}", step: "1", start: "0" } },
+      ],
+    },
+  },
+  {
+    id: "sequence/non-text-storage",
+    decl: {
+      table_name: "probe_neg_stype",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "num", sql_name: "num", pg_type: "int4", sequence: { pattern: "X-{seq}", step: "1", start: "0" } },
+      ],
+    },
+  },
+  {
+    id: "iana-of/partner-missing",
+    decl: {
+      table_name: "probe_neg_imiss",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "zone", sql_name: "zone", pg_type: "text", iana_of: "nonexistent" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
+      ],
+    },
+  },
+  {
+    id: "iana-of/partner-not-instant",
+    decl: {
+      table_name: "probe_neg_itype",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "zone", sql_name: "zone", pg_type: "text", iana_of: "label" },
+        { property_key: "label", sql_name: "label", pg_type: "text" },
+      ],
+    },
+  },
+  {
+    id: "iana-of/combined-with-sequence",
+    decl: {
+      table_name: "probe_neg_icombo",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "zone", sql_name: "zone", pg_type: "text", iana_of: "ts", sequence: { pattern: "X-{seq}", step: "1", start: "0" } },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
+      ],
+    },
+  },
+  {
+    id: "iana-of/double-binding",
+    decl: {
+      table_name: "probe_neg_idouble",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "zone1", sql_name: "zone1", pg_type: "text", iana_of: "ts" },
+        { property_key: "zone2", sql_name: "zone2", pg_type: "text", iana_of: "ts" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
+      ],
+    },
+  },
+  {
+    id: "iana-of/on-facet-column",
+    decl: {
+      table_name: "probe_neg_ifacet",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "created_by", sql_name: "created_by", pg_type: "text", auditable: "created_by", iana_of: "ts" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
+      ],
+    },
+  },
+  {
+    id: "iana-of/non-text-storage",
+    decl: {
+      table_name: "probe_neg_istorage",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "zone", sql_name: "zone", pg_type: "int4", iana_of: "ts" },
+        { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
       ],
     },
   },

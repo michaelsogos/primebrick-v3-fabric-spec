@@ -78,10 +78,21 @@ def derive(doc):
     }
 
 
+def derive_outcome(doc):
+    """Symmetric with the ts reference adapter (W6.2): a fail-closed validation
+    refusal is the OUTCOME, never a testee error — the refusal plane is contract.
+    Where python does not yet refuse, the derived partial meta is reported and
+    the runner measures the drift against the reference refusal."""
+    try:
+        return derive(doc)
+    except Exception as exc:
+        return {"thrown": f"{type(exc).__name__}: {exc}"}
+
+
 def handle(req):
     if req.get("op") != "entity-meta-derivation-run":
         raise ValueError(f"unsupported op {req.get('op')}")
-    return {"k": "entity-meta-derivation-outcome", "v": derive(req["input"]["decl"])}
+    return {"k": "entity-meta-derivation-outcome", "v": derive_outcome(req["input"]["decl"])}
 
 
 def main():

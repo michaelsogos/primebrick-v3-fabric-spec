@@ -350,7 +350,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T18:31:22.768Z",
+      "measured_at_cs": "2026-12-20T18:52:04.548Z",
       "totals_cs": {
         "pass": 16,
         "fail": 0
@@ -482,7 +482,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T18:31:30.141Z",
+      "measured_at_cs": "2026-12-20T18:52:11.526Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
@@ -1304,101 +1304,101 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T18:31:34.897Z",
+      "measured_at_cs": "2026-12-20T18:52:17.929Z",
       "totals_cs": {
-        "pass": 0,
-        "fail": 13
+        "pass": 13,
+        "fail": 0
       },
       "cases": [
         {
           "name": "schema-domain/configure/empty-schemas-throws",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/configure/happy-domain-shape",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/configure/invalid-schema-name-throws",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/configure/invalid-shared-table-throws",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/connection/multi-schema-search-path",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/connection/session-settings-live",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/custom-shared-table-exempt",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/no-domain-fallback-public",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-inside-domain",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-outside-domain-throws",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-primary-explicitly",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/platform-shared-table-exempt",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/unpinned-resolves-primary",
           "ts": true,
           "py": true,
-          "cs": false,
+          "cs": true,
           "rs": null
         }
       ]
@@ -4018,15 +4018,15 @@
     },
     {
       "surface": "entity-meta-derivation",
-      "measured_at": "2026-12-20T18:27:00.920Z",
+      "measured_at": "2026-12-20T18:56:13.601Z",
       "totals": {
-        "pass": 17,
+        "pass": 33,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T18:28:51.385Z",
+      "measured_at_py": "2026-12-20T18:56:21.789Z",
       "totals_py": {
         "pass": 0,
-        "fail": 17
+        "fail": 33
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4102,6 +4102,48 @@
           "rs": null
         },
         {
+          "name": "entity-meta-derivation/iana-of/combined-with-sequence",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/iana-of/double-binding",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/iana-of/non-text-storage",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/iana-of/on-facet-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/iana-of/partner-missing",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/iana-of/partner-not-instant",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
           "name": "entity-meta-derivation/iana-pair/instant-zone-binding",
           "ts": true,
           "py": false,
@@ -4130,6 +4172,48 @@
           "rs": null
         },
         {
+          "name": "entity-meta-derivation/partition/multi-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/partition/non-time-axis",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/partition/unique-missing-key",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/retention/multi-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/retention/non-time-axis",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/retention/off-partition-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
           "name": "entity-meta-derivation/sequence-field/counter-binding",
           "ts": true,
           "py": false,
@@ -4137,7 +4221,35 @@
           "rs": null
         },
         {
+          "name": "entity-meta-derivation/sequence/non-text-storage",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/sequence/on-facet-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
           "name": "entity-meta-derivation/unique-index/constraint-binding",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/write-mode/on-audit-facet",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/write-mode/on-partition-column",
           "ts": true,
           "py": false,
           "cs": null,
