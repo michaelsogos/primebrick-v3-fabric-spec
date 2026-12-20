@@ -18,7 +18,7 @@ import {
   Entity, Column, Key, Unique, Calculated, Ref,
   FieldSecured, IanaOf, SequenceField, AuditableField,
   CloneField, DeletableField, OwnershipEdge, Partition, Retention,
-  Index, ForeignKey, AuditTrail, UniqueIndex,
+  Index, ForeignKey, AuditTrail, UniqueIndex, ReasonOf, PartitionChildOf,
   getEntityPersistenceMeta,
 } from "../../primebrick-dal-v3/src/meta/entity-decorators.ts";
 
@@ -52,6 +52,8 @@ export interface ColumnDeclDoc {
   /** W6.3 — deliberate calculated/physical conflict: Calculated is applied
    *  FIRST, then the physical registration — the triggering order. */
   also_physical?: boolean;
+  /** W6.4 — @ReasonOf binding: parent field property name (class-internal). */
+  reason_of?: string;
 }
 
 export interface EntityDeclDoc {
@@ -63,6 +65,10 @@ export interface EntityDeclDoc {
   unique_indexes?: { name: string; where?: string; alive_only?: boolean; nulls_not_distinct?: boolean }[];
   /** W6.3 — class-level @Index specs. */
   index_specs?: { name: string; columns: { name: string }[]; where?: string }[];
+  /** W6.4 — class-level @PartitionChildOf: parent materializes with uuid Key
+   *  + `code` text column (covers custom parent_ref); parent_not_entity skips
+   *  the Entity decoration for the negative. */
+  partition_child_of?: { parent_table: string; ref: string; parent_ref?: string; parent_not_entity?: boolean };
   columns: ColumnDeclDoc[];
 }
 
@@ -97,6 +103,21 @@ function materializeFkTarget(tableName: string, schema: string, opts?: { partiti
   }
   Entity(tableName, schema)(target as never);
   return target as unknown as Function;
+}
+
+/** W6.4 — @PartitionChildOf parents materialize once per table name: always
+ *  uuid Key + `code` text (custom parentRef target) + partitioned time axis
+ *  (the realistic shape — a child-of declaration only makes sense under a
+ *  partitioned parent). parent_not_entity skips the Entity decoration. */
+function materializeChildOfParent(tableName: string, schema: string, notEntity?: boolean): Function {
+  const parent = function (this: unknown) {} as never;
+  Object.defineProperty(parent, "name", { value: `Parent_${tableName}` });
+  Key({ sqlName: "uuid", pgType: "uuid" } as never)(parent.prototype as object, "uuid");
+  Column({ sqlName: "code", pgType: "text" } as never)(parent.prototype as object, "code");
+  Column({ sqlName: "ts", pgType: "timestamptz" } as never)(parent.prototype as object, "ts");
+  Partition()(parent.prototype as object, "ts");
+  if (!notEntity) Entity(tableName, schema)(parent as never);
+  return parent as unknown as Function;
 }
 
 export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
@@ -142,6 +163,7 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
     if (col.partition) Partition()(proto, col.property_key);
     if (col.retention) Retention(col.retention)(proto, col.property_key);
     if (col.index) Index()(proto, col.property_key);
+    if (col.reason_of !== undefined) ReasonOf(col.reason_of)(proto, col.property_key);
     if (col.foreign_key) {
       const fk = typeof col.foreign_key === "string" ? { table: col.foreign_key } : col.foreign_key;
       const cacheKey = `${fk.table}|${fk.target_partitioned ? "P" : ""}${fk.target_no_key ? "K" : ""}`;
@@ -155,6 +177,15 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
   }
   for (const ix of doc.index_specs ?? []) {
     Index({ name: ix.name, columns: ix.columns, ...(ix.where !== undefined ? { where: ix.where } : {}) } as never)(ctor as never);
+  }
+  if (doc.partition_child_of) {
+    const pc = doc.partition_child_of;
+    const parent = materializeChildOfParent(pc.parent_table, schema, pc.parent_not_entity);
+    PartitionChildOf({
+      parent: parent as never,
+      ref: pc.ref,
+      ...(pc.parent_ref !== undefined ? { parentRef: pc.parent_ref } : {}),
+    })(ctor as never);
   }
   if (doc.audit_trail) AuditTrail()(ctor as never);
   if (doc.events !== undefined) {
@@ -661,6 +692,160 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
         { property_key: "tgt_id", sql_name: "tgt_id", pg_type: "uuid", foreign_key: { table: "tgt_nokey", target_no_key: true } },
+      ],
+    },
+  },
+  // ── W6.4 — reason-of and partition-child-of families ─────────────────────
+  {
+    id: "reason-of/reason-binding",
+    decl: {
+      table_name: "probe_ro",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "deletedAt", sql_name: "deleted_at", pg_type: "timestamptz", nullable: true },
+        { property_key: "deletedAtReason", sql_name: "deleted_at_reason", pg_type: "text", nullable: true, reason_of: "deletedAt" },
+      ],
+    },
+  },
+  {
+    id: "partition-child-of/child-binding",
+    decl: {
+      table_name: "probe_pcchild",
+      partition_child_of: { parent_table: "probe_pcparent", ref: "parentUuid" },
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentUuid", sql_name: "parent_uuid", pg_type: "uuid" },
+      ],
+    },
+  },
+  {
+    id: "partition-child-of/custom-parent-ref",
+    decl: {
+      table_name: "probe_pccustom",
+      partition_child_of: { parent_table: "probe_pcparent2", ref: "parentCode", parent_ref: "code" },
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentCode", sql_name: "parent_code", pg_type: "text" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/combined-with-sequence",
+    decl: {
+      table_name: "probe_neg_roseq",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "r", sql_name: "r", pg_type: "text", nullable: true, reason_of: "parentF", sequence: { pattern: "X-{seq}", step: "1", start: "0" } },
+      ],
+    },
+  },
+  {
+    id: "reason-of/on-facet-column",
+    decl: {
+      table_name: "probe_neg_rofacet",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "createdBy", sql_name: "created_by", pg_type: "text", nullable: true, auditable: "created_by", reason_of: "parentF" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/non-text-storage",
+    decl: {
+      table_name: "probe_neg_rotype",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "r", sql_name: "r", pg_type: "int4", nullable: true, reason_of: "parentF" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/non-nullable",
+    decl: {
+      table_name: "probe_neg_ronull",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "r", sql_name: "r", pg_type: "text", nullable: false, reason_of: "parentF" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/parent-missing",
+    decl: {
+      table_name: "probe_neg_romiss",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "r", sql_name: "r", pg_type: "text", nullable: true, reason_of: "nonexistent" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/double-binding",
+    decl: {
+      table_name: "probe_neg_rodbl",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "r1", sql_name: "r1", pg_type: "text", nullable: true, reason_of: "parentF" },
+        { property_key: "r2", sql_name: "r2", pg_type: "text", nullable: true, reason_of: "parentF" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/self-binding",
+    decl: {
+      table_name: "probe_neg_roself",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "r", sql_name: "r", pg_type: "text", nullable: true, reason_of: "r" },
+      ],
+    },
+  },
+  {
+    id: "reason-of/empty-parent",
+    decl: {
+      table_name: "probe_neg_roempty",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
+        { property_key: "r", sql_name: "r", pg_type: "text", nullable: true, reason_of: "" },
+      ],
+    },
+  },
+  {
+    id: "partition-child-of/ref-not-column",
+    decl: {
+      table_name: "probe_neg_pcrefmiss",
+      partition_child_of: { parent_table: "probe_pcparent3", ref: "nonexistent" },
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+      ],
+    },
+  },
+  {
+    id: "partition-child-of/parentref-not-column",
+    decl: {
+      table_name: "probe_neg_pcprefmiss",
+      partition_child_of: { parent_table: "probe_pcparent4", ref: "parentUuid", parent_ref: "nonexistent" },
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentUuid", sql_name: "parent_uuid", pg_type: "uuid" },
+      ],
+    },
+  },
+  {
+    id: "partition-child-of/parent-not-entity",
+    decl: {
+      table_name: "probe_neg_pcnotent",
+      partition_child_of: { parent_table: "probe_pcplain", ref: "parentUuid", parent_not_entity: true },
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "parentUuid", sql_name: "parent_uuid", pg_type: "uuid" },
       ],
     },
   },

@@ -8,16 +8,18 @@
  * decoration-time refusals (invalid sequence declarations, self-binding),
  * the calculated/physical conflict, and the class-level index families —
  * unique-index membership rules, index spec integrity, and foreign-key
- * target rules. After this wave the validation plane of the censused
- * declarative vocabulary is FULLY measured: what derivation produces and
- * everything it refuses.
+ * target rules.
  *
- * End-user truth encoded here:
- *  1. the golden corpus carries 46 cases — 17 positive + 29 negative;
- *  2. the ts reference is measured green on all 46;
- *  3. python is measured on the same census — frontier public;
- *  4. the public scoreboard row shows the full census per-case;
- *  5. positive continuity: pre-wave cases keep their exact outcome shape.
+ * EVOLVED in W6.4 to the presence-invariant wavespec pattern (ratified in
+ * W6.3 itself): a wave spec asserts the PRESENCE and measured truth of its
+ * own scenarios — never exact global census totals, which belong to the
+ * current wave's spec alone. The wave truth encoded here:
+ *  1. every W6.3 scenario is present in the golden corpus with its frozen
+ *     refusal shape;
+ *  2. the ts reference passes every W6.3 scenario in the measurement;
+ *  3. python is measured on every W6.3 scenario — frontier public;
+ *  4. the public scoreboard carries every W6.3 scenario per-case;
+ *  5. continuity: pre-wave cases keep their exact outcome shape.
  */
 import { test, expect, describe } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -33,9 +35,8 @@ const W63_NEGATIVE_IDS = [
 ];
 
 describe("W6.3 — validation completion, the refusal plane fully censused", () => {
-  test("the golden corpus carries 46 cases — every W6.3 negative carries its frozen refusal", () => {
+  test("the golden corpus carries every W6.3 negative with its frozen refusal", () => {
     const v = vectors();
-    expect(v.cases.length).toBe(46);
     const byId = new Map(v.cases.map((c: { id: string }) => [c.id, c]));
     for (const id of W63_NEGATIVE_IDS) {
       const c = byId.get(id) as { outcome: { thrown?: string } } | undefined;
@@ -43,31 +44,37 @@ describe("W6.3 — validation completion, the refusal plane fully censused", () 
       expect(typeof c!.outcome?.thrown, `${id} outcome must be a thrown-shape refusal`).toBe("string");
       expect(c!.outcome.thrown!.length, `${id} refusal must be a real contract message`).toBeGreaterThan(40);
     }
-    const positives = v.cases.filter((c: { outcome: { thrown?: string } }) => !c.outcome.thrown);
-    expect(positives.length).toBe(17);
   });
 
-  test("ts reference measured green on the full census — 46/46", () => {
+  test("ts reference passes every W6.3 scenario in the measurement", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.json", "utf8"));
-    expect(report.totals).toEqual({ pass: 46, fail: 0 });
+    expect(report.totals.fail).toBe(0);
+    for (const id of W63_NEGATIVE_IDS) {
+      const c = report.cases.find((x: { id: string }) => x.id === id) as { verdict: string } | undefined;
+      expect(c, `ts measurement missing ${id}`).toBeDefined();
+      expect(c!.verdict, `ts must pass ${id}`).toBe("pass");
+    }
   });
 
-  test("python measured on the same census — the frontier is public, never assumed", () => {
+  test("python is measured on every W6.3 scenario — the frontier is public, never assumed", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
-    expect(report.totals.pass + report.totals.fail).toBe(46);
-    expect(report.totals.fail).toBeGreaterThanOrEqual(29);
+    for (const id of W63_NEGATIVE_IDS) {
+      const c = report.cases.find((x: { id: string }) => x.id === id) as { verdict: string } | undefined;
+      expect(c, `python case ${id} must exist in the measurement`).toBeDefined();
+      expect(c!.verdict, `python must be measured-RED on ${id} — a pass here means the frontier moved (update expectations!) or the measurement is vacuous`).toBe("fail");
+    }
   });
 
-  test("the public scoreboard shows the complete census — 46 cases in the matrix row", () => {
+  test("the public scoreboard carries every W6.3 scenario per-case", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
     const row = matrix.surfaces.find((s: { surface: string }) => s.surface === "entity-meta-derivation");
-    expect(row.cases.length).toBe(46);
-    expect(row.totals).toEqual({ pass: 46, fail: 0 });
+    expect(row).toBeDefined();
+    expect(row.totals.fail).toBe(0);
     const names = new Set(row.cases.map((c: { name: string }) => c.name));
     for (const id of W63_NEGATIVE_IDS) expect(names, `${id} must be public`).toContain(`entity-meta-derivation/${id}`);
   });
 
-  test("positive continuity — pre-wave outcomes did not move", () => {
+  test("continuity — pre-wave outcomes did not move", () => {
     const v = vectors();
     const sample = v.cases.find((c: { id: string }) => c.id === "partition-retention/time-axis-lifecycle");
     expect(sample.outcome.tableName).toBe("probe_partitioned");
