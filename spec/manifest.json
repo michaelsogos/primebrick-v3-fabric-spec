@@ -435,6 +435,17 @@
       "counts": {
         "cases": 8
       }
+    },
+    {
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/sequence-runtime/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 9
+      }
     }
   ]
 }

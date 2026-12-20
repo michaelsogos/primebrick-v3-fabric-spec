@@ -688,6 +688,7 @@ if (golden.surface === "entity-meta-derivation") await driveScenarioSurface("ent
 if (golden.surface === "schema-ddl-generation") await driveScenarioSurface("schema-ddl-generation", "schema-ddl-generation-run", "schema-ddl-generation-outcome");
 if (golden.surface === "ref-display-joins") await driveScenarioSurface("ref-display-joins", "ref-display-run", "ref-display-outcome");
 if (golden.surface === "iana-pair-validation") await driveScenarioSurface("iana-pair-validation", "iana-pair-run", "iana-pair-outcome");
+if (golden.surface === "sequence-runtime") await driveScenarioSurface("sequence-runtime", "sequence-run", "sequence-outcome");
 if (golden.surface === "events") await driveScenarioSurface("events", "events-run", "events-outcome");
 if (golden.surface === "schema-domain") await driveScenarioSurface("schema-domain", "schema-domain-run", "schema-domain-outcome");
 if (golden.surface === "service-lifecycle") await driveScenarioSurface("service-lifecycle", "service-lifecycle-run", "service-lifecycle-outcome");

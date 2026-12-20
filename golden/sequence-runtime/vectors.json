@@ -1,0 +1,1049 @@
+{
+  "version": 1,
+  "surface": "sequence-runtime",
+  "generated_by": "tools/extract-sequence-runtime.ts — extraction-generated, never hand-written",
+  "cases": [
+    {
+      "id": "omission/first-allocation-renders-start",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "first",
+              "required_col": "a"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-2>",
+              "name": "seq_orders.numero",
+              "pattern": "ORD-{seq:5}",
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "tz": "UTC",
+              "binding_key": "seq_orders.numero",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-2>",
+              "period_key": "",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "omission/increments-on-second-write",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "first",
+              "required_col": "a"
+            }
+          },
+          {
+            "kind": "add",
+            "payload": {
+              "note": "second",
+              "required_col": "b"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-2>",
+              "note": "second",
+              "required_col": "b",
+              "numero": "ORD-00002",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            },
+            {
+              "id": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "uuid": "<uuid-2>",
+              "note": "second",
+              "required_col": "b",
+              "numero": "ORD-00002",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-3>",
+              "name": "seq_orders.numero",
+              "pattern": "ORD-{seq:5}",
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "tz": "UTC",
+              "binding_key": "seq_orders.numero",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "created_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-3>",
+              "period_key": "",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "3"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "omission/catalog-materialized-on-first-use",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "first",
+              "required_col": "a"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-2>",
+              "name": "seq_orders.numero",
+              "pattern": "ORD-{seq:5}",
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "tz": "UTC",
+              "binding_key": "seq_orders.numero",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-2>",
+              "period_key": "",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "omission/update-never-reallocates",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".seq_orders (uuid, note, required_col) VALUES ('00000000-0000-7000-8000-0000000000aa', 'imported', 'x')"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "update",
+            "payload": {
+              "uuid": "00000000-0000-7000-8000-0000000000aa",
+              "version": 1,
+              "note": "edited"
+            },
+            "matchBy": "uuid"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "edited",
+              "required_col": "x",
+              "numero": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "2"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "edited",
+              "required_col": "x",
+              "numero": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 2
+            }
+          ],
+          "sequences": [],
+          "sequence_counters": []
+        }
+      }
+    },
+    {
+      "id": "refusal/raw-literal-rejected",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "hack",
+              "required_col": "a",
+              "numero": "ORD-HACK-1"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "thrown",
+        "ops": [
+          {
+            "kind": "thrown",
+            "error": "ValidationError: SeqOrderEntity.numero: seq-bound column accepts only a sequence directive — raw literals are rejected",
+            "error_code": "VALIDATION"
+          }
+        ],
+        "tables": {
+          "seq_orders": [],
+          "sequences": [],
+          "sequence_counters": []
+        }
+      }
+    },
+    {
+      "id": "directive/uuid-allocation-shares-series",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "first",
+              "required_col": "a"
+            }
+          },
+          {
+            "kind": "add",
+            "payload": {
+              "note": "directive",
+              "required_col": "b",
+              "numero": {
+                "seq": "__SEQNUM_UUID__"
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-2>",
+              "note": "directive",
+              "required_col": "b",
+              "numero": "ORD-00002",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "first",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            },
+            {
+              "id": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "uuid": "<uuid-2>",
+              "note": "directive",
+              "required_col": "b",
+              "numero": "ORD-00002",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-3>",
+              "name": "seq_orders.numero",
+              "pattern": "ORD-{seq:5}",
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "tz": "UTC",
+              "binding_key": "seq_orders.numero",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "created_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-3>",
+              "period_key": "",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "3"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "directive/at-fixed-date-renders-date-tokens",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".sequences (uuid, name, pattern, step, start, tz) VALUES ('00000000-0000-7000-8000-0000000000bb', 'invoices.numero', 'FAT-{yyyy}-{seq:4}', 1, 1, 'UTC')"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "dated",
+              "required_col": "a",
+              "numero": {
+                "seq": {
+                  "uuid": "00000000-0000-7000-8000-0000000000bb",
+                  "at": "2024-06-15T10:00:00.000Z"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "dated",
+              "required_col": "a",
+              "numero": "FAT-2024-0001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "dated",
+              "required_col": "a",
+              "numero": "FAT-2024-0001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-2>",
+              "name": "invoices.numero",
+              "pattern": "FAT-{yyyy}-{seq:4}",
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "tz": "UTC",
+              "binding_key": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "system",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-2>",
+              "period_key": "2024",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "directive/step-start-honored",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "big-steps",
+              "required_col": "a",
+              "numero": {
+                "seq": {
+                  "pattern": "STP-{seq:4}",
+                  "step": "10",
+                  "start": "100",
+                  "tz": "UTC"
+                }
+              }
+            }
+          },
+          {
+            "kind": "add",
+            "payload": {
+              "note": "big-steps-2",
+              "required_col": "b",
+              "numero": {
+                "seq": {
+                  "pattern": "STP-{seq:4}",
+                  "step": "10",
+                  "start": "100",
+                  "tz": "UTC"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "big-steps",
+              "required_col": "a",
+              "numero": "STP-0100",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-2>",
+              "note": "big-steps-2",
+              "required_col": "b",
+              "numero": "STP-0110",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "big-steps",
+              "required_col": "a",
+              "numero": "STP-0100",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            },
+            {
+              "id": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "uuid": "<uuid-2>",
+              "note": "big-steps-2",
+              "required_col": "b",
+              "numero": "STP-0110",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-3>",
+              "name": "seq_orders.numero@expr_61386869f07265f9",
+              "pattern": "STP-{seq:4}",
+              "step": {
+                "k": "bigint",
+                "v": "10"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "100"
+              },
+              "tz": "UTC",
+              "binding_key": "seq_orders.numero@expr_61386869f07265f9",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-3>"
+              },
+              "created_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-3>",
+              "period_key": "",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "120"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "atomicity/write-failure-rolls-counter-back",
+      "input": {
+        "ops": [
+          {
+            "kind": "add",
+            "payload": {
+              "note": "valid",
+              "required_col": "a"
+            }
+          },
+          {
+            "kind": "add",
+            "payload": {
+              "note": "broken"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "thrown",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "note": "valid",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "thrown",
+            "error": "error: null value in column \"required_col\" of relation \"seq_orders\" violates not-null constraint",
+            "error_code": "23502"
+          }
+        ],
+        "tables": {
+          "seq_orders": [
+            {
+              "id": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "uuid": "<uuid-1>",
+              "note": "valid",
+              "required_col": "a",
+              "numero": "ORD-00001",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequences": [
+            {
+              "uuid": "<uuid-2>",
+              "name": "seq_orders.numero",
+              "pattern": "ORD-{seq:5}",
+              "step": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "start": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "tz": "UTC",
+              "binding_key": "seq_orders.numero",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "version": 1
+            }
+          ],
+          "sequence_counters": [
+            {
+              "sequence_uuid": "<uuid-2>",
+              "period_key": "",
+              "partition_key": "\u001f\u001f",
+              "counter": {
+                "k": "bigint",
+                "v": "2"
+              },
+              "last_alloc_count": {
+                "k": "bigint",
+                "v": "1"
+              },
+              "version": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
