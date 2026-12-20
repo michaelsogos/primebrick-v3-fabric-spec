@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 576,
+    "total": 583,
     "negative": 29
   },
   "cases": [
@@ -2398,6 +2398,48 @@
     {
       "name": "read-path/find/no-match-throw",
       "surface": "read-path",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/linked/composite-template-rendered-get",
+      "surface": "ref-display-joins",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/linked/composite-template-rendered-list",
+      "surface": "ref-display-joins",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/multi-ref/two-targets-same-row",
+      "surface": "ref-display-joins",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/null-ref/name-null-propagates",
+      "surface": "ref-display-joins",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/orphan-ref/fallback-raw-uuid-text",
+      "surface": "ref-display-joins",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/partial-null-token/empty-segment-rendered",
+      "surface": "ref-display-joins",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "ref-display-joins/unregistered-target/no-join-no-name",
+      "surface": "ref-display-joins",
       "kind": "vector-corpus",
       "negative": false
     },
