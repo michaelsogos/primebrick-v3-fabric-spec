@@ -127,6 +127,10 @@
     "sequence-runtime": {
       "verdict": "designed-red",
       "note": "W8.4 surface: python has no sequence machinery at all \u2014 no @SequenceField fact on columns, no counter catalog, no atomic allocation, no directive parsing. Writes land with the column null or the literal accepted verbatim. The measured red IS the port frontier; flips green as the sequence port wave lands"
+    },
+    "cache-runtime": {
+      "verdict": "designed-red",
+      "note": "W8.5 surface: python has no cache machinery at all \u2014 no @Cached fact, no withCache wrapper, no Redis port, no invalidation; reads never populate keys, writes never evict, warns never fire. The red also carries the int8 representation divergence already public in write-modes/sequence-runtime (python tags bigint consciously, the TS pg driver returns strings). The measured red IS the port frontier; flips green as the cache port wave lands"
     }
   }
 }

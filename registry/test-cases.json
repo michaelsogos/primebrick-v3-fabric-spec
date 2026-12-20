@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 600,
+    "total": 608,
     "negative": 29
   },
   "cases": [
@@ -112,6 +112,54 @@
     {
       "name": "boot-orchestration/vault-rotation-hint/hint-matching-refresh",
       "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/conflict/guarded-write-evicts-key",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/failure/cache-down-read-falls-through",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/failure/cache-down-write-succeeds",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/read/hit-serves-cached-truth",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/read/miss-populates-cache",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/read/non-cached-entity-passes-through",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/write/add-never-invalidates",
+      "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "cache-runtime/write/update-invalidates-prefix",
+      "surface": "cache-runtime",
       "kind": "vector-corpus",
       "negative": false
     },

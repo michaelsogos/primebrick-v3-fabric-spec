@@ -1,0 +1,567 @@
+{
+  "version": 1,
+  "surface": "cache-runtime",
+  "generated_by": "tools/extract-cache-runtime.ts — extraction-generated, never hand-written",
+  "cases": [
+    {
+      "id": "read/miss-populates-cache",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "warns": [],
+        "redis": {
+          "keys": [
+            "dal:cache_items:<uuid-1>"
+          ],
+          "entries": [
+            {
+              "key": "dal:cache_items:<uuid-1>",
+              "entry": {
+                "data": {
+                  "id": "1",
+                  "uuid": "<uuid-1>",
+                  "name": "cached-original",
+                  "big_val": "9007199254740993",
+                  "created_at": "<ts-1>",
+                  "created_by": "system",
+                  "updated_at": "<ts-1>",
+                  "updated_by": "system",
+                  "version": 1
+                },
+                "etag": "<etag>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "read/hit-serves-cached-truth",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa"
+          },
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa",
+            "pre_sql": [
+              "UPDATE \"__SCHEMA__\".cache_items SET name = 'MUTATED-OUT-OF-BAND' WHERE uuid = '00000000-0000-7000-8000-0000000000aa'"
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": "<ts-1>",
+              "created_by": "system",
+              "updated_at": "<ts-1>",
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "warns": [],
+        "redis": {
+          "keys": [
+            "dal:cache_items:<uuid-1>"
+          ],
+          "entries": [
+            {
+              "key": "dal:cache_items:<uuid-1>",
+              "entry": {
+                "data": {
+                  "id": "1",
+                  "uuid": "<uuid-1>",
+                  "name": "cached-original",
+                  "big_val": "9007199254740993",
+                  "created_at": "<ts-1>",
+                  "created_by": "system",
+                  "updated_at": "<ts-1>",
+                  "updated_by": "system",
+                  "version": 1
+                },
+                "etag": "<etag>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "read/non-cached-entity-passes-through",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".plain_items (uuid, name) VALUES ('00000000-0000-7000-8000-0000000000bb', 'plain-row')"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "entity": "plain",
+            "uuid": "00000000-0000-7000-8000-0000000000bb"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "plain-row",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "warns": [],
+        "redis": {
+          "keys": [],
+          "entries": []
+        }
+      }
+    },
+    {
+      "id": "write/update-invalidates-prefix",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa"
+          },
+          {
+            "kind": "update",
+            "payload": {
+              "uuid": "00000000-0000-7000-8000-0000000000aa",
+              "version": 1,
+              "name": "edited-through-wrapper"
+            },
+            "matchBy": "uuid"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "name": "edited-through-wrapper",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "2"
+              }
+            }
+          }
+        ],
+        "warns": [],
+        "redis": {
+          "keys": [],
+          "entries": []
+        }
+      }
+    },
+    {
+      "id": "write/add-never-invalidates",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa"
+          },
+          {
+            "kind": "add",
+            "payload": {
+              "name": "second-row"
+            }
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-2>",
+              "name": "second-row",
+              "big_val": null,
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "created_by": "fixture-actor",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "warns": [],
+        "redis": {
+          "keys": [
+            "dal:cache_items:<uuid-1>"
+          ],
+          "entries": [
+            {
+              "key": "dal:cache_items:<uuid-1>",
+              "entry": {
+                "data": {
+                  "id": "1",
+                  "uuid": "<uuid-1>",
+                  "name": "cached-original",
+                  "big_val": "9007199254740993",
+                  "created_at": "<ts-1>",
+                  "created_by": "system",
+                  "updated_at": "<ts-1>",
+                  "updated_by": "system",
+                  "version": 1
+                },
+                "etag": "<etag>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "failure/cache-down-read-falls-through",
+      "input": {
+        "cache_dead": true,
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          }
+        ],
+        "warns": [
+          "[cache] get failed for CacheItemEntity uuid=<uuid-1>: Error: The client is closed",
+          "[cache] set failed for CacheItemEntity: Error: The client is closed"
+        ],
+        "redis": {
+          "keys": [],
+          "entries": []
+        }
+      }
+    },
+    {
+      "id": "failure/cache-down-write-succeeds",
+      "input": {
+        "cache_dead": true,
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "update",
+            "payload": {
+              "uuid": "00000000-0000-7000-8000-0000000000aa",
+              "version": 1,
+              "name": "written-despite-dead-cache"
+            },
+            "matchBy": "uuid"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "returned",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "uuid": "<uuid-1>",
+              "name": "written-despite-dead-cache",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-2>"
+              },
+              "updated_by": "fixture-actor",
+              "version": {
+                "k": "bigint",
+                "v": "2"
+              }
+            }
+          }
+        ],
+        "warns": [
+          "[cache] invalidate failed for CacheItemEntity: Error: The client is closed"
+        ],
+        "redis": {
+          "keys": [],
+          "entries": []
+        }
+      }
+    },
+    {
+      "id": "conflict/guarded-write-evicts-key",
+      "input": {
+        "arrange": {
+          "sql": [
+            "INSERT INTO \"__SCHEMA__\".cache_items (uuid, name, big_val) VALUES ('00000000-0000-7000-8000-0000000000aa', 'cached-original', 9007199254740993)"
+          ]
+        },
+        "ops": [
+          {
+            "kind": "findByUUID",
+            "uuid": "00000000-0000-7000-8000-0000000000aa"
+          },
+          {
+            "kind": "update",
+            "payload": {
+              "uuid": "00000000-0000-7000-8000-0000000000aa",
+              "version": 99,
+              "name": "stale-version-write"
+            },
+            "matchBy": "uuid"
+          }
+        ]
+      },
+      "outcome": {
+        "kind": "thrown",
+        "ops": [
+          {
+            "kind": "returned",
+            "result": {
+              "id": "1",
+              "uuid": "<uuid-1>",
+              "name": "cached-original",
+              "big_val": "9007199254740993",
+              "created_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "created_by": "system",
+              "updated_at": {
+                "k": "instant",
+                "v": "<ts-1>"
+              },
+              "updated_by": "system",
+              "version": {
+                "k": "bigint",
+                "v": "1"
+              }
+            }
+          },
+          {
+            "kind": "thrown",
+            "error": "error: Optimistic Concurrency Violation",
+            "error_code": "ERR01"
+          }
+        ],
+        "warns": [],
+        "redis": {
+          "keys": [],
+          "entries": []
+        }
+      }
+    }
+  ]
+}
