@@ -18,7 +18,7 @@ import {
   Entity, Column, Key, Unique, Calculated, Ref,
   FieldSecured, IanaOf, SequenceField, AuditableField,
   CloneField, DeletableField, OwnershipEdge, Partition, Retention,
-  Index, ForeignKey, AuditTrail,
+  Index, ForeignKey, AuditTrail, UniqueIndex,
   getEntityPersistenceMeta,
 } from "../../primebrick-dal-v3/src/meta/entity-decorators.ts";
 
@@ -44,7 +44,14 @@ export interface ColumnDeclDoc {
   partition?: boolean;
   retention?: string;
   index?: boolean;
-  foreign_key?: string;
+  foreign_key?: string | { table: string; target_partitioned?: boolean; target_no_key?: boolean };
+  /** W6.3 — named unique group membership (class-level @UniqueIndex family). */
+  unique_group?: { name: string; order: number };
+  /** W6.3 — sequence tz declaration pass-through. */
+  sequence_tz?: string;
+  /** W6.3 — deliberate calculated/physical conflict: Calculated is applied
+   *  FIRST, then the physical registration — the triggering order. */
+  also_physical?: boolean;
 }
 
 export interface EntityDeclDoc {
@@ -52,6 +59,10 @@ export interface EntityDeclDoc {
   schema?: string;
   audit_trail?: boolean;
   events?: false | { except: string[] };
+  /** W6.3 — class-level @UniqueIndex specs. */
+  unique_indexes?: { name: string; where?: string; alive_only?: boolean; nulls_not_distinct?: boolean }[];
+  /** W6.3 — class-level @Index specs. */
+  index_specs?: { name: string; columns: { name: string }[]; where?: string }[];
   columns: ColumnDeclDoc[];
 }
 
@@ -76,10 +87,14 @@ export function serializeMeta(value: unknown): unknown {
  *  the real derivation. THIS is the measured contract seam. */
 /** FK targets materialize once per table name — the decorator references a
  *  class, the wire document references a table name; the fixture bridges. */
-function materializeFkTarget(tableName: string, schema: string): Function {
+function materializeFkTarget(tableName: string, schema: string, opts?: { partitioned?: boolean; noKey?: boolean }): Function {
   const target = function (this: unknown) {} as never;
   Object.defineProperty(target, "name", { value: `Target_${tableName}` });
-  Key({ sqlName: "uuid", pgType: "uuid" } as never)(target.prototype as object, "uuid");
+  if (!opts?.noKey) Key({ sqlName: "uuid", pgType: "uuid" } as never)(target.prototype as object, "uuid");
+  if (opts?.partitioned) {
+    Column({ sqlName: "ts", pgType: "timestamptz" } as never)(target.prototype as object, "ts");
+    Partition()(target.prototype as object, "ts");
+  }
   Entity(tableName, schema)(target as never);
   return target as unknown as Function;
 }
@@ -93,7 +108,9 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
   for (const col of doc.columns) {
     if (col.calculated) {
       Calculated(col.calculated)(proto, col.property_key);
-      continue;
+      if (!col.also_physical) continue;
+      // W6.3 — deliberate conflict: the physical registration lands AFTER
+      // Calculated, the only order that triggers the derivation refusal.
     }
     const opts: Record<string, unknown> = { sqlName: col.sql_name };
     if (col.pg_type) opts.pgType = col.pg_type;
@@ -106,6 +123,7 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
       Column(opts as never)(proto, col.property_key);
     }
     if (col.unique) Unique()(proto, col.property_key);
+    if (col.unique_group) Unique(col.unique_group.name, col.unique_group.order)(proto, col.property_key);
     if (col.field_secured) FieldSecured({ personal_data: col.personal_data ?? false })(proto, col.property_key);
     if (col.iana_of) IanaOf(col.iana_of)(proto, col.property_key);
     if (col.sequence) {
@@ -113,6 +131,7 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
         pattern: col.sequence.pattern,
         step: BigInt(col.sequence.step),
         start: BigInt(col.sequence.start),
+        ...(col.sequence_tz !== undefined ? { tz: col.sequence_tz } : {}),
       } as never)(proto, col.property_key);
     }
     if (col.ref) Ref(col.ref)(proto, col.property_key);
@@ -124,10 +143,18 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
     if (col.retention) Retention(col.retention)(proto, col.property_key);
     if (col.index) Index()(proto, col.property_key);
     if (col.foreign_key) {
-      if (!fkTargets.has(col.foreign_key)) fkTargets.set(col.foreign_key, materializeFkTarget(col.foreign_key, schema));
-      const target = fkTargets.get(col.foreign_key)!;
+      const fk = typeof col.foreign_key === "string" ? { table: col.foreign_key } : col.foreign_key;
+      const cacheKey = `${fk.table}|${fk.target_partitioned ? "P" : ""}${fk.target_no_key ? "K" : ""}`;
+      if (!fkTargets.has(cacheKey)) fkTargets.set(cacheKey, materializeFkTarget(fk.table, schema, { partitioned: fk.target_partitioned, noKey: fk.target_no_key }));
+      const target = fkTargets.get(cacheKey)!;
       ForeignKey(() => target as never)(proto, col.property_key);
     }
+  }
+  for (const uq of doc.unique_indexes ?? []) {
+    UniqueIndex({ name: uq.name, ...(uq.where !== undefined ? { where: uq.where } : {}), ...(uq.alive_only !== undefined ? { aliveOnly: uq.alive_only } : {}), ...(uq.nulls_not_distinct !== undefined ? { nullsNotDistinct: uq.nulls_not_distinct } : {}) } as never)(ctor as never);
+  }
+  for (const ix of doc.index_specs ?? []) {
+    Index({ name: ix.name, columns: ix.columns, ...(ix.where !== undefined ? { where: ix.where } : {}) } as never)(ctor as never);
   }
   if (doc.audit_trail) AuditTrail()(ctor as never);
   if (doc.events !== undefined) {
@@ -499,6 +526,141 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
         { property_key: "zone", sql_name: "zone", pg_type: "int4", iana_of: "ts" },
         { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
+      ],
+    },
+  },
+  {
+    id: "sequence/zero-step",
+    decl: {
+      table_name: "probe_neg_szstep",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text", sequence: { pattern: "X-{seq}", step: "0", start: "0" } },
+      ],
+    },
+  },
+  {
+    id: "sequence/invalid-tz",
+    decl: {
+      table_name: "probe_neg_stz",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text", sequence: { pattern: "X-{seq}", step: "1", start: "0" }, sequence_tz: "Marte/Olympus" },
+      ],
+    },
+  },
+  {
+    id: "iana-of/self-binding",
+    decl: {
+      table_name: "probe_neg_iself",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "zone", sql_name: "zone", pg_type: "text", iana_of: "zone" },
+      ],
+    },
+  },
+  {
+    id: "calculated/also-physical",
+    decl: {
+      table_name: "probe_neg_cphys",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "total", sql_name: "total", pg_type: "int4", calculated: "1+1", also_physical: true },
+      ],
+    },
+  },
+  {
+    id: "unique-index/no-members",
+    decl: {
+      table_name: "probe_neg_unomem",
+      unique_indexes: [{ name: "probe_neg_unomem_uq" }],
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text" },
+      ],
+    },
+  },
+  {
+    id: "unique/named-without-class-spec",
+    decl: {
+      table_name: "probe_neg_unamed",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text", unique_group: { name: "probe_neg_unamed_uq", order: 1 } },
+      ],
+    },
+  },
+  {
+    id: "unique-index/alive-only-non-deletable",
+    decl: {
+      table_name: "probe_neg_ualive",
+      unique_indexes: [{ name: "probe_neg_ualive_uq", alive_only: true }],
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text", unique_group: { name: "probe_neg_ualive_uq", order: 1 } },
+      ],
+    },
+  },
+  {
+    id: "unique-index/where-unknown-column",
+    decl: {
+      table_name: "probe_neg_uwhere",
+      unique_indexes: [{ name: "probe_neg_uwhere_uq", where: "nonexistent_col IS NOT NULL" }],
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text", unique_group: { name: "probe_neg_uwhere_uq", order: 1 } },
+      ],
+    },
+  },
+  {
+    id: "unique-index/where-references-deleted-at",
+    decl: {
+      table_name: "probe_neg_udel",
+      unique_indexes: [{ name: "probe_neg_udel_uq", where: "deleted_at IS NULL" }],
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text", unique_group: { name: "probe_neg_udel_uq", order: 1 } },
+      ],
+    },
+  },
+  {
+    id: "index/spec-unknown-column",
+    decl: {
+      table_name: "probe_neg_ixspec",
+      index_specs: [{ name: "probe_neg_ixspec_idx", columns: [{ name: "nonexistent" }] }],
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+      ],
+    },
+  },
+  {
+    id: "index/where-unknown-column",
+    decl: {
+      table_name: "probe_neg_ixwhere",
+      index_specs: [{ name: "probe_neg_ixwhere_idx", columns: [{ name: "code" }], where: "ghost_col > 0" }],
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "code", sql_name: "code", pg_type: "text" },
+      ],
+    },
+  },
+  {
+    id: "foreign-key/target-partitioned",
+    decl: {
+      table_name: "probe_neg_fkpart",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "tgt_id", sql_name: "tgt_id", pg_type: "uuid", foreign_key: { table: "tgt_part", target_partitioned: true } },
+      ],
+    },
+  },
+  {
+    id: "foreign-key/no-target-key",
+    decl: {
+      table_name: "probe_neg_fknokey",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "tgt_id", sql_name: "tgt_id", pg_type: "uuid", foreign_key: { table: "tgt_nokey", target_no_key: true } },
       ],
     },
   },

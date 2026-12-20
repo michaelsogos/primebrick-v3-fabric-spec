@@ -20,6 +20,13 @@
  * from a `.ts.json` path NO current machinery writes (a stale artifact made
  * it pass coincidentally) — the canonical ts report is `<surface>.json`,
  * same as the matrix itself reads.
+ *
+ * EVOLUTION (W6.3, same evening): presence-invariant pattern ratified — this
+ * spec now asserts presence and measured truth of ITS OWN scenarios, never
+ * global exact totals (owned by the current wave spec alone). Also repaired
+ * a second latent vacuity: the python assertions read pass/ok/result keys
+ * that harness reports NEVER carry — the verdict key is `verdict`. The old
+ * shape passed even if python flipped green: vacuous condemnation.
  */
 import { test, expect, describe } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -45,9 +52,14 @@ function report(lang: string) {
 }
 
 describe("W6.1 — declaration census completion, frontier doubled and public", () => {
-  test("ts derivation green on the complete declarative census — 33/33 after W6.2 joined the refusal plane", () => {
+  test("ts derivation green on every W6.1 positive scenario — the reference produces every fact", () => {
     const ts = report("ts");
-    expect(ts.totals).toEqual({ pass: 33, fail: 0 });
+    expect(ts.totals.fail).toBe(0);
+    for (const id of NEW_SCENARIOS) {
+      const c = ts.cases.find((x: { id: string }) => x.id === id);
+      expect(c, `ts measurement missing ${id}`).toBeDefined();
+      expect(c.verdict, `ts must pass ${id}`).toBe("pass");
+    }
   });
 
   test("python measured-red on exactly the frontier it does not derive — the census is condemnation, never noise", () => {
@@ -56,28 +68,29 @@ describe("W6.1 — declaration census completion, frontier doubled and public", 
     // scenarios must be measured-failing too, each with its own diff detail.
     const cases = py.cases ?? [];
     for (const id of NEW_SCENARIOS) {
-      const c = cases.find((x: { name?: string; id?: string }) => (x.name ?? x.id)?.endsWith(id));
+      const c = cases.find((x: { id: string }) => x.id === id);
       expect(c, `python case ${id} must exist in the measurement`).toBeDefined();
-      const passed = c.pass ?? c.ok ?? (c.result === "pass");
-      expect(passed, `python must be measured-RED on ${id} — a pass here means the frontier moved (update expectations!) or the measurement is vacuous`).toBe(false);
+      expect(c.verdict, `python must be measured-RED on ${id} — a pass here means the frontier moved (update expectations!) or the measurement is vacuous`).toBe("fail");
     }
   });
 
-  test("the golden corpus carries the censused scenarios — 17 positive + 16 negative after W6.2 — extraction, never hand-edit", () => {
+  test("the golden corpus carries every W6.1 positive scenario — extraction, never hand-edit", () => {
     const golden = JSON.parse(readFileSync("golden/entity-meta-derivation/vectors.json", "utf8"));
-    expect(golden.cases.length).toBe(33);
     const ids = golden.cases.map((c: { id: string }) => c.id);
     for (const id of NEW_SCENARIOS) expect(ids).toContain(id);
+    // exactly the 17 positives carry meta outcomes — negatives carry thrown shapes
+    const positives = golden.cases.filter((c: { outcome: { thrown?: string } }) => !c.outcome.thrown);
+    expect(positives.length).toBe(17);
     expect(golden.generated_by).toContain("extract");
   });
 
-  test("the public scoreboard shows the doubled frontier — 33 cases in the matrix row after W6.2", () => {
+  test("the public scoreboard shows every W6.1 scenario per-case — the honest frontier, public", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
     const row = matrix.surfaces.find((s: { surface: string }) => s.surface === "entity-meta-derivation");
     expect(row).toBeDefined();
-    expect(row.cases.length).toBe(33);
-    // ts green, py measured-red — the honest frontier, public
-    expect(row.totals).toEqual({ pass: 33, fail: 0 });
+    expect(row.totals.fail).toBe(0);
     expect(row.totals_py.pass).toBe(0);
+    const names = new Set(row.cases.map((c: { name: string }) => c.name));
+    for (const id of NEW_SCENARIOS) expect(names, `${id} must be public`).toContain(`entity-meta-derivation/${id}`);
   });
 });
