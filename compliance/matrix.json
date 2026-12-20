@@ -5,758 +5,758 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-20T19:07:27.635Z",
+      "measured_at": "2026-12-20T21:07:33.487Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:15.305Z",
+      "measured_at_py": "2026-12-20T21:09:31.992Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T19:11:52.781Z",
+      "measured_at_cs": "2026-12-20T21:03:31.133Z",
       "totals_cs": {
-        "pass": 45,
-        "fail": 0
+        "pass": 0,
+        "fail": 45
       },
       "cases": [
         {
           "name": "ext-json/des/array-order",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/decimal-point-int-becomes-bigint",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/e-notation-int-becomes-bigint",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/escaped-chars",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/float-stays-number",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/huge-int-exact",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/int-becomes-bigint",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/int-small",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/negative-int",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/nested-bigint",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/null-and-bools",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/over-safe-exact",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/rfc7807-status-stays-number",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/status-elsewhere-stays-bigint",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/des/unicode-string",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/bare-identifier",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/duplicate-key",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/duplicate-key-nested",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/empty-input",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/leading-zero",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/single-quotes",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/trailing-comma-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/trailing-comma-object",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/unexpected-end",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/neg/unterminated-string",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/array-mixed",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-huge",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-in-nested-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-negative-huge",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-over-safe",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bigint-safe-max",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bool-false",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/bool-true",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/empty-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/empty-object",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/float-negative",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/float-simple",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/int-negative",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/int-small",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/int-zero",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/key-order-preserved",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/nested-deep",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/null",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/string-escapes",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "ext-json/ser/string-unicode",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         }
       ]
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-20T19:07:28.874Z",
+      "measured_at": "2026-12-20T21:07:34.439Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:17.759Z",
+      "measured_at_py": "2026-12-20T21:09:34.670Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T20:03:46.945Z",
+      "measured_at_cs": "2026-12-20T21:03:41.648Z",
       "totals_cs": {
-        "pass": 16,
-        "fail": 0
+        "pass": 0,
+        "fail": 11
       },
       "cases": [
         {
           "name": "fabric-crypto/derive/gen-1",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/derive/gen-100-same-partb",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/derive/gen-2",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/neg/tampered-ciphertext",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/neg/unknown-generation",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/neg/wrong-key",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-bigint-payload",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-null-payload",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-simple-payload",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-unicode",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/open/seal-with-sensitive-headers",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": null,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/bigint-payload",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/null-payload",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/simple-payload",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/unicode",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "fabric-crypto/seal/with-sensitive-headers",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         }
       ]
     },
     {
       "surface": "type-mapping",
-      "measured_at": "2026-12-20T19:07:35.117Z",
+      "measured_at": "2026-12-20T21:07:40.851Z",
       "totals": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:31.007Z",
+      "measured_at_py": "2026-12-20T21:09:52.138Z",
       "totals_py": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T20:03:55.617Z",
+      "measured_at_cs": "2026-12-20T21:03:49.466Z",
       "totals_cs": {
-        "pass": 37,
-        "fail": 0
+        "pass": 0,
+        "fail": 37
       },
       "cases": [
         {
           "name": "type-mapping/driver/bool-true",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/bytea-bytes",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/date-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/float4-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/float8-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int2-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int4-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int8-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/int8-huge",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/json-object",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/jsonb-bigint-precision-loss",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/jsonb-object",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/numeric-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/numeric-scale",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/text-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/text-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/time-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/timestamp-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/timestamptz-zone",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/uuid-plain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/driver/vector-raw",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/decimal-scale",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/instant",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/int8-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/numeric-array-decimal",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/hydrate/vector",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/neg/decimal-infinity",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/neg/decimal-nan",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/param/decimal-scale",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/param/int8-array-bigint",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/param/jsonb-bigint-coercion",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/param/numeric-array-decimal",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/param/vector-literal",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/wire/bytea-degraded-object",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/wire/decimal-self-describing",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/wire/string-collision-not-decimal",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "type-mapping/wire/vector-erased-array",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         }
       ]
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-20T19:07:30.259Z",
+      "measured_at": "2026-12-20T21:07:35.543Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:20.712Z",
+      "measured_at_py": "2026-12-20T21:09:37.493Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -824,12 +824,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-20T19:07:37.215Z",
+      "measured_at": "2026-12-20T21:07:42.692Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:23.908Z",
+      "measured_at_py": "2026-12-20T21:09:41.352Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -918,12 +918,12 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-20T19:07:38.447Z",
+      "measured_at": "2026-12-20T21:07:43.886Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:33.990Z",
+      "measured_at_py": "2026-12-20T21:09:55.614Z",
       "totals_py": {
         "pass": 3,
         "fail": 8
@@ -1012,12 +1012,12 @@
     },
     {
       "surface": "write-path",
-      "measured_at": "2026-12-20T19:07:42.361Z",
+      "measured_at": "2026-12-20T21:07:47.539Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:37.007Z",
+      "measured_at_py": "2026-12-20T21:09:59.286Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
@@ -1099,12 +1099,12 @@
     },
     {
       "surface": "read-path",
-      "measured_at": "2026-12-20T19:07:44.321Z",
+      "measured_at": "2026-12-20T21:07:55.157Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:39.896Z",
+      "measured_at_py": "2026-12-20T21:10:12.291Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
@@ -1235,12 +1235,12 @@
     },
     {
       "surface": "events",
-      "measured_at": "2026-12-20T19:07:57.018Z",
+      "measured_at": "2026-12-20T21:08:07.736Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:56.611Z",
+      "measured_at_py": "2026-12-20T21:10:35.206Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -1294,123 +1294,123 @@
     },
     {
       "surface": "schema-domain",
-      "measured_at": "2026-12-20T19:07:57.956Z",
+      "measured_at": "2026-12-20T21:08:08.875Z",
       "totals": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:59.392Z",
+      "measured_at_py": "2026-12-20T21:10:39.392Z",
       "totals_py": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T20:04:06.422Z",
+      "measured_at_cs": "2026-12-20T21:03:58.071Z",
       "totals_cs": {
-        "pass": 13,
-        "fail": 0
+        "pass": 0,
+        "fail": 13
       },
       "cases": [
         {
           "name": "schema-domain/configure/empty-schemas-throws",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/configure/happy-domain-shape",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/configure/invalid-schema-name-throws",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/configure/invalid-shared-table-throws",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/connection/multi-schema-search-path",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/connection/session-settings-live",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/custom-shared-table-exempt",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/no-domain-fallback-public",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-inside-domain",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-outside-domain-throws",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/pinned-primary-explicitly",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/platform-shared-table-exempt",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         },
         {
           "name": "schema-domain/resolve/unpinned-resolves-primary",
           "ts": true,
           "py": true,
-          "cs": true,
+          "cs": false,
           "rs": null
         }
       ]
     },
     {
       "surface": "service-lifecycle",
-      "measured_at": "2026-12-20T19:07:59.595Z",
+      "measured_at": "2026-12-20T21:08:10.787Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:02.667Z",
+      "measured_at_py": "2026-12-20T21:10:44.295Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
@@ -1471,12 +1471,12 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-20T19:07:32.748Z",
+      "measured_at": "2026-12-20T21:07:37.649Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:26.877Z",
+      "measured_at_py": "2026-12-20T21:09:44.841Z",
       "totals_py": {
         "pass": 1,
         "fail": 0
@@ -1495,12 +1495,12 @@
     },
     {
       "surface": "config-resolution",
-      "measured_at": "2026-12-20T19:08:06.186Z",
+      "measured_at": "2026-12-20T21:08:17.480Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:10.558Z",
+      "measured_at_py": "2026-12-20T21:10:53.881Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -1575,12 +1575,12 @@
     },
     {
       "surface": "auth-gateway-identity",
-      "measured_at": "2026-12-20T19:08:07.269Z",
+      "measured_at": "2026-12-20T21:08:18.623Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:12.950Z",
+      "measured_at_py": "2026-12-20T21:10:57.347Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -1655,12 +1655,12 @@
     },
     {
       "surface": "http-server-boot",
-      "measured_at": "2026-12-20T19:08:10.193Z",
+      "measured_at": "2026-12-20T21:08:21.675Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:17.957Z",
+      "measured_at_py": "2026-12-20T21:11:04.754Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -1749,12 +1749,12 @@
     },
     {
       "surface": "rpc-route-dispatch",
-      "measured_at": "2026-12-20T19:08:11.884Z",
+      "measured_at": "2026-12-20T21:08:23.432Z",
       "totals": {
         "pass": 18,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:20.611Z",
+      "measured_at_py": "2026-12-20T21:11:08.888Z",
       "totals_py": {
         "pass": 18,
         "fail": 0
@@ -1892,12 +1892,12 @@
     },
     {
       "surface": "route-auth-rbac",
-      "measured_at": "2026-12-20T19:08:13.527Z",
+      "measured_at": "2026-12-20T21:08:25.366Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:23.108Z",
+      "measured_at_py": "2026-12-20T21:11:12.731Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -1972,12 +1972,12 @@
     },
     {
       "surface": "route-apikey-auth",
-      "measured_at": "2026-12-20T19:08:15.170Z",
+      "measured_at": "2026-12-20T21:08:27.438Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:25.652Z",
+      "measured_at_py": "2026-12-20T21:11:16.614Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
@@ -2059,12 +2059,12 @@
     },
     {
       "surface": "route-mfa-stepup",
-      "measured_at": "2026-12-20T19:08:16.831Z",
+      "measured_at": "2026-12-20T21:08:29.324Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:28.463Z",
+      "measured_at_py": "2026-12-20T21:11:20.644Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -2132,12 +2132,12 @@
     },
     {
       "surface": "route-sse-stream",
-      "measured_at": "2026-12-20T19:08:18.436Z",
+      "measured_at": "2026-12-20T21:08:31.056Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:31.418Z",
+      "measured_at_py": "2026-12-20T21:11:24.805Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
@@ -2198,12 +2198,12 @@
     },
     {
       "surface": "route-traffic-enforcement",
-      "measured_at": "2026-12-20T19:08:20.087Z",
+      "measured_at": "2026-12-20T21:08:32.750Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:34.161Z",
+      "measured_at_py": "2026-12-20T21:11:28.868Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
@@ -2334,12 +2334,12 @@
     },
     {
       "surface": "entity-crud-core",
-      "measured_at": "2026-12-20T19:08:22.038Z",
+      "measured_at": "2026-12-20T21:08:34.749Z",
       "totals": {
         "pass": 14,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:37.039Z",
+      "measured_at_py": "2026-12-20T21:11:33.315Z",
       "totals_py": {
         "pass": 14,
         "fail": 0
@@ -2449,12 +2449,12 @@
     },
     {
       "surface": "entity-extended-ops",
-      "measured_at": "2026-12-20T19:08:28.271Z",
+      "measured_at": "2026-12-20T21:08:41.550Z",
       "totals": {
         "pass": 21,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:39.980Z",
+      "measured_at_py": "2026-12-20T21:11:37.036Z",
       "totals_py": {
         "pass": 21,
         "fail": 0
@@ -2613,12 +2613,12 @@
     },
     {
       "surface": "entity-list-composition",
-      "measured_at": "2026-12-20T19:08:24.323Z",
+      "measured_at": "2026-12-20T21:08:37.099Z",
       "totals": {
         "pass": 39,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:43.952Z",
+      "measured_at_py": "2026-12-20T21:10:18.005Z",
       "totals_py": {
         "pass": 39,
         "fail": 0
@@ -2903,12 +2903,12 @@
     },
     {
       "surface": "entity-meta-merge",
-      "measured_at": "2026-12-20T19:08:25.457Z",
+      "measured_at": "2026-12-20T21:08:38.268Z",
       "totals": {
         "pass": 5,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:46.153Z",
+      "measured_at_py": "2026-12-20T21:10:20.901Z",
       "totals_py": {
         "pass": 5,
         "fail": 0
@@ -2955,12 +2955,12 @@
     },
     {
       "surface": "nav-derivation",
-      "measured_at": "2026-12-20T19:08:26.551Z",
+      "measured_at": "2026-12-20T21:08:39.421Z",
       "totals": {
         "pass": 19,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:48.908Z",
+      "measured_at_py": "2026-12-20T21:10:25.495Z",
       "totals_py": {
         "pass": 19,
         "fail": 0
@@ -3105,12 +3105,12 @@
     },
     {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-20T19:08:30.300Z",
+      "measured_at": "2026-12-20T21:08:44.176Z",
       "totals": {
         "pass": 35,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:43.755Z",
+      "measured_at_py": "2026-12-20T21:11:40.955Z",
       "totals_py": {
         "pass": 35,
         "fail": 0
@@ -3367,12 +3367,12 @@
     },
     {
       "surface": "service-routes-composition",
-      "measured_at": "2026-12-20T19:08:31.799Z",
+      "measured_at": "2026-12-20T21:08:46.379Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:46.498Z",
+      "measured_at_py": "2026-12-20T21:11:43.983Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3426,12 +3426,12 @@
     },
     {
       "surface": "microservice-boot-env",
-      "measured_at": "2026-12-20T19:08:32.792Z",
+      "measured_at": "2026-12-20T21:08:47.579Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:49.328Z",
+      "measured_at_py": "2026-12-20T21:11:47.691Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3506,12 +3506,12 @@
     },
     {
       "surface": "message-key-provider",
-      "measured_at": "2026-12-20T19:08:33.703Z",
+      "measured_at": "2026-12-20T21:08:48.679Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:52.782Z",
+      "measured_at_py": "2026-12-20T21:11:50.926Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3565,12 +3565,12 @@
     },
     {
       "surface": "secret-vault-reader",
-      "measured_at": "2026-12-20T19:08:35.120Z",
+      "measured_at": "2026-12-20T21:08:50.627Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:56.368Z",
+      "measured_at_py": "2026-12-20T21:11:54.903Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3624,12 +3624,12 @@
     },
     {
       "surface": "boot-orchestration",
-      "measured_at": "2026-12-20T19:09:09.254Z",
+      "measured_at": "2026-12-20T21:09:26.904Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:11:31.841Z",
+      "measured_at_py": "2026-12-20T21:02:26.685Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3704,12 +3704,12 @@
     },
     {
       "surface": "logger-format",
-      "measured_at": "2026-12-20T19:09:11.886Z",
+      "measured_at": "2026-12-20T21:09:29.492Z",
       "totals": {
         "pass": 15,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:11:43.899Z",
+      "measured_at_py": "2026-12-20T21:03:11.529Z",
       "totals_py": {
         "pass": 15,
         "fail": 0
@@ -3826,12 +3826,12 @@
     },
     {
       "surface": "http-provenance",
-      "measured_at": "2026-12-20T19:08:08.627Z",
+      "measured_at": "2026-12-20T21:08:20.014Z",
       "totals": {
         "pass": 25,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:10:15.389Z",
+      "measured_at_py": "2026-12-20T21:11:00.958Z",
       "totals_py": {
         "pass": 25,
         "fail": 0
@@ -4018,12 +4018,12 @@
     },
     {
       "surface": "entity-meta-derivation",
-      "measured_at": "2026-12-20T19:43:28.867Z",
+      "measured_at": "2026-12-20T21:07:38.778Z",
       "totals": {
         "pass": 66,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:43:33.746Z",
+      "measured_at_py": "2026-12-20T21:09:47.331Z",
       "totals_py": {
         "pass": 0,
         "fail": 66
@@ -4497,12 +4497,12 @@
     },
     {
       "surface": "schema-ddl-generation",
-      "measured_at": "2026-12-20T19:58:01.513Z",
+      "measured_at": "2026-12-20T21:07:39.824Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:58:11.126Z",
+      "measured_at_py": "2026-12-20T21:09:49.660Z",
       "totals_py": {
         "pass": 0,
         "fail": 8
@@ -4570,12 +4570,12 @@
     },
     {
       "surface": "write-modes-runtime",
-      "measured_at": "2026-12-20T20:38:41.750Z",
+      "measured_at": "2026-12-20T21:07:52.189Z",
       "totals": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T20:40:04.334Z",
+      "measured_at_py": "2026-12-20T21:10:03.250Z",
       "totals_py": {
         "pass": 1,
         "fail": 12
@@ -4669,6 +4669,72 @@
         },
         {
           "name": "write-modes-runtime/write-only/update-echo-excluded",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
+      "surface": "ref-display-joins",
+      "measured_at": "2026-12-20T21:07:53.586Z",
+      "totals": {
+        "pass": 7,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-20T21:10:07.386Z",
+      "totals_py": {
+        "pass": 0,
+        "fail": 7
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "cases": [
+        {
+          "name": "ref-display-joins/linked/composite-template-rendered-get",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "ref-display-joins/linked/composite-template-rendered-list",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "ref-display-joins/multi-ref/two-targets-same-row",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "ref-display-joins/null-ref/name-null-propagates",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "ref-display-joins/orphan-ref/fallback-raw-uuid-text",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "ref-display-joins/partial-null-token/empty-segment-rendered",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "ref-display-joins/unregistered-target/no-join-no-name",
           "ts": true,
           "py": false,
           "cs": null,

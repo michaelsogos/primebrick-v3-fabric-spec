@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "semantics": "The declared python conformance truth per measured surface. green = every canonical case passes, fail 0 exactly. designed-red = the surface is measured and the tribunal MUST still be condemning it (fail >= 1, at least one case false) because the implementation is a ratified pending wave \u2014 the note carries the wave reference. A designed-red surface going all-green FAILS the oracle until the expectation flips; a green surface going red FAILS immediately. Expectations are hand-maintained governance, machine-enforced by the oracle specs.",
+  "semantics": "The declared python conformance truth per measured surface. green = every canonical case passes, fail 0 exactly. designed-red = the surface is measured and the tribunal MUST still be condemning it (fail >= 1, at least one case false) because the implementation is a ratified pending wave — the note carries the wave reference. A designed-red surface going all-green FAILS the oracle until the expectation flips; a green surface going red FAILS immediately. Expectations are hand-maintained governance, machine-enforced by the oracle specs.",
   "surfaces": {
     "auth-gateway-identity": {
       "verdict": "green"
@@ -106,15 +106,19 @@
     },
     "entity-meta-derivation": {
       "verdict": "designed-red",
-      "note": "W6 visibility wave: python has no declaration-level meta-derivation (BLIND-E) \u2014 the red tiles ARE the non-conformity signal the lanes asked for; flips green as the derivation wave lands"
+      "note": "W6 visibility wave: python has no declaration-level meta-derivation (BLIND-E) — the red tiles ARE the non-conformity signal the lanes asked for; flips green as the derivation wave lands"
     },
     "schema-ddl-generation": {
       "verdict": "designed-red",
-      "note": "W7.1 surface: python has no schema-diff pipeline at all \u2014 no snapshot, no compare, no emitter; the empty-patch drift IS the non-conformity signal; flips green as the emission wave lands"
+      "note": "W7.1 surface: python has no schema-diff pipeline at all — no snapshot, no compare, no emitter; the empty-patch drift IS the non-conformity signal; flips green as the emission wave lands"
     },
     "write-modes-runtime": {
       "verdict": "designed-red",
-      "note": "W8.1 surface: python has no writeMode implementation at all \u2014 Column lacks the fact, no freeze enforcement, no echo exclusion, no service-projection exclusion, audit funnel carries values. The measured red IS the port frontier; flips green as the writeMode port wave lands"
+      "note": "W8.1 surface: python has no writeMode implementation at all — Column lacks the fact, no freeze enforcement, no echo exclusion, no service-projection exclusion, audit funnel carries values. The measured red IS the port frontier; flips green as the writeMode port wave lands"
+    },
+    "ref-display-joins": {
+      "verdict": "designed-red",
+      "note": "W8.2 surface: python has no reference-display machinery at all — no entity registry, no display templates, no @Ref join composition (MP-01 evidence). Composed reads carry raw uuids with no _name projection. The measured red IS the port frontier; flips green as the display-join port wave lands"
     }
   }
 }

@@ -1,0 +1,668 @@
+{
+ "surface": "ref-display-joins",
+ "version": 1,
+ "generated_by": "tools/extract-ref-display-joins.ts — extraction output, never hand-edit",
+ "cases": [
+  {
+   "id": "linked/composite-template-rendered-list",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_customers (uuid, ragione_sociale, codice, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000aa', 'Rossi SRL', 'C-100', '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)",
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', '00000000-0000-6000-8000-0000000000aa', NULL, NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-list"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "customer_uuid_name": "Rossi SRL (C-100)",
+       "carrier_uuid_name": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    },
+    "tables": {
+     "ref_customers": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-2>",
+       "ragione_sociale": "Rossi SRL",
+       "codice": "C-100",
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ],
+     "ref_carriers": [],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "linked/composite-template-rendered-get",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_customers (uuid, ragione_sociale, codice, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000aa', 'Rossi SRL', 'C-100', '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)",
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', '00000000-0000-6000-8000-0000000000aa', NULL, NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-get",
+     "uuid": "00000000-0000-6000-8000-0000000000dd"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "uuid": "<uuid-1>",
+     "note": "the-order",
+     "customer_uuid": "<uuid-2>",
+     "carrier_uuid": null,
+     "ghost_uuid": null,
+     "created_at": "<ts-1>",
+     "created_by": "fixture-seed",
+     "updated_at": "<ts-1>",
+     "updated_by": "fixture-seed",
+     "version": {
+      "k": "bigint",
+      "v": "1"
+     },
+     "created_by_name": "fixture-seed",
+     "created_by_ref_entity": null,
+     "created_by_ref_key": null,
+     "updated_by_name": "fixture-seed",
+     "updated_by_ref_entity": null,
+     "updated_by_ref_key": null,
+     "customer_uuid_name": "Rossi SRL (C-100)",
+     "carrier_uuid_name": null
+    },
+    "tables": {
+     "ref_customers": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-2>",
+       "ragione_sociale": "Rossi SRL",
+       "codice": "C-100",
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ],
+     "ref_carriers": [],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "null-ref/name-null-propagates",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_customers (uuid, ragione_sociale, codice, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000aa', 'Rossi SRL', 'C-100', '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)",
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', NULL, NULL, NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-list"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": null,
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "customer_uuid_name": null,
+       "carrier_uuid_name": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    },
+    "tables": {
+     "ref_customers": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-2>",
+       "ragione_sociale": "Rossi SRL",
+       "codice": "C-100",
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ],
+     "ref_carriers": [],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": null,
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "orphan-ref/fallback-raw-uuid-text",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', '00000000-0000-6000-8000-0000000000ee', NULL, NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-list"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "customer_uuid_name": "<uuid-2>",
+       "carrier_uuid_name": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    },
+    "tables": {
+     "ref_customers": [],
+     "ref_carriers": [],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "partial-null-token/empty-segment-rendered",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_customers (uuid, ragione_sociale, codice, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000bb', 'Bianchi SPA', NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)",
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', '00000000-0000-6000-8000-0000000000bb', NULL, NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-list"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "customer_uuid_name": "Bianchi SPA ()",
+       "carrier_uuid_name": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    },
+    "tables": {
+     "ref_customers": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-2>",
+       "ragione_sociale": "Bianchi SPA",
+       "codice": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ],
+     "ref_carriers": [],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": null,
+       "ghost_uuid": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "unregistered-target/no-join-no-name",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', NULL, NULL, '00000000-0000-6000-8000-0000000000ff', '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-list"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": null,
+       "carrier_uuid": null,
+       "ghost_uuid": "<uuid-2>",
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "customer_uuid_name": null,
+       "carrier_uuid_name": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    },
+    "tables": {
+     "ref_customers": [],
+     "ref_carriers": [],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": null,
+       "carrier_uuid": null,
+       "ghost_uuid": "<uuid-2>",
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "multi-ref/two-targets-same-row",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".ref_customers (uuid, ragione_sociale, codice, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000aa', 'Rossi SRL', 'C-100', '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)",
+      "INSERT INTO \"__SCHEMA__\".ref_carriers (uuid, label, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000cc', 'Corriere Espresso', '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)",
+      "INSERT INTO \"__SCHEMA__\".ref_orders (uuid, note, customer_uuid, carrier_uuid, ghost_uuid, created_at, created_by, updated_at, updated_by, version)\n    VALUES ('00000000-0000-6000-8000-0000000000dd', 'the-order', '00000000-0000-6000-8000-0000000000aa', '00000000-0000-6000-8000-0000000000cc', NULL, '2025-01-01T00:00:00.000Z', 'fixture-seed', '2025-01-01T00:00:00.000Z', 'fixture-seed', 1)"
+     ]
+    },
+    "op": {
+     "kind": "svc-list"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": "<uuid-3>",
+       "ghost_uuid": null,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "customer_uuid_name": "Rossi SRL (C-100)",
+       "carrier_uuid_name": "Corriere Espresso"
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    },
+    "tables": {
+     "ref_customers": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-2>",
+       "ragione_sociale": "Rossi SRL",
+       "codice": "C-100",
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ],
+     "ref_carriers": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-3>",
+       "label": "Corriere Espresso",
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ],
+     "ref_orders": [
+      {
+       "id": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "uuid": "<uuid-1>",
+       "note": "the-order",
+       "customer_uuid": "<uuid-2>",
+       "carrier_uuid": "<uuid-3>",
+       "ghost_uuid": null,
+       "created_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "created_by": "fixture-seed",
+       "updated_at": {
+        "k": "instant",
+        "v": "<ts-1>"
+       },
+       "updated_by": "fixture-seed",
+       "version": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
