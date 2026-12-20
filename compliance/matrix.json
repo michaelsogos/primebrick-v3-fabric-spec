@@ -4018,15 +4018,15 @@
     },
     {
       "surface": "entity-meta-derivation",
-      "measured_at": "2026-12-20T19:28:41.209Z",
+      "measured_at": "2026-12-20T19:43:28.867Z",
       "totals": {
-        "pass": 60,
+        "pass": 66,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:28:46.665Z",
+      "measured_at_py": "2026-12-20T19:43:33.746Z",
       "totals_py": {
         "pass": 0,
-        "fail": 60
+        "fail": 66
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4061,6 +4061,48 @@
         },
         {
           "name": "entity-meta-derivation/clone-field/clone-type-binding",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/default/auditable-autoderive",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/default/auto-uuidv7-key",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/default/enum-v4-on-uuid-key",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/default/explicit-overrides-auditable",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/default/mutually-exclusive",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/default/raw-sql-expression",
           "ts": true,
           "py": false,
           "cs": null,

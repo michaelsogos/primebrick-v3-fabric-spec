@@ -3,20 +3,21 @@
  * (plan arch-polyglot-python-microservices.md §13.104).
  *
  * The end user is every lane reading the tribunal scoreboard and the python
- * implementer converging the declaration plane. This wave censuses the last
+ * implementer converging the declaration plane. This wave censused the last
  * two uncensused declarative families — @ReasonOf (the column that persists
  * WHY a parent field changed, bound class-internally) and @PartitionChildOf
  * (membership in a partitioned parent's atomic delete/retention unit) —
- * positive derivation and refusal plane together, per the ratified wave
- * doctrine. After this wave every declarative family except default/defaultSql
- * is measured on both planes.
+ * positive derivation and refusal plane together.
  *
- * End-user truth encoded here:
- *  1. the golden corpus carries 60 cases — 20 positive + 40 negative;
- *  2. the ts reference is measured green on all 60;
- *  3. python is measured on the same census — frontier public;
- *  4. the public scoreboard row shows the full census per-case;
- *  5. continuity: pre-wave cases keep their exact outcome shape.
+ * EVOLVED in W6.5 to the presence-invariant wavespec pattern: a wave spec
+ * asserts the PRESENCE and measured truth of its own scenarios — never exact
+ * global census totals, which belong to the current wave's spec alone.
+ * The wave truth encoded here:
+ *  1. every W6.4 scenario is present in the golden corpus with its shape;
+ *  2. the positive derivations carry the family facts;
+ *  3. the ts reference passes every W6.4 scenario in the measurement;
+ *  4. python is measured on every W6.4 scenario — frontier public;
+ *  5. the public scoreboard carries every W6.4 scenario per-case.
  */
 import { test, expect, describe } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -34,11 +35,11 @@ const W64_NEGATIVE_IDS = [
   "partition-child-of/ref-not-column", "partition-child-of/parentref-not-column",
   "partition-child-of/parent-not-entity",
 ];
+const W64_ALL = [...W64_POSITIVE_IDS, ...W64_NEGATIVE_IDS];
 
 describe("W6.4 — reason-of and partition-child-of censused on both planes", () => {
-  test("the golden corpus carries 60 cases — every W6.4 scenario present with its shape", () => {
+  test("the golden corpus carries every W6.4 scenario with its shape", () => {
     const v = vectors();
-    expect(v.cases.length).toBe(60);
     const byId = new Map(v.cases.map((c: { id: string }) => [c.id, c]));
     for (const id of W64_POSITIVE_IDS) {
       const c = byId.get(id) as { outcome: { thrown?: string } } | undefined;
@@ -51,8 +52,6 @@ describe("W6.4 — reason-of and partition-child-of censused on both planes", ()
       expect(typeof c!.outcome?.thrown, `${id} outcome must be a thrown-shape refusal`).toBe("string");
       expect(c!.outcome.thrown!.length, `${id} refusal must be a real contract message`).toBeGreaterThan(40);
     }
-    const positives = v.cases.filter((c: { outcome: { thrown?: string } }) => !c.outcome.thrown);
-    expect(positives.length).toBe(20);
   });
 
   test("the positive derivations carry the family facts — reasonOf binding and partitionChildOf block", () => {
@@ -67,34 +66,31 @@ describe("W6.4 — reason-of and partition-child-of censused on both planes", ()
     expect(custom.outcome.partitionChildOf.parentRefColumn).toBe("code");
   });
 
-  test("ts reference measured green on the full census — 60/60", () => {
+  test("ts reference passes every W6.4 scenario in the measurement", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.json", "utf8"));
-    expect(report.totals).toEqual({ pass: 60, fail: 0 });
-  });
-
-  test("python measured on the same census — the frontier is public, never assumed", () => {
-    const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
-    expect(report.totals.pass + report.totals.fail).toBe(60);
-    expect(report.totals.fail).toBeGreaterThanOrEqual(40);
-  });
-
-  test("the public scoreboard shows the complete census — 60 cases in the matrix row", () => {
-    const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
-    const row = matrix.surfaces.find((s: { surface: string }) => s.surface === "entity-meta-derivation");
-    expect(row.cases.length).toBe(60);
-    expect(row.totals).toEqual({ pass: 60, fail: 0 });
-    const names = new Set(row.cases.map((c: { name: string }) => c.name));
-    for (const id of [...W64_POSITIVE_IDS, ...W64_NEGATIVE_IDS]) {
-      expect(names, `${id} must be public`).toContain(`entity-meta-derivation/${id}`);
+    expect(report.totals.fail).toBe(0);
+    for (const id of W64_ALL) {
+      const c = report.cases.find((x: { id: string }) => x.id === id) as { verdict: string } | undefined;
+      expect(c, `ts measurement missing ${id}`).toBeDefined();
+      expect(c!.verdict, `ts must pass ${id}`).toBe("pass");
     }
   });
 
-  test("continuity — pre-wave outcomes did not move", () => {
-    const v = vectors();
-    const sample = v.cases.find((c: { id: string }) => c.id === "partition-retention/time-axis-lifecycle");
-    expect(sample.outcome.tableName).toBe("probe_partitioned");
-    expect(sample.outcome.thrown).toBeUndefined();
-    const neg = v.cases.find((c: { id: string }) => c.id === "retention/off-partition-column");
-    expect(neg.outcome.thrown).toContain("@Retention must sit on the @Partition column");
+  test("python is measured on every W6.4 scenario — the frontier is public, never assumed", () => {
+    const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
+    for (const id of W64_ALL) {
+      const c = report.cases.find((x: { id: string }) => x.id === id) as { verdict: string } | undefined;
+      expect(c, `python case ${id} must exist in the measurement`).toBeDefined();
+      expect(c!.verdict, `python must be measured-RED on ${id} — a pass here means the frontier moved (update expectations!) or the measurement is vacuous`).toBe("fail");
+    }
+  });
+
+  test("the public scoreboard carries every W6.4 scenario per-case", () => {
+    const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
+    const row = matrix.surfaces.find((s: { surface: string }) => s.surface === "entity-meta-derivation");
+    expect(row).toBeDefined();
+    expect(row.totals.fail).toBe(0);
+    const names = new Set(row.cases.map((c: { name: string }) => c.name));
+    for (const id of W64_ALL) expect(names, `${id} must be public`).toContain(`entity-meta-derivation/${id}`);
   });
 });

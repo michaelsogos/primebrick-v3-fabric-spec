@@ -19,6 +19,7 @@ import {
   FieldSecured, IanaOf, SequenceField, AuditableField,
   CloneField, DeletableField, OwnershipEdge, Partition, Retention,
   Index, ForeignKey, AuditTrail, UniqueIndex, ReasonOf, PartitionChildOf,
+  ColumnDefault,
   getEntityPersistenceMeta,
 } from "../../primebrick-dal-v3/src/meta/entity-decorators.ts";
 
@@ -54,6 +55,10 @@ export interface ColumnDeclDoc {
   also_physical?: boolean;
   /** W6.4 — @ReasonOf binding: parent field property name (class-internal). */
   reason_of?: string;
+  /** W6.5 — raw SQL DEFAULT expression (verbatim escape hatch). */
+  default_sql?: string;
+  /** W6.5 — closed-set uuid default: the ColumnDefault enum member name. */
+  default_enum?: "UUID_V4_DEFAULT_GENERATED" | "UUID_V7_DEFAULT_GENERATED";
 }
 
 export interface EntityDeclDoc {
@@ -96,7 +101,11 @@ export function serializeMeta(value: unknown): unknown {
 function materializeFkTarget(tableName: string, schema: string, opts?: { partitioned?: boolean; noKey?: boolean }): Function {
   const target = function (this: unknown) {} as never;
   Object.defineProperty(target, "name", { value: `Target_${tableName}` });
-  if (!opts?.noKey) Key({ sqlName: "uuid", pgType: "uuid" } as never)(target.prototype as object, "uuid");
+  // W6.5 fidelity correction — same @Key() contract defect fixed in the main path.
+  if (!opts?.noKey) {
+    Key()(target.prototype as object, "uuid");
+    Column({ sqlName: "uuid", pgType: "uuid" } as never)(target.prototype as object, "uuid");
+  }
   if (opts?.partitioned) {
     Column({ sqlName: "ts", pgType: "timestamptz" } as never)(target.prototype as object, "ts");
     Partition()(target.prototype as object, "ts");
@@ -112,7 +121,8 @@ function materializeFkTarget(tableName: string, schema: string, opts?: { partiti
 function materializeChildOfParent(tableName: string, schema: string, notEntity?: boolean): Function {
   const parent = function (this: unknown) {} as never;
   Object.defineProperty(parent, "name", { value: `Parent_${tableName}` });
-  Key({ sqlName: "uuid", pgType: "uuid" } as never)(parent.prototype as object, "uuid");
+  Key()(parent.prototype as object, "uuid");
+  Column({ sqlName: "uuid", pgType: "uuid" } as never)(parent.prototype as object, "uuid");
   Column({ sqlName: "code", pgType: "text" } as never)(parent.prototype as object, "code");
   Column({ sqlName: "ts", pgType: "timestamptz" } as never)(parent.prototype as object, "ts");
   Partition()(parent.prototype as object, "ts");
@@ -120,7 +130,10 @@ function materializeChildOfParent(tableName: string, schema: string, notEntity?:
   return parent as unknown as Function;
 }
 
-export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
+/** Materialize the declaration into the real decorator class — extracted as
+ *  a standalone export in W6.5 so the end-to-end SQL proof consumes the SAME
+ *  materialization path the census measures (never a parallel construction). */
+export function materializeEntityClass(doc: EntityDeclDoc): Function {
   const ctor = function (this: unknown) {} as never;
   Object.defineProperty(ctor, "name", { value: "FixtureEntity" });
   const proto = ctor.prototype as object;
@@ -138,11 +151,15 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
     if (col.nullable !== undefined) opts.nullable = col.nullable;
     if (col.length !== undefined) opts.length = col.length;
     if (col.write_mode) opts.writeMode = col.write_mode;
-    if (col.key) {
-      Key(opts as never)(proto, col.property_key);
-    } else {
-      Column(opts as never)(proto, col.property_key);
-    }
+    if (col.default_sql !== undefined) opts.defaultSql = col.default_sql;
+    if (col.default_enum !== undefined) opts.default = ColumnDefault[col.default_enum];
+    // W6.5 fidelity correction — @Key() accepts ONLY generated/defaultSql by
+    // contract (entity-decorators.ts:792): pgType/sqlName passed to it were
+    // silently dropped since W6.0 and every "uuid" key derived int8-identity.
+    // The real declaration shape is two decorators: Key() for the key facet,
+    // Column(opts) for type/nullability/storage facts.
+    if (col.key) Key()(proto, col.property_key);
+    Column(opts as never)(proto, col.property_key);
     if (col.unique) Unique()(proto, col.property_key);
     if (col.unique_group) Unique(col.unique_group.name, col.unique_group.order)(proto, col.property_key);
     if (col.field_secured) FieldSecured({ personal_data: col.personal_data ?? false })(proto, col.property_key);
@@ -193,7 +210,11 @@ export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
   } else {
     Entity(doc.table_name, schema)(ctor as never);
   }
-  const meta = getEntityPersistenceMeta(ctor as never);
+  return ctor as unknown as Function;
+}
+
+export function deriveFromDeclDoc(doc: EntityDeclDoc): unknown {
+  const meta = getEntityPersistenceMeta(materializeEntityClass(doc) as never);
   return serializeMeta(meta);
 }
 
@@ -282,8 +303,8 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       table_name: "probe_audit",
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
-        { property_key: "createdAt", sql_name: "created_at", pg_type: "timestamptz", auditable: "created_at" },
-        { property_key: "updatedAt", sql_name: "updated_at", pg_type: "timestamptz", auditable: "updated_at" },
+        { property_key: "createdAt", sql_name: "created_at", pg_type: "timestamptz", auditable: "CREATED_AT" },
+        { property_key: "updatedAt", sql_name: "updated_at", pg_type: "timestamptz", auditable: "UPDATED_AT" },
       ],
     },
   },
@@ -459,7 +480,7 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       table_name: "probe_neg_waudit",
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
-        { property_key: "created_at", sql_name: "created_at", pg_type: "timestamptz", auditable: "created_at", write_mode: "once" },
+        { property_key: "created_at", sql_name: "created_at", pg_type: "timestamptz", auditable: "CREATED_AT", write_mode: "once" },
       ],
     },
   },
@@ -479,7 +500,7 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       table_name: "probe_neg_sfacet",
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
-        { property_key: "created_by", sql_name: "created_by", pg_type: "text", auditable: "created_by", sequence: { pattern: "X-{seq}", step: "1", start: "0" } },
+        { property_key: "created_by", sql_name: "created_by", pg_type: "text", auditable: "CREATED_BY", sequence: { pattern: "X-{seq}", step: "1", start: "0" } },
       ],
     },
   },
@@ -544,7 +565,7 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       table_name: "probe_neg_ifacet",
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
-        { property_key: "created_by", sql_name: "created_by", pg_type: "text", auditable: "created_by", iana_of: "ts" },
+        { property_key: "created_by", sql_name: "created_by", pg_type: "text", auditable: "CREATED_BY", iana_of: "ts" },
         { property_key: "ts", sql_name: "ts", pg_type: "timestamptz" },
       ],
     },
@@ -747,7 +768,7 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
         { property_key: "parentF", sql_name: "parent_f", pg_type: "text" },
-        { property_key: "createdBy", sql_name: "created_by", pg_type: "text", nullable: true, auditable: "created_by", reason_of: "parentF" },
+        { property_key: "createdBy", sql_name: "created_by", pg_type: "text", nullable: true, auditable: "CREATED_BY", reason_of: "parentF" },
       ],
     },
   },
@@ -846,6 +867,71 @@ export const SCENARIOS: { id: string; decl: EntityDeclDoc }[] = [
       columns: [
         { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
         { property_key: "parentUuid", sql_name: "parent_uuid", pg_type: "uuid" },
+      ],
+    },
+  },
+  // ── W6.5 — default/defaultSql family ─────────────────────────────────────
+  {
+    id: "default/raw-sql-expression",
+    decl: {
+      table_name: "probe_draw",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "createdOn", sql_name: "created_on", pg_type: "timestamptz", default_sql: "now()" },
+        { property_key: "status", sql_name: "status", pg_type: "text", default_sql: "'draft'" },
+      ],
+    },
+  },
+  {
+    id: "default/enum-v4-on-uuid-key",
+    decl: {
+      table_name: "probe_dv4",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid", default_enum: "UUID_V4_DEFAULT_GENERATED" },
+      ],
+    },
+  },
+  {
+    id: "default/auditable-autoderive",
+    decl: {
+      table_name: "probe_daudit",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "createdAt", sql_name: "created_at", pg_type: "timestamptz", auditable: "CREATED_AT" },
+        { property_key: "createdBy", sql_name: "created_by", pg_type: "text", auditable: "CREATED_BY" },
+        { property_key: "updatedAt", sql_name: "updated_at", pg_type: "timestamptz", auditable: "UPDATED_AT" },
+        { property_key: "updatedBy", sql_name: "updated_by", pg_type: "text", auditable: "UPDATED_BY" },
+        { property_key: "version", sql_name: "version", pg_type: "int8", auditable: "VERSION" },
+      ],
+    },
+  },
+  {
+    id: "default/explicit-overrides-auditable",
+    decl: {
+      table_name: "probe_dover",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "createdAt", sql_name: "created_at", pg_type: "timestamptz", auditable: "CREATED_AT", default_sql: "now()" },
+      ],
+    },
+  },
+  {
+    id: "default/auto-uuidv7-key",
+    decl: {
+      table_name: "probe_dauto",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "payload", sql_name: "payload", pg_type: "text" },
+      ],
+    },
+  },
+  {
+    id: "default/mutually-exclusive",
+    decl: {
+      table_name: "probe_neg_dmut",
+      columns: [
+        { property_key: "uuid", sql_name: "uuid", key: true, pg_type: "uuid" },
+        { property_key: "ref", sql_name: "ref", pg_type: "uuid", default_sql: "gen_random_uuid()", default_enum: "UUID_V4_DEFAULT_GENERATED" },
       ],
     },
   },

@@ -57,13 +57,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -122,13 +124,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -188,13 +192,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -238,13 +244,15 @@
             "writeMode": "once"
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -297,13 +305,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -347,13 +357,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -377,13 +389,13 @@
               "property_key": "createdAt",
               "sql_name": "created_at",
               "pg_type": "timestamptz",
-              "auditable": "created_at"
+              "auditable": "CREATED_AT"
             },
             {
               "property_key": "updatedAt",
               "sql_name": "updated_at",
               "pg_type": "timestamptz",
-              "auditable": "updated_at"
+              "auditable": "UPDATED_AT"
             }
           ]
         }
@@ -392,7 +404,8 @@
         "calculated": {},
         "columns": {
           "created_at": {
-            "auditableType": "created_at",
+            "auditableType": "CREATED_AT",
+            "defaultSql": "clock_timestamp()",
             "inferredPgType": "timestamptz",
             "isAuditable": true,
             "isKey": false,
@@ -404,7 +417,8 @@
             "usePostgresIdentity": false
           },
           "updated_at": {
-            "auditableType": "updated_at",
+            "auditableType": "UPDATED_AT",
+            "defaultSql": "clock_timestamp()",
             "inferredPgType": "timestamptz",
             "isAuditable": true,
             "isKey": false,
@@ -416,13 +430,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -465,13 +481,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -516,13 +534,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -569,13 +589,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -619,13 +641,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -675,13 +699,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -733,13 +759,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -791,13 +819,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -851,13 +881,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -890,13 +922,15 @@
         "calculated": {},
         "columns": {
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -929,13 +963,15 @@
         "calculated": {},
         "columns": {
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -1134,7 +1170,7 @@
               "property_key": "created_at",
               "sql_name": "created_at",
               "pg_type": "timestamptz",
-              "auditable": "created_at",
+              "auditable": "CREATED_AT",
               "write_mode": "once"
             }
           ]
@@ -1186,7 +1222,7 @@
               "property_key": "created_by",
               "sql_name": "created_by",
               "pg_type": "text",
-              "auditable": "created_by",
+              "auditable": "CREATED_BY",
               "sequence": {
                 "pattern": "X-{seq}",
                 "step": "1",
@@ -1376,7 +1412,7 @@
               "property_key": "created_by",
               "sql_name": "created_by",
               "pg_type": "text",
-              "auditable": "created_by",
+              "auditable": "CREATED_BY",
               "iana_of": "ts"
             },
             {
@@ -1865,13 +1901,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -1917,13 +1955,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -1976,13 +2016,15 @@
             "usePostgresIdentity": false
           },
           "uuid": {
-            "inferredPgType": "int8",
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
             "isKey": true,
             "isUnique": false,
             "nullable": false,
+            "pgType": "uuid",
             "propertyKey": "uuid",
             "sqlName": "uuid",
-            "usePostgresIdentity": true
+            "usePostgresIdentity": false
           }
         },
         "entityClassName": "FixtureEntity",
@@ -2054,7 +2096,7 @@
               "sql_name": "created_by",
               "pg_type": "text",
               "nullable": true,
-              "auditable": "created_by",
+              "auditable": "CREATED_BY",
               "reason_of": "parentF"
             }
           ]
@@ -2331,6 +2373,372 @@
       },
       "outcome": {
         "thrown": "TypeError: FixtureEntity: @PartitionChildOf parent must be an @Entity class"
+      }
+    },
+    {
+      "id": "default/raw-sql-expression",
+      "input": {
+        "decl": {
+          "table_name": "probe_draw",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "createdOn",
+              "sql_name": "created_on",
+              "pg_type": "timestamptz",
+              "default_sql": "now()"
+            },
+            {
+              "property_key": "status",
+              "sql_name": "status",
+              "pg_type": "text",
+              "default_sql": "'draft'"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "created_on": {
+            "defaultSql": "now()",
+            "inferredPgType": "timestamptz",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "createdOn",
+            "sqlName": "created_on",
+            "usePostgresIdentity": false
+          },
+          "status": {
+            "defaultSql": "'draft'",
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "status",
+            "sqlName": "status",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": false
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_draw",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "default/enum-v4-on-uuid-key",
+      "input": {
+        "decl": {
+          "table_name": "probe_dv4",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid",
+              "default_enum": "UUID_V4_DEFAULT_GENERATED"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "uuid": {
+            "defaultSql": "gen_random_uuid()",
+            "inferredPgType": "uuid",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": false
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_dv4",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "default/auditable-autoderive",
+      "input": {
+        "decl": {
+          "table_name": "probe_daudit",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "createdAt",
+              "sql_name": "created_at",
+              "pg_type": "timestamptz",
+              "auditable": "CREATED_AT"
+            },
+            {
+              "property_key": "createdBy",
+              "sql_name": "created_by",
+              "pg_type": "text",
+              "auditable": "CREATED_BY"
+            },
+            {
+              "property_key": "updatedAt",
+              "sql_name": "updated_at",
+              "pg_type": "timestamptz",
+              "auditable": "UPDATED_AT"
+            },
+            {
+              "property_key": "updatedBy",
+              "sql_name": "updated_by",
+              "pg_type": "text",
+              "auditable": "UPDATED_BY"
+            },
+            {
+              "property_key": "version",
+              "sql_name": "version",
+              "pg_type": "int8",
+              "auditable": "VERSION"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "created_at": {
+            "auditableType": "CREATED_AT",
+            "defaultSql": "clock_timestamp()",
+            "inferredPgType": "timestamptz",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "createdAt",
+            "sqlName": "created_at",
+            "usePostgresIdentity": false
+          },
+          "created_by": {
+            "auditableType": "CREATED_BY",
+            "defaultSql": "'system'",
+            "inferredPgType": "text",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "createdBy",
+            "sqlName": "created_by",
+            "usePostgresIdentity": false
+          },
+          "updated_at": {
+            "auditableType": "UPDATED_AT",
+            "defaultSql": "clock_timestamp()",
+            "inferredPgType": "timestamptz",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "updatedAt",
+            "sqlName": "updated_at",
+            "usePostgresIdentity": false
+          },
+          "updated_by": {
+            "auditableType": "UPDATED_BY",
+            "defaultSql": "'system'",
+            "inferredPgType": "text",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "updatedBy",
+            "sqlName": "updated_by",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": false
+          },
+          "version": {
+            "auditableType": "VERSION",
+            "defaultSql": "1",
+            "inferredPgType": "int8",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "int8",
+            "propertyKey": "version",
+            "sqlName": "version",
+            "usePostgresIdentity": false
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_daudit",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "default/explicit-overrides-auditable",
+      "input": {
+        "decl": {
+          "table_name": "probe_dover",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "createdAt",
+              "sql_name": "created_at",
+              "pg_type": "timestamptz",
+              "auditable": "CREATED_AT",
+              "default_sql": "now()"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "created_at": {
+            "auditableType": "CREATED_AT",
+            "defaultSql": "now()",
+            "inferredPgType": "timestamptz",
+            "isAuditable": true,
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "timestamptz",
+            "propertyKey": "createdAt",
+            "sqlName": "created_at",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": false
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_dover",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "default/auto-uuidv7-key",
+      "input": {
+        "decl": {
+          "table_name": "probe_dauto",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "payload",
+              "sql_name": "payload",
+              "pg_type": "text"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "payload": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "payload",
+            "sqlName": "payload",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "defaultSql": "uuidv7()",
+            "inferredPgType": "uuid",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": false
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_dauto",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "default/mutually-exclusive",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_dmut",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "ref",
+              "sql_name": "ref",
+              "pg_type": "uuid",
+              "default_sql": "gen_random_uuid()",
+              "default_enum": "UUID_V4_DEFAULT_GENERATED"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: @Column({ … }): 'default' (ColumnDefault enum) and 'defaultSql' (raw) are mutually exclusive"
       }
     }
   ]
