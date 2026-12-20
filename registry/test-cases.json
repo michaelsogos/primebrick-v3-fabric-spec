@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 591,
+    "total": 600,
     "negative": 29
   },
   "cases": [
@@ -3066,6 +3066,60 @@
       "surface": "secret-vault-reader",
       "kind": "vector-corpus",
       "negative": true
+    },
+    {
+      "name": "sequence-runtime/atomicity/write-failure-rolls-counter-back",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/directive/at-fixed-date-renders-date-tokens",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/directive/step-start-honored",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/directive/uuid-allocation-shares-series",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/omission/catalog-materialized-on-first-use",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/omission/first-allocation-renders-start",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/omission/increments-on-second-write",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/omission/update-never-reallocates",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "sequence-runtime/refusal/raw-literal-rejected",
+      "surface": "sequence-runtime",
+      "kind": "vector-corpus",
+      "negative": false
     },
     {
       "name": "service-lifecycle/gateway-online/re-register-on-beacon",
