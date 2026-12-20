@@ -50,6 +50,7 @@ export interface ExportScenarioInput {
     columns?: string[];
     entity_labels?: { singular: string; plural: string };
     dict?: Record<string, string>;
+    formats?: { fields?: Record<string, { pattern?: string }> };
   };
   probes?: { method: string; path: string; body?: unknown }[];
 }
@@ -75,7 +76,30 @@ export function fixtureExportMeta() {
         datetime_iana_toggle: { record_iana_field: "valid_tz" },
       },
       { key: "valid_tz", type: "string", order: 7, label_key: "fixture.valid_tz" },
-      { key: "version", type: "number", order: 8, label_key: "fixture.version" },
+      // derivation-exercise surface (export-formatting-engine lane Fase 2):
+      // each column exercises ONE meta-driven derivation the export engine
+      // must perform with zero dev declaration.
+      { key: "enabled", type: "boolean", order: 8, label_key: "fixture.enabled" },
+      {
+        key: "price",
+        type: "number",
+        order: 9,
+        label_key: "fixture.price",
+        uom: { kind: "currency", field: "price_currency" },
+        pg_type: "numeric(12,2)",
+      },
+      { key: "price_currency", type: "string", order: 10, label_key: "fixture.price_currency" },
+      {
+        key: "score",
+        type: "number",
+        order: 11,
+        label_key: "fixture.score",
+        uom: { kind: "percent" },
+        pg_type: "numeric(5,4)",
+      },
+      { key: "ratio", type: "number", order: 12, label_key: "fixture.ratio", pg_type: "numeric(10,3)" },
+      { key: "birthday", type: "date", order: 13, label_key: "fixture.birthday" },
+      { key: "version", type: "number", order: 20, label_key: "fixture.version" },
       { key: "created_by", type: "string", order: 9, label_key: "fixture.created_by" },
     ],
   };
@@ -117,8 +141,17 @@ function buildHandler(input: ExportScenarioInput) {
     permissions: { ...EXPORT_PERMISSIONS, ...(input.permissions ?? {}) } as never,
     meta: fixtureExportMeta() as never,
     export: {
-      ...(input.export?.columns ? { columns: input.export.columns } : {}),
+      // The fixture entity's dev explicitly exports the full census INCLUDING
+      // the iana-helper valid_tz — the export exists to exercise the toggle
+      // surface end-to-end, so the tz column is a first-class export citizen
+      // here (label resolution, verbatim values). input.export.columns still
+      // overrides per-case.
+      columns: input.export?.columns ?? [
+        'uuid', 'code', 'display_name', 'amount', 'created_at', 'valid_at', 'valid_tz',
+        'enabled', 'price', 'price_currency', 'score', 'ratio', 'birthday',
+      ],
       ...(input.export?.entity_labels ? { entityLabels: input.export.entity_labels } : {}),
+      ...(input.export?.formats ? { formats: input.export.formats } : {}),
       templates: { xlsx: xlsxTemplate, html: htmlTemplate },
       dictResolver: async () => dict,
     } as never,
@@ -258,6 +291,29 @@ async function captureResponse(response: Response): Promise<unknown> {
 }
 
 export async function executeExportScenario(input: ExportScenarioInput): Promise<unknown> {
+  // Timezone pinning (user-ratified multi-TZ doctrine 2026-12-16): since the
+  // xlsx-tz lane fix the pipeline is process-tz independent BY CONTRACT — the
+  // pinned variants exist to PROVE it: any future tz-leak into the write path
+  // surfaces as variant drift across the byte-identical expected values.
+  // Every scenario
+  // pins input.tz — UTC when undeclared — for the whole execution; the
+  // process value is restored afterwards. Extraction declares tz-variant
+  // sets for the sensitive cases, so the golden measures the reference
+  // under several zones, never whatever the extraction machine happened
+  // to be. Runtime mutation is the verified mechanism on both runtimes
+  // (bun process.env.TZ, python tzset in the testee).
+  const tz = (input as { tz?: string }).tz ?? "UTC";
+  const prevTz = process.env.TZ;
+  process.env.TZ = tz;
+  try {
+    return await executeExportScenarioInner(input);
+  } finally {
+    if (prevTz === undefined) delete process.env.TZ;
+    else process.env.TZ = prevTz;
+  }
+}
+
+async function executeExportScenarioInner(input: ExportScenarioInput): Promise<unknown> {
   await ensureAuthConfig();
   const identityHeaders = serializeAuthUserToHeaders(fixtureAdmin(), FIXTURE_AUTH_CONFIG as never);
   const server = await createHttpServer({

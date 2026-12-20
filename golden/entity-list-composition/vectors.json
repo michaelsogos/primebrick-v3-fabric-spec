@@ -1,0 +1,2038 @@
+{
+ "surface": "entity-list-composition",
+ "version": 1,
+ "generated_by": "extract-entity-list-composition.ts — real chain: fixture entity → Dal gateway → makeEntityService.list on live PG; wire-shaped query descriptors, positional volatile masking",
+ "cases": [
+  {
+   "id": "pagination/defaults",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "pagination/explicit-page2",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4','description 4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5','description 5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page": "2",
+      "page_size": "2"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 2,
+     "page_size": 2,
+     "total": {
+      "k": "bigint",
+      "v": "5"
+     }
+    }
+   }
+  },
+  {
+   "id": "pagination/invalid-page-zero",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page": "0"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid page \"0\" — must be a positive integer",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "pagination/invalid-page-negative",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page": "-3"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid page \"-3\" — must be a positive integer",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "pagination/invalid-page-nonnumeric",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page": "abc"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid page \"abc\" — must be a positive integer",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "pagination/invalid-page-size-zero",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page_size": "0"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid page_size \"0\" — must be a positive integer",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "pagination/page-size-over-max",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page_size": "251"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "PageSizeExceededError: Invalid page_size \"251\" — maximum is 250",
+    "error_code": "ERR13"
+   }
+  },
+  {
+   "id": "pagination/page-size-at-max",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page_size": "250"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 250,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "pagination/out-of-range-probe",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page": "5",
+      "page_size": "2"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "PageOutOfRangeError: Invalid page 5 — 3 record(s) fit 2 page(s)",
+    "error_code": "PAGE_OUT_OF_RANGE"
+   }
+  },
+  {
+   "id": "pagination/empty-filter-page1",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "zzz-no-match"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "pagination/empty-filter-page2-no-throw",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "zzz-no-match",
+      "page": "2"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 2,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "sorting/default-updated-desc",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "sorting/explicit-name-asc",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "name",
+      "sort_dir": "asc"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "sorting/explicit-name-desc-uppercase",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "name",
+      "sort_dir": "DESC"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "sorting/invalid-key-rejected",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "hacker"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid sort_key \"hacker\" for ListItemEntity — must be one of: active, created_at, created_by, deleted_at, deleted_by, description, name, updated_at, updated_by, uuid, version",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "sorting/version-key",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "version"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/basic-ilike",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "item-1"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/case-insensitive",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "ITEM-1"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/wildcard-star",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "item-*"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/wildcard-question",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "item-?"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/escaped-wildcard-literal",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-*','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "item-\\*"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-*",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/description-hit-default-scope",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','uniqueneedle',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "uniqueneedle"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "uniqueneedle",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/search-in-valid-name",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','uniqueneedle',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "uniqueneedle",
+      "search_in": "name"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/search-in-csv",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','uniqueneedle',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "uniqueneedle",
+      "search_in": "name,description"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "uniqueneedle",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/search-in-invalid-fail-closed",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "item",
+      "search_in": "password"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid search_in [\"password\"] for ListItemEntity — must be one of: created_by, deleted_by, description, name, updated_by, uuid",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "search/search-in-nonsearchable-active",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "true",
+      "search_in": "active"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid search_in [\"active\"] for ListItemEntity — must be one of: created_by, deleted_by, description, name, updated_by, uuid",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "filters/eq-active",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "active",
+        "op": "=",
+        "value": true
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filters/ilike-name",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "name",
+        "op": "ILIKE",
+        "value": "%item-1%"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filters/in-names",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "name",
+        "op": "IN",
+        "value": [
+         "item-1",
+         "item-3"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filters/is-null-description",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',NULL,true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "description",
+        "op": "IS NULL",
+        "value": null
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": null,
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filters/invalid-op-rejected",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "active",
+        "op": "eq",
+        "value": true
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid filter op \"eq\" — allowed: =, !=, <>, <, <=, >, >=, ILIKE, LIKE, IN, NOT IN, BETWEEN, IS, IS NOT, IS NULL, IS NOT NULL",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "filters/invalid-field-rejected",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "hacker",
+        "op": "=",
+        "value": "x"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid filter field \"hacker\" — allowed: active, created_by, deleted_by, description, name, updated_by, uuid",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "deleted/default-excluded",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "deleted/included",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "deleted_records": "INCLUDED"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": "<ts-2>",
+       "deleted_by": "fixture-seed",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": "fixture-seed",
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "deleted/only",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "deleted_records": "ONLY"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": "<ts-2>",
+       "deleted_by": "fixture-seed",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": "fixture-seed",
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "deleted/invalid-rejected",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "deleted_records": "MAYBE"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid deleted_records \"MAYBE\" — must be one of: EXCLUDED, INCLUDED, ONLY",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "deleted/lowercase-normalized",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "deleted_records": "included"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-2",
+       "description": "description 2",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": "<ts-2>",
+       "deleted_by": "fixture-seed",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": "fixture-seed",
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-1",
+       "description": "description 1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "shaping/nullable-null-projection",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',NULL,true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "description": null,
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "shaping/page-echo-exact",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3','description 3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4','description 4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5','description 5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "page": "1",
+      "page_size": "3"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-5",
+       "description": "description 5",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-4",
+       "description": "description 4",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-3",
+       "description": "description 3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-4>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 3,
+     "total": {
+      "k": "bigint",
+      "v": "5"
+     }
+    }
+   }
+  }
+ ]
+}

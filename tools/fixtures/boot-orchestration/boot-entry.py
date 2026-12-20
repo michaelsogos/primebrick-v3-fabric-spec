@@ -69,12 +69,24 @@ def ping_route():
     )
 
 
+# vault-hint scenarios: the scripted pool carries mutable rotation state —
+# `vault_state["generation"]` flips mid-scenario (the direct-DAL truth rotating),
+# `vault_state["reads"]` counts every vault re-read. The counter IS the measured
+# contract: a rotation hint must cause exactly one re-read, nothing else may.
+# Material constants are shared with the driver: gen1 fixtures decode pre-rotation
+# frames, gen2 post-rotation — same split-key derivation on both sides.
+FIXTURE_PART_B_GEN2 = "FIXTURE-FAKE-parteB-gen2-vault-hint"
+vault_state = {"generation": 1, "reads": 0}
+
+
 class ScriptedVaultPool:
     async def query(self, text, params=None):
         if "secret_vault_generations" in text:
             if SCENARIO == "no-vault":
                 return []
-            return [{"generation": "1", "material": FIXTURE_PART_B}]
+            vault_state["reads"] += 1
+            material = FIXTURE_PART_B if vault_state["generation"] == 1 else FIXTURE_PART_B_GEN2
+            return [{"generation": str(vault_state["generation"]), "material": material}]
         return []
 
 
@@ -186,6 +198,43 @@ async def main() -> None:
                     break
                 await asyncio.sleep(0.2)
             probes["ping_after_recovery"] = final
+
+    if not boot_error and SCENARIO.startswith("vault-hint"):
+        # vault-rotation-hint measurement — the service is booted with vault gen1.
+        # Timeline: flip the direct-DAL truth to gen2 (the rotation), publish the
+        # metadata-only hint exactly as the platform writer does (never in the loss
+        # scenario), then measure: vault re-reads (the counter IS the contract) and
+        # the generation tag of a probe frame sealed through the service's own wiring.
+        from primebrick_sdk.service_registrar import publish_ephemeral_lossy
+
+        registrar = ctx["registrar"]
+        nc = registrar._nc  # fixture seam — the service's own connection/provider instances
+        provider = registrar._key_provider
+        reads_baseline = vault_state["reads"]
+        vault_state["generation"] = 2
+        HINT_PAYLOADS = {
+            "vault-hint-matching": {"scope": "global", "name": "service_message_key_material"},
+            "vault-hint-foreign-scope": {"scope": "service:bootfixture", "name": "service_message_key_material"},
+            "vault-hint-foreign-name": {"scope": "global", "name": "some_other_global_secret"},
+            "vault-hint-loss": None,
+        }
+        hint = HINT_PAYLOADS[SCENARIO]
+        if hint:
+            await publish_ephemeral_lossy(nc, provider, "secret_vault.rotated", {**hint, "generation": 2, "rotated_at": 1767224645000})
+        # bounded wait on the measured effect itself — the vault re-read counter;
+        # deterministic by construction, never a timing assumption.
+        deadline = asyncio.get_running_loop().time() + 2.5
+        while vault_state["reads"] == reads_baseline and asyncio.get_running_loop().time() < deadline:
+            await asyncio.sleep(0.05)
+        probes["vault_reads_after_rotation"] = vault_state["reads"] - reads_baseline
+        # settle past the key derivation completing the refresh, then the probe
+        # frame: its envelope gen tag on the wire is the end-user truth — which
+        # generation the service seals with after the hint.
+        await asyncio.sleep(0.15)
+        await publish_ephemeral_lossy(nc, provider, "probe.vault-hint", {"probe": "post-rotation"})
+        # let the probe frame reach the broker before the outcome print triggers
+        # the driver's settle window.
+        await asyncio.sleep(0.25)
 
     outcome = {
         "scenario": SCENARIO,

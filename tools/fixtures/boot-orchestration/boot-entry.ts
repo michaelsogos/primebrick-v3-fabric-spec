@@ -51,13 +51,23 @@ function pingRoute(): any {
   };
 }
 
+/** vault-hint scenarios: the scripted pool carries mutable rotation state —
+ *  `vaultState.generation` flips mid-scenario (the direct-DAL truth rotating),
+ *  `vaultState.reads` counts every vault re-read. The counter IS the measured
+ *  contract: a rotation hint must cause exactly one re-read, nothing else may.
+ *  Material constants are shared with the driver: gen1 fixtures decode pre-rotation
+ *  frames, gen2 post-rotation — same split-key derivation on both sides. */
+const FIXTURE_PART_B_GEN2 = "FIXTURE-FAKE-parteB-gen2-vault-hint";
+const vaultState = { generation: 1, reads: 0 };
+
 function scriptedVaultPool() {
   return {
     async query(text: string, _params?: unknown[]) {
       if (text.includes("secret_vault_generations")) {
         if (SCENARIO === "no-vault") return { rows: [], rowCount: 0 };
+        vaultState.reads += 1;
         return {
-          rows: [{ generation: "1", material: FIXTURE_PART_B }],
+          rows: [{ generation: String(vaultState.generation), material: vaultState.generation === 1 ? FIXTURE_PART_B : FIXTURE_PART_B_GEN2 }],
           rowCount: 1,
         };
       }
@@ -224,6 +234,47 @@ async function main() {
       }
       probes.ping_after_recovery = finalProbe;
     }
+  }
+
+  if (!bootError && SCENARIO.startsWith("vault-hint")) {
+    // vault-rotation-hint measurement — the service is booted with vault gen1.
+    // Timeline: flip the direct-DAL truth to gen2 (the rotation), publish the
+    // metadata-only hint exactly as the platform writer does (never in the loss
+    // scenario), then measure: vault re-reads (the counter IS the contract) and
+    // the generation tag of a probe frame sealed through the service's own wiring.
+    const { NatsClient } = await import("../../../../primebrick-v3-sdk/dist/nats/nats-client.js");
+    const readsBaseline = vaultState.reads;
+    vaultState.generation = 2;
+    const HINT_PAYLOADS: Record<string, { scope: string; name: string } | null> = {
+      "vault-hint-matching": { scope: "global", name: "service_message_key_material" },
+      "vault-hint-foreign-scope": { scope: "service:bootfixture", name: "service_message_key_material" },
+      "vault-hint-foreign-name": { scope: "global", name: "some_other_global_secret" },
+      "vault-hint-loss": null,
+    };
+    const hint = HINT_PAYLOADS[SCENARIO];
+    if (hint) {
+      await NatsClient.publishEphemeralLossy("secret_vault.rotated", {
+        ...hint,
+        generation: 2,
+        rotated_at: 1767224645000,
+      });
+    }
+    // bounded wait on the measured effect itself — the vault re-read counter;
+    // deterministic by construction, never a timing assumption.
+    const deadline = Date.now() + 2500;
+    while (vaultState.reads === readsBaseline && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    probes.vault_reads_after_rotation = vaultState.reads - readsBaseline;
+    // settle past the key derivation completing the refresh (sub-millisecond
+    // in-process, 150ms is a 100x margin), then the probe frame: its envelope
+    // gen tag on the wire is the end-user truth — which generation the service
+    // seals with after the hint.
+    await new Promise((r) => setTimeout(r, 150));
+    await NatsClient.publishEphemeralLossy("probe.vault-hint", { probe: "post-rotation" });
+    // let the probe frame reach the broker before the outcome print triggers
+    // the driver's settle window.
+    await new Promise((r) => setTimeout(r, 250));
   }
 
   const outcome = {

@@ -15,9 +15,13 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     expect(existsSync("compliance/matrix.json")).toBe(true);
   });
 
-  test("ts column is green exactly on the thirty executed surfaces — honest blank elsewhere (W20a: logger-format joined)", () => {
+  test("ts column is green exactly on the executed surfaces declared in the manifest — honest blank elsewhere (W4: http-provenance joined)", () => {
     const matrix = JSON.parse(readFileSync("compliance/matrix.json", "utf8"));
-    const green = ["ext-json", "fabric-crypto", "sql-generation", "http-crud", "migration-outcomes", "entity-meta", "type-mapping", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"];
+    // ts-green surfaces derive from the canonical manifest — every registered
+    // surface is harness-executed for the reference; hardcoding the list here
+    // duplicated truth and silently lagged the surface census (W1 governance)
+    const green = (JSON.parse(readFileSync("spec/manifest.json", "utf8")).surfaces as { surface: string }[]).map((s) => s.surface);
+    const PY_EXPECT = (JSON.parse(readFileSync("registry/python-expectations.json", "utf8")) as { surfaces: Record<string, { verdict: string }> }).surfaces;
     const bySurface = new Map(matrix.surfaces.map((s: any) => [s.surface, s]));
     for (const surface of green) {
       const s: any = bySurface.get(surface);
@@ -45,8 +49,12 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
         for (const lang of ["cs", "rs"]) {
           expect(c[lang] == null, `${c.name}/${lang} must be blank`).toBe(true);
         }
-        if (["ext-json", "fabric-crypto", "sql-generation", "http-crud", "entity-meta", "type-mapping", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format"].includes(s.surface)) {
+        const pyExpect = PY_EXPECT[s.surface];
+        if (pyExpect?.verdict === "green") {
           expect(c.py === true, `${c.name}/py must carry the measured truth (WP1.a/b, WP2)`).toBe(true);
+        } else if (pyExpect?.verdict === "designed-red") {
+          // measured and recorded, never blank — the wave implementation is pending
+          expect(c.py !== null, `${c.name}/py designed-red must be MEASURED — never blank`).toBe(true);
         } else {
           expect(c.py == null, `${c.name}/py must be blank — no native testee exists`).toBe(true);
         }

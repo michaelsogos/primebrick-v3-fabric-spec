@@ -5,6 +5,7 @@ fixture. Never masks, never judges."""
 import asyncio
 import http.client
 import json
+import os
 import sys
 from datetime import datetime
 from io import BytesIO
@@ -82,7 +83,28 @@ def fixture_export_meta():
                 "datetime_iana_toggle": {"record_iana_field": "valid_tz"},
             },
             {"key": "valid_tz", "type": "string", "order": 7, "label_key": "fixture.valid_tz"},
-            {"key": "version", "type": "number", "order": 8, "label_key": "fixture.version"},
+            # derivation-exercise surface — mirror of the reference fixture
+            {"key": "enabled", "type": "boolean", "order": 8, "label_key": "fixture.enabled"},
+            {
+                "key": "price",
+                "type": "number",
+                "order": 9,
+                "label_key": "fixture.price",
+                "uom": {"kind": "currency", "field": "price_currency"},
+                "pg_type": "numeric(12,2)",
+            },
+            {"key": "price_currency", "type": "string", "order": 10, "label_key": "fixture.price_currency"},
+            {
+                "key": "score",
+                "type": "number",
+                "order": 11,
+                "label_key": "fixture.score",
+                "uom": {"kind": "percent"},
+                "pg_type": "numeric(5,4)",
+            },
+            {"key": "ratio", "type": "number", "order": 12, "label_key": "fixture.ratio", "pg_type": "numeric(10,3)"},
+            {"key": "birthday", "type": "date", "order": 13, "label_key": "fixture.birthday"},
+            {"key": "version", "type": "number", "order": 20, "label_key": "fixture.version"},
             {"key": "created_by", "type": "string", "order": 9, "label_key": "fixture.created_by"},
         ],
     }
@@ -148,10 +170,18 @@ def build_handler(inp):
         },
         "dict_resolver": dict_resolver,
     }
-    if export_in.get("columns"):
-        export_cfg["columns"] = export_in["columns"]
+    # Mirror of the reference fixture: the fixture entity's dev explicitly
+    # exports the full census INCLUDING the iana-helper valid_tz — the export
+    # exists to exercise the toggle surface end-to-end, so the tz column is a
+    # first-class export citizen here. input.export.columns still overrides.
+    export_cfg["columns"] = export_in.get("columns") or [
+        "uuid", "code", "display_name", "amount", "created_at", "valid_at", "valid_tz",
+        "enabled", "price", "price_currency", "score", "ratio", "birthday",
+    ]
     if export_in.get("entity_labels"):
         export_cfg["entity_labels"] = export_in["entity_labels"]
+    if export_in.get("formats"):
+        export_cfg["formats"] = export_in["formats"]
 
     permissions = dict(EXPORT_PERMISSIONS)
     for key, value in (inp.get("permissions") or {}).items():
@@ -258,6 +288,26 @@ def fire_probe(port, probe, identity_headers):
 
 
 async def execute(inp):
+    # Timezone pinning — mirror of the TS fixture (user-ratified multi-TZ
+    # doctrine 2026-12-16): xlsx date cells roundtrip through server-local
+    # time by product design, so the measurement pins input.tz — UTC when
+    # undeclared — for the whole execution and restores afterwards.
+    import time as _time
+    tz = inp.get("tz") or "UTC"
+    prev_tz = os.environ.get("TZ")
+    os.environ["TZ"] = tz
+    _time.tzset()
+    try:
+        return await execute_inner(inp)
+    finally:
+        if prev_tz is None:
+            os.environ.pop("TZ", None)
+        else:
+            os.environ["TZ"] = prev_tz
+        _time.tzset()
+
+
+async def execute_inner(inp):
     await ensure_auth_config()
     identity_headers = serialize_auth_user_to_headers(fixture_admin(), FIXTURE_AUTH_CONFIG)
     server = await create_http_server(

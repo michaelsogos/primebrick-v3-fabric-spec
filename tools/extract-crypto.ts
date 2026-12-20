@@ -22,20 +22,24 @@ const partB1 = "FIXTURE-FAKE-parte-B-gen-1";
 const partB2 = "FIXTURE-FAKE-parte-B-gen-2";
 
 // ── 1. key derivation vectors (fully deterministic) ───────────────────────
-const derivations = [
+// R.26 async ripple: derivation is Web-Crypto async in the reference now —
+// the digest is byte-identical by algorithm definition (HMAC-SHA256 has no
+// implementation degrees of freedom), so the goldens are untouched.
+const derivations = [];
+for (const { gen, partB } of [
   { gen: 1, partB: partB1 }, { gen: 2, partB: partB2 }, { gen: 100, partB: partB1 },
-].map(({ gen, partB }) => {
-  const key = deriveMessageKey(partA, partB, gen);
-  return { id: `derive/gen-${gen}${gen === 100 ? "-same-partb" : ""}`, partA, partB, generation: gen, key_hex: key.toString("hex"), key_len: key.length };
-});
+]) {
+  const key = await deriveMessageKey(partA, partB, gen);
+  derivations.push({ id: `derive/gen-${gen}${gen === 100 ? "-same-partb" : ""}`, partA, partB, generation: gen, key_hex: Buffer.from(key).toString("hex"), key_len: key.length });
+}
 if (derivations[0].key_len !== 32) failures.push("derived key is not 32 bytes");
 // cross-check: same input → same output; different gen/partB → different output
-if (deriveMessageKey(partA, partB1, 1).toString("hex") !== derivations[0].key_hex) failures.push("derivation not deterministic");
+if (Buffer.from(await deriveMessageKey(partA, partB1, 1)).toString("hex") !== derivations[0].key_hex) failures.push("derivation not deterministic");
 if (derivations[0].key_hex === derivations[2].key_hex) failures.push("gen-1 and gen-100 same key?!");
 
 // ── 2. fixed-iv seal vectors (deterministic AES-256-GCM byte capture) ─────
 const FIXED_IV = Buffer.from("000102030405060708090a0b", "hex"); // 12B fixture iv
-function sealWithFixedIv(key: Buffer, generation: number, payload: unknown, headers: Record<string, string>) {
+function sealWithFixedIv(key: Uint8Array, generation: number, payload: unknown, headers: Record<string, string>) {
   const plaintext = extJsonStringify({ p: payload ?? null, h: headers });
   const cipher = createCipheriv("aes-256-gcm", key, FIXED_IV);
   const ciphertext = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
@@ -43,7 +47,7 @@ function sealWithFixedIv(key: Buffer, generation: number, payload: unknown, head
   return { plaintext, wire: extJsonStringify({ enc: 1, gen: generation, iv: FIXED_IV.toString("base64url"), data: sealed.toString("base64url") }) };
 }
 
-const key1 = deriveMessageKey(partA, partB1, 1);
+const key1 = await deriveMessageKey(partA, partB1, 1);
 const sealCases = [
   { id: "seal/simple-payload", payload: { op: "ping", n: 42 }, headers: {} },
   { id: "seal/with-sensitive-headers", payload: { x: 1 }, headers: { "x-primebrick-user": "fixture-user", "x-primebrick-permissions": "a,b" } },
@@ -51,22 +55,23 @@ const sealCases = [
   { id: "seal/null-payload", payload: null, headers: {} },
   { id: "seal/unicode", payload: { msg: "città €" }, headers: {} },
 ];
-const sealVecs = sealCases.map((c) => {
+const sealVecs = [];
+for (const c of sealCases) {
   const { plaintext, wire } = sealWithFixedIv(key1, 1, c.payload, c.headers);
   // verify the REAL openEnvelope accepts our manually-built envelope and returns exact data
-  const opened = openEnvelope(extJsonParse(wire) as never, (g) => (g === 1 ? key1 : null));
+  const opened = await openEnvelope(extJsonParse(wire) as never, (g) => (g === 1 ? key1 : null));
   if (extJsonStringify(opened.payload ?? null) !== extJsonStringify(c.payload ?? null))
     failures.push(`${c.id}: payload mismatch after open`);
   if (JSON.stringify(opened.headers) !== JSON.stringify(c.headers))
     failures.push(`${c.id}: headers mismatch after open`);
-  return { id: c.id, key_hex: key1.toString("hex"), iv_hex: FIXED_IV.toString("hex"), generation: 1, plaintext, wire };
-});
+  sealVecs.push({ id: c.id, key_hex: Buffer.from(key1).toString("hex"), iv_hex: FIXED_IV.toString("hex"), generation: 1, plaintext, wire });
+}
 
 // ── 3. random-iv structural vector: real sealEnvelope roundtrips ──────────
-const realWire = sealEnvelope(key1, 1, { probe: true }, { h1: "v1" });
+const realWire = await sealEnvelope(key1, 1, { probe: true }, { h1: "v1" });
 const parsed = extJsonParse(realWire) as never;
 if (!isEnvelope(parsed)) failures.push("real seal output fails isEnvelope guard");
-const realOpened = openEnvelope(parsed, (g) => (g === 1 ? key1 : null));
+const realOpened = await openEnvelope(parsed, (g) => (g === 1 ? key1 : null));
 if ((realOpened.payload as never as { probe: boolean }).probe !== true) failures.push("real roundtrip payload mismatch");
 if (realOpened.headers.h1 !== "v1") failures.push("real roundtrip headers mismatch");
 const structural = { wire_shape_keys: Object.keys(parsed as object).sort(), enc: Number((parsed as never as { enc: bigint }).enc), iv_b64url_len: (parsed as never as { iv: string }).iv.length };
@@ -78,15 +83,15 @@ const tampered = extJsonParse(sealVecs[0].wire) as { enc: number; gen: number; i
 const raw = Buffer.from(tampered.data, "base64url"); raw[5] ^= 0xff;
 tampered.data = raw.toString("base64url");
 const tamperedWire = extJsonStringify(tampered);
-try { openEnvelope(extJsonParse(tamperedWire) as never, () => key1); failures.push("tampered accepted!"); }
-catch (e) { negs.push({ id: "neg/tampered-ciphertext", wire: tamperedWire, keys: { "1": key1.toString("hex") }, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
+try { await openEnvelope(extJsonParse(tamperedWire) as never, () => key1); failures.push("tampered accepted!"); }
+catch (e) { negs.push({ id: "neg/tampered-ciphertext", wire: tamperedWire, keys: { "1": Buffer.from(key1).toString("hex") }, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
 // unknown generation
-try { openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => null); failures.push("unknown gen accepted!"); }
+try { await openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => null); failures.push("unknown gen accepted!"); }
 catch (e) { negs.push({ id: "neg/unknown-generation", wire: sealVecs[0].wire, keys: {}, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
 // wrong key (gen-2 key opens gen-1 envelope)
-const wrongKey = deriveMessageKey(partA, partB2, 2);
-try { openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => wrongKey); failures.push("wrong key accepted!"); }
-catch (e) { negs.push({ id: "neg/wrong-key", wire: sealVecs[0].wire, keys: { "1": wrongKey.toString("hex") }, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
+const wrongKey = await deriveMessageKey(partA, partB2, 2);
+try { await openEnvelope(extJsonParse(sealVecs[0].wire) as never, () => wrongKey); failures.push("wrong key accepted!"); }
+catch (e) { negs.push({ id: "neg/wrong-key", wire: sealVecs[0].wire, keys: { "1": Buffer.from(wrongKey).toString("hex") }, error: e instanceof Error ? e.message.split(":")[0] : String(e) }); }
 
 const out = {
   surface: "fabric-crypto", version: 1,

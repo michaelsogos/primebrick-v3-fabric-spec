@@ -19,8 +19,8 @@ for await (const line of rl) {
   try {
     if (req.op === "derive") {
       const i = req.input as { partA: string; partB: string; generation: number };
-      const key = deriveMessageKey(i.partA, i.partB, i.generation);
-      resp = { id: req.id, ok: true, output: { k: "hex", v: key.toString("hex") } };
+      const key = await deriveMessageKey(i.partA, i.partB, i.generation);
+      resp = { id: req.id, ok: true, output: { k: "hex", v: Buffer.from(key).toString("hex") } };
     } else if (req.op === "seal") {
       const i = req.input as { key_hex: string; iv_hex: string; generation: number; plaintext: string };
       const key = Buffer.from(i.key_hex, "hex");
@@ -39,7 +39,7 @@ for await (const line of rl) {
         const hex = i.keys[String(g)];
         return hex ? Buffer.from(hex, "hex") : null;
       };
-      const opened = openEnvelope(extJsonParse(i.wire) as never, resolver as never);
+      const opened = await openEnvelope(extJsonParse(i.wire) as never, resolver as never);
       resp = { id: req.id, ok: true, output: { k: "wire", v: extJsonStringify({ p: opened.payload ?? null, h: opened.headers }) } };
     }
   } catch (e) {

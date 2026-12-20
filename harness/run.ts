@@ -57,17 +57,21 @@ interface Response { id: string; ok: boolean; output?: never; error?: string }
 // (the typescript reference). Additive — never a per-language fork of the
 // comparison logic, judgment stays here regardless of testee language.
 function testeeCommand(file: string): { cmd: string; args: string[] } {
-  // PRIMEBRICK_PYTHON_BIN selects the interpreter — per-repo venvs are the
-  // ratified python isolation doctrine (WP6): the caller points the harness
-  // at the venv python carrying the pinned deps, never at a system install
-  // whose drift would be invisible. Default stays plain `python` for the
-  // zero-dep surfaces (ext-json/crypto/sql/http/meta need no venv).
-  // PRIMEBRICK_PYTHON_TARGET=docker (W22 dev-container doctrine) overrides
-  // both: the testee executes inside the dev image — host-native dep blocks
-  // (SAC-class) never enter the conformance world's conversation.
+  // PYTHON CONFORMANCE RUNS INSIDE THE DEV CONTAINER — doctrine, not option
+  // (docs/ai/conformance-environment.md, W22 dev-container doctrine). The
+  // testee executes in the same image the products run in, so host-native
+  // drift (missing deps, interpreter version, platform asyncio behavior)
+  // can never enter the conformance conversation — a host-python matrix
+  // run is a corrupted artifact by construction. The docker target is the
+  // DEFAULT: no env var is needed or wanted on the governed path.
+  // PRIMEBRICK_PYTHON_TARGET=host is the explicit escape hatch (emergency
+  // debugging only, never matrix regeneration); PRIMEBRICK_PYTHON_BIN then
+  // selects the interpreter, defaulting to plain `python`.
   if (file.endsWith(".py")) {
-    if (process.env.PRIMEBRICK_PYTHON_TARGET === "docker") return dockerTesteeCommand(file);
-    return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
+    if (process.env.PRIMEBRICK_PYTHON_TARGET === "host") {
+      return { cmd: process.env.PRIMEBRICK_PYTHON_BIN ?? "python", args: [file] };
+    }
+    return dockerTesteeCommand(file);
   }
   // CSHARP CONFORMANCE — composite testee IN THE PINNED DEV CONTAINER.
   // Compiled .NET lives in the container on Windows+SAC hosts — doctrine
@@ -80,6 +84,21 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
     return csDockerTesteeCommand(file);
   }
   return { cmd: "bun", args: [file] };
+}
+
+// Docker preflight — enforcement, not convenience. A missing daemon or image
+// must fail LOUD with the remediation, never degrade into protocol garbage or
+// silently blank matrix cells. Checked once per runner process.
+let dockerPreflightDone = false;
+function dockerPreflight(image: string): void {
+  if (dockerPreflightDone) return;
+  dockerPreflightDone = true;
+  const r = spawnSync("docker", ["image", "inspect", image], { encoding: "utf8", timeout: 30_000 });
+  if (r.error || r.status !== 0) {
+    console.error(`python conformance requires the dev container image '${image}' — doctrine: testees run inside the container, never on host python (docs/ai/conformance-environment.md).`);
+    console.error(`remediation: docker daemon running, then build the image — cd ../primebrick-us-v3/py-boilerplate && docker build -t ${image} .`);
+    process.exit(1);
+  }
 }
 
 // The verified artifacts pivot inside the container (CS-W01 — verified once
@@ -151,6 +170,7 @@ function plumbedDatabaseUrl(): string | undefined {
 // without a single testee edit.
 function dockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const image = process.env.PRIMEBRICK_PYTHON_DOCKER_IMAGE ?? "primebrick-py-boilerplate:dev";
+  dockerPreflight(image);
   const root = resolve(".."); // same cwd convention as the .env plumbing (fabric-spec root)
   const rel = relative(root, resolve(file));
   if (rel.startsWith("..")) throw new Error(`docker target: testee ${file} escapes workspace root ${root}`);
@@ -660,11 +680,15 @@ async function driveScenarioSurface(
 //    the ONE driver above; only the op/outcome vocabulary differs. ────────
 if (golden.surface === "write-path") await driveScenarioSurface("write-path", "write-run", "write-outcome");
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
+if (golden.surface === "entity-list-composition") await driveScenarioSurface("entity-list-composition", "list-composition-run", "list-composition-outcome");
+if (golden.surface === "entity-meta-merge") await driveScenarioSurface("entity-meta-merge", "meta-merge-run", "meta-merge-outcome");
+if (golden.surface === "nav-derivation") await driveScenarioSurface("nav-derivation", "nav-derivation-run", "nav-derivation-outcome");
 if (golden.surface === "events") await driveScenarioSurface("events", "events-run", "events-outcome");
 if (golden.surface === "schema-domain") await driveScenarioSurface("schema-domain", "schema-domain-run", "schema-domain-outcome");
 if (golden.surface === "service-lifecycle") await driveScenarioSurface("service-lifecycle", "service-lifecycle-run", "service-lifecycle-outcome");
 if (golden.surface === "config-resolution") await driveScenarioSurface("config-resolution", "config-resolution-run", "config-resolution-outcome");
 if (golden.surface === "auth-gateway-identity") await driveScenarioSurface("auth-gateway-identity", "auth-gateway-identity-run", "auth-gateway-identity-outcome");
+if (golden.surface === "http-provenance") await driveScenarioSurface("http-provenance", "http-provenance-run", "http-provenance-outcome");
 if (golden.surface === "http-server-boot") await driveScenarioSurface("http-server-boot", "http-server-boot-run", "http-server-boot-outcome");
   if (golden.surface === "rpc-route-dispatch") await driveScenarioSurface("rpc-route-dispatch", "rpc-route-dispatch-run", "rpc-route-dispatch-outcome");
   if (golden.surface === "route-auth-rbac") await driveScenarioSurface("route-auth-rbac", "route-auth-rbac-run", "route-auth-rbac-outcome");

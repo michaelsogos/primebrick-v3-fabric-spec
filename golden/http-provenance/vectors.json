@@ -1,0 +1,527 @@
+{
+  "surface": "http-provenance",
+  "version": 1,
+  "generated_by": "tools/extract-http-provenance.ts — real signing/verification/sealing units on fixture inputs with fixture-fake keys, never hand-edited",
+  "cases": [
+    {
+      "id": "canonical/get-no-body-no-sealed",
+      "input": {
+        "op_kind": "canonical",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "timestamp": "1735000000000",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "sealed": ""
+      },
+      "outcome": {
+        "kind": "returned",
+        "canonical": "GET\n/api/v1/entities/test_item/list?page=1&page_size=1\n1735000000000\n<uuid-1>\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "canonical/post-with-body-and-sealed",
+      "input": {
+        "op_kind": "canonical",
+        "method": "POST",
+        "path": "/api/v1/actions/test-echo",
+        "timestamp": "1735000000000",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "body": "{\"a\":1}",
+        "sealed": "AAECAwQFBgcICQoL.suIVFBrf5kJW2jIwsnMEkl4DiqlL-fVHYvLNLQNqS57cvbtZG3avMUrgv1kRv_WQwCfARQ5gee9zBs5eahCpPQ7IQ9uj9T5KSY-PdV6AQRGOZhM7gpe6XsmDJoxJXsqWLYGXLGwxIztkTd9h4X68Z91qVK60ttNVyRk0fft9HhBNNLTM6dryVCLMmqCUiArsPhzIxKhE3p0y-owMgwVWzZ8l9QfG8d_1B4MQVi2aN4I3NExwjd777XfT2INrRppgYvqtSQ"
+      },
+      "outcome": {
+        "kind": "returned",
+        "canonical": "POST\n/api/v1/actions/test-echo\n1735000000000\n<uuid-1>\n015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862\n17b37cdd75eb8015ec2693eff1e9c7a96d1c1ed329105169857efd7dd971e7dc"
+      }
+    },
+    {
+      "id": "canonical/method-lowercase-uppercased",
+      "input": {
+        "op_kind": "canonical",
+        "method": "post",
+        "path": "/x",
+        "timestamp": "1735000000000",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "body": "b",
+        "sealed": "s"
+      },
+      "outcome": {
+        "kind": "returned",
+        "canonical": "POST\n/x\n1735000000000\n<uuid-1>\n3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d\n043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89"
+      }
+    },
+    {
+      "id": "canonical/empty-body-hashes-like-absent",
+      "input": {
+        "op_kind": "canonical",
+        "method": "GET",
+        "path": "/x",
+        "timestamp": "1735000000000",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "body": "",
+        "sealed": ""
+      },
+      "outcome": {
+        "kind": "returned",
+        "canonical": "GET\n/x\n1735000000000\n<uuid-1>\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "sign/get-no-sensitive-byte-exact",
+      "input": {
+        "op_kind": "sign",
+        "service": "backend",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "timestamp": "1735000000000"
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "<uuid-1>",
+          "x-pb-signature": "d1779986af384b5b41d17d6e5b1f61fc772f942b5ac5fc7c94a90277e0178b8c"
+        }
+      }
+    },
+    {
+      "id": "sign/post-no-sensitive-with-body",
+      "input": {
+        "op_kind": "sign",
+        "service": "backend",
+        "method": "POST",
+        "path": "/api/v1/actions/test-echo",
+        "body": "{\"echo\":true}",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "timestamp": "1735000000000"
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "<uuid-1>",
+          "x-pb-signature": "34f0bd3e96d60665e9af8e2fed4039e475a6afaafab03582fafcd01c74d9f1f9"
+        }
+      }
+    },
+    {
+      "id": "sign/with-sensitive-behavioral-roundtrip",
+      "input": {
+        "op_kind": "sign",
+        "service": "backend",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "sensitive_headers": {
+          "x-user-id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false"
+        },
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "timestamp": "1735000000000"
+      },
+      "outcome": {
+        "kind": "returned",
+        "structural": {
+          "service": "backend",
+          "keygen": "2",
+          "timestamp": "1735000000000",
+          "nonce": "<uuid-1>",
+          "signature_length": 64,
+          "sealed_present": true
+        },
+        "roundtrip": {
+          "service": "backend",
+          "sensitive_headers": {
+            "x-user-id": "<uuid-2>",
+            "x-user-email": "alice.rossi@example.com",
+            "x-user-roles": "admin,crm-manager",
+            "x-user-is-admin": "true",
+            "x-user-is-system": "false"
+          }
+        }
+      }
+    },
+    {
+      "id": "sign/no-key-material-fail-closed",
+      "input": {
+        "op_kind": "sign",
+        "service": "backend",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "nonce": "01234567-89ab-4def-8123-456789abcdef",
+        "timestamp": "1735000000000",
+        "drop_keys": true
+      },
+      "outcome": {
+        "kind": "returned",
+        "error": "AUTH_SIGNING_KEY_UNAVAILABLE: refusing to emit an unsigned internal request — vault key material not provisioned (boot ordering broken)",
+        "error_code": "AUTH_SIGNING_KEY_UNAVAILABLE"
+      }
+    },
+    {
+      "id": "open/valid-fixed-iv-gen2",
+      "input": {
+        "op_kind": "open",
+        "blob": "AAECAwQFBgcICQoL.suIVFBrf5kJW2jIwsnMEkl4DiqlL-fVHYvLNLQNqS57cvbtZG3avMUrgv1kRv_WQwCfARQ5gee9zBs5eahCpPQ7IQ9uj9T5KSY-PdV6AQRGOZhM7gpe6XsmDJoxJXsqWLYGXLGwxIztkTd9h4X68Z91qVK60ttNVyRk0fft9HhBNNLTM6dryVCLMmqCUiArsPhzIxKhE3p0y-owMgwVWzZ8l9QfG8d_1B4MQVi2aN4I3NExwjd777XfT2INrRppgYvqtSQ",
+        "generation": 2
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false"
+        },
+        "error": null,
+        "error_code": null
+      }
+    },
+    {
+      "id": "open/valid-gen1-rotation-window",
+      "input": {
+        "op_kind": "open",
+        "blob": "EBESExQVFhcYGRob.xoaxbmSYfwacv4aR425z5wT-0ZiffmV3pbS2A_o8eCWyRrAmrQphj2Eb5Cw5t0tEARNfqe2FOmt7neQEjGNKdieZHN8G-wCZFBdU6qIGV6SfbCk2Xrs3iN7oIxeGDd7C_D5cO8Xk8jJKzIguD0mUbhdEqv4A3vLw9ms2DWFtv9vIiChP-TuEAN4c4Qy6phLYkrRY0AtqeqfJi3t-KJ5jMYTCRQ_3Pf7QSbkPaflPFsez3d8-PK3geCPYd4YZKy7YXoQMNA",
+        "generation": 1
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false"
+        },
+        "error": null,
+        "error_code": null
+      }
+    },
+    {
+      "id": "open/malformed-no-dot",
+      "input": {
+        "op_kind": "open",
+        "blob": "no-dot-inside-this-string",
+        "generation": 2
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": null,
+        "error": "AUTH_SEALED_MALFORMED: sealed header blob is malformed",
+        "error_code": "AUTH_SEALED_MALFORMED"
+      }
+    },
+    {
+      "id": "open/tampered-ciphertext",
+      "input": {
+        "op_kind": "open",
+        "blob": "AAECAwQFBgcICQoL.AuIVFBrf5kJW2jIwsnMEkl4DiqlL-fVHYvLNLQNqS57cvbtZG3avMUrgv1kRv_WQwCfARQ5gee9zBs5eahCpPQ7IQ9uj9T5KSY-PdV6AQRGOZhM7gpe6XsmDJoxJXsqWLYGXLGwxIztkTd9h4X68Z91qVK60ttNVyRk0fft9HhBNNLTM6dryVCLMmqCUiArsPhzIxKhE3p0y-owMgwVWzZ8l9QfG8d_1B4MQVi2aN4I3NExwjd777XfT2INrRppgYvqtSQ",
+        "generation": 2
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": null,
+        "error": "AUTH_SEALED_INTEGRITY: sealed headers failed GCM authentication — tampered or foreign",
+        "error_code": "AUTH_SEALED_INTEGRITY"
+      }
+    },
+    {
+      "id": "open/unknown-generation",
+      "input": {
+        "op_kind": "open",
+        "blob": "AAECAwQFBgcICQoL.suIVFBrf5kJW2jIwsnMEkl4DiqlL-fVHYvLNLQNqS57cvbtZG3avMUrgv1kRv_WQwCfARQ5gee9zBs5eahCpPQ7IQ9uj9T5KSY-PdV6AQRGOZhM7gpe6XsmDJoxJXsqWLYGXLGwxIztkTd9h4X68Z91qVK60ttNVyRk0fft9HhBNNLTM6dryVCLMmqCUiArsPhzIxKhE3p0y-owMgwVWzZ8l9QfG8d_1B4MQVi2aN4I3NExwjd777XfT2INrRppgYvqtSQ",
+        "generation": 99
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": null,
+        "error": "AUTH_KEY_GENERATION_UNKNOWN: no sealing key for generation 99",
+        "error_code": "AUTH_KEY_GENERATION_UNKNOWN"
+      }
+    },
+    {
+      "id": "verify/valid-full-accept",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "7e13cda51a0eee806bfd11d6113c5cc173d1341de2ee8fa5e827ed91b6dded8f",
+          "x-pb-sealed": "AAECAwQFBgcICQoL.suIVFBrf5kJW2jIwsnMEkl4DiqlL-fVHYvLNLQNqS57cvbtZG3avMUrgv1kRv_WQwCfARQ5gee9zBs5eahCpPQ7IQ9uj9T5KSY-PdV6AQRGOZhM7gpe6XsmDJoxJXsqWLYGXLGwxIztkTd9h4X68Z91qVK60ttNVyRk0fft9HhBNNLTM6dryVCLMmqCUiArsPhzIxKhE3p0y-owMgwVWzZ8l9QfG8d_1B4MQVi2aN4I3NExwjd777XfT2INrRppgYvqtSQ"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": "backend",
+        "sensitive_headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false"
+        },
+        "error": null,
+        "error_code": null
+      }
+    },
+    {
+      "id": "verify/valid-no-sealed-empty-sensitive",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "d1779986af384b5b41d17d6e5b1f61fc772f942b5ac5fc7c94a90277e0178b8c"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": "backend",
+        "sensitive_headers": {},
+        "error": null,
+        "error_code": null
+      }
+    },
+    {
+      "id": "verify/missing-headers",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {},
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_SIGNATURE_MISSING: internal provenance headers missing",
+        "error_code": "AUTH_SIGNATURE_MISSING"
+      }
+    },
+    {
+      "id": "verify/stale-timestamp",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1734999969000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "410970ef9d554ed085443bb6975c314a4b4cb603297504ef35e40b190227a7d9"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_SIGNATURE_STALE: internal provenance timestamp outside the accepted skew window",
+        "error_code": "AUTH_SIGNATURE_STALE"
+      }
+    },
+    {
+      "id": "verify/replay-write-rejected",
+      "input": {
+        "op_kind": "verify",
+        "method": "POST",
+        "path": "/api/v1/actions/test-echo",
+        "body": "{\"echo\":true}",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "34f0bd3e96d60665e9af8e2fed4039e475a6afaafab03582fafcd01c74d9f1f9"
+        },
+        "nonce_replay": true,
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_REPLAY_DETECTED: internal provenance nonce already seen — replay rejected",
+        "error_code": "AUTH_REPLAY_DETECTED"
+      }
+    },
+    {
+      "id": "verify/replay-get-never-consulted",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "d1779986af384b5b41d17d6e5b1f61fc772f942b5ac5fc7c94a90277e0178b8c"
+        },
+        "nonce_replay": true,
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": "backend",
+        "sensitive_headers": {},
+        "error": null,
+        "error_code": null
+      }
+    },
+    {
+      "id": "verify/signature-mismatch",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "ff779986af384b5b41d17d6e5b1f61fc772f942b5ac5fc7c94a90277e0178b8c"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_SIGNATURE_INVALID: internal provenance signature mismatch — forged or tampered",
+        "error_code": "AUTH_SIGNATURE_INVALID"
+      }
+    },
+    {
+      "id": "verify/malformed-keygen",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "abc",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "d1779986af384b5b41d17d6e5b1f61fc772f942b5ac5fc7c94a90277e0178b8c"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_KEY_GENERATION_UNKNOWN: malformed key generation header",
+        "error_code": "AUTH_KEY_GENERATION_UNKNOWN"
+      }
+    },
+    {
+      "id": "verify/unknown-generation",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "99",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "d1779986af384b5b41d17d6e5b1f61fc772f942b5ac5fc7c94a90277e0178b8c"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_KEY_GENERATION_UNKNOWN: no signing key for generation 99",
+        "error_code": "AUTH_KEY_GENERATION_UNKNOWN"
+      }
+    },
+    {
+      "id": "verify/sealed-malformed-through-chain",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "dfc3be5daad9176163aea5ea6db5a820a5e0c28a992a760dd4345bef375ce404",
+          "x-pb-sealed": "no-dot-inside-this-string"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_SEALED_MALFORMED: sealed header blob is malformed",
+        "error_code": "AUTH_SEALED_MALFORMED"
+      }
+    },
+    {
+      "id": "verify/sealed-tampered-through-chain",
+      "input": {
+        "op_kind": "verify",
+        "method": "GET",
+        "path": "/api/v1/entities/test_item/list?page=1&page_size=1",
+        "headers": {
+          "x-pb-service": "backend",
+          "x-pb-keygen": "2",
+          "x-pb-timestamp": "1735000000000",
+          "x-pb-nonce": "01234567-89ab-4def-8123-456789abcdef",
+          "x-pb-signature": "074b5580749076f04c5ebd8b89e527e91b30ba78307b9461c13979e9cc7027c8",
+          "x-pb-sealed": "AAECAwQFBgcICQoL.AuIVFBrf5kJW2jIwsnMEkl4DiqlL-fVHYvLNLQNqS57cvbtZG3avMUrgv1kRv_WQwCfARQ5gee9zBs5eahCpPQ7IQ9uj9T5KSY-PdV6AQRGOZhM7gpe6XsmDJoxJXsqWLYGXLGwxIztkTd9h4X68Z91qVK60ttNVyRk0fft9HhBNNLTM6dryVCLMmqCUiArsPhzIxKhE3p0y-owMgwVWzZ8l9QfG8d_1B4MQVi2aN4I3NExwjd777XfT2INrRppgYvqtSQ"
+        },
+        "now": 1735000000000
+      },
+      "outcome": {
+        "kind": "returned",
+        "service": null,
+        "sensitive_headers": null,
+        "error": "AUTH_SEALED_INTEGRITY: sealed headers failed GCM authentication — tampered or foreign",
+        "error_code": "AUTH_SEALED_INTEGRITY"
+      }
+    },
+    {
+      "id": "nonce/first-false-repeat-true",
+      "input": {
+        "op_kind": "nonce_memory",
+        "service": "backend",
+        "nonce": "nonce-alpha",
+        "calls": 3
+      },
+      "outcome": {
+        "kind": "returned",
+        "results": [
+          false,
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}

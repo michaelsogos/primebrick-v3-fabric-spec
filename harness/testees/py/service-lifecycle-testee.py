@@ -29,6 +29,13 @@ for src, probe in ((_SDK_SRC, "primebrick_sdk/service_registrar.py"), (_CORE_SRC
 
 import nats  # noqa: E402
 
+# PROTOCOL HYGIENE (mirrors the TS reference testee): sdk lifecycle logger
+# suppressed through its own legitimate control — level "error" (error/warn
+# go to stderr by construction; stdout stays pristine for the protocol).
+from primebrick_sdk.logger import set_log_options  # noqa: E402
+
+set_log_options({"level": "error"})
+
 from primebrick_sdk.nats_events import MessageKeyProvider  # noqa: E402
 from primebrick_sdk.service_registrar import (  # noqa: E402
     SERVICE_SUBJECTS,

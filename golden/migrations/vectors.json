@@ -506,7 +506,7 @@
       },
       "outcome": {
         "kind": "thrown",
-        "error": "db-migration: 1 patch file(s) present but no MANIFEST.json at <dbmeta-dir>\\MANIFEST.json — refusing (fail-closed)",
+        "error": "db-migration: 1 patch file(s) present but no MANIFEST.json at <dbmeta-dir>/MANIFEST.json — refusing (fail-closed)",
         "registry": []
       }
     },

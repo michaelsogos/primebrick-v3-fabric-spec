@@ -3,8 +3,8 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 362,
-    "negative": 27
+    "total": 489,
+    "negative": 29
   },
   "cases": [
     {
@@ -87,6 +87,30 @@
     },
     {
       "name": "boot-orchestration/happy/migration-remediation-unlatches-onready",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-foreign-name-ignored",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-foreign-scope-ignored",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-loss-stays-stale",
+      "surface": "boot-orchestration",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "boot-orchestration/vault-rotation-hint/hint-matching-refresh",
       "surface": "boot-orchestration",
       "kind": "vector-corpus",
       "negative": false
@@ -236,7 +260,139 @@
       "negative": false
     },
     {
+      "name": "entity-export-engine/denial/numeric-pattern-culture-not-measured",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/numeric-pattern-currency-on-plain",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/numeric-pattern-on-datetime-column",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/numeric-pattern-scientific",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-iana-without-sibling",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-invalid-iana",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-no-tokens",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-on-string-column",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-time-token-on-dateonly",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/denial/pattern-zone-on-dateonly",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-canonical-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-canonical-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-canonical-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-offset",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-export-engine/happy/csv-en-gb-quoting",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-pattern-numeric-declared-culture",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/csv-pattern-numeric-invariant",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
@@ -248,7 +404,55 @@
       "negative": false
     },
     {
-      "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics",
+      "name": "entity-export-engine/happy/html-it-it-pattern-culture",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/html-pattern-numeric-culture",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-america-new-york",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-europe-rome",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-utc",
+      "surface": "entity-export-engine",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-export-engine/happy/xlsx-pattern-numeric-numfmt",
       "surface": "entity-export-engine",
       "kind": "vector-corpus",
       "negative": false
@@ -382,6 +586,270 @@
     {
       "name": "entity-extended-ops/shape/check-exists-route-absent-without-uniques",
       "surface": "entity-extended-ops",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/deleted/default-excluded",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/deleted/included",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/deleted/invalid-rejected",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/deleted/lowercase-normalized",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/deleted/only",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/filters/eq-active",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/filters/ilike-name",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/filters/in-names",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/filters/invalid-field-rejected",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/filters/invalid-op-rejected",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/filters/is-null-description",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/defaults",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/empty-filter-page1",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/empty-filter-page2-no-throw",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/explicit-page2",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/invalid-page-negative",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/invalid-page-nonnumeric",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/invalid-page-size-zero",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/invalid-page-zero",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/out-of-range-probe",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/page-size-at-max",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/pagination/page-size-over-max",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/basic-ilike",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/case-insensitive",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/description-hit-default-scope",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/escaped-wildcard-literal",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/search-in-csv",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/search-in-invalid-fail-closed",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/search-in-nonsearchable-active",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/search-in-valid-name",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/wildcard-question",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/search/wildcard-star",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/shaping/nullable-null-projection",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/shaping/page-echo-exact",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/sorting/default-updated-desc",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/sorting/explicit-name-asc",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/sorting/explicit-name-desc-uppercase",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/sorting/invalid-key-rejected",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-list-composition/sorting/version-key",
+      "surface": "entity-list-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/authored-default-override",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/canonical-audit-family",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/hidden-opt-out",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/order-rearranged",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/unknown-column-key",
+      "surface": "entity-meta-merge",
       "kind": "vector-corpus",
       "negative": false
     },
@@ -860,6 +1328,156 @@
       "negative": false
     },
     {
+      "name": "http-provenance/canonical/empty-body-hashes-like-absent",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/get-no-body-no-sealed",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/method-lowercase-uppercased",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/canonical/post-with-body-and-sealed",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/nonce/first-false-repeat-true",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/malformed-no-dot",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/tampered-ciphertext",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/unknown-generation",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/valid-fixed-iv-gen2",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/open/valid-gen1-rotation-window",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/get-no-sensitive-byte-exact",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/no-key-material-fail-closed",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/post-no-sensitive-with-body",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/sign/with-sensitive-behavioral-roundtrip",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/malformed-keygen",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/missing-headers",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/replay-get-never-consulted",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/replay-write-rejected",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/sealed-malformed-through-chain",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/sealed-tampered-through-chain",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/signature-mismatch",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/stale-timestamp",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/unknown-generation",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/valid-full-accept",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "http-provenance/verify/valid-no-sealed-empty-sensitive",
+      "surface": "http-provenance",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "http-server-boot/error/auth-error-passthrough",
       "surface": "http-server-boot",
       "kind": "vector-corpus",
@@ -1168,6 +1786,120 @@
     {
       "name": "migration-outcomes/tamper/manifest-sha-mismatch",
       "surface": "migration-outcomes",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/authored-cosmetic-merge",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/createformfields-filtering",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/dict-reason-companion-vertical",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/dict-under-settings-enumerators",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/multi-entity-one-tree",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/nav-false-optout",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/no-list-permission-nothing-derives",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/placement-default-operational-group",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/placement-meta-group-path",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/placement-shared-system-root",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/relation-facet-never-leaf",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/standard-list-create-selfrooted",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/standard-readonly-no-create",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/happy/suppressed-entity",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/neg/group-path-leaf-collision-throws",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "nav-derivation/neg/missing-table-name-throws",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "nav-derivation/shape/empty-decls-passthrough",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/shape/no-authored-nav-passthrough",
+      "surface": "nav-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "nav-derivation/shape/no-route-prefix-passthrough",
+      "surface": "nav-derivation",
       "kind": "vector-corpus",
       "negative": false
     },
@@ -1592,6 +2324,12 @@
       "negative": false
     },
     {
+      "name": "rpc-route-dispatch/construction/wildcard-not-last-throws",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "rpc-route-dispatch/error/auth-error-passthrough",
       "surface": "rpc-route-dispatch",
       "kind": "vector-corpus",
@@ -1617,6 +2355,30 @@
     },
     {
       "name": "rpc-route-dispatch/match/params-extraction",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-multi-segment",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-single-segment",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-trailing-slash",
+      "surface": "rpc-route-dispatch",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "rpc-route-dispatch/match/wildcard-zero-segments",
       "surface": "rpc-route-dispatch",
       "kind": "vector-corpus",
       "negative": false

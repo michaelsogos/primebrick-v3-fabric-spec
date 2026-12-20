@@ -1,0 +1,1603 @@
+{
+ "surface": "nav-derivation",
+ "version": 1,
+ "generated_by": "extract-nav-derivation.ts — pure derivation chain: entity route decls × authored nav skeleton → deriveEntityNav output; facet carriers plain data by contract",
+ "cases": [
+  {
+   "id": "happy/standard-list-create-selfrooted",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "operational_area",
+       "label_key": "app.nav.groups.operational_area",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items"
+        },
+        {
+         "id": "nav_items-create",
+         "label_key": "fixture.nav_items.nav.create",
+         "href": "/fixture/nav_items/create",
+         "sidebar": false
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          },
+          {
+           "key": "note"
+          },
+          {
+           "key": "enabled"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/standard-readonly-no-create",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "operational_area",
+       "label_key": "app.nav.groups.operational_area",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items"
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/no-list-permission-nothing-derives",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    }
+   }
+  },
+  {
+   "id": "happy/nav-false-optout",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      },
+      "nav": false
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    }
+   }
+  },
+  {
+   "id": "happy/suppressed-entity",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture",
+     "suppress_entities": [
+      "nav_item"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    }
+   }
+  },
+  {
+   "id": "happy/relation-facet-never-leaf",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items",
+       "relation_facet": {
+        "kind": "bridge"
+       }
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    }
+   }
+  },
+  {
+   "id": "happy/dict-under-settings-enumerators",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items",
+       "dict_facet": {
+        "kind": "vocabulary"
+       }
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "settings",
+       "label_key": "fixture.settings.nav.label",
+       "icon": "settings",
+       "children": [
+        {
+         "kind": "group",
+         "id": "enumerators",
+         "label_key": "app.nav.enumerators",
+         "icon": "tables-dictionary",
+         "children": [
+          {
+           "id": "nav_items",
+           "label_key": "fixture.nav_items.nav",
+           "href": "/fixture/settings/nav_items"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/settings/nav_items",
+       "kind": "dict",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/dict-reason-companion-vertical",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "customers_deleted_at_reasons",
+       "dict_facet": {
+        "kind": "vocabulary"
+       },
+       "reason_companion_facet": {
+        "owner_table": "customers",
+        "parent_field": "deleted_at",
+        "kind": "vocab"
+       }
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "settings",
+       "label_key": "fixture.settings.nav.label",
+       "icon": "settings",
+       "children": [
+        {
+         "kind": "group",
+         "id": "enumerators",
+         "label_key": "app.nav.enumerators",
+         "icon": "tables-dictionary",
+         "children": [
+          {
+           "id": "customers_deleted_at_reasons",
+           "label_key": "fixture.customers_deleted_at_reasons.nav",
+           "href": "/fixture/settings/customers/deleted_at/reasons"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/settings/customers/deleted_at/reasons",
+       "kind": "dict",
+       "entity": "nav_item",
+       "label_key": "fixture.customers_deleted_at_reasons.nav"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/placement-meta-group-path",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "navigation": {
+        "group_path": [
+         "inventory",
+         "stock"
+        ]
+       },
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "inventory",
+       "label_key": "fixture.nav.groups.inventory",
+       "children": [
+        {
+         "kind": "group",
+         "id": "stock",
+         "label_key": "fixture.nav.groups.stock",
+         "children": [
+          {
+           "id": "nav_items",
+           "label_key": "fixture.nav_items.nav",
+           "href": "/fixture/nav_items"
+          },
+          {
+           "id": "nav_items-create",
+           "label_key": "fixture.nav_items.nav.create",
+           "href": "/fixture/nav_items/create",
+           "sidebar": false
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/placement-default-operational-group",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": [],
+     "default_operational_group": "item_management"
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "item_management",
+       "label_key": "fixture.nav.groups.item_management",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items"
+        },
+        {
+         "id": "nav_items-create",
+         "label_key": "fixture.nav_items.nav.create",
+         "href": "/fixture/nav_items/create",
+         "sidebar": false
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          },
+          {
+           "key": "note"
+          },
+          {
+           "key": "enabled"
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "default_operational_group": "item_management"
+    }
+   }
+  },
+  {
+   "id": "happy/placement-shared-system-root",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/system/fixture"
+     ],
+     "access": "access.system.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/system/fixture"
+     ],
+     "access": "access.system.fixture",
+     "nav": [
+      {
+       "id": "nav_items",
+       "label_key": "fixture.nav_items.nav",
+       "href": "/system/fixture/nav_items"
+      },
+      {
+       "id": "nav_items-create",
+       "label_key": "fixture.nav_items.nav.create",
+       "href": "/system/fixture/nav_items/create",
+       "sidebar": false
+      }
+     ],
+     "routes": [
+      {
+       "route": "/system/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/system/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          },
+          {
+           "key": "note"
+          },
+          {
+           "key": "enabled"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/authored-cosmetic-merge",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "operational_area",
+       "label_key": "app.nav.groups.operational_area",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items",
+         "icon": "box",
+         "order": 3,
+         "default": true
+        }
+       ]
+      }
+     ],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "operational_area",
+       "label_key": "app.nav.groups.operational_area",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items",
+         "icon": "box",
+         "order": 3,
+         "default": true
+        },
+        {
+         "id": "nav_items-create",
+         "label_key": "fixture.nav_items.nav.create",
+         "href": "/fixture/nav_items/create",
+         "sidebar": false
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          },
+          {
+           "key": "note"
+          },
+          {
+           "key": "enabled"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/multi-entity-one-tree",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     },
+     {
+      "entity_name": "stock_entry",
+      "service": {
+       "table_name": "stock_entries"
+      },
+      "permissions": {
+       "list": "fixture.stock_entry.list"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "operational_area",
+       "label_key": "app.nav.groups.operational_area",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items"
+        },
+        {
+         "id": "nav_items-create",
+         "label_key": "fixture.nav_items.nav.create",
+         "href": "/fixture/nav_items/create",
+         "sidebar": false
+        },
+        {
+         "id": "stock_entries",
+         "label_key": "fixture.stock_entries.nav",
+         "href": "/fixture/stock_entries"
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          },
+          {
+           "key": "note"
+          },
+          {
+           "key": "enabled"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "route": "/fixture/stock_entries",
+       "kind": "list",
+       "entity": "stock_entry",
+       "label_key": "fixture.stock_entries.nav"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "happy/createformfields-filtering",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "uuid",
+         "order": 1,
+         "managed": true
+        },
+        {
+         "key": "name",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "order": 30
+        },
+        {
+         "key": "internal_comment",
+         "order": 40,
+         "hidden": true
+        },
+        {
+         "key": "display_name",
+         "order": 50,
+         "kind": "computed"
+        },
+        {
+         "key": "version",
+         "order": 2000
+        },
+        {
+         "key": "created_at",
+         "order": 2100,
+         "audited": true
+        },
+        {
+         "key": "created_by",
+         "order": 2110,
+         "audited": true
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "kind": "group",
+       "id": "operational_area",
+       "label_key": "app.nav.groups.operational_area",
+       "children": [
+        {
+         "id": "nav_items",
+         "label_key": "fixture.nav_items.nav",
+         "href": "/fixture/nav_items"
+        },
+        {
+         "id": "nav_items-create",
+         "label_key": "fixture.nav_items.nav.create",
+         "href": "/fixture/nav_items/create",
+         "sidebar": false
+        }
+       ]
+      }
+     ],
+     "routes": [
+      {
+       "route": "/fixture/nav_items",
+       "kind": "list",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav"
+      },
+      {
+       "route": "/fixture/nav_items/create",
+       "kind": "create",
+       "entity": "nav_item",
+       "label_key": "fixture.nav_items.nav.create",
+       "page_props": {
+        "form": {
+         "fields": [
+          {
+           "key": "name"
+          },
+          {
+           "key": "note"
+          },
+          {
+           "key": "enabled"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "shape/no-authored-nav-passthrough",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": null,
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": null
+   }
+  },
+  {
+   "id": "shape/empty-decls-passthrough",
+   "input": {
+    "decls": [],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    }
+   }
+  },
+  {
+   "id": "shape/no-route-prefix-passthrough",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "route_prefixes": [],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    }
+   }
+  },
+  {
+   "id": "neg/missing-table-name-throws",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {},
+      "permissions": {
+       "list": "x"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": []
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "Error: deriveEntityNav: entity \"nav_item\" exposes no service.tableName — the nav derivation builds leaf paths from it. Expose the getter (dal-pg DomainService does) or opt out explicitly with nav:false on the decl",
+    "error_code": null
+   }
+  },
+  {
+   "id": "neg/group-path-leaf-collision-throws",
+   "input": {
+    "decls": [
+     {
+      "entity_name": "nav_item",
+      "service": {
+       "table_name": "nav_items"
+      },
+      "permissions": {
+       "list": "fixture.nav_item.list",
+       "create": "fixture.nav_item.create"
+      },
+      "meta": {
+       "uid": "uuid",
+       "columns": [
+        {
+         "key": "name",
+         "label_key": "fixture.entities.nav_item.fields.name",
+         "type": "text",
+         "order": 10
+        },
+        {
+         "key": "note",
+         "label_key": "fixture.entities.nav_item.fields.note",
+         "type": "text",
+         "order": 20
+        },
+        {
+         "key": "enabled",
+         "label_key": "fixture.entities.nav_item.fields.enabled",
+         "type": "boolean",
+         "order": 30
+        }
+       ]
+      }
+     }
+    ],
+    "nav": {
+     "route_prefixes": [
+      "/fixture"
+     ],
+     "access": "access.fixture",
+     "nav": [
+      {
+       "id": "operational_area",
+       "label_key": "fixture.operational_area.nav",
+       "href": "/fixture/operational_area"
+      }
+     ],
+     "routes": []
+    },
+    "opts": {
+     "module_code": "fixture"
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "Error: upsertNavLeaf: group path segment \"operational_area\" collides with a LEAF — a leaf can never become a container",
+    "error_code": null
+   }
+  }
+ ]
+}

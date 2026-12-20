@@ -68,9 +68,13 @@ def build_router():
     async def rbac_crash(ctx):
         raise RbacDeniedError(["customer.read"])
 
+    async def asset_handler(ctx):
+        return {"file": ctx["params"].get("file")}
+
     return make_rpc_router(
         [
             RpcRoute("GET", "/api/v1/things/:uuid/probe", probe_handler, auth="public"),
+            RpcRoute("GET", "/api/v1/assets/:file*", asset_handler, auth="public"),
             RpcRoute("GET", "/api/v1/envelope/object", object_handler, auth="public"),
             RpcRoute("GET", "/api/v1/envelope/null", null_handler, auth="public"),
             RpcRoute("GET", "/api/v1/control/redirect", redirect_handler, auth="public"),
@@ -122,6 +126,8 @@ def construction(kind):
     try:
         if kind == "no-permissions":
             make_rpc_router([RpcRoute("GET", "/api/v1/secret", lambda ctx: None)])
+        elif kind == "wildcard-not-last":
+            make_rpc_router([RpcRoute("GET", "/api/v1/x/:rest*/:tail*", lambda ctx: None, auth="public")])
         else:
             make_rpc_router(
                 [RpcRoute("GET", "/api/v1/public-mfa", lambda ctx: None, auth="public", mfa={"action": "x", "target_resource": "y"})]

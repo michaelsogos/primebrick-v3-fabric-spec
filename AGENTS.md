@@ -61,6 +61,7 @@ analysis ledgers in workspace plans may be Italian).
 | extract http | `bun run extract:http` |
 | extract migrations | `bun run extract:migrations` |
 | extraction freshness gate | `bun run check:extraction` (also `build` — drift exits 1, tree left regenerated as review evidence) |
+| compliance matrix regeneration | `bun run compliance:update` — python testees run **inside the dev container by doctrine, never host python**; read `docs/ai/conformance-environment.md` FIRST |
 | gitflow audit | `bun ../primebrick-v3-sdk/tools/gitflow.ts audit` |
 
 ## Conventions

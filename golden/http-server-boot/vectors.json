@@ -25,6 +25,7 @@
           "service": "fixture-service",
           "version": "0.0.0-fixture",
           "url": "http://fixture-service.local",
+          "instance_id": "<instance-id>",
           "checks": {}
         }
       }
@@ -58,7 +59,8 @@
             "nats": {
               "ok": true
             }
-          }
+          },
+          "instance_id": "<instance-id>"
         }
       }
     },
@@ -92,7 +94,8 @@
               "ok": false,
               "error": "NATS connection is not alive"
             }
-          }
+          },
+          "instance_id": "<instance-id>"
         }
       }
     },
