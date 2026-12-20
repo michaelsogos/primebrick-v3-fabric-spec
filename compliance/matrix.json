@@ -482,7 +482,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T19:12:06.280Z",
+      "measured_at_cs": "2026-12-20T19:12:43.520Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
@@ -1304,7 +1304,7 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T19:12:14.267Z",
+      "measured_at_cs": "2026-12-20T19:12:51.259Z",
       "totals_cs": {
         "pass": 13,
         "fail": 0
@@ -4018,15 +4018,15 @@
     },
     {
       "surface": "entity-meta-derivation",
-      "measured_at": "2026-12-20T19:08:42.886Z",
+      "measured_at": "2026-12-20T19:28:41.209Z",
       "totals": {
-        "pass": 46,
+        "pass": 60,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T19:09:28.901Z",
+      "measured_at_py": "2026-12-20T19:28:46.665Z",
       "totals_py": {
         "pass": 0,
-        "fail": 46
+        "fail": 60
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4207,6 +4207,41 @@
           "rs": null
         },
         {
+          "name": "entity-meta-derivation/partition-child-of/child-binding",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/partition-child-of/custom-parent-ref",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/partition-child-of/parent-not-entity",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/partition-child-of/parentref-not-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/partition-child-of/ref-not-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
           "name": "entity-meta-derivation/partition-retention/time-axis-lifecycle",
           "ts": true,
           "py": false,
@@ -4229,6 +4264,69 @@
         },
         {
           "name": "entity-meta-derivation/partition/unique-missing-key",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/combined-with-sequence",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/double-binding",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/empty-parent",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/non-nullable",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/non-text-storage",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/on-facet-column",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/parent-missing",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/reason-binding",
+          "ts": true,
+          "py": false,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-derivation/reason-of/self-binding",
           "ts": true,
           "py": false,
           "cs": null,

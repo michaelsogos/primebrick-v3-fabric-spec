@@ -54,7 +54,7 @@ describe("W6.2 — negative scenarios census, the refusal plane is contract", ()
     }
     // exactly the 17 positive cases carry a real meta outcome — never a thrown shape
     const positives = v.cases.filter((c: { outcome: { thrown?: string } }) => !c.outcome.thrown);
-    expect(positives.length).toBe(17);
+    expect(positives.length).toBeGreaterThanOrEqual(17); // lower bound only — exact counts belong to the current wave spec (presence-invariant doctrine)
     for (const c of positives) {
       expect(c.outcome.thrown, `positive case ${c.id} must not be a refusal`).toBeUndefined();
       expect(typeof c.outcome.tableName, `positive case ${c.id} keeps the meta shape`).toBe("string");

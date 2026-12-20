@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 535,
+    "total": 549,
     "negative": 29
   },
   "cases": [
@@ -974,6 +974,36 @@
       "negative": false
     },
     {
+      "name": "entity-meta-derivation/partition-child-of/child-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/partition-child-of/custom-parent-ref",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/partition-child-of/parent-not-entity",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/partition-child-of/parentref-not-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/partition-child-of/ref-not-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-meta-derivation/partition-retention/time-axis-lifecycle",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
@@ -993,6 +1023,60 @@
     },
     {
       "name": "entity-meta-derivation/partition/unique-missing-key",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/combined-with-sequence",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/double-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/empty-parent",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/non-nullable",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/non-text-storage",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/on-facet-column",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/parent-missing",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/reason-binding",
+      "surface": "entity-meta-derivation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-derivation/reason-of/self-binding",
       "surface": "entity-meta-derivation",
       "kind": "vector-corpus",
       "negative": false

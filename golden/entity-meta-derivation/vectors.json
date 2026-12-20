@@ -1809,6 +1809,529 @@
       "outcome": {
         "thrown": "TypeError: FixtureEntity.tgt_id: @ForeignKey — target has no column marked @Key() to reference"
       }
+    },
+    {
+      "id": "reason-of/reason-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_ro",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "deletedAt",
+              "sql_name": "deleted_at",
+              "pg_type": "timestamptz",
+              "nullable": true
+            },
+            {
+              "property_key": "deletedAtReason",
+              "sql_name": "deleted_at_reason",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": "deletedAt"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "deleted_at": {
+            "inferredPgType": "timestamptz",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": true,
+            "nullableAuthored": true,
+            "pgType": "timestamptz",
+            "propertyKey": "deletedAt",
+            "sqlName": "deleted_at",
+            "usePostgresIdentity": false
+          },
+          "deleted_at_reason": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": true,
+            "nullableAuthored": true,
+            "pgType": "text",
+            "propertyKey": "deletedAtReason",
+            "reasonOf": "deleted_at",
+            "sqlName": "deleted_at_reason",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "tableName": "probe_ro",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "partition-child-of/child-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_pcchild",
+          "partition_child_of": {
+            "parent_table": "probe_pcparent",
+            "ref": "parentUuid"
+          },
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentUuid",
+              "sql_name": "parent_uuid",
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "parent_uuid": {
+            "inferredPgType": "uuid",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "uuid",
+            "propertyKey": "parentUuid",
+            "sqlName": "parent_uuid",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "partitionChildOf": {
+          "parentRefColumn": "uuid",
+          "parentSchema": "fixture",
+          "parentTable": "probe_pcparent",
+          "refColumn": "parent_uuid"
+        },
+        "tableName": "probe_pcchild",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "partition-child-of/custom-parent-ref",
+      "input": {
+        "decl": {
+          "table_name": "probe_pccustom",
+          "partition_child_of": {
+            "parent_table": "probe_pcparent2",
+            "ref": "parentCode",
+            "parent_ref": "code"
+          },
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentCode",
+              "sql_name": "parent_code",
+              "pg_type": "text"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "calculated": {},
+        "columns": {
+          "parent_code": {
+            "inferredPgType": "text",
+            "isKey": false,
+            "isUnique": false,
+            "nullable": false,
+            "pgType": "text",
+            "propertyKey": "parentCode",
+            "sqlName": "parent_code",
+            "usePostgresIdentity": false
+          },
+          "uuid": {
+            "inferredPgType": "int8",
+            "isKey": true,
+            "isUnique": false,
+            "nullable": false,
+            "propertyKey": "uuid",
+            "sqlName": "uuid",
+            "usePostgresIdentity": true
+          }
+        },
+        "entityClassName": "FixtureEntity",
+        "partitionChildOf": {
+          "parentRefColumn": "code",
+          "parentSchema": "fixture",
+          "parentTable": "probe_pcparent2",
+          "refColumn": "parent_code"
+        },
+        "tableName": "probe_pccustom",
+        "tableSchema": "fixture"
+      }
+    },
+    {
+      "id": "reason-of/combined-with-sequence",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_roseq",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "r",
+              "sql_name": "r",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": "parentF",
+              "sequence": {
+                "pattern": "X-{seq}",
+                "step": "1",
+                "start": "0"
+              }
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r: @ReasonOf cannot combine with @SequenceField — a column is either sequence-generated or a user-captured reason, never both"
+      }
+    },
+    {
+      "id": "reason-of/on-facet-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_rofacet",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "createdBy",
+              "sql_name": "created_by",
+              "pg_type": "text",
+              "nullable": true,
+              "auditable": "created_by",
+              "reason_of": "parentF"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.createdBy: @ReasonOf on a auditable column — reason columns are plain business text columns"
+      }
+    },
+    {
+      "id": "reason-of/non-text-storage",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_rotype",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "r",
+              "sql_name": "r",
+              "pg_type": "int4",
+              "nullable": true,
+              "reason_of": "parentF"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r: @ReasonOf requires text/varchar storage, got \"int4\" — the column persists the vocabulary row label_key verbatim"
+      }
+    },
+    {
+      "id": "reason-of/non-nullable",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_ronull",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "r",
+              "sql_name": "r",
+              "pg_type": "text",
+              "nullable": false,
+              "reason_of": "parentF"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r: @ReasonOf requires a nullable column — the reason is empty until the first change of the parent field"
+      }
+    },
+    {
+      "id": "reason-of/parent-missing",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_romiss",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "r",
+              "sql_name": "r",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": "nonexistent"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r: @ReasonOf(\"nonexistent\") names no column on the entity class — the parent field is referenced by its class property name"
+      }
+    },
+    {
+      "id": "reason-of/double-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_rodbl",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "r1",
+              "sql_name": "r1",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": "parentF"
+            },
+            {
+              "property_key": "r2",
+              "sql_name": "r2",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": "parentF"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r2: field \"parent_f\" is already bound to reason column \"r1\" — one reason column per parent field"
+      }
+    },
+    {
+      "id": "reason-of/self-binding",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_roself",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "r",
+              "sql_name": "r",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": "r"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r: @ReasonOf cannot bind the column to itself"
+      }
+    },
+    {
+      "id": "reason-of/empty-parent",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_roempty",
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentF",
+              "sql_name": "parent_f",
+              "pg_type": "text"
+            },
+            {
+              "property_key": "r",
+              "sql_name": "r",
+              "pg_type": "text",
+              "nullable": true,
+              "reason_of": ""
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity.r: @ReasonOf requires the parent field property name"
+      }
+    },
+    {
+      "id": "partition-child-of/ref-not-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_pcrefmiss",
+          "partition_child_of": {
+            "parent_table": "probe_pcparent3",
+            "ref": "nonexistent"
+          },
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @PartitionChildOf ref \"nonexistent\" is not a column of this entity"
+      }
+    },
+    {
+      "id": "partition-child-of/parentref-not-column",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_pcprefmiss",
+          "partition_child_of": {
+            "parent_table": "probe_pcparent4",
+            "ref": "parentUuid",
+            "parent_ref": "nonexistent"
+          },
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentUuid",
+              "sql_name": "parent_uuid",
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @PartitionChildOf parentRef \"nonexistent\" is not a column of the parent entity"
+      }
+    },
+    {
+      "id": "partition-child-of/parent-not-entity",
+      "input": {
+        "decl": {
+          "table_name": "probe_neg_pcnotent",
+          "partition_child_of": {
+            "parent_table": "probe_pcplain",
+            "ref": "parentUuid",
+            "parent_not_entity": true
+          },
+          "columns": [
+            {
+              "property_key": "uuid",
+              "sql_name": "uuid",
+              "key": true,
+              "pg_type": "uuid"
+            },
+            {
+              "property_key": "parentUuid",
+              "sql_name": "parent_uuid",
+              "pg_type": "uuid"
+            }
+          ]
+        }
+      },
+      "outcome": {
+        "thrown": "TypeError: FixtureEntity: @PartitionChildOf parent must be an @Entity class"
+      }
     }
   ]
 }
