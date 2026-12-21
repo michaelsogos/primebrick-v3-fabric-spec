@@ -5,8 +5,9 @@
  * immediate-first, unregister fire-and-forget — measured against the
  * golden vectors on the dedicated fixture broker, never assumed.
  *
- * W6c extends the same surface: a sealed service.gateway_online beacon must
- * trigger a full re-register, measured as a second register frame.
+ * R.50 inverts the W6c beacon case by user ratification: the beacon is
+ * extinct as a mechanism — a sealed service.gateway_online frame must be
+ * IGNORED, and convergence is rendezvous-by-repetition alone (R.48).
  */
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
@@ -22,17 +23,22 @@ describe("service lifecycle python port — measured conformance (W6c)", () => {
     expect(existsSync(PY_MODULE), "service_registrar.py missing — implement the port").toBe(true);
   });
 
-  test("the lifecycle contract includes gateway-online re-registration as a measured case", () => {
+  test("the lifecycle contract includes the inverted beacon case — gateway_online is ignored, convergence is repetition-only", () => {
+    // R.50 end-user result: the beacon is extinct as a mechanism. A sealed
+    // gateway_online frame on the bus (legacy gateway, mixed fleet) must
+    // produce ZERO re-registration — bricks converge by the 30s repetition
+    // alone. The contract is inverted by user ratification, never by drift.
     const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
-    const c = v.cases.find((x: { id: string }) => x.id === "gateway-online/re-register-on-beacon");
-    expect(c, "gateway-online/re-register-on-beacon missing from the frozen golden contract").toBeTruthy();
-    expect(c.outcome.re_registered).toBe(true);
+    const c = v.cases.find((x: { id: string }) => x.id === "gateway-online/beacon-ignored");
+    expect(c, "gateway-online/beacon-ignored missing from the frozen golden contract").toBeTruthy();
+    expect(c.outcome.beacon_ignored, "the beacon must be ignored — repetition is the only convergence").toBe(true);
+    expect(c.outcome.frames.length, "zero service.register frames captured after the beacon").toBe(0);
   });
 
-  test("the python oracle passes the gateway-online re-registration case on the fixture broker", () => {
+  test("the python oracle passes the inverted beacon case on the fixture broker", () => {
     expect(existsSync(REPORT), "run the harness against the python testee").toBe(true);
     const r = JSON.parse(readFileSync(REPORT, "utf8"));
-    const c = r.cases.find((x: { id: string }) => x.id === "gateway-online/re-register-on-beacon");
+    const c = r.cases.find((x: { id: string }) => x.id === "gateway-online/beacon-ignored");
     expect(c, "gateway-online case missing from the python report").toBeTruthy();
     expect(c.verdict).toBe("pass");
   });

@@ -201,14 +201,25 @@ async def execute_scenario(input_data):
                 except asyncio.CancelledError:
                     pass
         elif op_kind == "gateway_reconnect":
+            # The inverted beacon contract (R.50 — mirror of the TS fixture):
+            # the registrar must IGNORE a sealed gateway_online frame —
+            # convergence is rendezvous-by-repetition only. Fixed 3s
+            # observation window: absence cannot be count-based; a reacting
+            # implementation fires within milliseconds, so the width is
+            # empirical margin. This scenario never starts the heartbeat.
             await registrar.register()
             buffer.clear()
             await nc.publish(
                 SERVICE_SUBJECTS["GATEWAY_ONLINE"],
                 encode_outbound_message(provider, {"at": "2026-01-02T03:04:05.000Z"}),
             )
-            frames = await wait_for_frames(buffer, SERVICE_SUBJECTS["REGISTER"], 1, 5)
-            outcome = {"kind": "returned", "re_registered": len(frames) >= 1, "frames": frames}
+            await asyncio.sleep(3)
+            frames = [f for f in buffer if f["subject"] == SERVICE_SUBJECTS["REGISTER"]]
+            outcome = {
+                "kind": "returned",
+                "beacon_ignored": len(frames) == 0,
+                "frames": frames,
+            }
         else:
             raise RuntimeError(f"unknown op_kind {op_kind}")
         return describe_value(outcome)

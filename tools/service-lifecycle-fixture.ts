@@ -142,16 +142,23 @@ async function executeLifecycleScenarioRaw(input: LifecycleScenarioInput): Promi
   if (input.op_kind === "gateway_reconnect") {
     await registrar.register();
     buffer.length = 0;
-    // Same fire-and-forget sealed beacon the real BE publishes when its
-    // lifecycle subscriber is ready. The fixed timestamp makes extraction
-    // deterministic; the measured outcome is the second service.register.
+    // The inverted beacon contract (R.50 — user-ratified beacon extinction):
+    // a sealed service.gateway_online frame is published on the bus exactly
+    // as a legacy/mixed-fleet gateway would, and the registrar must IGNORE
+    // it — convergence is rendezvous-by-repetition only. The observation is
+    // a fixed 3s window: absence cannot be count-based by construction, and
+    // a reacting implementation fires within milliseconds of the publish
+    // (the pre-extinction golden measured the reaction well inside 1s), so
+    // the window width is empirical margin, never a timing guess. No periodic
+    // frame can interfere: this scenario never starts the heartbeat.
     await NatsClient.publishEphemeralLossy(SERVICE_SUBJECTS.GATEWAY_ONLINE, {
       at: "2026-01-02T03:04:05.000Z",
     });
-    const frames = await waitForFrames(buffer, "service.register", 1, 5000);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    const frames = buffer.filter((f) => f.subject === "service.register");
     return {
       kind: "returned",
-      re_registered: frames.length >= 1,
+      beacon_ignored: frames.length === 0,
       frames: frames.map(({ subject, payload }) => ({ subject, payload })),
     };
   }

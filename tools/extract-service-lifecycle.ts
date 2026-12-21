@@ -60,7 +60,7 @@ const CATALOG: Array<{ id: string; input: LifecycleScenarioInput }> = [
     input: { op_kind: "unregister", config: { service_version: "9.9.9-fixture", is_behind_scaler: true } } as LifecycleScenarioInput,
   },
   {
-    id: "gateway-online/re-register-on-beacon",
+    id: "gateway-online/beacon-ignored",
     input: { op_kind: "gateway_reconnect", config: {}, with_health_check: false } as LifecycleScenarioInput,
   },
   {
