@@ -2902,6 +2902,27 @@
           "rs": null
         },
         {
+          "name": "entity-list-composition/service-actor/duplicated-registry-no-multiplication",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/service-actor/offline-fallback-most-recent",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-list-composition/service-actor/unmatched-system-actor-falls-back",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
           "name": "entity-list-composition/shaping/nullable-null-projection",
           "ts": true,
           "py": true,
