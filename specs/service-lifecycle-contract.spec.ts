@@ -92,6 +92,19 @@ describe("service lifecycle behavioral contract — extraction and measured orac
     }
   });
 
+  test("the inverted beacon contract is exercised — a sealed gateway_online frame is ignored, convergence is repetition-only", () => {
+    // R.50 end-user result (user-ratified beacon extinction): the platform
+    // no longer carries the beacon mechanism — a sealed gateway_online
+    // frame arriving on the bus (legacy gateway, mixed-fleet strangler
+    // window) produces ZERO re-registration in the observing registrar.
+    // Measured BE-role: fixed-window capture after the published frame.
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    const c = v.cases.find((x: { id: string }) => x.id === "gateway-online/beacon-ignored");
+    expect(c, "gateway-online/beacon-ignored missing from the golden contract").toBeTruthy();
+    expect(c.outcome.beacon_ignored, "the beacon must be ignored — repetition is the only convergence").toBe(true);
+    expect(c.outcome.frames.length, "zero service.register frames captured after the beacon").toBe(0);
+  });
+
   test("the heartbeat contract is exercised — immediate-first proven structurally, unregister fire-and-forget", () => {
     const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
     const imm = v.cases.find((c: { id: string }) => c.id === "heartbeat/immediate-first");

@@ -3206,7 +3206,7 @@
       "negative": false
     },
     {
-      "name": "service-lifecycle/gateway-online/re-register-on-beacon",
+      "name": "service-lifecycle/gateway-online/beacon-ignored",
       "surface": "service-lifecycle",
       "kind": "vector-corpus",
       "negative": false

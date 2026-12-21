@@ -7,12 +7,12 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 
 | surface | ts | py | cs | rs |
 | --- | --- | --- | --- | --- |
-| ext-json | + | + | + | + |
+| ext-json | + | + | + | - |
 | fabric-crypto | + | + | + |  |
 | type-mapping | + | + | + |  |
 | sql-generation | + | + |  |  |
 | http-crud | + | + |  |  |
-| migration-outcomes | - | + |  |  |
+| migration-outcomes | + | - |  |  |
 | write-path | + | + |  |  |
 | read-path | + | + |  |  |
 | events | + | + |  |  |
