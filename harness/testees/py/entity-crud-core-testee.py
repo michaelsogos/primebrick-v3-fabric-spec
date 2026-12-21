@@ -6,6 +6,7 @@ measured semantics). Never masks, never judges."""
 
 import asyncio
 import http.client
+from types import SimpleNamespace
 import json
 import sys
 from pathlib import Path
@@ -84,17 +85,17 @@ def make_echo_service(clonable=False, auditable=False):
     async def purge(uuid, version):
         return {"echo": "purge", "uuid": uuid, "version": version}
 
-    return {
-        "list": list_,
-        "get": get,
-        "create": create,
-        "update": update,
-        "delete": delete,
-        "restore": restore,
-        "purge": purge,
-        "clonable": clonable,
-        "auditable": auditable,
-    }
+    return SimpleNamespace(
+        list=list_,
+        get=get,
+        create=create,
+        update=update,
+        delete=delete,
+        restore=restore,
+        purge=purge,
+        clonable=clonable,
+        auditable=auditable,
+    )
 
 
 CRUD_PERMISSIONS = {

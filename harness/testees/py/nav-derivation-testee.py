@@ -1,8 +1,10 @@
 """
 nav-derivation-testee (python) — thin stdin/stdout adapter over the python
 nav derivation machinery under test (primebrick-v3-sdk-py). The scenario
-documents are snake_case wire-shaped — the python port consumes them
-natively, no mapping layer. Reports raw outcomes — never masks, never judges.
+documents are snake_case wire-shaped — the testee converts them into the
+typed authoring contracts exactly like the reference fixture converts them
+into TS objects (the mapping layer lives in the instrumentation, never in
+the derivation). Reports raw outcomes — never masks, never judges.
 """
 import json
 import sys
@@ -26,9 +28,49 @@ for src, probe in ((_SDK_SRC, "primebrick_sdk"), (_CORE_SRC, "primebrick_core"))
 # RED this wave exists to close.
 try:
     from primebrick_sdk.nav_derivation import derive_entity_nav  # noqa: E402
+    from primebrick_sdk.service_routes import EntityPermissions, EntityRouteDecl  # noqa: E402
 except ImportError as exc:
     print(f"testee fatal: nav derivation machinery missing — {exc}", file=sys.stderr)
     sys.exit(2)
+
+from types import SimpleNamespace  # noqa: E402
+
+
+def to_py_service(service):
+    """Mirror of toTsService — the measurement service is a pure facet
+    carrier (the derivation never invokes methods). No key renaming: python
+    reads the snake_case vocabulary natively; the carrier only needs
+    attribute access, mirroring the object shape production services have."""
+    if service is None:
+        return None
+    return SimpleNamespace(**service)
+
+
+def to_py_permissions(permissions):
+    """The measurement documents carry the single-string shorthand
+    (`"list": "fixture.x"` for `["fixture.x"]`) — truthiness is all the
+    derivation reads, so the shorthand is semantics-preserving. The typed
+    contract accepts lists only: the shorthand normalizes HERE, in the
+    instrumentation, never in the contract."""
+    if not permissions:
+        return EntityPermissions()
+    normalized = {
+        action: [value] if isinstance(value, str) else value
+        for action, value in permissions.items()
+    }
+    return EntityPermissions(**normalized)
+
+
+def to_py_decl(decl):
+    """Mirror of toTsDecl — snake wire documents become the typed authoring
+    contracts the production derivation consumes."""
+    return EntityRouteDecl(
+        entity_name=decl["entity_name"],
+        service=to_py_service(decl.get("service")),
+        permissions=to_py_permissions(decl.get("permissions")),
+        meta=decl.get("meta"),
+        nav=False if decl.get("nav") is False else None,
+    )
 
 
 def format_error(exc: Exception):
@@ -49,7 +91,7 @@ def execute_scenario(scenario):
             "module_code": scenario["opts"]["module_code"],
             "suppress_entities": set(scenario["opts"].get("suppress_entities") or []),
         }
-        derived = derive_entity_nav(scenario["decls"], nav, opts)
+        derived = derive_entity_nav([to_py_decl(d) for d in scenario["decls"]], nav, opts)
         return {"kind": "returned", "result": derived}
     except Exception as exc:
         error, code = format_error(exc)

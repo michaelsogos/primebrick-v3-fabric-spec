@@ -3,6 +3,7 @@ the REAL python make_service_routes composition mounted on the real HTTP server.
 Never masks, never judges."""
 
 import asyncio
+from types import SimpleNamespace
 import http.client
 import json
 import sys
@@ -25,7 +26,15 @@ from primebrick_sdk.auth_config import init_auth_config, load_auth_config  # noq
 from primebrick_sdk.auth_user_serializer import serialize_auth_user_to_headers  # noqa: E402
 from primebrick_sdk.http_server import create_http_server  # noqa: E402
 from primebrick_sdk.rpc_router import RpcRoute  # noqa: E402
-from primebrick_sdk.service_routes import make_service_routes  # noqa: E402
+from primebrick_sdk.service_routes import (  # noqa: E402
+    EntityPermissions,
+    EntityRouteDecl,
+    EntitySpec,
+    ServiceInfo,
+    ServiceRoutesInput,
+    ServiceTag,
+    make_service_routes,
+)
 
 FIXTURE_AUTH_CONFIG = {"mode": "GATEWAY", "gateway": {"headers": {}}}
 _auth_ready = False
@@ -64,7 +73,9 @@ def echo_service():
         return {"echo": "update", "uuid": uuid, "entity": entity}
     async def delete(uuid, version, reasons=None):
         return {"echo": "delete", "uuid": uuid, "version": version}
-    return {"list": list_, "get": get, "create": create, "update": update, "delete": delete, "clonable": False, "auditable": False}
+    return SimpleNamespace(
+        list=list_, get=get, create=create, update=update, delete=delete, clonable=False, auditable=False,
+    )
 
 
 def review_route(input_data, copy=False):
@@ -131,24 +142,28 @@ def fixture_meta(input_data):
 
 def build_handler(input_data):
     rpc_routes = [review_route(input_data), review_route(input_data, True), ping_route()] if input_data.get("construction") == "duplicate-op" else [review_route(input_data), ping_route()]
-    return make_service_routes({
-        "info": {"title": "Fixture Service", "version": "1.0.0", "description": "Service-routes composition fixture"},
-        "schemas": ["fixture"],
-        "server_url": "http://fixture-service.local",
-        "tags": [{"name": "fixture", "description": "Fixture operations"}],
-        "entities": [{
-            "entity_name": "fixture_item",
-            "service": echo_service(),
-            "permissions": {
-                "meta": ["fixture_item.meta"], "list": ["fixture_item.list"], "get": ["fixture_item.get"],
-                "create": ["fixture_item.create"], "update": ["fixture_item.update"], "delete": ["fixture_item.delete"],
-                "export": ["fixture_item.export"],
-            },
-            "meta": fixture_meta(input_data),
-            "spec": {"tag": "fixture_items", "label": "fixture item"},
-        }],
-        "rpc": [rpc_routes],
-    })
+    return make_service_routes(
+        ServiceRoutesInput(
+            info=ServiceInfo(title="Fixture Service", version="1.0.0", description="Service-routes composition fixture"),
+            schemas=["fixture"],
+            server_url="http://fixture-service.local",
+            tags=[ServiceTag(name="fixture", description="Fixture operations")],
+            entities=[
+                EntityRouteDecl(
+                    entity_name="fixture_item",
+                    service=echo_service(),
+                    permissions=EntityPermissions(
+                        meta=["fixture_item.meta"], list=["fixture_item.list"], get=["fixture_item.get"],
+                        create=["fixture_item.create"], update=["fixture_item.update"], delete=["fixture_item.delete"],
+                        export=["fixture_item.export"],
+                    ),
+                    meta=fixture_meta(input_data),
+                    spec=EntitySpec(tag="fixture_items", label="fixture item"),
+                )
+            ],
+            rpc=[rpc_routes],
+        )
+    )
 
 
 def fire_request(port, probe, headers):
