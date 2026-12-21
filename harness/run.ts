@@ -86,7 +86,55 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
   if (file.endsWith(".cs")) {
     return csDockerTesteeCommand(file);
   }
+  // RUST CONFORMANCE — composite testee IN THE PINNED DEV CONTAINER.
+  // Compiled Rust lives in the container on Windows+SAC hosts — same
+  // doctrine canon as the cs lane (unsigned freshly built binaries are
+  // SAC-blocked on host deterministically). Cargo build and execute both
+  // run inside: one spawn, incremental artifacts cached on the host mount
+  // overlay (harness/out/rs-target), the source tree stays read-only.
+  if (file.endsWith(".rs")) {
+    return rsDockerTesteeCommand(file);
+  }
   return { cmd: "bun", args: [file] };
+}
+
+// The rust docker target mirrors the cs one shape-for-shape: read-only
+// source mounts of the lane repo plus the implementation repos the
+// composite path-references, rw overlay for build artifacts only, cargo
+// registry/git cache volumes mirroring the chain invocations, curated env
+// forwarding. stdout is the PROTOCOL channel — build noise surfaces on
+// stderr only when the build fails, then the run dies loud.
+function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
+  const image = process.env.PRIMEBRICK_RS_DOCKER_IMAGE ?? "primebrick-v3-core-rs:dev";
+  const adapterId = file.replace(/\\/g, "/").split("/").pop()!.replace(/\.rs$/, "");
+  const root = resolve(".."); // workspace root — same cwd convention as the python target
+  const rel = relative(root, resolve(file));
+  if (rel.startsWith("..")) throw new Error(`docker target: testee ${file} escapes workspace root ${root}`);
+  // lane-aware, exact mirror of the cs target: the spec repo dir name is
+  // derived from the testee path, never hardcoded — lane worktrees and the
+  // main checkout both resolve, the sibling path math holds at /ws depth.
+  const testeeRepo = rel.split(sep)[0]!;
+  const containerRepo = `/ws/${testeeRepo}`;
+  const args = ["run", "--rm", "-i", "--network", "host"];
+  for (const repo of [testeeRepo, "primebrick-v3-core-rs"]) {
+    args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
+  }
+  args.push("-v", `${join(root, testeeRepo, "harness", "out").replace(/\\/g, "/")}:${containerRepo}/harness/out:rw`);
+  args.push("-v", "primebrick-rs-cargo-registry:/usr/local/cargo/registry");
+  args.push("-v", "primebrick-rs-cargo-git:/usr/local/cargo/git");
+  // env forwarding — curated, never wholesale: identical rule to the other
+  // docker targets (service-coordinate suffixes only).
+  const forwarded = new Map<string, string>();
+  const plumbed = plumbedDatabaseUrl();
+  if (plumbed) forwarded.set("DATABASE_URL", plumbed);
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v && /(_URL|_HOST|_PORT)$/.test(k)) forwarded.set(k, v);
+  }
+  for (const [k, v] of forwarded) args.push("-e", `${k}=${v}`);
+  const target = `${containerRepo}/harness/out/rs-target`;
+  const script = `CARGO_TARGET_DIR=${target} cargo build --release --locked --manifest-path ${containerRepo}/harness/testees/rs/Cargo.toml > /tmp/rs-testee-build.log 2>&1 || { cat /tmp/rs-testee-build.log >&2; exit 1; }; exec ${target}/release/rs-testee ${adapterId}`;
+  args.push(image, "bash", "-c", script);
+  return { cmd: "docker", args };
 }
 
 // Docker preflight — enforcement, not convenience. A missing daemon or image

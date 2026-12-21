@@ -1,0 +1,19 @@
+# Composite conformance testee (plan §10.5) — harness tooling, never shipped.
+# References the sibling implementation crate for SOURCE, mirroring the
+# "implementation is the input, never a copy" doctrine. The wire codec under
+# test also carries the protocol transport — dogfooding, zero exemptions:
+# transport descriptor integers are always inside the safe domain.
+[package]
+name = "primebrick-fabricspec-testees"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+[dependencies]
+primebrick-core = { path = "../../../../primebrick-v3-core-rs" }
+
+[[bin]]
+name = "rs-testee"
+path = "src/main.rs"

@@ -1,0 +1,109 @@
+//! Composite conformance testee (plan §10.5) — harness tooling, never
+//! shipped. Reads the JSON-lines batch protocol on stdin, dispatches each
+//! request to the adapter named by argv[1], writes response lines on
+//! stdout. Zero judgment: the runner alone decides what is expected.
+//!
+//! Protocol transport is carried by the ext-json codec under test itself —
+//! dogfooding, zero exemptions: transport descriptor integers live inside
+//! the safe domain by contract, so parse-time retyping can never corrupt
+//! the protocol. Responses serialize through the same codec — compact,
+//! insertion-ordered.
+//!
+//! Panic discipline: a panic inside an adapter is caught per-request and
+//! reported as the error text — the batch must survive to report every
+//! case (a dead testee degrades the remaining cases into protocol garbage,
+//! which is strictly less information). The process still exits 0 after
+//! stdin closes, whatever happened case-wise — protocol contract.
+
+use std::io::{BufRead, Write};
+
+use primebrick_core::{ext_json_parse, ext_json_stringify, Value};
+
+#[path = "../ext-json.rs"]
+mod ext_json_adapter;
+
+fn main() {
+    let adapter = std::env::args().nth(1).unwrap_or_default();
+    let stdin = std::io::stdin();
+    let stdout = std::io::stdout();
+    let mut out = stdout.lock();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else { break };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let response = handle(&adapter, &line);
+        let _ = out.write_all(response.as_bytes());
+        let _ = out.write_all(b"\n");
+        let _ = out.flush();
+    }
+}
+
+fn handle(adapter: &str, line: &str) -> String {
+    // A malformed request envelope is a harness/testee bug — but the exit-0
+    // contract holds: report it as the request's error outcome when the id
+    // is recoverable, otherwise as the unidentifiable sentinel.
+    let parsed = ext_json_parse(line);
+    let (id, op, input) = match &parsed {
+        Ok(Value::Object(req)) => {
+            let id = req
+                .get("id")
+                .and_then(|v| v.as_str())
+                .unwrap_or("unidentifiable")
+                .to_string();
+            let op = req
+                .get("op")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let input = req.get("input").cloned().unwrap_or(Value::Null);
+            (id, op, input)
+        }
+        _ => ("unidentifiable".to_string(), String::new(), Value::Null),
+    };
+    let outcome = if parsed.is_err() {
+        Err(format!(
+            "request envelope did not parse: {}",
+            parsed.unwrap_err()
+        ))
+    } else {
+        let op_ref = op.as_str();
+        let input_ref = &input;
+        std::panic::catch_unwind(move || dispatch(adapter, op_ref, input_ref))
+            .unwrap_or_else(|panic| Err(panic_text(panic)))
+    };
+    respond(&id, outcome)
+}
+
+fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
+    match adapter {
+        "ext-json" => ext_json_adapter::execute(op, input),
+        other => Err(format!("unknown adapter '{other}'")),
+    }
+}
+
+fn panic_text(panic: Box<dyn std::any::Any + Send>) -> String {
+    if let Some(s) = panic.downcast_ref::<&str>() {
+        format!("panic: {s}")
+    } else if let Some(s) = panic.downcast_ref::<String>() {
+        format!("panic: {s}")
+    } else {
+        "panic: <untyped>".to_string()
+    }
+}
+
+fn respond(id: &str, outcome: Result<Value, String>) -> String {
+    let body = match outcome {
+        Ok(output) => Value::object([
+            ("id".to_string(), Value::string(id)),
+            ("ok".to_string(), Value::Bool(true)),
+            ("output".to_string(), output),
+        ]),
+        Err(error) => Value::object([
+            ("id".to_string(), Value::string(id)),
+            ("ok".to_string(), Value::Bool(false)),
+            ("error".to_string(), Value::string(error)),
+        ]),
+    };
+    ext_json_stringify(&body, None)
+}
