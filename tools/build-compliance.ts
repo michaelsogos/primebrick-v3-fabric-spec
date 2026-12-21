@@ -87,6 +87,10 @@ const CS_TESTEES: Record<string, string> = {
   // CS-W02 MG1 — converted surface (class-A pipeline, coverage 0 unresolved):
   // 13/13 real containerized execution already green before this line existed.
   "schema-domain": "harness/testees/cs/schema-domain.cs",
+  // CS-W03 batch-12 — the entity-declaration surface: 66/66 real containerized
+  // execution already green before this line existed (the attribute path is
+  // proven end-to-end — native C# attributes derive byte-conformant metadata).
+  "entity-meta-derivation": "harness/testees/cs/entity-meta-derivation.cs",
 };
 // RS-W02 — registered after the fact, same doctrine as cs: the 45/45 real
 // containerized execution was already green before this table existed

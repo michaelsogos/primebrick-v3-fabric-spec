@@ -36,9 +36,13 @@ describe("oracle repair — noise eliminated, truth visible", () => {
     expect(s.totals_py).toEqual({ pass: 9, fail: 0 });
   });
 
-  test("cs expansion is real and visible: exactly the four ratified surfaces carry container measurement, all green", () => {
+  test("cs expansion is real and visible: exactly the ratified surfaces carry container measurement, all green", () => {
+    // registration-after-the-fact record, same doctrine as build-compliance
+    // CS_TESTEES: a surface joins exactly when its real containerized execution
+    // is already green — entity-meta-derivation is the CS-W03 batch-12 landing
+    // (66/66 byte-exact, attribute path proven end-to-end).
     const withCs = matrix().surfaces.filter((x: { totals_cs?: unknown }) => x.totals_cs != null).map((x: { surface: string }) => x.surface).sort();
-    expect(withCs).toEqual(["ext-json", "fabric-crypto", "schema-domain", "type-mapping"]);
+    expect(withCs).toEqual(["entity-meta-derivation", "ext-json", "fabric-crypto", "schema-domain", "type-mapping"]);
     for (const x of matrix().surfaces) {
       if (x.totals_cs != null) expect(x.totals_cs.fail, `${x.surface} cs must be all-green`).toBe(0);
     }
