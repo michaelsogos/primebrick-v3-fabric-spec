@@ -5,17 +5,17 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-20T23:00:56.935Z",
+      "measured_at": "2026-12-21T12:47:30.215Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:02:52.898Z",
+      "measured_at_py": "2026-12-21T12:49:34.663Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T23:05:35.361Z",
+      "measured_at_cs": "2026-12-21T12:54:00.800Z",
       "totals_cs": {
         "pass": 45,
         "fail": 0
@@ -340,17 +340,17 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-20T23:00:57.933Z",
+      "measured_at": "2026-12-21T12:47:32.412Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:02:54.585Z",
+      "measured_at_py": "2026-12-21T12:49:37.228Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T21:55:09.699Z",
+      "measured_at_cs": "2026-12-21T12:54:17.138Z",
       "totals_cs": {
         "pass": 16,
         "fail": 0
@@ -472,17 +472,17 @@
     },
     {
       "surface": "type-mapping",
-      "measured_at": "2026-12-20T23:01:03.987Z",
+      "measured_at": "2026-12-21T12:47:39.492Z",
       "totals": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:05.841Z",
+      "measured_at_py": "2026-12-21T12:49:53.263Z",
       "totals_py": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T21:55:16.754Z",
+      "measured_at_cs": "2026-12-21T12:54:32.519Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
@@ -751,12 +751,12 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-20T23:00:58.933Z",
+      "measured_at": "2026-12-21T12:47:33.929Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:02:56.329Z",
+      "measured_at_py": "2026-12-21T12:49:40.204Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -824,12 +824,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-20T23:01:06.069Z",
+      "measured_at": "2026-12-21T12:47:41.390Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:02:58.471Z",
+      "measured_at_py": "2026-12-21T12:49:43.306Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -918,58 +918,58 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-20T23:01:07.547Z",
+      "measured_at": "2026-12-21T12:47:42.746Z",
       "totals": {
-        "pass": 3,
-        "fail": 8
+        "pass": 11,
+        "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:08.313Z",
+      "measured_at_py": "2026-12-21T12:49:57.627Z",
       "totals_py": {
-        "pass": 3,
-        "fail": 8
+        "pass": 11,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
       "cases": [
         {
           "name": "migration-outcomes/apply/fresh-boot",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -989,8 +989,8 @@
         },
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -1003,8 +1003,8 @@
         },
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
-          "ts": false,
-          "py": false,
+          "ts": true,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -1012,12 +1012,12 @@
     },
     {
       "surface": "write-path",
-      "measured_at": "2026-12-20T23:01:11.234Z",
+      "measured_at": "2026-12-21T12:47:46.325Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:10.753Z",
+      "measured_at_py": "2026-12-21T12:50:01.083Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
@@ -1099,12 +1099,12 @@
     },
     {
       "surface": "read-path",
-      "measured_at": "2026-12-20T23:01:23.937Z",
+      "measured_at": "2026-12-21T12:48:02.730Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:24.757Z",
+      "measured_at_py": "2026-12-21T12:50:24.784Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
@@ -1235,12 +1235,12 @@
     },
     {
       "surface": "events",
-      "measured_at": "2026-12-20T23:01:36.134Z",
+      "measured_at": "2026-12-21T12:48:15.459Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:41.889Z",
+      "measured_at_py": "2026-12-21T12:51:00.981Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -1294,17 +1294,17 @@
     },
     {
       "surface": "schema-domain",
-      "measured_at": "2026-12-20T23:01:37.267Z",
+      "measured_at": "2026-12-21T12:48:16.700Z",
       "totals": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:44.522Z",
+      "measured_at_py": "2026-12-21T12:51:04.734Z",
       "totals_py": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-20T21:55:28.245Z",
+      "measured_at_cs": "2026-12-21T12:54:44.259Z",
       "totals_cs": {
         "pass": 13,
         "fail": 0
@@ -1405,12 +1405,12 @@
     },
     {
       "surface": "service-lifecycle",
-      "measured_at": "2026-12-20T23:01:39.049Z",
+      "measured_at": "2026-12-21T12:48:18.612Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:46.998Z",
+      "measured_at_py": "2026-12-21T12:51:09.155Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
@@ -1471,12 +1471,12 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-20T23:01:00.831Z",
+      "measured_at": "2026-12-21T12:47:36.005Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:00.804Z",
+      "measured_at_py": "2026-12-21T12:49:46.025Z",
       "totals_py": {
         "pass": 1,
         "fail": 0
@@ -1495,12 +1495,12 @@
     },
     {
       "surface": "config-resolution",
-      "measured_at": "2026-12-20T23:01:45.774Z",
+      "measured_at": "2026-12-21T12:48:25.281Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:54.429Z",
+      "measured_at_py": "2026-12-21T12:51:18.401Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -1575,12 +1575,12 @@
     },
     {
       "surface": "auth-gateway-identity",
-      "measured_at": "2026-12-20T23:01:46.746Z",
+      "measured_at": "2026-12-21T12:48:26.308Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:56.806Z",
+      "measured_at_py": "2026-12-21T12:51:21.944Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -1655,12 +1655,12 @@
     },
     {
       "surface": "http-server-boot",
-      "measured_at": "2026-12-20T23:01:49.362Z",
+      "measured_at": "2026-12-21T12:48:29.105Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:01.628Z",
+      "measured_at_py": "2026-12-21T12:51:29.929Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -1749,12 +1749,12 @@
     },
     {
       "surface": "rpc-route-dispatch",
-      "measured_at": "2026-12-20T23:01:50.971Z",
+      "measured_at": "2026-12-21T12:48:30.687Z",
       "totals": {
         "pass": 18,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:04.428Z",
+      "measured_at_py": "2026-12-21T12:51:34.423Z",
       "totals_py": {
         "pass": 18,
         "fail": 0
@@ -1892,12 +1892,12 @@
     },
     {
       "surface": "route-auth-rbac",
-      "measured_at": "2026-12-20T23:01:52.497Z",
+      "measured_at": "2026-12-21T12:48:32.220Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:06.902Z",
+      "measured_at_py": "2026-12-21T12:51:38.432Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -1972,12 +1972,12 @@
     },
     {
       "surface": "route-apikey-auth",
-      "measured_at": "2026-12-20T23:01:54.094Z",
+      "measured_at": "2026-12-21T12:48:33.776Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:09.285Z",
+      "measured_at_py": "2026-12-21T12:51:41.844Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
@@ -2059,12 +2059,12 @@
     },
     {
       "surface": "route-mfa-stepup",
-      "measured_at": "2026-12-20T23:01:55.748Z",
+      "measured_at": "2026-12-21T12:48:35.280Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:11.644Z",
+      "measured_at_py": "2026-12-21T12:51:45.005Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
@@ -2132,12 +2132,12 @@
     },
     {
       "surface": "route-sse-stream",
-      "measured_at": "2026-12-20T23:01:57.246Z",
+      "measured_at": "2026-12-21T12:48:36.888Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:14.127Z",
+      "measured_at_py": "2026-12-21T12:51:48.512Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
@@ -2198,12 +2198,12 @@
     },
     {
       "surface": "route-traffic-enforcement",
-      "measured_at": "2026-12-20T23:01:58.679Z",
+      "measured_at": "2026-12-21T12:48:38.674Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:16.605Z",
+      "measured_at_py": "2026-12-21T12:51:52.726Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
@@ -2334,12 +2334,12 @@
     },
     {
       "surface": "entity-crud-core",
-      "measured_at": "2026-12-20T23:02:00.513Z",
+      "measured_at": "2026-12-21T12:48:40.603Z",
       "totals": {
         "pass": 14,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:19.088Z",
+      "measured_at_py": "2026-12-21T12:51:56.630Z",
       "totals_py": {
         "pass": 14,
         "fail": 0
@@ -2449,12 +2449,12 @@
     },
     {
       "surface": "entity-extended-ops",
-      "measured_at": "2026-12-20T23:02:06.338Z",
+      "measured_at": "2026-12-21T12:48:47.298Z",
       "totals": {
         "pass": 21,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:21.605Z",
+      "measured_at_py": "2026-12-21T12:52:01.776Z",
       "totals_py": {
         "pass": 21,
         "fail": 0
@@ -2613,12 +2613,12 @@
     },
     {
       "surface": "entity-list-composition",
-      "measured_at": "2026-12-20T23:02:02.519Z",
+      "measured_at": "2026-12-21T12:48:42.985Z",
       "totals": {
         "pass": 39,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:29.190Z",
+      "measured_at_py": "2026-12-21T12:50:44.009Z",
       "totals_py": {
         "pass": 39,
         "fail": 0
@@ -2903,12 +2903,12 @@
     },
     {
       "surface": "entity-meta-merge",
-      "measured_at": "2026-12-20T23:02:03.548Z",
+      "measured_at": "2026-12-21T12:48:44.196Z",
       "totals": {
         "pass": 5,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:31.474Z",
+      "measured_at_py": "2026-12-21T12:50:48.070Z",
       "totals_py": {
         "pass": 5,
         "fail": 0
@@ -2955,12 +2955,12 @@
     },
     {
       "surface": "nav-derivation",
-      "measured_at": "2026-12-20T23:02:04.534Z",
+      "measured_at": "2026-12-21T12:48:45.306Z",
       "totals": {
         "pass": 19,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:34.431Z",
+      "measured_at_py": "2026-12-21T12:50:51.951Z",
       "totals_py": {
         "pass": 19,
         "fail": 0
@@ -3105,12 +3105,12 @@
     },
     {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-20T23:02:08.948Z",
+      "measured_at": "2026-12-21T12:48:50.144Z",
       "totals": {
         "pass": 35,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:25.254Z",
+      "measured_at_py": "2026-12-21T12:52:07.492Z",
       "totals_py": {
         "pass": 35,
         "fail": 0
@@ -3367,12 +3367,12 @@
     },
     {
       "surface": "service-routes-composition",
-      "measured_at": "2026-12-20T23:02:10.994Z",
+      "measured_at": "2026-12-21T12:48:51.949Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:28.222Z",
+      "measured_at_py": "2026-12-21T12:52:10.748Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3426,12 +3426,12 @@
     },
     {
       "surface": "microservice-boot-env",
-      "measured_at": "2026-12-20T23:02:12.153Z",
+      "measured_at": "2026-12-21T12:48:52.909Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:30.984Z",
+      "measured_at_py": "2026-12-21T12:52:13.667Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3506,12 +3506,12 @@
     },
     {
       "surface": "message-key-provider",
-      "measured_at": "2026-12-20T23:02:13.101Z",
+      "measured_at": "2026-12-21T12:48:53.845Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:33.871Z",
+      "measured_at_py": "2026-12-21T12:52:17.270Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3565,12 +3565,12 @@
     },
     {
       "surface": "secret-vault-reader",
-      "measured_at": "2026-12-20T23:02:14.596Z",
+      "measured_at": "2026-12-21T12:48:55.601Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:04:36.935Z",
+      "measured_at_py": "2026-12-21T12:52:22.338Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3624,12 +3624,12 @@
     },
     {
       "surface": "boot-orchestration",
-      "measured_at": "2026-12-20T23:02:49.165Z",
+      "measured_at": "2026-12-21T12:49:30.079Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:05:12.469Z",
+      "measured_at_py": "2026-12-21T12:53:09.754Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3704,12 +3704,12 @@
     },
     {
       "surface": "logger-format",
-      "measured_at": "2026-12-20T23:02:51.265Z",
+      "measured_at": "2026-12-21T12:49:32.437Z",
       "totals": {
         "pass": 15,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:05:25.825Z",
+      "measured_at_py": "2026-12-21T12:53:41.630Z",
       "totals_py": {
         "pass": 15,
         "fail": 0
@@ -3826,12 +3826,12 @@
     },
     {
       "surface": "http-provenance",
-      "measured_at": "2026-12-20T23:01:47.941Z",
+      "measured_at": "2026-12-21T12:48:27.646Z",
       "totals": {
         "pass": 25,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:59.057Z",
+      "measured_at_py": "2026-12-21T12:51:26.196Z",
       "totals_py": {
         "pass": 25,
         "fail": 0
@@ -4018,12 +4018,12 @@
     },
     {
       "surface": "entity-meta-derivation",
-      "measured_at": "2026-12-20T23:01:01.846Z",
+      "measured_at": "2026-12-21T12:47:37.132Z",
       "totals": {
         "pass": 66,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:02.516Z",
+      "measured_at_py": "2026-12-21T12:49:48.514Z",
       "totals_py": {
         "pass": 0,
         "fail": 66
@@ -4497,12 +4497,12 @@
     },
     {
       "surface": "schema-ddl-generation",
-      "measured_at": "2026-12-20T23:01:02.875Z",
+      "measured_at": "2026-12-21T12:47:38.326Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:04.056Z",
+      "measured_at_py": "2026-12-21T12:49:50.664Z",
       "totals_py": {
         "pass": 0,
         "fail": 8
@@ -4570,12 +4570,12 @@
     },
     {
       "surface": "write-modes-runtime",
-      "measured_at": "2026-12-20T23:01:15.760Z",
+      "measured_at": "2026-12-21T12:47:51.154Z",
       "totals": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:13.233Z",
+      "measured_at_py": "2026-12-21T12:50:04.939Z",
       "totals_py": {
         "pass": 1,
         "fail": 12
@@ -4678,12 +4678,12 @@
     },
     {
       "surface": "ref-display-joins",
-      "measured_at": "2026-12-20T23:01:17.253Z",
+      "measured_at": "2026-12-21T12:47:52.977Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:15.610Z",
+      "measured_at_py": "2026-12-21T12:50:08.772Z",
       "totals_py": {
         "pass": 0,
         "fail": 7
@@ -4744,12 +4744,12 @@
     },
     {
       "surface": "iana-pair-validation",
-      "measured_at": "2026-12-20T23:01:18.971Z",
+      "measured_at": "2026-12-21T12:47:54.823Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:17.129Z",
+      "measured_at_py": "2026-12-21T12:50:10.645Z",
       "totals_py": {
         "pass": 5,
         "fail": 3
@@ -4817,12 +4817,12 @@
     },
     {
       "surface": "sequence-runtime",
-      "measured_at": "2026-12-20T23:01:20.703Z",
+      "measured_at": "2026-12-21T12:47:56.751Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:19.666Z",
+      "measured_at_py": "2026-12-21T12:50:14.561Z",
       "totals_py": {
         "pass": 1,
         "fail": 8
@@ -4897,12 +4897,12 @@
     },
     {
       "surface": "cache-runtime",
-      "measured_at": "2026-12-20T23:01:22.529Z",
+      "measured_at": "2026-12-21T12:47:58.692Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-20T23:03:22.156Z",
+      "measured_at_py": "2026-12-21T12:50:18.176Z",
       "totals_py": {
         "pass": 0,
         "fail": 8
@@ -4970,12 +4970,12 @@
     },
     {
       "surface": "entity-authoring-parity",
-      "measured_at": "2026-12-21T09:17:58.506Z",
+      "measured_at": "2026-12-21T12:48:00.681Z",
       "totals": {
         "pass": 3,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T09:18:10.874Z",
+      "measured_at_py": "2026-12-21T12:50:20.930Z",
       "totals_py": {
         "pass": 3,
         "fail": 0

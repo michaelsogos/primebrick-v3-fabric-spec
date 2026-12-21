@@ -3,6 +3,7 @@ REAL python make_entity_router export route, specular to the reference
 fixture. Never masks, never judges."""
 
 import asyncio
+from types import SimpleNamespace
 import http.client
 import json
 import os
@@ -132,16 +133,16 @@ def make_echo_service(rows):
     async def delete(uuid, version):
         return {"echo": "delete", "uuid": uuid, "version": version}
 
-    return {
-        "list": list_,
-        "stream": stream,
-        "get": get,
-        "create": create,
-        "update": update,
-        "delete": delete,
-        "clonable": False,
-        "auditable": False,
-    }
+    return SimpleNamespace(
+        list=list_,
+        stream=stream,
+        get=get,
+        create=create,
+        update=update,
+        delete=delete,
+        clonable=False,
+        auditable=False,
+    )
 
 
 EXPORT_PERMISSIONS = {

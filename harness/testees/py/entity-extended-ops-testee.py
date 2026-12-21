@@ -4,6 +4,7 @@ fixture: capability presence declared per scenario (audit_actors/check_exists),
 extended echo service. Never masks, never judges."""
 
 import asyncio
+from types import SimpleNamespace
 import http.client
 import json
 import sys
@@ -104,35 +105,35 @@ def make_echo_service(inp):
     async def audit(uuid, page, limit):
         return {"echo": "audit", "uuid": uuid, "page": page, "limit": limit}
 
-    svc = {
-        "list": list_,
-        "get": get,
-        "create": create,
-        "update": update,
-        "delete": delete,
-        "restore": restore,
-        "purge": purge,
-        "bulk_delete": bulk_delete,
-        "bulk_restore": bulk_restore,
-        "bulk_update": bulk_update,
-        "duplicate": duplicate,
-        "audit": audit,
-        "clonable": svc_in.get("clonable") is True,
-        "auditable": svc_in.get("auditable") is True,
-    }
+    svc = SimpleNamespace(
+        list=list_,
+        get=get,
+        create=create,
+        update=update,
+        delete=delete,
+        restore=restore,
+        purge=purge,
+        bulk_delete=bulk_delete,
+        bulk_restore=bulk_restore,
+        bulk_update=bulk_update,
+        duplicate=duplicate,
+        audit=audit,
+        clonable=svc_in.get("clonable") is True,
+        auditable=svc_in.get("auditable") is True,
+    )
     if svc_in.get("audit_actors") is True:
 
         async def audit_actors(q):
             return {"echo": "audit_actors", "query": q}
 
-        svc["audit_actors"] = audit_actors
+        svc.audit_actors = audit_actors
     if svc_in.get("check_exists") is True:
         result = svc_in.get("check_exists_result") is True
 
         async def check_exists(_filters):
             return result
 
-        svc["check_exists"] = check_exists
+        svc.check_exists = check_exists
     return svc
 
 

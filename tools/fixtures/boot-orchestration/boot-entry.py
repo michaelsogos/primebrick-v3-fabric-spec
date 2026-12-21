@@ -23,6 +23,8 @@ for src, probe in (
     sys.path.insert(0, str(src))
 
 from primebrick_sdk.create_microservice import create_microservice  # noqa: E402
+from primebrick_sdk.service_routes import EntityPermissions, EntityRouteDecl  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 from primebrick_sdk.rpc_router import RpcRoute, make_rpc_router  # noqa: E402
 
 SCENARIO = os.environ.get("BOOT_SCENARIO", "boot-happy")
@@ -152,7 +154,9 @@ def _probe_sync(path: str) -> dict:
 
 async def main() -> None:
     branded = make_rpc_router([ping_route()])
-    branded.entity_decls = [{"entity_name": "fixture_item", "meta": None}]
+    branded.entity_decls = [
+        EntityRouteDecl(entity_name="fixture_item", service=SimpleNamespace(), permissions=EntityPermissions(), meta=None)
+    ]
 
     use_db_patches = SCENARIO in ("degraded", "remediation")
     route_handler = (lambda req, res: _false(req, res)) if SCENARIO == "unbranded" else branded
