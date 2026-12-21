@@ -4967,6 +4967,44 @@
           "rs": null
         }
       ]
+    },
+    {
+      "surface": "entity-authoring-parity",
+      "measured_at": "2026-12-21T09:17:58.506Z",
+      "totals": {
+        "pass": 3,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-21T09:18:10.874Z",
+      "totals_py": {
+        "pass": 3,
+        "fail": 0
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "cases": [
+        {
+          "name": "entity-authoring-parity/entity/apikey-audit-only",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-authoring-parity/entity/customer-full",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-authoring-parity/entity/telemetry-plain",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
     }
   ]
 }

@@ -690,6 +690,7 @@ if (golden.surface === "ref-display-joins") await driveScenarioSurface("ref-disp
 if (golden.surface === "iana-pair-validation") await driveScenarioSurface("iana-pair-validation", "iana-pair-run", "iana-pair-outcome");
 if (golden.surface === "sequence-runtime") await driveScenarioSurface("sequence-runtime", "sequence-run", "sequence-outcome");
 if (golden.surface === "cache-runtime") await driveScenarioSurface("cache-runtime", "cache-run", "cache-outcome");
+if (golden.surface === "entity-authoring-parity") await driveScenarioSurface("entity-authoring-parity", "authoring-project", "authoring-projection");
 if (golden.surface === "events") await driveScenarioSurface("events", "events-run", "events-outcome");
 if (golden.surface === "schema-domain") await driveScenarioSurface("schema-domain", "schema-domain-run", "schema-domain-outcome");
 if (golden.surface === "service-lifecycle") await driveScenarioSurface("service-lifecycle", "service-lifecycle-run", "service-lifecycle-outcome");

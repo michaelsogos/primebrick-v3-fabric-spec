@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "surface": "entity-authoring-parity",
+  "generated_by": "tools/extract-authoring-parity.ts — extraction-generated, never hand-written",
+  "cases": [
+    {
+      "id": "entity/customer-full",
+      "input": {
+        "entity": "customer"
+      },
+      "outcome": {
+        "entity_class": "CustomerEntity",
+        "table": "customer",
+        "schema": "crm",
+        "columns": [
+          {
+            "name": "created_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "created_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "updated_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "updated_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "version",
+            "pg_type": "int4",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "version",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "1",
+            "length": null
+          },
+          {
+            "name": "deleted_at",
+            "pg_type": "timestamptz",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": "deleted_at",
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "deleted_by",
+            "pg_type": "text",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": "deleted_by",
+            "ref": "user_profile",
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "vat_number",
+            "pg_type": "varchar(100)",
+            "nullable": false,
+            "key": false,
+            "unique": true,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": 100
+          },
+          {
+            "name": "notes",
+            "pg_type": "text",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "label",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "line_count",
+            "pg_type": "int8",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "active",
+            "pg_type": "boolean",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "placed_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "entity/apikey-audit-only",
+      "input": {
+        "entity": "apikey"
+      },
+      "outcome": {
+        "entity_class": "ApiKeyEntity",
+        "table": "api_key",
+        "schema": "iam",
+        "columns": [
+          {
+            "name": "created_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "created_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "updated_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "updated_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "version",
+            "pg_type": "int4",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "version",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "1",
+            "length": null
+          },
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "prefix",
+            "pg_type": "varchar(16)",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "entity/telemetry-plain",
+      "input": {
+        "entity": "telemetry"
+      },
+      "outcome": {
+        "entity_class": "TelemetryEntity",
+        "table": "telemetry",
+        "schema": "ops",
+        "columns": [
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "payload",
+            "pg_type": "jsonb",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          }
+        ]
+      }
+    }
+  ]
+}
