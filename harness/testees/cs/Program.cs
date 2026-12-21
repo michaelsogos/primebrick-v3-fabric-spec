@@ -41,6 +41,7 @@ internal static class Program
             "type-mapping" => new TypeMappingAdapter(),
             "schema-domain" => new SchemaDomainAdapter(),
             "sql-generation" => new SqlGenerationAdapter(),
+            "entity-meta-derivation" => new EntityMetaDerivationAdapter(),
             _ => null,
         };
         if (adapter is null)
