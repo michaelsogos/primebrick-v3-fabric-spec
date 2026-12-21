@@ -45,11 +45,20 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     // native conformance execution. Blank doctrine unchanged everywhere else:
     // rs null on every case, py null outside the measured surface.
     // CS-W02 evolution (ratified, build-compliance.ts CS_TESTEES): cs is
-    // container-measured on four surfaces — null only outside them.
-    const CS_MEASURED = new Set(["ext-json", "fabric-crypto", "type-mapping", "schema-domain"]);
+    // container-measured on the ratified surfaces — null only outside them.
+    // CS-W03 batch-12: entity-meta-derivation joins (66/66 byte-exact).
+    const CS_MEASURED = new Set(["ext-json", "fabric-crypto", "type-mapping", "schema-domain", "entity-meta-derivation"]);
+    // RS-W02/W03 evolution (ratified, same registration-after-the-fact
+    // doctrine): rs is container-measured on ext-json and fabric-crypto —
+    // null only outside them, the cs honesty shape mirrored exactly.
+    const RS_MEASURED = new Set(["ext-json", "fabric-crypto"]);
     for (const s of matrix.surfaces) {
       for (const c of s.cases) {
-        expect(c.rs == null, `${c.name}/rs must be blank`).toBe(true);
+        if (RS_MEASURED.has(s.surface)) {
+          expect(c.rs === true, `${c.name}/rs must carry the measured truth on the ratified container surfaces`).toBe(true);
+        } else {
+          expect(c.rs == null, `${c.name}/rs must be blank`).toBe(true);
+        }
         if (CS_MEASURED.has(s.surface)) {
           expect(c.cs !== null, `${c.name}/cs must be MEASURED — never blank on the ratified container surfaces`).toBe(true);
         } else {

@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T18:40:44.073Z",
+      "measured_at_rs": "2026-12-21T19:23:40.617Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T18:34:46.022Z",
+      "measured_at_rs": "2026-12-21T19:19:52.461Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -939,10 +939,10 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T18:28:23.830Z",
+      "measured_at_py": "2026-12-21T19:28:00.992Z",
       "totals_py": {
-        "pass": 3,
-        "fail": 8
+        "pass": 11,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -952,42 +952,42 @@
         {
           "name": "migration-outcomes/apply/fresh-boot",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -1008,7 +1008,7 @@
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -1022,7 +1022,7 @@
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -4130,8 +4130,11 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": null,
-      "totals_cs": null,
+      "measured_at_cs": "2026-12-21T18:20:37.791Z",
+      "totals_cs": {
+        "pass": 66,
+        "fail": 0
+      },
       "measured_at_rs": null,
       "totals_rs": null,
       "cases": [
@@ -4139,462 +4142,462 @@
           "name": "entity-meta-derivation/audit-autoderive/auditable-fields",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/audit-trail/class-level-facts",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/calculated/also-physical",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/calculated/expression-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/clone-field/clone-type-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/default/auditable-autoderive",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/default/auto-uuidv7-key",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/default/enum-v4-on-uuid-key",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/default/explicit-overrides-auditable",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/default/mutually-exclusive",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/default/raw-sql-expression",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/deletable-field/deletion-tracking",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/events-config/except-list",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/events-config/full-opt-out",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/field-secured/personal-data-autoderive",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/foreign-key/no-target-key",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/foreign-key/physical-constraint",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/foreign-key/ref-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/foreign-key/target-partitioned",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/combined-with-sequence",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/double-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/non-text-storage",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/on-facet-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/partner-missing",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/partner-not-instant",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-of/self-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/iana-pair/instant-zone-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/index/naming-derivation",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/index/spec-unknown-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/index/where-unknown-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/ownership-edge/user-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition-child-of/child-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition-child-of/custom-parent-ref",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition-child-of/parent-not-entity",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition-child-of/parentref-not-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition-child-of/ref-not-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition-retention/time-axis-lifecycle",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition/multi-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition/non-time-axis",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/partition/unique-missing-key",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/combined-with-sequence",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/double-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/empty-parent",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/non-nullable",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/non-text-storage",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/on-facet-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/parent-missing",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/reason-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/reason-of/self-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/retention/multi-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/retention/non-time-axis",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/retention/off-partition-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/sequence-field/counter-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/sequence/invalid-tz",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/sequence/non-text-storage",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/sequence/on-facet-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/sequence/zero-step",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/unique-index/alive-only-non-deletable",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/unique-index/constraint-binding",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/unique-index/no-members",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/unique-index/where-references-deleted-at",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/unique-index/where-unknown-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/unique/named-without-class-spec",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/write-mode/on-audit-facet",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/write-mode/on-partition-column",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         },
         {
           "name": "entity-meta-derivation/write-once/write-mode-declared",
           "ts": true,
           "py": false,
-          "cs": null,
+          "cs": true,
           "rs": null
         }
       ]
