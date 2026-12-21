@@ -116,7 +116,12 @@ function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const testeeRepo = rel.split(sep)[0]!;
   const containerRepo = `/ws/${testeeRepo}`;
   const args = ["run", "--rm", "-i", "--network", "host"];
-  for (const repo of [testeeRepo, "primebrick-v3-core-rs"]) {
+  // implementation repos the composite path-references — RS-W04 extended
+  // the graph: core-rs now depends on primebrick-decimal-rs (the semantic
+  // Decimal type of the extended value model) and the type-mapping testee
+  // consumes primebrick-v3-dal-rs. Every path-dependency repo must be
+  // mounted or cargo fails manifest resolution inside the container.
+  for (const repo of [testeeRepo, "primebrick-v3-core-rs", "primebrick-v3-dal-rs", "primebrick-decimal-rs"]) {
     args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
   }
   args.push("-v", `${join(root, testeeRepo, "harness", "out").replace(/\\/g, "/")}:${containerRepo}/harness/out:rw`);

@@ -138,5 +138,12 @@ fn describe(value: &Value) -> Value {
                 ("v".to_string(), Value::Object(entries)),
             ])
         }
+        // Semantic kinds never arise on the ext-json surface — the wire
+        // parse produces base kinds only by contract. The arm exists for
+        // enum totality: if one ever appears, its wire shape IS the
+        // degradation (D-RS8) — degrade, then describe.
+        Value::Decimal(_) | Value::Instant(_) | Value::Bytes(_) | Value::Vector(_) => {
+            describe(&value.to_wire())
+        }
     }
 }
