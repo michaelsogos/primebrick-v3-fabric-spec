@@ -457,6 +457,17 @@
       "counts": {
         "cases": 8
       }
+    },
+    {
+      "surface": "entity-authoring-parity",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/entity-authoring-parity/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 3
+      }
     }
   ]
 }

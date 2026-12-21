@@ -131,6 +131,10 @@
     "cache-runtime": {
       "verdict": "designed-red",
       "note": "W8.5 surface: python has no cache machinery at all \u2014 no @Cached fact, no withCache wrapper, no Redis port, no invalidation; reads never populate keys, writes never evict, warns never fire. The red also carries the int8 representation divergence already public in write-modes/sequence-runtime (python tags bigint consciously, the TS pg driver returns strings). The measured red IS the port frontier; flips green as the cache port wave lands"
+    },
+    "entity-authoring-parity": {
+      "verdict": "green",
+      "note": "W-DX.2 surface: the permanent authoring-parity condemnation \u2014 the python authoring layer (W-DX.1) derives the same canonical meta facts as the TS static chain. Designed green: the measurement IS the parity, a red cell means an authoring drift in either chain"
     }
   }
 }
