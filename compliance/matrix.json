@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T20:53:23.641Z",
+      "measured_at_rs": "2026-12-21T21:21:11.858Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T20:53:34.109Z",
+      "measured_at_rs": "2026-12-21T21:21:20.318Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T20:53:38.888Z",
+      "measured_at_rs": "2026-12-21T21:24:33.361Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T20:53:09.454Z",
+      "measured_at_rs": "2026-12-21T21:21:37.351Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -945,92 +945,95 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T20:56:41.223Z",
+      "measured_at_py": "2026-12-21T21:27:04.987Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-21T21:26:37.540Z",
+      "totals_rs": {
+        "pass": 11,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "migration-outcomes/apply/fresh-boot",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/guard/empty-registry-incomplete",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/guard/first-boot-refusal",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/tamper/manifest-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -4136,7 +4139,7 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": "2026-12-21T20:49:18.051Z",
+      "measured_at_cs": "2026-12-21T21:04:27.392Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5107,7 +5110,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T20:53:43.471Z",
+      "measured_at_rs": "2026-12-21T21:24:49.298Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0

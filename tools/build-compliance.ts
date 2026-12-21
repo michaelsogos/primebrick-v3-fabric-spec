@@ -109,6 +109,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W06 — registered after the fact: the 8/8 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "sql-generation": "harness/testees/rs/sql.rs",
+  // RS-W07 — registered after the fact: the 11/11 harness measurement on
+  // live PG exists before this line does, never the reverse.
+  "migration-outcomes": "harness/testees/rs/migrations.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
