@@ -231,6 +231,11 @@ def execute_scenario(scenario):
             return {"kind": "thrown", "error": error_text, "error_code": error_code}
     finally:
         try:
+            # teardown_sql — cleanup for arrange writes OUTSIDE the fixture
+            # schema (e.g. public.service_registry rows), mirroring the TS
+            # executor: same block, same finally position, same substitution.
+            for stmt in scenario.get("arrange", {}).get("teardown_sql", []):
+                conn.execute(stmt.replace("__SCHEMA__", LIST_SCHEMA))
             conn.execute(f'DROP SCHEMA IF EXISTS "{LIST_SCHEMA}" CASCADE')
         except Exception:
             pass

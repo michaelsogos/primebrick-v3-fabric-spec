@@ -2033,6 +2033,198 @@
      }
     }
    }
+  },
+  {
+   "id": "service-actor/duplicated-registry-no-multiplication",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f1','svc-item-1','written by the service',true,'2025-01-01T00:00:00.000Z','system:fabricsvc','2025-01-01T00:00:00.000Z','system:fabricsvc',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f2','svc-item-2','written by the service',true,'2025-01-01T00:00:00.000Z','system:fabricsvc','2025-01-02T00:00:00.000Z','system:fabricsvc',1,NULL,NULL)",
+      "INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc','http://fabric-svc-old-host:9999','fabric-svc-OLD-offline','offline','2025-01-01T00:00:00.000Z')",
+      "INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc','http://fabric-svc-new-host:9998','fabric-svc-NEW-online','online','2025-01-02T00:00:00.000Z')"
+     ],
+     "teardown_sql": [
+      "DELETE FROM public.service_registry WHERE code = 'fabricsvc'"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "svc-item-2",
+       "description": "written by the service",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "system:fabricsvc",
+       "updated_at": "<ts-2>",
+       "updated_by": "system:fabricsvc",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fabric-svc-NEW-online",
+       "created_by_ref_entity": "service_registry",
+       "created_by_ref_key": "fabricsvc",
+       "updated_by_name": "fabric-svc-NEW-online",
+       "updated_by_ref_entity": "service_registry",
+       "updated_by_ref_key": "fabricsvc",
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "svc-item-1",
+       "description": "written by the service",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "system:fabricsvc",
+       "updated_at": "<ts-1>",
+       "updated_by": "system:fabricsvc",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fabric-svc-NEW-online",
+       "created_by_ref_entity": "service_registry",
+       "created_by_ref_key": "fabricsvc",
+       "updated_by_name": "fabric-svc-NEW-online",
+       "updated_by_ref_entity": "service_registry",
+       "updated_by_ref_key": "fabricsvc",
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "service-actor/offline-fallback-most-recent",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f3','svc-item-3','written by the service',true,'2025-01-01T00:00:00.000Z','system:fabricsvc2','2025-01-01T00:00:00.000Z','system:fabricsvc2',1,NULL,NULL)",
+      "INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc2','http://fabric-svc2-older:9997','fabric-svc2-OLDER','offline','2025-01-01T00:00:00.000Z')",
+      "INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc2','http://fabric-svc2-newer:9996','fabric-svc2-NEWER','offline','2025-01-03T00:00:00.000Z')"
+     ],
+     "teardown_sql": [
+      "DELETE FROM public.service_registry WHERE code = 'fabricsvc2'"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "svc-item-3",
+       "description": "written by the service",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "system:fabricsvc2",
+       "updated_at": "<ts-1>",
+       "updated_by": "system:fabricsvc2",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "fabric-svc2-NEWER",
+       "created_by_ref_entity": "service_registry",
+       "created_by_ref_key": "fabricsvc2",
+       "updated_by_name": "fabric-svc2-NEWER",
+       "updated_by_ref_entity": "service_registry",
+       "updated_by_ref_key": "fabricsvc2",
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "service-actor/unmatched-system-actor-falls-back",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f4','svc-item-4','written by a ghost service',true,'2025-01-01T00:00:00.000Z','system:ghostsvc','2025-01-01T00:00:00.000Z','system:ghostsvc',1,NULL,NULL)"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {}
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "svc-item-4",
+       "description": "written by a ghost service",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "system:ghostsvc",
+       "updated_at": "<ts-1>",
+       "updated_by": "system:ghostsvc",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "created_by_name": "system:ghostsvc",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "system:ghostsvc",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
   }
  ]
 }

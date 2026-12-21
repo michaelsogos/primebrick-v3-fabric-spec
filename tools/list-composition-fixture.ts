@@ -106,7 +106,15 @@ export interface ListQueryDesc {
   deleted_records?: unknown;
 }
 export interface ListScenario {
-  arrange?: { sql: string[] };
+  arrange?: {
+    sql: string[];
+    /** Post-scenario cleanup for arrange statements that write OUTSIDE the
+     *  fixture schema (e.g. `public.service_registry` rows — the schema drop
+     *  cannot reach them). Executed in the executor's `finally` — cleanup is
+     *  guaranteed even when the op throws. Mirror-honored: the python testee
+     *  executes the same block, same position, same semantics. */
+    teardown_sql?: string[];
+  };
   op: { kind: "list"; query: ListQueryDesc };
 }
 
@@ -167,6 +175,9 @@ export async function executeListScenario(pool: pg.Pool, scenario: ListScenario)
     return { kind: "thrown", error: `${e.name}: ${e.message}`, error_code: e.code ?? null };
   } finally {
     await dal.close();
+    for (const stmt of scenario.arrange?.teardown_sql ?? []) {
+      await pool.query(stmt.replaceAll("__SCHEMA__", LIST_SCHEMA));
+    }
     await pool.query(`DROP SCHEMA IF EXISTS "${LIST_SCHEMA}" CASCADE`);
   }
 }
