@@ -88,6 +88,12 @@ const CS_TESTEES: Record<string, string> = {
   // 13/13 real containerized execution already green before this line existed.
   "schema-domain": "harness/testees/cs/schema-domain.cs",
 };
+// RS-W02 — registered after the fact, same doctrine as cs: the 45/45 real
+// containerized execution was already green before this table existed
+// (registration after measurement, never before — plan §7.2).
+const RS_TESTEES: Record<string, string> = {
+  "ext-json": "harness/testees/rs/ext-json.rs",
+};
 
 const PY_TESTEES: Record<string, string> = {
   "ext-json": "harness/testees/py/ext-json-testee.py",
@@ -179,6 +185,18 @@ if (!emitOnly) {
     const report = JSON.parse(readFileSync(out, "utf8"));
     console.log(`  ${surface} [cs]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
   }
+  for (const [surface, testee] of Object.entries(RS_TESTEES)) {
+    const golden = HARNESS_SURFACES.find((h) => h.surface === surface)?.golden;
+    if (!golden) continue;
+    const out = `${OUT_DIR}/${surface}.rs.json`;
+    spawnSync("bun", ["harness/run.ts", golden, testee, out], { encoding: "utf8", timeout: 600_000 });
+    if (!existsSync(out)) {
+      console.warn(`  ${surface} [rs]: no report — dockerized rs measurement unavailable on this machine`);
+      continue;
+    }
+    const report = JSON.parse(readFileSync(out, "utf8"));
+    console.log(`  ${surface} [rs]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
+  }
 }
 
 // ── phase 2: deterministic emission from the reports ────────────────────────
@@ -221,6 +239,11 @@ for (const surface of Object.keys(CS_TESTEES)) {
   const p = `${OUT_DIR}/${surface}.cs.json`;
   if (existsSync(p)) csReports.set(surface, JSON.parse(readFileSync(p, "utf8")) as Report);
 }
+const rsReports = new Map<string, Report>();
+for (const surface of Object.keys(RS_TESTEES)) {
+  const p = `${OUT_DIR}/${surface}.rs.json`;
+  if (existsSync(p)) rsReports.set(surface, JSON.parse(readFileSync(p, "utf8")) as Report);
+}
 
 const surfaces: unknown[] = [];
 for (const surface of surfaceOrder) {
@@ -230,6 +253,8 @@ for (const surface of surfaceOrder) {
   const pyById = new Map((pyReport?.cases ?? []).map((c) => [c.id, c.verdict]));
   const csReport = csReports.get(surface) ?? null;
   const csById = new Map((csReport?.cases ?? []).map((c) => [c.id, c.verdict]));
+  const rsReport = rsReports.get(surface) ?? null;
+  const rsById = new Map((rsReport?.cases ?? []).map((c) => [c.id, c.verdict]));
   const cases = registry.cases
     .filter((c) => c.surface === surface)
     .map((c) => {
@@ -240,7 +265,9 @@ for (const surface of surfaceOrder) {
       const py = pyVerdict === undefined ? null : pyVerdict === "pass";
       const csVerdict = csById.get(caseId);
       const cs = csVerdict === undefined ? null : csVerdict === "pass";
-      return { name: c.name, ts, py, cs, rs: null };
+      const rsVerdict = rsById.get(caseId);
+      const rs = rsVerdict === undefined ? null : rsVerdict === "pass";
+      return { name: c.name, ts, py, cs, rs };
     });
   surfaces.push({
     surface,
@@ -250,6 +277,8 @@ for (const surface of surfaceOrder) {
     totals_py: pyReport ? { pass: pyReport.totals.pass, fail: pyReport.totals.fail } : null,
     measured_at_cs: csReport?.started_at ?? null,
     totals_cs: csReport ? { pass: csReport.totals.pass, fail: csReport.totals.fail } : null,
+    measured_at_rs: rsReport?.started_at ?? null,
+    totals_rs: rsReport ? { pass: rsReport.totals.pass, fail: rsReport.totals.fail } : null,
     cases,
   });
 }
@@ -272,14 +301,16 @@ lines.push("cells: `+` conforming by harness execution · `-` measured and faili
 lines.push("");
 lines.push("| surface | ts | py | cs | rs |");
 lines.push("| --- | --- | --- | --- | --- |");
-for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; totals_py: { pass: number; fail: number } | null; totals_cs: { pass: number; fail: number } | null; measured_at: string | null }[]) {
+for (const s of surfaces as { surface: string; totals: { pass: number; fail: number } | null; totals_py: { pass: number; fail: number } | null; totals_cs: { pass: number; fail: number } | null; totals_rs: { pass: number; fail: number } | null; measured_at: string | null }[]) {
   let tsCell = "";
   if (s.totals) tsCell = s.totals.fail === 0 ? "+" : "-";
   let pyCell = "";
   if (s.totals_py) pyCell = s.totals_py.fail === 0 ? "+" : "-";
   let csCell = "";
   if (s.totals_cs) csCell = s.totals_cs.fail === 0 ? "+" : "-";
-  lines.push(`| ${s.surface} | ${tsCell} | ${pyCell} | ${csCell} |  |`);
+  let rsCell = "";
+  if (s.totals_rs) rsCell = s.totals_rs.fail === 0 ? "+" : "-";
+  lines.push(`| ${s.surface} | ${tsCell} | ${pyCell} | ${csCell} | ${rsCell} |`);
 }
 lines.push("");
 lines.push("## Honest notes");
@@ -294,7 +325,9 @@ lines.push("");
   } else {
     const csMeasured = (surfaces as { surface: string; totals_cs: unknown }[]).filter((s) => s.totals_cs).map((s) => s.surface);
     const csNote = csMeasured.length === 0 ? "all cs cells are blank" : `cs is measured only where a containerized testee exists (currently: ${csMeasured.join(", ")}); every other cs cell is blank`;
-    lines.push(`- **py is measured only where a native python testee exists** (currently: ${pyMeasured.join(", ")}); every other py cell is blank, ${csNote}, and all rs cells are blank — unknown, never assumed green, never assumed red.`);
+    const rsMeasured = (surfaces as { surface: string; totals_rs: unknown }[]).filter((s) => s.totals_rs).map((s) => s.surface);
+    const rsNote = rsMeasured.length === 0 ? "all rs cells are blank" : `rs is measured only where a containerized testee exists (currently: ${rsMeasured.join(", ")}); every other rs cell is blank`;
+    lines.push(`- **py is measured only where a native python testee exists** (currently: ${pyMeasured.join(", ")}); every other py cell is blank, ${csNote}, and ${rsNote} — unknown, never assumed green, never assumed red.`);
   }
 }
 lines.push("- per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).");
