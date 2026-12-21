@@ -16,6 +16,7 @@
 import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
 import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
 import { maskExportVolatileDeep } from "../tools/entity-export-fixture.ts";
+import { openFieldValue as fleOracleOpen } from "../../primebrick-dal-v3/src/crypto/field-seal.ts";
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve, relative, join, sep } from "node:path";
@@ -328,6 +329,103 @@ if (golden.surface === "fabric-crypto") {
   for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
   console.log(`report: ${outPath}`);
   process.exit(failC === 0 ? 0 : 1);
+}
+
+
+// ── fle-crypto surface driver (additive — W-FLE.1: field-level encryption
+// envelope parity). Three families: open_frozen (byte-exact interop on REAL
+// reference outputs frozen at extraction), seal_interop (the testee seals,
+// the harness itself judges with the REAL TS openFieldValue as oracle —
+// cross-language condemnation lives here, never in the testee), neg (error
+// class parity on tampered/transplanted/malformed inputs). ──
+if (golden.surface === "fle-crypto") {
+  interface FleGolden {
+    open_frozen: { id: string; key_hex: string; subject: string; plaintext: string; wire: string }[];
+    seal_interop: { id: string; key_hex: string; subject: string; plaintext: string }[];
+    neg: { id: string; op: string; key_hex: string; wire?: string; subject?: string; plaintext?: string; error: string }[];
+  }
+  const fg = golden as unknown as FleGolden;
+  const FLE_GRAMMAR_RE = /^enc:v1:([^:]+):([A-Za-z0-9_-]+=*)$/;
+
+  const requests: { id: string; op: string; input: unknown }[] = [];
+  for (const c of fg.open_frozen)
+    requests.push({ id: c.id, op: "open", input: { key_hex: c.key_hex, wire: c.wire } });
+  for (const c of fg.seal_interop)
+    requests.push({ id: c.id, op: "seal", input: { key_hex: c.key_hex, subject: c.subject, plaintext: c.plaintext } });
+  for (const c of fg.neg)
+    requests.push({
+      id: c.id, op: c.op,
+      input: c.op === "seal"
+        ? { key_hex: c.key_hex, subject: c.subject, plaintext: c.plaintext }
+        : { key_hex: c.key_hex, wire: c.wire },
+    });
+
+  const responses = await drive(requests);
+
+  function emitAndExit(): never {
+    const passC = cases.filter((c) => c.verdict === "pass").length;
+    const failC = cases.filter((c) => c.verdict === "fail").length;
+    const report = {
+      harness: "primebrick-fabric conformance harness v0",
+      surface: golden.surface,
+      testee: testeeFile,
+      started_at: new Date().toISOString(),
+      totals: { pass: passC, fail: failC },
+      cases,
+    };
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+    console.log(`surface=${golden.surface} testee=${testeeFile}`);
+    console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+    for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+    console.log(`report: ${outPath}`);
+    process.exit(failC === 0 ? 0 : 1);
+  }
+
+  for (const c of fg.open_frozen) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on open: ${r.error}` }); continue; }
+    const pt = (r.output as unknown as { v: string }).v;
+    if (pt === c.plaintext) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `plaintext mismatch — expected ${JSON.stringify(c.plaintext).slice(0, 120)} got ${JSON.stringify(pt).slice(0, 120)}` });
+  }
+  for (const c of fg.seal_interop) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on seal: ${r.error}` }); continue; }
+    const wire = (r.output as unknown as { v: string }).v;
+    // structural judgment — the output must BE the frozen grammar.
+    if (typeof wire !== "string" || !FLE_GRAMMAR_RE.test(wire)) {
+      cases.push({ id: c.id, verdict: "fail", detail: `seal output violates the frozen enc:v1 grammar: ${JSON.stringify(String(wire)).slice(0, 120)}` });
+      continue;
+    }
+    // subject binding — the envelope must carry the exact subject.
+    const embeddedSubject = FLE_GRAMMAR_RE.exec(wire)![1];
+    if (embeddedSubject !== c.subject) {
+      cases.push({ id: c.id, verdict: "fail", detail: `envelope subject mismatch — expected ${c.subject} got ${embeddedSubject}` });
+      continue;
+    }
+    // THE interop judgment: the REAL TS implementation must open the
+    // testee's output to the exact plaintext. A ciphertext only the testee
+    // itself can read is a dialect, not conformance.
+    try {
+      const dek = new Uint8Array(Buffer.from(c.key_hex, "hex"));
+      const opened = fleOracleOpen(dek, wire);
+      if (opened === c.plaintext) cases.push({ id: c.id, verdict: "pass" });
+      else cases.push({ id: c.id, verdict: "fail", detail: `interop plaintext mismatch — reference opened ${JSON.stringify(opened).slice(0, 120)} expected ${JSON.stringify(c.plaintext).slice(0, 120)}` });
+    } catch (err) {
+      cases.push({ id: c.id, verdict: "fail", detail: `reference implementation CANNOT OPEN the testee ciphertext — not interoperable: ${err instanceof Error ? err.message : String(err)}` });
+    }
+  }
+  for (const c of fg.neg) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `expected rejection but ${c.op} SUCCEEDED — validation absent` }); continue; }
+    if ((r.error ?? "").includes(c.error)) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `error class mismatch — expected ${c.error} in ${JSON.stringify((r.error ?? "").slice(0, 160))}` });
+  }
+  emitAndExit();
 }
 
 
