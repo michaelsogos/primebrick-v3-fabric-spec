@@ -32,6 +32,9 @@ mod entity_authoring_parity_adapter;
 #[path = "../sql.rs"]
 mod sql_adapter;
 
+#[path = "../migrations.rs"]
+mod migrations_adapter;
+
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
     let stdin = std::io::stdin();
@@ -92,6 +95,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "type-mapping" => type_mapping_adapter::execute(op, input),
         "entity-authoring-parity" => entity_authoring_parity_adapter::execute(op, input),
         "sql" => sql_adapter::execute(op, input),
+        "migrations" => migrations_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
