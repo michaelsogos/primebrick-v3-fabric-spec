@@ -1,0 +1,156 @@
+{
+ "surface": "fle-crypto",
+ "version": 1,
+ "generated_by": "tools/extract-fle-crypto.ts — REAL TS sealFieldValue outputs frozen at extraction time",
+ "crypto_contract": "AES-256-GCM, 32B DEK, 12B iv, 16B tag — payload = iv‖ct‖tag base64url; subject embedded AND GCM-AAD-bound",
+ "open_frozen": [
+  {
+   "id": "open/ascii",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": "hello world",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000aa:GYMRHBd47WFYpBOCXgsN0wJkWZXSaQrtJz_iQFWzzYJvsewt2jrd"
+  },
+  {
+   "id": "open/unicode",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": "cifratura àèéìòù — dati sensibili ✓ €",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000aa:FJEq-ZHDdSv9M_cQukKi0PQxmGxEmrMnHnWalDi6JvbKOp29DEO9mrYfjqusFFo_OxWIEwf3R7rI2drgpbIXV6uMG0p7RVfq2dxxdP8"
+  },
+  {
+   "id": "open/empty-string",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": "",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000aa:RgPBCjvuZ8DHYMekJAdTGnZgCoAMgIZFCJngbA"
+  },
+  {
+   "id": "open/json-shaped",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000bb",
+   "plaintext": "{\"cf\":\"RSSMRA80A01H501U\",\"note\":\"pii\"}",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000bb:byBLmH0ju307Z2Y4V5KJinmW-0Ewqueyy6ww620hUKTCujXAgO4WUHOOFWSCTNCG6s_vhXWwOCFpEbhcM-com1XN"
+  },
+  {
+   "id": "open/long-payload",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000bb",
+   "plaintext": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxλ",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000bb:rHZ4Xum1iwnKsCBU_wKvO1sGfO-eTJZGtdUUkHNl9wZBo97jpb3c2AYbQU9xBhQUxqZAwMcC4f-wqZAR0k8FXHjdGWiVtnKTE_QAWbHleU2OY6HA8XSdpzhryhmGyQq5WQKwRkmepcsVXe1PnauM1HqgolCP3Y_k-07PR8Nm4lDRhyGx6b4UXoaEyGqiPIypnpLYVMtzfkcJAcTnkNLVfOq0VqDlkgTOfvSDkSBNQkjsiDQUjoqESLa_7RQvis17YS_R6CGW_Z9q6t64w_xQZWyFYJDP9TmyAIp-wMPZz8B1Ph2ejOkBH7FWZ2EypssxYnEP9LAmPSzVES1MLb3U_aXCiBauBB6nGRlmt7rQKQaUZgir-ltdWSrclyswptkq3gaio-863GlcoCx4U7j_vqW2bdddDBGM2f3WR2Uk-GScr-2WmZFMI0-D4NLjlZzvU1ID--fT1RPZ3bvHorL8LX_ZN1jq2TtHSGr2bUEeRPQqTULcF716y8EXKknATVRsZzdieZm-CBvEVdzOJkPs9oshDUivalwMqUKmsqPhWZdgZcRQW_qs3uzegogN72n0n3KiASbtj2UW5oN8cC2aYVq7f-ywGFZhKupv1gXnN4y533RgOa-3EDGVcUSt3rGQLyjFHxtIChU7UUbGSlwEyBj2M0IZyv_VzfC0YRSw8mde1XgDYRLdyUQSWPCjp-sIBTKKrP58yo9ogXvCnly4YSv6MSpUMMzuTAgIYG0syhFuKRvvPJD88kmbrJh1T1H4q26Lrw1oHY0YsG26PxmoTFqwchZkWPNbTbFp5axsr5rBZB8aOz__yM288KN4FNbduHT3IBYQaJseJ37TvwoKyn0Dv_j3BW-_D1BN0sMdE0K25tX0AKvzh1LvAVV7RWY5sUHC2tnUsOXsWKDQzVfQdqbRcdRyaOE0NjiGFS7EygswG7gk1uuOdaKgU-Mu7UDsjJSK2g3gcBy94PbKA30861BIWfYbvEEF5MJjAwFreluk9OfmLDl1tBsGm2dcmL4T0Dh2Z-1UbBb7ZnQdezF9m0Nbbr8ahEmBL3GNhYdSqQdMErIIlIUd3W_6TZO2Xzr7LtWsX_JM3SRAKpZ9F0_wlCe5310okos0teH4KTDlSGAx74_wB-_z-MiCkvP_uSFf843Pr5Tz7sO1fgUSecxlTKb5ocmGzlOWbTDUNKoFkVAr2XsEhwC9PkkQWJn1TsEHVjxVU8X1T82mgh1lQTVcorhDHYGoVi6BWv7eUgr5C52a0jYZCrJAgs3H4nto689miCzyNzcu_2K8vdXwVqfyPS8L_gZga7olpV7OUZLDhNHz7dZhNdFrW6YlpTzU-mk80Fn1bx6mhBOwx-Jktxfj6K33gIlAaJh84_gvRQefG8ZgWGSJ8edu0Opa2b87dg"
+  },
+  {
+   "id": "open/second-subject",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000bb",
+   "plaintext": "same plaintext different subject",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000bb:BJGggAhdvtCroCZvwsqX_JKg0JvhXw1p85r2y_gxsnfwGBxjYhUEkAK0pFm6hvptdDtuypUS6Wlwsn2V"
+  }
+ ],
+ "seal_interop": [
+  {
+   "id": "seal/ascii",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": "hello world"
+  },
+  {
+   "id": "seal/unicode",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": "cifratura àèéìòù — dati sensibili ✓ €"
+  },
+  {
+   "id": "seal/empty-string",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": ""
+  },
+  {
+   "id": "seal/json-shaped",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000bb",
+   "plaintext": "{\"cf\":\"RSSMRA80A01H501U\",\"note\":\"pii\"}"
+  },
+  {
+   "id": "seal/long-payload",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000bb",
+   "plaintext": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxλ"
+  },
+  {
+   "id": "seal/second-subject",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000bb",
+   "plaintext": "same plaintext different subject"
+  }
+ ],
+ "neg": [
+  {
+   "id": "neg/tampered-ciphertext",
+   "op": "open",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000aa:GYMRHBd47WFYpBOCXgsNAwJkWZXSaQrtJz_iQFWzzYJvsewt2jrd",
+   "error": "FieldIntegrityViolationError"
+  },
+  {
+   "id": "neg/transplanted-subject",
+   "op": "open",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000bb:GYMRHBd47WFYpBOCXgsN0wJkWZXSaQrtJz_iQFWzzYJvsewt2jrd",
+   "error": "FieldIntegrityViolationError"
+  },
+  {
+   "id": "neg/malformed-envelope",
+   "op": "open",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "wire": "enc:v2:whatever:AAAA",
+   "error": "FieldCiphertextFormatError"
+  },
+  {
+   "id": "neg/no-enc-prefix",
+   "op": "open",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "wire": "not-a-ciphertext-at-all",
+   "error": "FieldCiphertextFormatError"
+  },
+  {
+   "id": "neg/short-payload",
+   "op": "open",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000aa:AAAA",
+   "error": "FieldCiphertextFormatError"
+  },
+  {
+   "id": "neg/wrong-key",
+   "op": "open",
+   "key_hex": "ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+   "wire": "enc:v1:018e4f2a-7c3b-7000-8000-0000000000aa:GYMRHBd47WFYpBOCXgsN0wJkWZXSaQrtJz_iQFWzzYJvsewt2jrd",
+   "error": "FieldIntegrityViolationError"
+  },
+  {
+   "id": "neg/seal-subject-with-colon",
+   "op": "seal",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "bad:subject",
+   "plaintext": "x",
+   "error": "FieldCiphertextFormatError"
+  },
+  {
+   "id": "neg/seal-empty-subject",
+   "op": "seal",
+   "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+   "subject": "",
+   "plaintext": "x",
+   "error": "FieldCiphertextFormatError"
+  },
+  {
+   "id": "neg/sek-short-dek",
+   "op": "seal",
+   "key_hex": "0011223344556677",
+   "subject": "018e4f2a-7c3b-7000-8000-0000000000aa",
+   "plaintext": "x",
+   "error": "FieldCiphertextFormatError"
+  }
+ ]
+}
