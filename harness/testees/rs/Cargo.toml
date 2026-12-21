@@ -14,6 +14,13 @@ publish = false
 [dependencies]
 primebrick-core = { path = "../../../../primebrick-v3-core-rs" }
 
+# RS-W03 adapter instrumentation (fixed-iv seal + hex/base64 input-output
+# encodings) — harness tooling deps, exact pins mirroring the product
+# register; the product graph itself lives in primebrick-core.
+aes-gcm = "=0.11.1"
+base64 = "=0.23.1"
+hex = "=0.4.3"
+
 [[bin]]
 name = "rs-testee"
 path = "src/main.rs"

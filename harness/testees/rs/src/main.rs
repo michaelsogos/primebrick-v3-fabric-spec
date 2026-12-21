@@ -21,6 +21,8 @@ use primebrick_core::{ext_json_parse, ext_json_stringify, Value};
 
 #[path = "../ext-json.rs"]
 mod ext_json_adapter;
+#[path = "../fabric-crypto.rs"]
+mod fabric_crypto_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -78,6 +80,7 @@ fn handle(adapter: &str, line: &str) -> String {
 fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
     match adapter {
         "ext-json" => ext_json_adapter::execute(op, input),
+        "fabric-crypto" => fabric_crypto_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
