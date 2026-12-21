@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T20:37:10.539Z",
+      "measured_at_rs": "2026-12-21T20:53:23.641Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T20:37:15.507Z",
+      "measured_at_rs": "2026-12-21T20:53:34.109Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T20:37:19.748Z",
+      "measured_at_rs": "2026-12-21T20:53:38.888Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,64 +778,67 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-21T20:53:09.454Z",
+      "totals_rs": {
+        "pass": 8,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "sql-generation/add-many/temp-table-bulk",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/add/plain",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/delete-many/temp-table-bulk",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/delete/soft-delete",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/find-all/default-excluded-deleted",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/find-by-uuid/plain",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/update-many/temp-table-bulk",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "sql-generation/update/version-guard",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -942,7 +945,7 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T20:39:19.288Z",
+      "measured_at_py": "2026-12-21T20:56:41.223Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -4133,7 +4136,7 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": "2026-12-21T20:16:05.606Z",
+      "measured_at_cs": "2026-12-21T20:49:18.051Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5104,7 +5107,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T20:38:38.489Z",
+      "measured_at_rs": "2026-12-21T20:53:43.471Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
