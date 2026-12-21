@@ -26,6 +26,9 @@ mod fabric_crypto_adapter;
 #[path = "../type-mapping.rs"]
 mod type_mapping_adapter;
 
+#[path = "../entity-authoring-parity.rs"]
+mod entity_authoring_parity_adapter;
+
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
     let stdin = std::io::stdin();
@@ -84,6 +87,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "ext-json" => ext_json_adapter::execute(op, input),
         "fabric-crypto" => fabric_crypto_adapter::execute(op, input),
         "type-mapping" => type_mapping_adapter::execute(op, input),
+        "entity-authoring-parity" => entity_authoring_parity_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
