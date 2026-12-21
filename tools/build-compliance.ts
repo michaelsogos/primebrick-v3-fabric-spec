@@ -103,6 +103,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W04 — registered after the fact: the 37/37 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "type-mapping": "harness/testees/rs/type-mapping.rs",
+  // RS-W05 — registered after the fact: the 3/3 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "entity-authoring-parity": "harness/testees/rs/entity-authoring-parity.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
