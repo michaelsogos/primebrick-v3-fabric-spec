@@ -101,13 +101,21 @@ internal static class EntityDeclMaterialization
         if (declNode is not JsonObject decl) throw new InvalidOperationException("entity-meta-derivation-run requires input.decl");
         var type = NewDynamicType("FixtureEntity");
         var schema = decl["schema"]?.GetValue<string>() ?? "fixture";
+        var fkTargets = new System.Collections.Generic.Dictionary<string, System.Type>();
 
         foreach (var colNode in decl["columns"]?.AsArray() ?? new JsonArray())
         {
             if (colNode is not JsonObject col) continue;
             var propertyKey = col["property_key"]?.GetValue<string>() ?? throw new InvalidOperationException("column without property_key");
 
-            if (col["calculated"] is not null) ThrowUnsupportedFamily("calculated", propertyKey);
+            // calculated FIRST, the fixture order — and the also_physical
+            // skip mirrors the reference control flow exactly: a pure
+            // calculated column never reaches the physical registration.
+            if (col["calculated"]?.GetValue<string>() is { } calcExpr)
+            {
+                EntityDecorators.RegisterCalculated(type, propertyKey, new CalculatedAttribute(calcExpr));
+                if (col["also_physical"]?.GetValue<bool>() is not true) continue;
+            }
 
             // the Column attribute instance — presence-tracked copies exactly
             // like the reference fixture's conditional options assembly.
@@ -145,31 +153,113 @@ internal static class EntityDeclMaterialization
                 EntityDecorators.RegisterFieldSecured(type, propertyKey, fs);
             }
             if (col["iana_of"]?.GetValue<string>() is { } ianaOf) EntityDecorators.RegisterIanaOf(type, propertyKey, new IanaOfAttribute(ianaOf));
+            if (col["sequence"] is JsonObject seq)
+            {
+                var seqAttr = new SequenceFieldAttribute(seq["pattern"]?.GetValue<string>() ?? "");
+                if (seq["step"]?.GetValue<string>() is { } step) seqAttr.Step = step;
+                if (seq["start"]?.GetValue<string>() is { } start) seqAttr.Start = start;
+                if (col["sequence_tz"]?.GetValue<string>() is { } seqTz) seqAttr.Tz = seqTz;
+                EntityDecorators.RegisterSequenceField(type, propertyKey, seqAttr);
+            }
             if (col["ref"]?.GetValue<string>() is { } refEntity) EntityDecorators.RegisterRef(type, propertyKey, new RefAttribute(refEntity));
             if (col["auditable"]?.GetValue<string>() is { } auditableWhat) EntityDecorators.RegisterAuditableField(type, propertyKey, new AuditableFieldAttribute(auditableWhat));
             if (col["clone"]?.GetValue<bool>() is true) EntityDecorators.RegisterCloneField(type, propertyKey, new CloneFieldAttribute());
             if (col["deletable"]?.GetValue<bool>() is true) EntityDecorators.RegisterDeletableField(type, propertyKey, new DeletableFieldAttribute());
             if (col["ownership_edge"]?.GetValue<string>() is { } ownership) EntityDecorators.RegisterOwnershipEdge(type, propertyKey, new OwnershipEdgeAttribute(ownership));
+            if (col["partition"]?.GetValue<bool>() is true) EntityDecorators.RegisterPartition(type, propertyKey, new PartitionAttribute());
+            if (col["retention"]?.GetValue<string>() is { } retention) EntityDecorators.RegisterRetention(type, propertyKey, new RetentionAttribute(retention));
+            if (col["index"]?.GetValue<bool>() is true) EntityDecorators.RegisterIndex(type, propertyKey, new IndexAttribute());
             if (col["reason_of"] is not null) EntityDecorators.RegisterReasonOf(type, propertyKey, new ReasonOfAttribute(col["reason_of"]!.GetValue<string>()));
-
-            foreach (var family in new[]
+            if (col["foreign_key"] is not null)
             {
-                "sequence", "partition", "retention", "index", "foreign_key",
-            })
-            {
-                if (col[family] is not null) ThrowUnsupportedFamily(family, propertyKey);
+                // mirror of the fixture FK materialization — string form is
+                // {table} shorthand; targets materialize once per cache key
+                // inside this declaration, exactly like the reference Map.
+                var fk = col["foreign_key"] is JsonValue fkScalar ? new JsonObject { ["table"] = fkScalar.DeepClone() } : (JsonObject)col["foreign_key"]!;
+                var fkTable = fk["table"]?.GetValue<string>() ?? "";
+                var fkPartitioned = fk["target_partitioned"]?.GetValue<bool>() is true;
+                var fkNoKey = fk["target_no_key"]?.GetValue<bool>() is true;
+                var cacheKey = $"{fkTable}|{(fkPartitioned ? "P" : "")}{(fkNoKey ? "K" : "")}";
+                if (!fkTargets.TryGetValue(cacheKey, out var fkTarget))
+                {
+                    fkTarget = MaterializeFkTarget(fkTable, schema, fkPartitioned, fkNoKey);
+                    fkTargets[cacheKey] = fkTarget;
+                }
+                EntityDecorators.RegisterForeignKey(type, propertyKey, new ForeignKeyAttribute(fkTarget));
             }
+
+
         }
 
-        if (decl["unique_indexes"] is not null) ThrowUnsupportedFamily("unique-indexes", "<class>");
-        if (decl["index_specs"] is not null) ThrowUnsupportedFamily("index-specs", "<class>");
-        if (decl["partition_child_of"] is not null) ThrowUnsupportedFamily("partition-child-of", "<class>");
-        if (decl["audit_trail"] is not null) ThrowUnsupportedFamily("audit-trail", "<class>");
-        if (decl["events"] is not null) ThrowUnsupportedFamily("events", "<class>");
+        foreach (var uqNode in decl["unique_indexes"]?.AsArray() ?? new JsonArray())
+        {
+            if (uqNode is not JsonObject uq) continue;
+            var attr = new UniqueIndexAttribute(uq["name"]?.GetValue<string>() ?? "");
+            if (uq["where"]?.GetValue<string>() is { } uqWhere) attr.Where = uqWhere;
+            if (uq["alive_only"] is not null) attr.AliveOnly = uq["alive_only"]!.GetValue<bool>();
+            if (uq["nulls_not_distinct"] is not null) attr.NullsNotDistinct = uq["nulls_not_distinct"]!.GetValue<bool>();
+            EntityDecorators.RegisterUniqueIndex(type, attr);
+        }
+        foreach (var ixNode in decl["index_specs"]?.AsArray() ?? new JsonArray())
+        {
+            if (ixNode is not JsonObject ix) continue;
+            var columns = new System.Collections.Generic.List<object?>();
+            foreach (var colEntry in ix["columns"]?.AsArray() ?? new JsonArray())
+            {
+                // union-member normalization mirror — string entries pass
+                // verbatim, object entries become IndexSpecColumn carriers.
+                if (colEntry is JsonValue) columns.Add(colEntry!.GetValue<string>());
+                else if (colEntry is JsonObject spec)
+                {
+                    var frame = new IndexSpecColumn { name = spec["name"]?.GetValue<string>() ?? "" };
+                    if (spec["sort"]?.GetValue<string>() is { } s) frame.sort = s;
+                    if (spec["nulls"]?.GetValue<string>() is { } n) frame.nulls = n;
+                    columns.Add(frame);
+                }
+            }
+            EntityDecorators.RegisterIndexSpec(
+                type,
+                ix["name"]?.GetValue<string>(),
+                columns,
+                ix["where"]?.GetValue<string>());
+        }
+        if (decl["partition_child_of"] is JsonObject pc)
+        {
+            // mirror of materializeChildOfParent — uuid key+column, code text,
+            // partitioned ts axis; Entity skipped when parent_not_entity.
+            var parentTable = pc["parent_table"]?.GetValue<string>() ?? "";
+            var parent = NewDynamicType($"Parent_{parentTable}");
+            EntityDecorators.RegisterKey(parent, "uuid", new KeyAttribute());
+            EntityDecorators.RegisterColumn(parent, "uuid", new ColumnAttribute { SqlName = "uuid", PgType = "uuid" });
+            EntityDecorators.RegisterColumn(parent, "code", new ColumnAttribute { SqlName = "code", PgType = "text" });
+            EntityDecorators.RegisterColumn(parent, "ts", new ColumnAttribute { SqlName = "ts", PgType = "timestamptz" });
+            EntityDecorators.RegisterPartition(parent, "ts", new PartitionAttribute());
+            if (pc["parent_not_entity"]?.GetValue<bool>() is not true)
+            {
+                EntityDecorators.RegisterEntity(parent, new EntityAttribute(parentTable) { Schema = schema });
+            }
+            var pcAttr = new PartitionChildOfAttribute(parent, pc["ref"]?.GetValue<string>() ?? "");
+            if (pc["parent_ref"]?.GetValue<string>() is { } parentRef) pcAttr.ParentRef = parentRef;
+            EntityDecorators.RegisterPartitionChildOf(type, pcAttr);
+        }
+        if (decl["audit_trail"]?.GetValue<bool>() is true) EntityDecorators.RegisterAuditTrail(type, new AuditTrailAttribute());
 
         var entity = new EntityAttribute(decl["table_name"]?.GetValue<string>() ?? throw new InvalidOperationException("decl without table_name"));
         if (decl["schema"]?.GetValue<string>() is { } declSchema) entity.Schema = declSchema;
         else entity.Schema = schema;
+        if (decl["events"] is JsonValue eventsValue && eventsValue.TryGetValue<bool>(out var eventsBool))
+        {
+            if (eventsBool is false) entity.EventsDisabled = true;
+        }
+        else if (decl["events"] is JsonObject eventsObj)
+        {
+            var except = new System.Collections.Generic.List<string>();
+            foreach (var action in eventsObj["except"]?.AsArray() ?? new JsonArray())
+            {
+                if (action is not null) except.Add(action.GetValue<string>());
+            }
+            entity.EventsExcept = except.ToArray();
+        }
         EntityDecorators.RegisterEntity(type, entity);
         return type;
     }
@@ -179,6 +269,26 @@ internal static class EntityDeclMaterialization
         throw new NotImplementedException(
             $"declaration family '{family}' on '{key}' is not yet mirrored in the cs materialization bridge — " +
             "the batch-12 expansion is failure-driven and this case failure IS the work instruction");
+    }
+
+    /// <summary>Mirror of the fixture's materializeFkTarget — the target type
+    /// named Target_{table}, uuid key+column unless noKey, partitioned ts axis
+    /// when declared, Entity registration always (targets are entities).</summary>
+    private static System.Type MaterializeFkTarget(string tableName, string schema, bool partitioned, bool noKey)
+    {
+        var target = NewDynamicType($"Target_{tableName}");
+        if (!noKey)
+        {
+            EntityDecorators.RegisterKey(target, "uuid", new KeyAttribute());
+            EntityDecorators.RegisterColumn(target, "uuid", new ColumnAttribute { SqlName = "uuid", PgType = "uuid" });
+        }
+        if (partitioned)
+        {
+            EntityDecorators.RegisterColumn(target, "ts", new ColumnAttribute { SqlName = "ts", PgType = "timestamptz" });
+            EntityDecorators.RegisterPartition(target, "ts", new PartitionAttribute());
+        }
+        EntityDecorators.RegisterEntity(target, new EntityAttribute(tableName) { Schema = schema });
+        return target;
     }
 
     /// <summary>A fresh empty dynamic type per materialization — the mirror of
