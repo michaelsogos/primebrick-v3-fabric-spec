@@ -13,6 +13,8 @@ publish = false
 
 [dependencies]
 primebrick-core = { path = "../../../../primebrick-v3-core-rs" }
+primebrick-dal-pg = { path = "../../../../primebrick-v3-dal-rs/crates/primebrick-dal-pg" }
+primebrick-decimal = { path = "../../../../primebrick-decimal-rs" }
 
 # RS-W03 adapter instrumentation (fixed-iv seal + hex/base64 input-output
 # encodings) — harness tooling deps, exact pins mirroring the product
