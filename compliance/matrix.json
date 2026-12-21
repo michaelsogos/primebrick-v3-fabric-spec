@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T21:21:11.858Z",
+      "measured_at_rs": "2026-12-21T21:55:37.931Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T21:21:20.318Z",
+      "measured_at_rs": "2026-12-21T21:55:44.790Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T21:24:33.361Z",
+      "measured_at_rs": "2026-12-21T21:55:52.108Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:21:37.351Z",
+      "measured_at_rs": "2026-12-21T21:56:06.222Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -945,14 +945,14 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T21:27:04.987Z",
+      "measured_at_py": "2026-12-21T21:56:22.391Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:26:37.540Z",
+      "measured_at_rs": "2026-12-21T21:56:14.031Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,78 +1051,81 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-21T21:56:44.867Z",
+      "totals_rs": {
+        "pass": 10,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "write-path/add/empty-payload-validation",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/add/happy-path",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/add/unique-conflict-live",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/delete/happy-soft",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/delete/record-vanished",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/restore/happy-path",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/update/happy-path",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/update/missing-version",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/update/no-fields",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "write-path/update/stale-version",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -4139,7 +4142,7 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": "2026-12-21T21:04:27.392Z",
+      "measured_at_cs": "2026-12-21T21:58:07.554Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5110,7 +5113,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:24:49.298Z",
+      "measured_at_rs": "2026-12-21T21:55:58.245Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
