@@ -17,6 +17,8 @@ import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
 import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
 import { maskExportVolatileDeep } from "../tools/entity-export-fixture.ts";
 import { openFieldValue as fleOracleOpen } from "../../primebrick-dal-v3/src/crypto/field-seal.ts";
+import { InternalKmsProvider } from "../../primebrick-v3-sdk/src/kms/internal-kms-provider.ts";
+import { RedisMeshRootStore } from "../../primebrick-v3-sdk/src/kms/redis-mesh-root-store.ts";
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve, relative, join, sep } from "node:path";
@@ -426,6 +428,121 @@ if (golden.surface === "fle-crypto") {
     else cases.push({ id: c.id, verdict: "fail", detail: `error class mismatch — expected ${c.error} in ${JSON.stringify((r.error ?? "").slice(0, 160))}` });
   }
   emitAndExit();
+}
+
+
+// ── fle-mesh-crypto surface driver (additive — W-FLE.2: mesh custody crypto
+// parity). Same oracle doctrine as fle-crypto: the harness itself holds the
+// REAL TS InternalKmsProvider and judges whether python-wrapped blobs open —
+// plus frozen reference artifacts byte-exact, the window codec contract, and
+// the fail-closed negative family (F11.3 unsealed-wrap refusal included). ──
+if (golden.surface === "fle-mesh-crypto") {
+  interface FleMeshGolden {
+    unwrap_frozen: { id: string; roots: Record<string, string>; sealed: boolean; wrapped: string; plaintext_hex: string }[];
+    wrap_interop: { id: string; roots: Record<string, string>; plaintext_hex: string }[];
+    window_codec: { id: string; wire: string; expect: { current_generation: number; roots: Record<string, string> } }[];
+    neg: { id: string; op: string; roots: Record<string, string>; sealed: boolean; wrapped?: string; plaintext_hex?: string; error: string }[];
+  }
+  const mg = golden as unknown as FleMeshGolden;
+
+  function oracleProvider(roots: Record<string, string>): InternalKmsProvider {
+    const store = new RedisMeshRootStore();
+    for (const [gen, hex] of Object.entries(roots)) store.adoptRoot(Number(gen), Buffer.from(hex, "hex"));
+    store.markAnchorSealed();
+    return new InternalKmsProvider(store);
+  }
+
+  const requests: { id: string; op: string; input: unknown }[] = [];
+  for (const c of mg.unwrap_frozen)
+    requests.push({ id: c.id, op: "unwrap", input: { roots: c.roots, sealed: c.sealed, wrapped: c.wrapped } });
+  for (const c of mg.wrap_interop)
+    requests.push({ id: c.id, op: "wrap", input: { roots: c.roots, sealed: true, plaintext_hex: c.plaintext_hex } });
+  for (const c of mg.window_codec)
+    requests.push({ id: c.id, op: "decode_window", input: { wire: c.wire } });
+  for (const c of mg.neg)
+    requests.push({
+      id: c.id, op: c.op,
+      input: c.op === "wrap"
+        ? { roots: c.roots, sealed: c.sealed, plaintext_hex: c.plaintext_hex }
+        : { roots: c.roots, sealed: c.sealed, wrapped: c.wrapped },
+    });
+
+  const responses = await drive(requests);
+
+  function emitMeshAndExit(): never {
+    const passC = cases.filter((c) => c.verdict === "pass").length;
+    const failC = cases.filter((c) => c.verdict === "fail").length;
+    const report = {
+      harness: "primebrick-fabric conformance harness v0",
+      surface: golden.surface,
+      testee: testeeFile,
+      started_at: new Date().toISOString(),
+      totals: { pass: passC, fail: failC },
+      cases,
+    };
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+    console.log(`surface=${golden.surface} testee=${testeeFile}`);
+    console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+    for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+    console.log(`report: ${outPath}`);
+    process.exit(failC === 0 ? 0 : 1);
+  }
+
+  for (const c of mg.unwrap_frozen) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on unwrap: ${r.error}` }); continue; }
+    const hex = (r.output as unknown as { v: string }).v;
+    if (hex === c.plaintext_hex) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `plaintext mismatch — expected ${c.plaintext_hex.slice(0, 80)} got ${String(hex).slice(0, 80)}` });
+  }
+  for (const c of mg.wrap_interop) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on wrap: ${r.error}` }); continue; }
+    const blob = (r.output as unknown as { v: string }).v;
+    // structural judgment — frozen grammar wrapped:v1:<gen>:<payload>
+    if (typeof blob !== "string" || !/^wrapped:v1:\d+:([A-Za-z0-9_-]+=*)$/.test(blob)) {
+      cases.push({ id: c.id, verdict: "fail", detail: `wrap output violates the frozen wrapped:v1 grammar: ${JSON.stringify(String(blob)).slice(0, 120)}` });
+      continue;
+    }
+    // generation binding — the blob must carry the CURRENT (highest) generation
+    const blobGen = Number(/^wrapped:v1:(\d+):/.exec(blob)![1]);
+    const expectedGen = Math.max(...Object.keys(c.roots).map(Number));
+    if (blobGen !== expectedGen) {
+      cases.push({ id: c.id, verdict: "fail", detail: `blob generation mismatch — expected current ${expectedGen} got ${blobGen}` });
+      continue;
+    }
+    // THE interop judgment: the REAL TS provider must unwrap the testee blob
+    try {
+      const opened = await oracleProvider(c.roots).unwrap(blob);
+      const hex = Buffer.from(opened).toString("hex");
+      if (hex === c.plaintext_hex) cases.push({ id: c.id, verdict: "pass" });
+      else cases.push({ id: c.id, verdict: "fail", detail: `interop plaintext mismatch — reference unwrapped ${hex.slice(0, 80)} expected ${c.plaintext_hex.slice(0, 80)}` });
+    } catch (err) {
+      cases.push({ id: c.id, verdict: "fail", detail: `reference implementation CANNOT UNWRAP the testee blob — not interoperable: ${err instanceof Error ? err.message : String(err)}` });
+    }
+  }
+  for (const c of mg.window_codec) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on decode_window: ${r.error}` }); continue; }
+    const decoded = JSON.parse((r.output as unknown as { v: string }).v) as { current_generation: number; roots: Record<string, string> };
+    const want = c.expect;
+    const rootsMatch = JSON.stringify(Object.keys(decoded.roots).sort()) === JSON.stringify(Object.keys(want.roots).sort())
+      && Object.entries(want.roots).every(([g, hex]) => decoded.roots[g] === hex);
+    if (decoded.current_generation === want.current_generation && rootsMatch) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `window mismatch — expected gen ${want.current_generation} roots [${Object.keys(want.roots).sort().join(",")}] got gen ${decoded.current_generation} roots [${Object.keys(decoded.roots).sort().join(",")}]` });
+  }
+  for (const c of mg.neg) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `expected rejection but ${c.op} SUCCEEDED — fail-closed absent` }); continue; }
+    if ((r.error ?? "").includes(c.error)) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `error class mismatch — expected ${c.error} in ${JSON.stringify((r.error ?? "").slice(0, 160))}` });
+  }
+  emitMeshAndExit();
 }
 
 
