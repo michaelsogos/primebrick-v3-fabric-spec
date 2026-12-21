@@ -63,6 +63,10 @@ const CATALOG: Array<{ id: string; input: LifecycleScenarioInput }> = [
     id: "gateway-online/re-register-on-beacon",
     input: { op_kind: "gateway_reconnect", config: {}, with_health_check: false } as LifecycleScenarioInput,
   },
+  {
+    id: "periodic-reregister/converges-without-beacon",
+    input: { op_kind: "periodic_reregister", config: {}, with_health_check: false } as LifecycleScenarioInput,
+  },
 ];
 
 const cases = [];

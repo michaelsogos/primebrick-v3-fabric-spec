@@ -76,7 +76,7 @@ export async function ensureLifecycleWiring(): Promise<{ buffer: CapturedFrame[]
 }
 
 export interface LifecycleScenarioInput {
-  op_kind: "register" | "heartbeat" | "unregister" | "gateway_reconnect";
+  op_kind: "register" | "heartbeat" | "unregister" | "gateway_reconnect" | "periodic_reregister";
   config: Record<string, unknown>;
   with_health_check?: boolean;
 }
@@ -154,6 +154,34 @@ async function executeLifecycleScenarioRaw(input: LifecycleScenarioInput): Promi
       re_registered: frames.length >= 1,
       frames: frames.map(({ subject, payload }) => ({ subject, payload })),
     };
+  }
+
+  if (input.op_kind === "periodic_reregister") {
+    // rendezvous-by-repetition contract (R.48): after the boot registration,
+    // service.register frames must keep arriving on the heartbeat cadence
+    // with NO external trigger at all — no beacon, no reconnect, nothing.
+    // The scenario compresses time: a 200ms interval makes the steady-state
+    // cadence observable inside the probe window. Count-based waiting (never
+    // wall-clock windowing): two re-registration frames within the timeout
+    // prove convergence structurally, on any host load.
+    const timed = new ServiceRegistrar(
+      NatsClient as never,
+      { serviceCode: "lifecycle_spec", baseUrl: "http://127.0.0.1:9999", endpoints: {}, partOf: "spec", heartbeatIntervalMs: 200, ...input.config } as never,
+      healthFn as never,
+    );
+    await timed.register();
+    buffer.length = 0;
+    const timer = timed.startHeartbeat() as { unref?: () => void };
+    try {
+      const frames = await waitForFrames(buffer, "service.register", 2, 8000);
+      return {
+        kind: "returned",
+        converged_without_beacon: frames.length >= 2,
+        frames: frames.map(({ subject, payload }) => ({ subject, payload })),
+      };
+    } finally {
+      clearInterval(timer as never);
+    }
   }
 
   // unregister — fire-and-forget: the frame IS the outcome

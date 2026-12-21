@@ -346,6 +346,56 @@
           }
         ]
       }
+    },
+    {
+      "id": "periodic-reregister/converges-without-beacon",
+      "input": {
+        "op_kind": "periodic_reregister",
+        "config": {},
+        "with_health_check": false
+      },
+      "outcome": {
+        "kind": "returned",
+        "converged_without_beacon": true,
+        "frames": [
+          {
+            "subject": "service.register",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
+              "endpoints": {},
+              "part_of": "spec",
+              "service_version": "0.1.0",
+              "name": "@primebrick/fabric-spec",
+              "is_behind_scaler": false,
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {},
+              "pkg_name": "@primebrick/fabric-spec",
+              "schemas": []
+            }
+          },
+          {
+            "subject": "service.register",
+            "payload": {
+              "code": "lifecycle_spec",
+              "base_url": "http://127.0.0.1:9999",
+              "instance_id": "<instance-id>",
+              "endpoints": {},
+              "part_of": "spec",
+              "service_version": "0.1.0",
+              "name": "@primebrick/fabric-spec",
+              "is_behind_scaler": false,
+              "http_healthy": true,
+              "nats_connected": true,
+              "checks": {},
+              "pkg_name": "@primebrick/fabric-spec",
+              "schemas": []
+            }
+          }
+        ]
+      }
     }
   ]
 }

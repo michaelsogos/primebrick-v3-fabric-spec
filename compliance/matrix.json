@@ -1440,8 +1440,6 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
       "cases": [
         {
           "name": "service-lifecycle/gateway-online/re-register-on-beacon",
@@ -1459,6 +1457,13 @@
         },
         {
           "name": "service-lifecycle/heartbeat/payload-shape",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "service-lifecycle/periodic-reregister/converges-without-beacon",
           "ts": true,
           "py": true,
           "cs": null,
