@@ -32,54 +32,40 @@ sys.path.insert(0, str(_IMPL_SRC))
 
 import psycopg  # noqa: E402
 
+from uuid import UUID  # noqa: E402
+
+from primebrick_dal.authoring import Auditable, column, entity, key  # noqa: E402
 from primebrick_dal.executor import (  # noqa: E402
-    WriteColumn,
-    WriteEntityMeta,
     execute_add,
     execute_update,
+    write_meta_from_decl,
 )
 
 CACHE_SCHEMA = "fabric_spec_cache_py"
 CACHE_ACTOR = "fixture-actor"
 INT8_OID = 20
 
-# ── fixture entities — declaration-order mirror of the TS classes.
-#    No @Cached fact exists here: python has nothing to declare — the
-#    divergence IS the measurement. ────────────────────────────────────────
-CACHE_ITEM = WriteEntityMeta(
-    entity_class="CacheItemEntity",
-    table="cache_items",
-    schema=CACHE_SCHEMA,
-    columns=[
-        WriteColumn("id", "bigint", role="id", key=True),
-        WriteColumn("uuid", "uuid", role="uuid"),
-        WriteColumn("name", "varchar"),
-        WriteColumn("big_val", "bigint"),
-        WriteColumn("created_at", "timestamptz", role="created_at"),
-        WriteColumn("created_by", "text", role="created_by"),
-        WriteColumn("updated_at", "timestamptz", role="updated_at"),
-        WriteColumn("updated_by", "text", role="updated_by"),
-        WriteColumn("version", "bigint", role="version"),
-    ],
-    domain_order=["name", "big_val"],
-)
+# ── fixture entities — the AUTHORING form: decorated classes, the write meta
+#    derived. No @Cached fact exists in authoring either: cache is a read-path
+#    wrapper concern, never an entity declaration. The python frontier is the
+#    missing cache machinery itself — the divergence IS the measurement. ────
+@entity("cache_items", schema=CACHE_SCHEMA, audit_trail=True)
+class CacheItemEntity(Auditable):
+    id: int = key(pg_type="bigint")
+    uuid: UUID = column(pg_type="uuid")
+    name: str = column(pg_type="varchar")
+    big_val: int | None = column(pg_type="bigint")
 
-PLAIN_ITEM = WriteEntityMeta(
-    entity_class="PlainItemEntity",
-    table="plain_items",
-    schema=CACHE_SCHEMA,
-    columns=[
-        WriteColumn("id", "bigint", role="id", key=True),
-        WriteColumn("uuid", "uuid", role="uuid"),
-        WriteColumn("name", "varchar"),
-        WriteColumn("created_at", "timestamptz", role="created_at"),
-        WriteColumn("created_by", "text", role="created_by"),
-        WriteColumn("updated_at", "timestamptz", role="updated_at"),
-        WriteColumn("updated_by", "text", role="updated_by"),
-        WriteColumn("version", "bigint", role="version"),
-    ],
-    domain_order=["name"],
-)
+
+@entity("plain_items", schema=CACHE_SCHEMA, audit_trail=True)
+class PlainItemEntity(Auditable):
+    id: int = key(pg_type="bigint")
+    uuid: UUID = column(pg_type="uuid")
+    name: str = column(pg_type="varchar")
+
+
+CACHE_ITEM = write_meta_from_decl(CacheItemEntity.__entity_decl__)
+PLAIN_ITEM = write_meta_from_decl(PlainItemEntity.__entity_decl__)
 
 AUDIT_COLS = (
     "created_at timestamptz DEFAULT now() NOT NULL, created_by text DEFAULT 'system' NOT NULL,"
@@ -172,7 +158,7 @@ def describe_result_value(col, value):
         return None
     if isinstance(value, datetime):
         return {"k": "instant", "v": js_iso(value)}
-    if col is not None and col.pg_type == "bigint" and isinstance(value, int) and not isinstance(value, bool):
+    if col is not None and col.pg_type in ("int8", "bigint") and isinstance(value, int) and not isinstance(value, bool):
         return {"k": "bigint", "v": str(value)}
     if isinstance(value, bool):
         return value

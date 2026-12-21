@@ -39,6 +39,8 @@ for _rel, _probe in (
         sys.exit(2)
     sys.path.insert(0, str(_src))
 
+from uuid import UUID  # noqa: E402
+
 import psycopg  # noqa: E402
 
 import nats  # noqa: E402
@@ -47,7 +49,8 @@ from nats.js.api import ConsumerConfig  # noqa: E402
 from primebrick_core.ext_json import loads as ext_json_loads  # noqa: E402
 from primebrick_core.fabric_crypto import open_envelope  # noqa: E402
 from primebrick_dal.entity_events import EntityService  # noqa: E402
-from primebrick_dal.executor import WriteColumn, WriteEntityMeta  # noqa: E402
+from primebrick_dal.authoring import Auditable, Deletable, column, entity, key  # noqa: E402
+from primebrick_dal.executor import write_meta_from_decl  # noqa: E402
 from primebrick_sdk.nats_events import (  # noqa: E402
     ENTITY_EVENTS_STREAM,
     MessageKeyProvider,
@@ -67,26 +70,18 @@ EVENTS_NATS_URL = os.environ.get("NATS_URL", "nats://127.0.0.1:4222")
 # secret. SAME value as the TS fixture: the contract is cross-language.
 FIXTURE_PART_B = "FIXTURE-FAKE-parteB-events-surface"
 
-WRITE_ITEM = WriteEntityMeta(
-    entity_class="WriteItemEntity",
-    table="write_items",
-    schema=WRITE_SCHEMA,
-    columns=[
-        WriteColumn("id", "bigint", role="id", key=True),
-        WriteColumn("uuid", "uuid", role="uuid"),
-        WriteColumn("name", "varchar", unique=True),
-        WriteColumn("email", "text", unique=True),
-        WriteColumn("description", "text"),
-        WriteColumn("created_at", "timestamptz", role="created_at"),
-        WriteColumn("created_by", "text", role="created_by"),
-        WriteColumn("updated_at", "timestamptz", role="updated_at"),
-        WriteColumn("updated_by", "text", role="updated_by"),
-        WriteColumn("version", "bigint", role="version"),
-        WriteColumn("deleted_at", "timestamptz", role="deleted_at"),
-        WriteColumn("deleted_by", "text", role="deleted_by"),
-    ],
-    domain_order=["name", "email", "description"],
-)
+# ── fixture entity — the AUTHORING form: one decorated class, the write meta
+#    derived. Never a hand-written inventory. ────────────────────────────────
+@entity("write_items", schema=WRITE_SCHEMA, audit_trail=True)
+class WriteItemEntity(Auditable, Deletable):
+    id: int = key(pg_type="bigint")
+    uuid: UUID = column(pg_type="uuid")
+    name: str = column(pg_type="varchar", unique=True)
+    email: str | None = column(unique=True)
+    description: str | None = column()
+
+
+WRITE_ITEM = write_meta_from_decl(WriteItemEntity.__entity_decl__)
 
 
 def connection_string() -> str:
@@ -156,7 +151,7 @@ def describe_result_value(col, value):
         return None
     if isinstance(value, datetime):
         return js_iso(value)
-    if col is not None and col.pg_type == "bigint" and isinstance(value, int) and not isinstance(value, bool):
+    if col is not None and col.pg_type in ("int8", "bigint") and isinstance(value, int) and not isinstance(value, bool):
         return {"k": "bigint", "v": str(value)}
     if isinstance(value, bool):
         return value
