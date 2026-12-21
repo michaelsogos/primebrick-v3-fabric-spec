@@ -75,6 +75,56 @@ const CASES: { id: string; scenario: ListScenario }[] = [
   // ── shaping ────────────────────────────────────────────────────────────
   { id: "shaping/nullable-null-projection", scenario: { arrange: { sql: [arrangeRow(1, { description: null })] }, op: { kind: "list", query: {} } } },
   { id: "shaping/page-echo-exact", scenario: { arrange: { sql: rows([1, 2, 3, 4, 5]) }, op: { kind: "list", query: { page: "1", page_size: "3" } } } },
+  // ── service-actor resolution (W-PLATFIX.1 — the first measurement ever of
+  // the `system:<code>` path; every pre-existing fixture stamps plain actors,
+  // which is exactly why the join-multiplication mine was invisible) ──────
+  //
+  // End-user contract under test: a registry carrying MULTIPLE rows for the
+  // same service code (legal by design — re-registration at a new address
+  // leaves the old row as offline history) must NEVER multiply list rows,
+  // and the display resolves the deterministic winner (online-first, then
+  // most-recent). The distinct row NAMES make the winner observable in the
+  // outcome, not just the row count.
+  {
+    id: "service-actor/duplicated-registry-no-multiplication",
+    scenario: {
+      arrange: {
+        sql: [
+          `INSERT INTO "__SCHEMA__".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f1','svc-item-1','written by the service',true,'2025-01-01T00:00:00.000Z','system:fabricsvc','2025-01-01T00:00:00.000Z','system:fabricsvc',1,NULL,NULL)`,
+          `INSERT INTO "__SCHEMA__".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f2','svc-item-2','written by the service',true,'2025-01-01T00:00:00.000Z','system:fabricsvc','2025-01-02T00:00:00.000Z','system:fabricsvc',1,NULL,NULL)`,
+          `INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc','http://fabric-svc-old-host:9999','fabric-svc-OLD-offline','offline','2025-01-01T00:00:00.000Z')`,
+          `INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc','http://fabric-svc-new-host:9998','fabric-svc-NEW-online','online','2025-01-02T00:00:00.000Z')`,
+        ],
+        teardown_sql: [`DELETE FROM public.service_registry WHERE code = 'fabricsvc'`],
+      },
+      op: { kind: "list", query: {} },
+    },
+  },
+  {
+    id: "service-actor/offline-fallback-most-recent",
+    scenario: {
+      arrange: {
+        sql: [
+          `INSERT INTO "__SCHEMA__".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f3','svc-item-3','written by the service',true,'2025-01-01T00:00:00.000Z','system:fabricsvc2','2025-01-01T00:00:00.000Z','system:fabricsvc2',1,NULL,NULL)`,
+          `INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc2','http://fabric-svc2-older:9997','fabric-svc2-OLDER','offline','2025-01-01T00:00:00.000Z')`,
+          `INSERT INTO public.service_registry (code, base_url, name, status, updated_at) VALUES ('fabricsvc2','http://fabric-svc2-newer:9996','fabric-svc2-NEWER','offline','2025-01-03T00:00:00.000Z')`,
+        ],
+        teardown_sql: [`DELETE FROM public.service_registry WHERE code = 'fabricsvc2'`],
+      },
+      op: { kind: "list", query: {} },
+    },
+  },
+  {
+    id: "service-actor/unmatched-system-actor-falls-back",
+    scenario: {
+      arrange: {
+        sql: [
+          `INSERT INTO "__SCHEMA__".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-0000000000f4','svc-item-4','written by a ghost service',true,'2025-01-01T00:00:00.000Z','system:ghostsvc','2025-01-01T00:00:00.000Z','system:ghostsvc',1,NULL,NULL)`,
+        ],
+      },
+      op: { kind: "list", query: {} },
+    },
+  },
 ];
 
 const pool = makePool();
