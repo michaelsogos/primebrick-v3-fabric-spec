@@ -100,6 +100,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W03 — registered after the fact: the 16/16 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "fabric-crypto": "harness/testees/rs/fabric-crypto.rs",
+  // RS-W04 — registered after the fact: the 37/37 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "type-mapping": "harness/testees/rs/type-mapping.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
