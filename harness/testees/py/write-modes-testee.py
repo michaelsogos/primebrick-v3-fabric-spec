@@ -37,12 +37,14 @@ sys.path.insert(0, str(_IMPL_SRC))
 
 import psycopg  # noqa: E402
 
+from uuid import UUID  # noqa: E402
+
+from primebrick_dal.authoring import Auditable, column, entity, key  # noqa: E402
 from primebrick_dal.executor import (  # noqa: E402
-    WriteColumn,
-    WriteEntityMeta,
     execute_add,
     execute_update,
     execute_find_by_uuid,
+    write_meta_from_decl,
 )
 from primebrick_dal.entity_service import make_entity_service  # noqa: E402
 from primebrick_dal.entity import (  # noqa: E402
@@ -59,27 +61,20 @@ WM_SCHEMA = "fabric_spec_wm"
 WM_ACTOR = "fixture-actor"
 INT8_OID = 20
 
-# ── fixture entity — declaration-order mirror of the TS WriteModeItemEntity.
-#    `codice` and `secret_note` are PLAIN columns here: python has no
-#    writeMode fact to declare — the divergence IS the measurement. ────────
-WRITE_MODE_ITEM = WriteEntityMeta(
-    entity_class="WriteModeItemEntity",
-    table="write_mode_items",
-    schema=WM_SCHEMA,
-    columns=[
-        WriteColumn("id", "bigint", role="id", key=True),
-        WriteColumn("uuid", "uuid", role="uuid"),
-        WriteColumn("name", "varchar"),
-        WriteColumn("codice", "varchar"),
-        WriteColumn("secret_note", "text"),
-        WriteColumn("created_at", "timestamptz", role="created_at"),
-        WriteColumn("created_by", "text", role="created_by"),
-        WriteColumn("updated_at", "timestamptz", role="updated_at"),
-        WriteColumn("updated_by", "text", role="updated_by"),
-        WriteColumn("version", "bigint", role="version"),
-    ],
-    domain_order=["name", "codice", "secret_note"],
-)
+# ── fixture entity — the AUTHORING form: one decorated class, the write meta
+#    derived. `codice` and `secret_note` carry no writeMode fact in authoring
+#    either: write-modes are a SERVICE-plane concern (fixture_entity below) —
+#    the write-path plane never had the fact in either language. ────────────
+@entity("write_mode_items", schema=WM_SCHEMA, audit_trail=True)
+class WriteModeItemEntity(Auditable):
+    id: int = key(pg_type="bigint")
+    uuid: UUID = column(pg_type="uuid")
+    name: str = column(pg_type="varchar")
+    codice: str | None = column(pg_type="varchar")
+    secret_note: str | None = column()
+
+
+WRITE_MODE_ITEM = write_meta_from_decl(WriteModeItemEntity.__entity_decl__)
 
 
 def fixture_entity():
@@ -188,7 +183,7 @@ def describe_result_value(col, value):
         return None
     if isinstance(value, datetime):
         return {"k": "instant", "v": js_iso(value)}
-    if col is not None and col.pg_type == "bigint" and isinstance(value, int) and not isinstance(value, bool):
+    if col is not None and col.pg_type in ("int8", "bigint") and isinstance(value, int) and not isinstance(value, bool):
         return {"k": "bigint", "v": str(value)}
     if isinstance(value, bool):
         return value

@@ -30,46 +30,38 @@ sys.path.insert(0, str(_IMPL_SRC))
 
 import psycopg  # noqa: E402
 
+from uuid import UUID  # noqa: E402
+
+from primebrick_dal.authoring import Auditable, Deletable, column, entity, key  # noqa: E402
 from primebrick_dal.executor import (  # noqa: E402
-    WriteColumn,
-    WriteEntityMeta,
     execute_exists,
     execute_find,
     execute_find_all,
     execute_find_by_id,
     execute_find_by_page,
     execute_find_by_uuid,
+    write_meta_from_decl,
 )
 
 READ_SCHEMA = "fabric_spec_read"
 
-# ── fixture entity — declaration-order mirror of the TS read fixture: the
+# ── fixture entity — the AUTHORING form, mirror of the TS read fixture: the
 # canonical shape PLUS typed columns (numeric decimal revive, boolean, jsonb
-# pass-through, date ISO-string pin). version is DECLARED bigint even though
-# the DDL column is integer — the normalization pin is contractual. ────────
-READ_ITEM = WriteEntityMeta(
-    entity_class="ReadItemEntity",
-    table="read_items",
-    schema=READ_SCHEMA,
-    columns=[
-        WriteColumn("id", "bigint", role="id", key=True),
-        WriteColumn("uuid", "uuid", role="uuid"),
-        WriteColumn("name", "varchar"),
-        WriteColumn("description", "text"),
-        WriteColumn("price", "numeric"),
-        WriteColumn("active", "boolean"),
-        WriteColumn("attrs", "jsonb"),
-        WriteColumn("day", "date"),
-        WriteColumn("created_at", "timestamptz", role="created_at"),
-        WriteColumn("created_by", "text", role="created_by"),
-        WriteColumn("updated_at", "timestamptz", role="updated_at"),
-        WriteColumn("updated_by", "text", role="updated_by"),
-        WriteColumn("version", "bigint", role="version"),
-        WriteColumn("deleted_at", "timestamptz", role="deleted_at"),
-        WriteColumn("deleted_by", "text", role="deleted_by"),
-    ],
-    domain_order=["name", "description", "price", "active", "attrs", "day"],
-)
+# pass-through, date ISO-string pin). The runtime-plane version bigint flavor
+# is the derivation contractual pin (W-DX.4) — never re-declared here. ──────
+@entity("read_items", schema=READ_SCHEMA, audit_trail=True)
+class ReadItemEntity(Auditable, Deletable):
+    id: int = key(pg_type="bigint")
+    uuid: UUID = column(pg_type="uuid")
+    name: str = column(pg_type="varchar")
+    description: str | None = column()
+    price: str | None = column(pg_type="numeric")
+    active: bool | None = column()
+    attrs: dict | None = column(pg_type="jsonb")
+    day: str | None = column(pg_type="date")
+
+
+READ_ITEM = write_meta_from_decl(ReadItemEntity.__entity_decl__)
 
 
 def connection_string() -> str:
@@ -145,7 +137,7 @@ def describe_result_value(col, value):
         return None
     if isinstance(value, datetime):
         return {"k": "instant", "v": js_iso(value)}
-    if col is not None and col.pg_type == "bigint" and isinstance(value, int) and not isinstance(value, bool):
+    if col is not None and col.pg_type in ("int8", "bigint") and isinstance(value, int) and not isinstance(value, bool):
         return {"k": "bigint", "v": str(value)}
     if isinstance(value, Decimal):
         return {"k": "decimal", "v": f"{value}d"}
