@@ -275,6 +275,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "primebrick-dal-macros"
+version = "0.1.0"
+
+[[package]]
+name = "primebrick-dal-pg"
+version = "0.1.0"
+dependencies = [
+ "primebrick-core",
+ "primebrick-dal-macros",
+ "primebrick-decimal",
+ "time",
+]
+
+[[package]]
 name = "primebrick-decimal"
 version = "0.1.0"
 dependencies = [
@@ -289,6 +303,8 @@ dependencies = [
  "base64",
  "hex",
  "primebrick-core",
+ "primebrick-dal-pg",
+ "primebrick-decimal",
 ]
 
 [[package]]
