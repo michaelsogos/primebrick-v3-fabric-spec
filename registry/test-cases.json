@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 614,
+    "total": 615,
     "negative": 29
   },
   "cases": [
@@ -3219,6 +3219,12 @@
     },
     {
       "name": "service-lifecycle/heartbeat/payload-shape",
+      "surface": "service-lifecycle",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "service-lifecycle/periodic-reregister/converges-without-beacon",
       "surface": "service-lifecycle",
       "kind": "vector-corpus",
       "negative": false

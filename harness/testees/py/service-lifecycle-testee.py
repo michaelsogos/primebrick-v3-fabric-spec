@@ -137,16 +137,22 @@ async def execute_scenario(input_data):
         if input_data.get("with_health_check"):
             health_fn = lambda: {"http_healthy": True, "checks": {"fixture_probe": {"ok": True}}}
 
+        op_kind = input_data["op_kind"]
+        cfg = scenario_config(input_data.get("config"))
+        if op_kind == "periodic_reregister":
+            # compressed-time cadence, exact mirror of the TS fixture op:
+            # the scenario timing is part of the OP semantics, never of the input
+            cfg["heartbeat_interval_ms"] = 200
+
         registrar = ServiceRegistrar(
             nc,
             provider,
-            scenario_config(input_data.get("config")),
+            cfg,
             health_fn,
             pkg_name="@primebrick/fabric-spec",
             capabilities=None,
         )
 
-        op_kind = input_data["op_kind"]
         if op_kind == "register":
             await registrar.register()
             frames = await wait_for_frames(buffer, SERVICE_SUBJECTS["REGISTER"], 1, 5)
@@ -172,6 +178,28 @@ async def execute_scenario(input_data):
             await registrar.unregister()
             frames = await wait_for_frames(buffer, SERVICE_SUBJECTS["UNREGISTER"], 1, 5)
             outcome = {"kind": "returned", "frames": frames}
+        elif op_kind == "periodic_reregister":
+            # rendezvous-by-repetition contract (R.48): after the boot
+            # registration, service.register frames must keep arriving on the
+            # heartbeat cadence with NO external trigger at all. Count-based
+            # waiting (never wall-clock windowing): two re-registration frames
+            # within the timeout prove convergence structurally, on any host load.
+            await registrar.register()
+            buffer.clear()
+            task = registrar.start_heartbeat()
+            try:
+                frames = await wait_for_frames(buffer, SERVICE_SUBJECTS["REGISTER"], 2, 8)
+                outcome = {
+                    "kind": "returned",
+                    "converged_without_beacon": len(frames) >= 2,
+                    "frames": frames,
+                }
+            finally:
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
         elif op_kind == "gateway_reconnect":
             await registrar.register()
             buffer.clear()

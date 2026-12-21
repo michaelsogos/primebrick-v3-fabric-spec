@@ -35,6 +35,7 @@ describe("service lifecycle behavioral contract — extraction and measured orac
       "heartbeat/payload-shape",
       "heartbeat/immediate-first",
       "unregister/payload-shape",
+      "periodic-reregister/converges-without-beacon",
     ]) {
       expect(ids, `missing case ${required}`).toContain(required);
     }
@@ -72,6 +73,23 @@ describe("service lifecycle behavioral contract — extraction and measured orac
     const full = v.cases.find((c: { id: string }) => c.id === "register/full-config-shape");
     expect(full.outcome.frames[0].payload.licensing.state).toBe("compliant");
     expect(full.outcome.frames[0].payload.checks.fixture_probe.ok).toBe(true);
+  });
+
+  test("the rendezvous-by-repetition contract is exercised — registration converges on the heartbeat cadence with zero external trigger", () => {
+    // R.48 end-user result: a brick whose gateway restarts (or that missed
+    // every beacon) re-registered within one heartbeat interval — the frames
+    // must keep arriving with NO gateway_online beacon at all. Measured
+    // BE-role: two service.register frames captured after the boot one,
+    // nothing published by the fixture beyond acks.
+    const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
+    const c = v.cases.find((x: { id: string }) => x.id === "periodic-reregister/converges-without-beacon");
+    expect(c, "periodic-reregister case missing from the golden contract").toBeTruthy();
+    expect(c.outcome.converged_without_beacon, "registration must converge without any beacon").toBe(true);
+    expect(c.outcome.frames.length, "at least two re-registration frames captured").toBeGreaterThanOrEqual(2);
+    for (const f of c.outcome.frames) {
+      expect(f.subject).toBe("service.register");
+      expect(f.payload.code).toBe("lifecycle_spec");
+    }
   });
 
   test("the heartbeat contract is exercised — immediate-first proven structurally, unregister fire-and-forget", () => {

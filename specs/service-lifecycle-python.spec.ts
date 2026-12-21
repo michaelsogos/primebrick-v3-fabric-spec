@@ -37,6 +37,14 @@ describe("service lifecycle python port — measured conformance (W6c)", () => {
     expect(c.verdict).toBe("pass");
   });
 
+  test("the python oracle converges by repetition without any beacon — the R.48 rendezvous contract", () => {
+    expect(existsSync(REPORT), "run the harness against the python testee").toBe(true);
+    const r = JSON.parse(readFileSync(REPORT, "utf8"));
+    const c = r.cases.find((x: { id: string }) => x.id === "periodic-reregister/converges-without-beacon");
+    expect(c, "periodic-reregister case missing from the python report").toBeTruthy();
+    expect(c.verdict, "python periodic re-registration must converge exactly like the reference").toBe("pass");
+  });
+
   test("the python testee exists", () => {
     expect(existsSync(PY_TESTEE)).toBe(true);
   });
