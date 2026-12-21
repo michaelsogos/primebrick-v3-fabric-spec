@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T21:55:37.931Z",
+      "measured_at_rs": "2026-12-21T22:20:27.103Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T21:55:44.790Z",
+      "measured_at_rs": "2026-12-21T22:20:35.212Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T21:55:52.108Z",
+      "measured_at_rs": "2026-12-21T22:20:53.539Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:56:06.222Z",
+      "measured_at_rs": "2026-12-21T22:21:10.263Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -945,14 +945,14 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T21:56:22.391Z",
+      "measured_at_py": "2026-12-21T22:23:05.564Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:56:14.031Z",
+      "measured_at_rs": "2026-12-21T22:21:17.965Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,7 +1051,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:56:44.867Z",
+      "measured_at_rs": "2026-12-21T22:21:24.480Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1143,127 +1143,130 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-21T22:21:32.809Z",
+      "totals_rs": {
+        "pass": 17,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "read-path/exists/false",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/exists/true",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-all/default-excludes-deleted",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-all/filter-operators-combo",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-all/included-sees-all",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-all/only-deleted",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-all/sorting-multi-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-id/hit-bigint-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-page/happy-window-total",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-page/invalid-page-validation",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-uuid/hit-full-hydration",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-uuid/invalid-uuid-validation",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-uuid/missing-null",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find-by-uuid/missing-throw",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find/filter-hit",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find/no-match-null",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "read-path/find/no-match-throw",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -4142,7 +4145,7 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": "2026-12-21T21:58:07.554Z",
+      "measured_at_cs": "2026-12-21T21:58:42.289Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5113,7 +5116,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T21:55:58.245Z",
+      "measured_at_rs": "2026-12-21T22:21:03.769Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
