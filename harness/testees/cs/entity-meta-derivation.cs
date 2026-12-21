@@ -120,17 +120,41 @@ internal static class EntityDeclMaterialization
             if (col["precision"] is not null) column.Precision = col["precision"]!.GetValue<int>();
             if (col["scale"] is not null) column.Scale = col["scale"]!.GetValue<int>();
             if (col["default_sql"]?.GetValue<string>() is { } defaultSql) column.DefaultSql = defaultSql;
-            if (col["default_enum"] is not null) ThrowUnsupportedFamily("default-enum", propertyKey);
+            if (col["default_enum"]?.GetValue<string>() is { } defaultEnum)
+            {
+                // mirror of the fixture's ColumnDefault[key] lookup — the
+                // converted ColumnDefault class carries the enum members as
+                // const strings with verbatim names; an unknown key resolves
+                // to absent, exactly like the reference's undefined index.
+                var resolved = typeof(ColumnDefault).GetField(defaultEnum)?.GetValue(null) as string;
+                if (resolved is not null) column.Default = resolved;
+            }
 
             if (col["key"]?.GetValue<bool>() is true) EntityDecorators.RegisterKey(type, propertyKey, new KeyAttribute());
             EntityDecorators.RegisterColumn(type, propertyKey, column);
             if (col["unique"]?.GetValue<bool>() is true) EntityDecorators.RegisterUnique(type, propertyKey, new UniqueAttribute());
-            if (col["unique_group"] is not null) ThrowUnsupportedFamily("unique-group", propertyKey);
+            if (col["unique_group"] is JsonObject ug)
+            {
+                EntityDecorators.RegisterUnique(type, propertyKey, new UniqueAttribute(
+                    ug["name"]?.GetValue<string>() ?? "", ug["order"]?.GetValue<int>() ?? 0));
+            }
+            if (col["field_secured"]?.GetValue<bool>() is true)
+            {
+                var fs = new FieldSecuredAttribute();
+                if (col["personal_data"]?.GetValue<bool>() is true) fs.PersonalData = true;
+                EntityDecorators.RegisterFieldSecured(type, propertyKey, fs);
+            }
+            if (col["iana_of"]?.GetValue<string>() is { } ianaOf) EntityDecorators.RegisterIanaOf(type, propertyKey, new IanaOfAttribute(ianaOf));
+            if (col["ref"]?.GetValue<string>() is { } refEntity) EntityDecorators.RegisterRef(type, propertyKey, new RefAttribute(refEntity));
+            if (col["auditable"]?.GetValue<string>() is { } auditableWhat) EntityDecorators.RegisterAuditableField(type, propertyKey, new AuditableFieldAttribute(auditableWhat));
+            if (col["clone"]?.GetValue<bool>() is true) EntityDecorators.RegisterCloneField(type, propertyKey, new CloneFieldAttribute());
+            if (col["deletable"]?.GetValue<bool>() is true) EntityDecorators.RegisterDeletableField(type, propertyKey, new DeletableFieldAttribute());
+            if (col["ownership_edge"]?.GetValue<string>() is { } ownership) EntityDecorators.RegisterOwnershipEdge(type, propertyKey, new OwnershipEdgeAttribute(ownership));
+            if (col["reason_of"] is not null) EntityDecorators.RegisterReasonOf(type, propertyKey, new ReasonOfAttribute(col["reason_of"]!.GetValue<string>()));
 
             foreach (var family in new[]
             {
-                "field_secured", "iana_of", "sequence", "ref", "auditable", "clone", "deletable",
-                "ownership_edge", "partition", "retention", "index", "reason_of", "foreign_key",
+                "sequence", "partition", "retention", "index", "foreign_key",
             })
             {
                 if (col[family] is not null) ThrowUnsupportedFamily(family, propertyKey);
