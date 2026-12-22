@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 646,
+    "total": 670,
     "negative": 29
   },
   "cases": [
@@ -1924,6 +1924,150 @@
     {
       "name": "fabric-crypto/seal/with-sensitive-headers",
       "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/cold/filter-refuses",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/cold/sort-refuses",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/equality-deleted-included",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/equality-fast-path",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/ilike-substring-wrap",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/impossible-and-empty",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/in-list",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/is-not-null",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/is-null",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/like-case-sensitive-miss",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/like-underscore-wildcard",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/mixed-and-exactness",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/not-equal-tristate",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/not-in-tristate",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/numeric-equality",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/numeric-gt-typed",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/filter/or-connector-cross-plane",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/search/cross-plane-union",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/search/secured-only-zero-empty",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/search/secured-scope-hit",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/sort/numeric-typed",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/sort/secured-asc-nulls-last",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/sort/secured-desc-nulls-first",
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-query-plane/sort/secured-page2-slice",
+      "surface": "fle-query-plane",
       "kind": "vector-corpus",
       "negative": false
     },

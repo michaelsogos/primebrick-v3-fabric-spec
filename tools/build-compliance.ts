@@ -66,6 +66,8 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "boot-orchestration", golden: "golden/boot-orchestration/vectors.json", testee: "harness/testees/ts/boot-orchestration-testee.ts" },
   { surface: "logger-format", golden: "golden/logger-format/vectors.json", testee: "harness/testees/ts/logger-format-testee.ts" },
   { surface: "dal-error-mapping", golden: "golden/dal-error-mapping/vectors.json", testee: "harness/testees/ts/dal-error-mapping-testee.ts" },
+  // W-FLE.5 — RAM query index for hot FLE-secured columns + list planner extraction
+  { surface: "fle-query-plane", golden: "golden/fle-query-plane/vectors.json", testee: "harness/testees/ts/fle-query-plane-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -182,6 +184,9 @@ const PY_TESTEES: Record<string, string> = {
   // W-ERR.1 — registered after the fact, same doctrine as cs/rs: the 26/26
   // real containerized execution was already green before this line existed.
   "dal-error-mapping": "harness/testees/py/dal-error-mapping-testee.py",
+  // W-FLE.5 — registered after the fact: the 24/24 byte-exact measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "fle-query-plane": "harness/testees/py/fle-query-plane-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

@@ -16,14 +16,14 @@ const TS = (d: number) => `2025-01-0${d}T00:00:00.000Z`;
 
 /** Deterministic arrangement row — distinct updated_at per ordinal so
  *  default-sort scenarios are order-observable. */
-function arrangeRow(n: number, over: { name?: string; description?: string | null; active?: boolean; deleted?: boolean } = {}): string {
+function arrangeRow(n: number, over: { name?: string; description?: string | null; active?: boolean; deleted?: boolean; version?: number } = {}): string {
   const name = over.name ?? `item-${n}`;
   const desc = over.description === null ? "NULL" : `'${over.description ?? `description ${n}`}'`;
   const active = over.active === false ? "false" : "true";
   const del = over.deleted === true;
   return (
     `INSERT INTO "__SCHEMA__".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES (` +
-    `'${U(n)}','${name}',${desc},${active},'${TS(1)}','fixture-seed','${TS(Math.min(n, 9))}','fixture-seed',1,` +
+    `'${U(n)}','${name}',${desc},${active},'${TS(1)}','fixture-seed','${TS(Math.min(n, 9))}','fixture-seed',${over.version ?? 1},` +
     `${del ? `'${TS(2)}','fixture-seed'` : "NULL,NULL"})`
   );
 }
@@ -47,7 +47,7 @@ const CASES: { id: string; scenario: ListScenario }[] = [
   { id: "sorting/explicit-name-asc", scenario: { arrange: { sql: rows([1, 2, 3]) }, op: { kind: "list", query: { sort_key: "name", sort_dir: "asc" } } } },
   { id: "sorting/explicit-name-desc-uppercase", scenario: { arrange: { sql: rows([1, 2, 3]) }, op: { kind: "list", query: { sort_key: "name", sort_dir: "DESC" } } } },
   { id: "sorting/invalid-key-rejected", scenario: { arrange: { sql: rows([1]) }, op: { kind: "list", query: { sort_key: "hacker" } } } },
-  { id: "sorting/version-key", scenario: { arrange: { sql: rows([1, 2]) }, op: { kind: "list", query: { sort_key: "version" } } } },
+  { id: "sorting/version-key", scenario: { arrange: { sql: [arrangeRow(1, { version: 1 }), arrangeRow(2, { version: 2 })] }, op: { kind: "list", query: { sort_key: "version" } } } },
   // ── search ─────────────────────────────────────────────────────────────
   { id: "search/basic-ilike", scenario: { arrange: { sql: rows([1, 2, 3]) }, op: { kind: "list", query: { search: "item-1" } } } },
   { id: "search/case-insensitive", scenario: { arrange: { sql: rows([1]) }, op: { kind: "list", query: { search: "ITEM-1" } } } },

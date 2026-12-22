@@ -1007,6 +1007,7 @@ if (golden.surface === "write-path") await driveScenarioSurface("write-path", "w
 if (golden.surface === "write-modes-runtime") await driveScenarioSurface("write-modes-runtime", "write-modes-run", "write-modes-outcome");
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
 if (golden.surface === "entity-list-composition") await driveScenarioSurface("entity-list-composition", "list-composition-run", "list-composition-outcome");
+if (golden.surface === "fle-query-plane") await driveScenarioSurface("fle-query-plane", "fle-query-plane-run", "fle-query-plane-outcome");
 if (golden.surface === "entity-meta-merge") await driveScenarioSurface("entity-meta-merge", "meta-merge-run", "meta-merge-outcome");
 if (golden.surface === "nav-derivation") await driveScenarioSurface("nav-derivation", "nav-derivation-run", "nav-derivation-outcome");
 if (golden.surface === "entity-meta-derivation") await driveScenarioSurface("entity-meta-derivation", "entity-meta-derivation-run", "entity-meta-derivation-outcome");
