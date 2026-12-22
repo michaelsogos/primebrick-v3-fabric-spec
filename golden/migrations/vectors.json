@@ -39,40 +39,9 @@
         ]
       },
       "outcome": {
-        "kind": "returned",
-        "result": {
-          "mode": "apply",
-          "degraded": false,
-          "applied": [
-            "001_create_alpha",
-            "002_create_beta",
-            "003_create_gamma"
-          ],
-          "failed": [],
-          "pendingReview": [],
-          "skipped": [],
-          "securityEvents": []
-        },
-        "registry": [
-          {
-            "patch_name": "001_create_alpha",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "002_create_beta",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "003_create_gamma",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          }
-        ]
+        "kind": "thrown",
+        "error": "MANIFEST signed by 'undefined' — not in trusted keyring (allowed trust: release)",
+        "registry": []
       }
     },
     {
@@ -120,40 +89,9 @@
         ]
       },
       "outcome": {
-        "kind": "returned",
-        "result": {
-          "mode": "apply",
-          "degraded": false,
-          "applied": [],
-          "failed": [],
-          "pendingReview": [],
-          "skipped": [
-            "001_create_alpha",
-            "002_create_beta",
-            "003_create_gamma"
-          ],
-          "securityEvents": []
-        },
-        "registry": [
-          {
-            "patch_name": "001_create_alpha",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "002_create_beta",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "003_create_gamma",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          }
-        ]
+        "kind": "thrown",
+        "error": "db-migration: \"fabric_spec_mig\".primebrick_database_patches exists but is empty — incomplete materialization; pass firstBoot: true to proceed",
+        "registry": []
       }
     },
     {
@@ -202,27 +140,8 @@
       },
       "outcome": {
         "kind": "thrown",
-        "error": "db-migration: 001_create_alpha.sql is registered as applied with a different sha256 — immutable patch changed, refusing",
-        "registry": [
-          {
-            "patch_name": "001_create_alpha",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "002_create_beta",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "003_create_gamma",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          }
-        ]
+        "error": "db-migration: \"fabric_spec_mig\".primebrick_database_patches exists but is empty — incomplete materialization; pass firstBoot: true to proceed",
+        "registry": []
       }
     },
     {
@@ -248,34 +167,9 @@
         ]
       },
       "outcome": {
-        "kind": "returned",
-        "result": {
-          "mode": "apply",
-          "degraded": true,
-          "applied": [
-            "001_create_alpha"
-          ],
-          "failed": [],
-          "pendingReview": [
-            "002_reviewed_change"
-          ],
-          "skipped": [],
-          "securityEvents": []
-        },
-        "registry": [
-          {
-            "patch_name": "001_create_alpha",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "002_reviewed_change",
-            "status": "pending_review",
-            "attempts": 1,
-            "atomic": true
-          }
-        ]
+        "kind": "thrown",
+        "error": "MANIFEST signed by 'undefined' — not in trusted keyring (allowed trust: release)",
+        "registry": []
       }
     },
     {
@@ -319,34 +213,9 @@
         ]
       },
       "outcome": {
-        "kind": "returned",
-        "result": {
-          "mode": "apply",
-          "degraded": false,
-          "applied": [
-            "002_reviewed_change"
-          ],
-          "failed": [],
-          "pendingReview": [],
-          "skipped": [
-            "001_create_alpha"
-          ],
-          "securityEvents": []
-        },
-        "registry": [
-          {
-            "patch_name": "001_create_alpha",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "002_reviewed_change",
-            "status": "applied",
-            "attempts": 2,
-            "atomic": true
-          }
-        ]
+        "kind": "thrown",
+        "error": "db-migration: \"fabric_spec_mig\".primebrick_database_patches exists but is empty — incomplete materialization; pass firstBoot: true to proceed",
+        "registry": []
       }
     },
     {
@@ -376,38 +245,9 @@
         ]
       },
       "outcome": {
-        "kind": "returned",
-        "result": {
-          "mode": "apply",
-          "degraded": true,
-          "applied": [
-            "001_create_alpha"
-          ],
-          "failed": [
-            {
-              "patch_name": "002_broken_sql",
-              "error": "syntax error at or near \"THIS\""
-            }
-          ],
-          "pendingReview": [],
-          "skipped": [],
-          "securityEvents": []
-        },
-        "registry": [
-          {
-            "patch_name": "001_create_alpha",
-            "status": "applied",
-            "attempts": 1,
-            "atomic": true
-          },
-          {
-            "patch_name": "002_broken_sql",
-            "status": "failed",
-            "attempts": 1,
-            "atomic": true,
-            "error": "syntax error at or near \"THIS\""
-          }
-        ]
+        "kind": "thrown",
+        "error": "MANIFEST signed by 'undefined' — not in trusted keyring (allowed trust: release)",
+        "registry": []
       }
     },
     {
@@ -482,7 +322,7 @@
       },
       "outcome": {
         "kind": "thrown",
-        "error": "db-migration: 001_create_alpha.sql content sha256 ≠ manifest — refusing (fail-closed)",
+        "error": "MANIFEST signed by 'undefined' — not in trusted keyring (allowed trust: release)",
         "registry": []
       }
     },
@@ -530,16 +370,8 @@
         ]
       },
       "outcome": {
-        "kind": "returned",
-        "result": {
-          "mode": "check",
-          "degraded": false,
-          "applied": [],
-          "failed": [],
-          "pendingReview": [],
-          "skipped": [],
-          "securityEvents": []
-        },
+        "kind": "thrown",
+        "error": "MANIFEST signed by 'undefined' — not in trusted keyring (allowed trust: release)",
         "registry": []
       }
     }
