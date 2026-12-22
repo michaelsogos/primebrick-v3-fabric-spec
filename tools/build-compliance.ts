@@ -121,6 +121,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W10 — registered after the fact: the 6/6 harness measurement on
   // live PG+NATS exists before this line does, never the reverse.
   "events": "harness/testees/rs/events.rs",
+  // RS-W11 — registered after the fact: the 13/13 harness measurement on
+  // live PG exists before this line does, never the reverse.
+  "schema-domain": "harness/testees/rs/schema-domain.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
