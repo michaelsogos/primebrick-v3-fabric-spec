@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 615,
+    "total": 646,
     "negative": 29
   },
   "cases": [
@@ -214,6 +214,162 @@
     {
       "name": "config-resolution/shared-config/timeout-degrades-to-empty",
       "surface": "config-resolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err01-detail-as-object",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err01-no-detail",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err01-optimistic-concurrency",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err02-missing-version",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err03-record-vanished",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err04-unique-conflict",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err05-unique-conflict-deleted",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err06-bulk-timeout",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err07-statement-timeout",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err08-raw-unique-violation",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err09-invalid-match-selector",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err10-identity-conflict",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err11-circular-reference",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err12-write-once-freeze",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err13-page-size-exceeded",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/err14-reason-orphaning",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/fle-secured-query-null",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/multiple-rows",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/no-code-null",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/not-found",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/null-input-null",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/page-out-of-range",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/string-input-null",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/unknown-code-null",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/unknown-column",
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "dal-error-mapping/validation",
+      "surface": "dal-error-mapping",
       "kind": "vector-corpus",
       "negative": false
     },
@@ -1323,6 +1479,36 @@
     },
     {
       "name": "entity-meta-merge/merge/order-rearranged",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/secured-auto-derived",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/secured-cold-contradiction-throws",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/secured-cold-declared",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/secured-facts-authored-throws",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/secured-hot-declared",
       "surface": "entity-meta-merge",
       "kind": "vector-corpus",
       "negative": false
@@ -3696,162 +3882,6 @@
       "surface": "write-path",
       "kind": "vector-corpus",
       "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err01-optimistic-concurrency",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err02-missing-version",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err03-record-vanished",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err04-unique-conflict",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err05-unique-conflict-deleted",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err06-bulk-timeout",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err07-statement-timeout",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err08-raw-unique-violation",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err09-invalid-match-selector",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err10-identity-conflict",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err11-circular-reference",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err12-write-once-freeze",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err13-page-size-exceeded",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err14-reason-orphaning",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/page-out-of-range",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/not-found",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/validation",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/unknown-column",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/multiple-rows",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err01-detail-as-object",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/err01-no-detail",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "dal-error-mapping/unknown-code-null",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": true
-    },
-    {
-      "name": "dal-error-mapping/fle-secured-query-null",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": true
-    },
-    {
-      "name": "dal-error-mapping/no-code-null",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": true
-    },
-    {
-      "name": "dal-error-mapping/string-input-null",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": true
-    },
-    {
-      "name": "dal-error-mapping/null-input-null",
-      "surface": "dal-error-mapping",
-      "kind": "vector-corpus",
-      "negative": true
     }
   ]
 }
