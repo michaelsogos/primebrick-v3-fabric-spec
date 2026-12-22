@@ -468,6 +468,17 @@
       "counts": {
         "cases": 3
       }
+    },
+    {
+      "surface": "dal-error-mapping",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/dal-error-mapping/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 26
+      }
     }
   ]
 }

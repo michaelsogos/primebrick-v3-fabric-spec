@@ -97,20 +97,20 @@ describe("matrix artifacts — exist, machine-generated, schema-valid", () => {
 });
 
 describe("the OTel table — rows are surfaces, columns are languages", () => {
-  test("matrix.md table carries exactly the 34 surfaces as rows and ts/py/cs/rs as columns (W4: http-provenance joined)", () => {
+  test("matrix.md table carries exactly the 35 surfaces as rows and ts/py/cs/rs as columns (W-ERR.1: dal-error-mapping joined)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping"]) {
       expect(md.includes(surface), `matrix.md missing row ${surface}`).toBe(true);
     }
     const headerLine = md.split("\n").find((l) => l.includes("ts") && l.includes("py") && l.includes("cs") && l.includes("rs") && l.includes("|"));
     expect(headerLine, "matrix.md missing language column header").toBeTruthy();
   });
 
-  test("ts column is + exactly on the thirty-four harness-executed surfaces (W4: http-provenance joined)", () => {
+  test("ts column is + exactly on the thirty-five harness-executed surfaces (W-ERR.1: dal-error-mapping joined)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     const rowOf = (surface: string) => rows.find((l) => l.includes(surface));
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping"]) {
       const row = rowOf(surface);
       expect(row, `missing row ${surface}`).toBeTruthy();
       // the ts cell (first cell after the surface name) carries +

@@ -135,6 +135,10 @@
     "entity-authoring-parity": {
       "verdict": "green",
       "note": "W-DX.2 surface: the permanent authoring-parity condemnation \u2014 the python authoring layer (W-DX.1) derives the same canonical meta facts as the TS static chain. Designed green: the measurement IS the parity, a red cell means an authoring drift in either chain"
+    },
+    "dal-error-mapping": {
+      "verdict": "green",
+      "note": "W-ERR.1 surface: the DAL\u2192RFC7807 error-mapper parity \u2014 python map_dal_error reproduces the reference census byte-exactly (status/type/title/severity/extra shape), including the frozen bigint asymmetry (count key absent on the jsonb-string detail path, present on the native-object path) and the psycopg sqlstate/diag seam. Designed green: the measurement IS the parity, a red cell means a mapper drift in either chain"
     }
   }
 }
