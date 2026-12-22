@@ -12,7 +12,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | type-mapping | + | + | + | + |
 | sql-generation | + | + |  | + |
 | http-crud | + | + |  |  |
-| migration-outcomes | + | + |  | + |
+| migration-outcomes | + | - |  | + |
 | write-path | + | + |  | + |
 | read-path | + | + |  | + |
 | events | + | + |  | + |
@@ -41,7 +41,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | boot-orchestration | + | + |  |  |
 | logger-format | + | + |  |  |
 | http-provenance | + | + |  |  |
-| entity-meta-derivation | + | - | + |  |
+| entity-meta-derivation | + | + | + |  |
 | schema-ddl-generation | + | - |  |  |
 | write-modes-runtime | + | - |  |  |
 | ref-display-joins | + | - |  |  |

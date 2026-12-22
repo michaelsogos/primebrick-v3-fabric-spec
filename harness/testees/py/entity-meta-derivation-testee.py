@@ -1,11 +1,12 @@
 """
 entity-meta-derivation-testee (python) — thin stdin/stdout adapter over the
-REAL python implementation (primebrick-dal entity declarations). Zero
-judgment: it materializes the wire-shaped declaration into the python
-declaration model and reports the derivation output the implementation
-produces today. Where the implementation cannot represent a declared fact
-(secured/iana/sequence/write-mode/calculated — the conformance frontier),
-the output simply lacks it — the runner alone measures the gap.
+REAL python derivation machine (primebrick_dal.meta_derivation — the port of
+getEntityPersistenceMeta + the decorator-registration semantics, W-DERIV.1).
+Zero judgment: it materializes the wire-shaped declaration through the same
+machinery the authoring plane consumes and reports the derivation output the
+implementation produces. The refusal plane is contract: a validation refusal
+is the OUTCOME, never a testee error — byte-exact against the reference
+refusal, exactly like the TS adapter (W6.2).
 """
 
 import json
@@ -18,75 +19,32 @@ if sys.stdin.encoding and sys.stdin.encoding.lower() != "utf-8":
     sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 
 _DAL_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-dal-py" / "src"
-if not (_DAL_SRC / "primebrick_dal" / "entity.py").exists():
+if not (_DAL_SRC / "primebrick_dal" / "meta_derivation.py").exists():
     print(f"testee fatal: implementation source not found at {_DAL_SRC}", file=sys.stderr)
     sys.exit(2)
 sys.path.insert(0, str(_DAL_SRC))
 
-from primebrick_dal.entity import Column, EntityDecl  # noqa: E402
-
-
-def materialize(doc):
-    """The python declaration model as it exists today — facts outside its
-    vocabulary (field_secured, iana_of, sequence, write_mode, calculated)
-    have no representation: they are silently absent from the output, which
-    is exactly the conformance gap the runner measures."""
-    cols = []
-    for c in doc.get("columns", []):
-        if c.get("calculated"):
-            # no calculated-column representation exists in the python model
-            continue
-        cols.append(
-            Column(
-                name=c["sql_name"],
-                pg_type=c.get("pg_type", "text"),
-                key=bool(c.get("key")),
-                unique=bool(c.get("unique")),
-                nullable=bool(c.get("nullable", not c.get("key"))),
-                length=c.get("length"),
-                audit=c.get("auditable") or False,
-                ref_entity=c.get("ref"),
-            )
-        )
-    return EntityDecl(table=doc["table_name"], schema=doc.get("schema", "fixture"), columns=tuple(cols)) if False else (doc, cols)
-
-
-def derive(doc):
-    """The derivation output as the python implementation produces it today:
-    the inventory of representable columns keyed by sql_name. No derivation
-    machinery exists beyond the declaration itself — no auto-derived columns,
-    no decorator-fact enrichment. This IS the measured truth."""
-    _doc, cols = materialize(doc)
-    out_cols = {}
-    for c in cols:
-        entry = {
-            "sqlName": c.name,
-            "inferredPgType": c.inferred_pg_type,
-            "isKey": c.key,
-            "isUnique": c.unique,
-            "nullable": c.nullable,
-        }
-        if c.ref_entity:
-            entry["refEntity"] = c.ref_entity
-        if c.audit_type:
-            entry["auditableType"] = c.audit_type
-        out_cols[c.name] = entry
-    return {
-        "tableName": doc["table_name"],
-        "tableSchema": doc.get("schema", "fixture"),
-        "columns": out_cols,
-    }
+from primebrick_dal.meta_derivation import (  # noqa: E402
+    JsError,
+    derive_persistence_meta,
+    materialize_decl,
+    serialize_meta,
+)
 
 
 def derive_outcome(doc):
-    """Symmetric with the ts reference adapter (W6.2): a fail-closed validation
-    refusal is the OUTCOME, never a testee error — the refusal plane is contract.
-    Where python does not yet refuse, the derived partial meta is reported and
-    the runner measures the drift against the reference refusal."""
+    """The derivation outcome exactly as the reference adapter captures it:
+    positive — the serialized persistence meta; refusal — {thrown} with the
+    byte-exact error text, the TS error-class prefix included ("TypeError: …"
+    for python TypeError, "Error: …" for the JsError mirror of TS Error)."""
     try:
-        return derive(doc)
-    except Exception as exc:
-        return {"thrown": f"{type(exc).__name__}: {exc}"}
+        spec = materialize_decl(doc)
+        meta = derive_persistence_meta(spec)
+        return serialize_meta(meta)
+    except TypeError as exc:
+        return {"thrown": f"TypeError: {exc}"}
+    except JsError as exc:
+        return {"thrown": f"Error: {exc}"}
 
 
 def handle(req):
