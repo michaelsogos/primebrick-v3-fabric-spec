@@ -44,6 +44,9 @@ mod read_path_adapter;
 #[path = "../events.rs"]
 mod events_adapter;
 
+#[path = "../schema-domain.rs"]
+mod schema_domain_adapter;
+
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
     let stdin = std::io::stdin();
@@ -108,6 +111,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "write-path" => write_path_adapter::execute(op, input),
         "read-path" => read_path_adapter::execute(op, input),
         "events" => events_adapter::execute(op, input),
+        "schema-domain" => schema_domain_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
