@@ -31,31 +31,60 @@ except ImportError as exc:
 
 
 def fixture_entity(key: str):
-    """Mirror of tools/meta-merge-fixture.ts MergeItemEntity in the python
-    declaration vocabulary — canonical audit+deletable family, three domain
-    columns: length-bound varchar, nullable text, boolean constant default."""
-    if key != "merge_item":
-        raise RuntimeError(f"unknown fixture entity {key}")
-    return EntityDecl(
-        entity_class="MergeItemEntity",
-        table="merge_items",
-        schema="fixture",
-        columns=(
-            Column("id", "bigint", key=True),
-            Column("uuid", "text", unique=True, nullable=False),
-            Column("name", "varchar", length=120, nullable=False),
-            Column("note", "text", nullable=True),
-            Column("enabled", "boolean", nullable=False, default_sql="true"),
-            Column("created_at", "timestamptz", nullable=False, audit="created_at"),
-            Column("created_by", "text", nullable=False, audit="created_by"),
-            Column("updated_at", "timestamptz", nullable=False, audit="updated_at"),
-            Column("updated_by", "text", nullable=False, audit="updated_by"),
-            Column("version", "int4", nullable=False, audit="version"),
-            Column("deleted_at", "timestamptz", nullable=True, deletable="deleted_at"),
-            Column("deleted_by", "text", nullable=True, deletable="deleted_by"),
-        ),
-        domain_columns=("name", "note", "enabled"),
-    )
+    """Mirror of tools/meta-merge-fixture.ts in the python declaration
+    vocabulary — merge_item: canonical audit+deletable family, three domain
+    columns; merge_secured: the same family plus the FLE vocabulary (a cold
+    secured text column and a hot+personal secured one)."""
+    if key == "merge_item":
+        return EntityDecl(
+            entity_class="MergeItemEntity",
+            table="merge_items",
+            schema="fixture",
+            columns=(
+                Column("id", "bigint", key=True),
+                Column("uuid", "text", unique=True, nullable=False),
+                Column("name", "varchar", length=120, nullable=False),
+                Column("note", "text", nullable=True),
+                Column("enabled", "boolean", nullable=False, default_sql="true"),
+                Column("created_at", "timestamptz", nullable=False, audit="created_at"),
+                Column("created_by", "text", nullable=False, audit="created_by"),
+                Column("updated_at", "timestamptz", nullable=False, audit="updated_at"),
+                Column("updated_by", "text", nullable=False, audit="updated_by"),
+                Column("version", "int4", nullable=False, audit="version"),
+                Column("deleted_at", "timestamptz", nullable=True, deletable="deleted_at"),
+                Column("deleted_by", "text", nullable=True, deletable="deleted_by"),
+            ),
+            domain_columns=("name", "note", "enabled"),
+        )
+    if key == "merge_secured":
+        return EntityDecl(
+            entity_class="MergeSecuredEntity",
+            table="merge_secured_items",
+            schema="fixture",
+            columns=(
+                Column("id", "bigint", key=True),
+                Column("uuid", "text", unique=True, nullable=False),
+                Column("name", "varchar", length=120, nullable=False),
+                Column("note", "text", nullable=True),
+                Column("secret_note", "text", nullable=True, field_secured=True),
+                Column("hot_note", "text", nullable=True, field_secured=True, secured_hot=True, personal_data=True),
+                Column("created_at", "timestamptz", nullable=False, audit="created_at"),
+                Column("created_by", "text", nullable=False, audit="created_by"),
+                Column("updated_at", "timestamptz", nullable=False, audit="updated_at"),
+                Column("updated_by", "text", nullable=False, audit="updated_by"),
+                Column("version", "int4", nullable=False, audit="version"),
+                Column("deleted_at", "timestamptz", nullable=True, deletable="deleted_at"),
+                Column("deleted_by", "text", nullable=True, deletable="deleted_by"),
+                # piece 7.5 — the TS meta collection auto-injects the system-owned
+                # write-once erasure marker on any entity carrying secured columns.
+                # The mirror declares the injected fact explicitly (the python
+                # declaration-plane auto-injection is the derivation-surface wave,
+                # ledgered); emission order is contract: the injection lands last.
+                Column("anonymized_at", "timestamptz", nullable=True, write_once=True),
+            ),
+            domain_columns=("name", "note", "secret_note", "hot_note"),
+        )
+    raise RuntimeError(f"unknown fixture entity {key}")
 
 
 def format_error(exc: Exception):

@@ -13,6 +13,7 @@ import {
   Key,
   Unique,
   Column,
+  FieldSecured,
   AuditableField,
   DeletableField,
   AuditableFieldType,
@@ -55,8 +56,46 @@ export class MergeItemEntity {
   deleted_by?: string;
 }
 
+// ── fixture entity B — the canonical family plus the FLE vocabulary (W-META.1):
+// a COLD secured text column (ciphertext at rest, no query power) and a HOT
+// secured personal-data text column (RAM-indexed, query power intact). The
+// merge must serve the class facts (secured/hot always explicit, personal_data
+// marker) and enforce the cold query-power contract byte-exactly. ──────────
+@Entity("merge_secured_items")
+export class MergeSecuredEntity {
+  @Key()
+  id!: bigint;
+  @Unique()
+  uuid!: UUID;
+  @Column({ pgType: "varchar", length: 120, nullable: false })
+  name!: string;
+  @Column({ pgType: "text", nullable: true })
+  note?: string;
+  @FieldSecured()
+  @Column({ pgType: "text", nullable: true })
+  secret_note?: string;
+  @FieldSecured({ hot: true, personal_data: true })
+  @Column({ pgType: "text", nullable: true })
+  hot_note?: string;
+  @AuditableField(AuditableFieldType.CREATED_AT)
+  created_at!: Date;
+  @AuditableField(AuditableFieldType.CREATED_BY)
+  created_by!: string;
+  @AuditableField(AuditableFieldType.UPDATED_AT)
+  updated_at!: Date;
+  @AuditableField(AuditableFieldType.UPDATED_BY)
+  updated_by!: string;
+  @AuditableField(AuditableFieldType.VERSION)
+  version!: bigint;
+  @DeletableField(DeletableFieldType.DELETED_AT)
+  deleted_at?: Date;
+  @DeletableField(DeletableFieldType.DELETED_BY)
+  deleted_by?: string;
+}
+
 export const FIXTURE_ENTITIES = {
   merge_item: MergeItemEntity,
+  merge_secured: MergeSecuredEntity,
 } as const;
 export type FixtureEntityKey = keyof typeof FIXTURE_ENTITIES;
 

@@ -73,6 +73,107 @@ const CASES: { id: string; scenario: MergeScenario }[] = [
       },
     },
   },
+  // ── W-META.1 — the FLE merge contract. The fixture carries a cold-secured
+  // (secret_note) and a hot+personal secured (hot_note) text column. ──────
+  // auto-derived: both secured columns absent from the fragment — the merge
+  // serves the class facts on the derived columns; the query flags follow
+  // the auto-derived construction exactly (measured, never assumed).
+  {
+    id: "merge/secured-auto-derived",
+    scenario: {
+      entity: "merge_secured",
+      authored: {
+        entity: "merge_secured",
+        translation_key: "merge_secured",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_secured.fields.name", type: "text", order: 10 },
+          { key: "note", label_key: "fixture.entities.merge_secured.fields.note", type: "text", order: 20 },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
+  // cold declared — the reference authoring pattern (customer_consents):
+  // label/type/order/visibility authored, the merge injects the facts and
+  // forces every query flag OFF explicitly.
+  {
+    id: "merge/secured-cold-declared",
+    scenario: {
+      entity: "merge_secured",
+      authored: {
+        entity: "merge_secured",
+        translation_key: "merge_secured",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_secured.fields.name", type: "text", order: 10 },
+          { key: "secret_note", label_key: "fixture.entities.merge_secured.fields.secret_note", type: "text", order: 20, default_visible: false },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
+  // hot declared — query power intact: no enforcement, flags derive by the
+  // ordinary rules; the facts serve hot:true + the personal_data marker.
+  {
+    id: "merge/secured-hot-declared",
+    scenario: {
+      entity: "merge_secured",
+      authored: {
+        entity: "merge_secured",
+        translation_key: "merge_secured",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_secured.fields.name", type: "text", order: 10 },
+          { key: "hot_note", label_key: "fixture.entities.merge_secured.fields.hot_note", type: "text", order: 20, default_visible: false },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
+  // cold contradiction — authoring a query flag truthy on ciphertext is a
+  // construction error at declaration time (measured byte-exact).
+  {
+    id: "merge/secured-cold-contradiction-throws",
+    scenario: {
+      entity: "merge_secured",
+      authored: {
+        entity: "merge_secured",
+        translation_key: "merge_secured",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_secured.fields.name", type: "text", order: 10 },
+          { key: "secret_note", label_key: "fixture.entities.merge_secured.fields.secret_note", type: "text", order: 20, sortable: true },
+        ],
+      },
+    },
+  },
+  // secured facts authored — class facts never restate by hand (drift).
+  {
+    id: "merge/secured-facts-authored-throws",
+    scenario: {
+      entity: "merge_secured",
+      authored: {
+        entity: "merge_secured",
+        translation_key: "merge_secured",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_secured.fields.name", type: "text", order: 10 },
+          { key: "secret_note", label_key: "fixture.entities.merge_secured.fields.secret_note", type: "text", order: 20, secured: true },
+        ],
+      },
+    },
+  },
 ];
 
 const out: { id: string; input: unknown; outcome: unknown }[] = [];
