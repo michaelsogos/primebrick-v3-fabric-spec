@@ -65,8 +65,26 @@ for (const file of before.keys()) {
   if (!after.has(file) && !drifted.includes(file)) drifted.push(`${file} (removed)`);
 }
 
+// semantic invariants — meaning beyond bytes (HOTFIX-MIG lesson 2026-12-23):
+// the byte-diff can reach a fixed point on insane content (corrupt fixture
+// regenerates consistently-corrupt goldens). The invariant checker validates
+// that positive cases never refuse — corruption is loud even when byte-stable.
+const inv = spawnSync("bun", ["tools/check-semantic-invariants.ts", "golden"], { encoding: "utf8" });
+const invOut = `${inv.stdout ?? ""}${inv.stderr ?? ""}`.trim();
+const invFailed = (inv.status ?? 1) !== 0;
+if (invFailed) {
+  console.error("extraction-diff: semantic-invariants FAIL —");
+  console.error(invOut);
+} else {
+  console.log(`extraction-diff: ${invOut.split("\n").pop()}`);
+}
+
 if (failed) {
   console.error("extraction-diff: FAIL — extractor failure cannot produce a verdict");
+  process.exit(1);
+}
+if (invFailed) {
+  console.error("extraction-diff: FAIL — semantic invariant violations: the golden must never freeze a refusing happy path");
   process.exit(1);
 }
 if (drifted.length > 0) {
