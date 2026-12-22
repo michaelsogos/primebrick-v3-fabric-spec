@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T22:20:27.103Z",
+      "measured_at_rs": "2026-12-22T10:19:02.817Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T22:20:35.212Z",
+      "measured_at_rs": "2026-12-22T10:20:03.488Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-21T22:20:53.539Z",
+      "measured_at_rs": "2026-12-22T10:20:13.678Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T22:21:10.263Z",
+      "measured_at_rs": "2026-12-22T10:20:36.812Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -945,14 +945,14 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T22:23:05.564Z",
+      "measured_at_py": "2026-12-22T10:21:49.186Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T22:21:17.965Z",
+      "measured_at_rs": "2026-12-22T10:20:46.411Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,7 +1051,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T22:21:24.480Z",
+      "measured_at_rs": "2026-12-22T10:20:55.456Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1143,7 +1143,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T22:21:32.809Z",
+      "measured_at_rs": "2026-12-22T10:21:04.156Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -1284,50 +1284,53 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-22T10:21:16.857Z",
+      "totals_rs": {
+        "pass": 6,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "events/add/emits-create-event",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "events/add/no-port-zero-events",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "events/add/unique-conflict-zero-events",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "events/delete/emits-delete-event",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "events/restore/emits-restore-event",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "events/update/emits-update-event",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -4145,7 +4148,7 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": "2026-12-21T21:58:42.289Z",
+      "measured_at_cs": "2026-12-22T10:10:06.235Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5116,7 +5119,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-21T22:21:03.769Z",
+      "measured_at_rs": "2026-12-22T10:20:24.822Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
