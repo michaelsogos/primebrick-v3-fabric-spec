@@ -15,6 +15,7 @@ publish = false
 primebrick-core = { path = "../../../../primebrick-v3-core-rs" }
 primebrick-dal-pg = { path = "../../../../primebrick-v3-dal-rs/crates/primebrick-dal-pg" }
 primebrick-decimal = { path = "../../../../primebrick-decimal-rs" }
+primebrick-sdk = { path = "../../../../primebrick-v3-sdk-rs" }
 
 # RS-W03 adapter instrumentation (fixed-iv seal + hex/base64 input-output
 # encodings) — harness tooling deps, exact pins mirroring the product
@@ -27,6 +28,11 @@ hex = "=0.4.3"
 # drive the async engine synchronously inside the batch protocol loop.
 tokio = { version = "=1.54.2", features = ["rt", "time"] }
 tokio-postgres = "=0.7.19"
+
+# RS-W10 adapter — the events testee drives the jetstream capture machinery
+# (pull consumer iteration) alongside the port under test.
+async-nats = { version = "=0.53.0", default-features = false, features = ["jetstream"] }
+futures-util = "=0.3.34"
 
 [[bin]]
 name = "rs-testee"

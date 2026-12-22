@@ -121,7 +121,7 @@ function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   // Decimal type of the extended value model) and the type-mapping testee
   // consumes primebrick-v3-dal-rs. Every path-dependency repo must be
   // mounted or cargo fails manifest resolution inside the container.
-  for (const repo of [testeeRepo, "primebrick-v3-core-rs", "primebrick-v3-dal-rs", "primebrick-decimal-rs"]) {
+  for (const repo of [testeeRepo, "primebrick-v3-core-rs", "primebrick-v3-dal-rs", "primebrick-decimal-rs", "primebrick-v3-sdk-rs"]) {
     args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
   }
   args.push("-v", `${join(root, testeeRepo, "harness", "out").replace(/\\/g, "/")}:${containerRepo}/harness/out:rw`);
