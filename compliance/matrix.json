@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T10:45:18.806Z",
+      "measured_at_rs": "2026-12-22T11:17:05.427Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T10:45:29.500Z",
+      "measured_at_rs": "2026-12-22T11:20:19.968Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T10:45:46.118Z",
+      "measured_at_rs": "2026-12-22T11:17:33.516Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T10:46:12.021Z",
+      "measured_at_rs": "2026-12-22T11:20:28.267Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -952,7 +952,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T10:46:23.992Z",
+      "measured_at_rs": "2026-12-22T11:20:39.332Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,7 +1051,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T10:46:36.034Z",
+      "measured_at_rs": "2026-12-22T11:17:58.868Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1143,7 +1143,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T10:46:47.048Z",
+      "measured_at_rs": "2026-12-22T11:18:14.426Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -1284,7 +1284,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T10:47:02.975Z",
+      "measured_at_rs": "2026-12-22T11:18:34.229Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -1351,7 +1351,7 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T10:47:15.451Z",
+      "measured_at_rs": "2026-12-22T11:18:55.501Z",
       "totals_rs": {
         "pass": 13,
         "fail": 0
@@ -1464,64 +1464,67 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-22T11:19:15.175Z",
+      "totals_rs": {
+        "pass": 8,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "service-lifecycle/gateway-online/beacon-ignored",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/heartbeat/immediate-first",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/heartbeat/payload-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/periodic-reregister/converges-without-beacon",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/register/full-config-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/register/minimal-config-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/register/no-licensing-absent-not-null",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-lifecycle/unregister/payload-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -5122,7 +5125,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T10:45:59.826Z",
+      "measured_at_rs": "2026-12-22T11:20:47.868Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
