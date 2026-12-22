@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T11:17:05.427Z",
+      "measured_at_rs": "2026-12-22T12:00:31.265Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T11:20:19.968Z",
+      "measured_at_rs": "2026-12-22T12:00:39.330Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T11:17:33.516Z",
+      "measured_at_rs": "2026-12-22T12:00:47.670Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:20:28.267Z",
+      "measured_at_rs": "2026-12-22T12:01:04.069Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -952,7 +952,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:20:39.332Z",
+      "measured_at_rs": "2026-12-22T12:01:11.946Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,7 +1051,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:17:58.868Z",
+      "measured_at_rs": "2026-12-22T12:01:20.081Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1143,7 +1143,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:18:14.426Z",
+      "measured_at_rs": "2026-12-22T12:01:28.361Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -1284,7 +1284,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:18:34.229Z",
+      "measured_at_rs": "2026-12-22T12:01:40.585Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -1351,7 +1351,7 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T11:18:55.501Z",
+      "measured_at_rs": "2026-12-22T12:01:49.497Z",
       "totals_rs": {
         "pass": 13,
         "fail": 0
@@ -1464,7 +1464,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:19:15.175Z",
+      "measured_at_rs": "2026-12-22T12:02:03.238Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -1542,15 +1542,18 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-22T12:02:12.912Z",
+      "totals_rs": {
+        "pass": 1,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "entity-meta/meta/test_item",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -5125,7 +5128,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T11:20:47.868Z",
+      "measured_at_rs": "2026-12-22T12:00:55.852Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
