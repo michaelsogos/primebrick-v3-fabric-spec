@@ -103,12 +103,12 @@ function projectResult(res: Record<string, unknown>): Record<string, unknown> {
 /** Materialize one run spec into the fixture db-meta dir: patch files +
  *  manifest per spec. signed_content divergence encodes the stale-manifest
  *  vector honestly — the signature covers pre-mutation content. */
-function materializeRun(spec: RunSpec, dir: string, patchesDir: string, key: { pub: string; priv: string }): void {
+async function materializeRun(spec: RunSpec, dir: string, patchesDir: string, key: { pub: string; priv: string }): Promise<void> {
   for (const p of spec.patches) writeFileSync(join(patchesDir, `${p.name}.sql`), p.sql);
   if (spec.manifest === "valid") {
     const patches: Record<string, string> = {};
     for (const p of spec.patches) patches[p.name] = sha256Hex(normalizePatchEol(p.signed_sql ?? p.sql));
-    const manifest = signManifest(
+    const manifest = await signManifest(
       { version: 1 as const, key_id: "fixture-release-key", issued_at: "2025-01-01T00:00:00.000Z", patches },
       key.priv,
     );
@@ -170,11 +170,11 @@ export async function executeScenario(pool: pg.Pool, scenario: Scenario): Promis
   try {
     const runs = scenario.scenario;
     for (const spec of runs.slice(0, -1)) {
-      materializeRun(spec, dir, patchesDir, key);
+      await materializeRun(spec, dir, patchesDir, key);
       await executeRun(pool, spec, dir, patchesDir); // arrangement — outcome discarded
     }
     const measured = runs[runs.length - 1]!;
-    materializeRun(measured, dir, patchesDir, key);
+    await materializeRun(measured, dir, patchesDir, key);
     return await executeRun(pool, measured, dir, patchesDir);
   } finally {
     rmSync(dir, { recursive: true, force: true });
