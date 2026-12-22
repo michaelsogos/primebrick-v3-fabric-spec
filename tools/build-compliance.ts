@@ -137,6 +137,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W15 — registered after the fact: the 9/9 harness measurement
   // exists before this line does, never the reverse.
   "auth-gateway-identity": "harness/testees/rs/auth-gateway-identity.rs",
+  // RS-W16 — registered after the fact: the 11/11 harness measurement on
+  // the real axum wire exists before this line does, never the reverse.
+  "http-server-boot": "harness/testees/rs/http-server-boot.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
