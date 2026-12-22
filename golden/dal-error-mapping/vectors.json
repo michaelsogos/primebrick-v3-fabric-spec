@@ -1,0 +1,555 @@
+{
+ "surface": "dal-error-mapping",
+ "version": 1,
+ "generated_by": "tools/extract-dal-error-mapping.ts — REAL sdk mapDalError driven over the census matrix; outcomes frozen",
+ "invariants": [
+  "the mapper is pure — keyed structurally on err.code/err.detail, zero I/O",
+  "detail duality: jsonb-string (PG wire) and native object (TS DalError) normalize to identical outcomes",
+  "null outcome = unmapped — the server boundary falls to the generic 500 crash mapping; FLE_SECURED_QUERY is frozen unmapped (documented upstream census gap, error-mapping.mdx: every raised code must be mapped)"
+ ],
+ "cases": [
+  {
+   "id": "err01-optimistic-concurrency",
+   "input": {
+    "code": "ERR01",
+    "message": "Optimistic Concurrency Violation",
+    "detail": "{\"stale\":2,\"entity\":\"test_item\",\"table\":\"test_items\",\"rows\":[{\"uuid\":\"u1\"},{\"uuid\":\"u2\"}]}"
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err01",
+     "title": "Optimistic concurrency violation",
+     "status": 409,
+     "detail": "Optimistic Concurrency Violation",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR01",
+     "severity": "HIGH",
+     "extra": {
+      "issues": [
+       {
+        "uuid": "u1"
+       },
+       {
+        "uuid": "u2"
+       }
+      ],
+      "entity": "test_item",
+      "table": "test_items"
+     }
+    }
+   }
+  },
+  {
+   "id": "err02-missing-version",
+   "input": {
+    "code": "ERR02",
+    "message": "Entity TestItemEntity: update requires version"
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "urn:primebrick:err02",
+     "title": "Missing version field",
+     "status": 400,
+     "detail": "Entity TestItemEntity: update requires version",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR02",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "err03-record-vanished",
+   "input": {
+    "code": "ERR03",
+    "message": "Entity TestItemEntity: record vanished — the row was deleted by another writer between read and write."
+   },
+   "outcome": {
+    "status": 404,
+    "body": {
+     "type": "urn:primebrick:err03",
+     "title": "Record vanished",
+     "status": 404,
+     "detail": "Entity TestItemEntity: record vanished — the row was deleted by another writer between read and write.",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR03",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "err04-unique-conflict",
+   "input": {
+    "code": "ERR04",
+    "message": "duplicate key",
+    "detail": "{\"uuid\":\"018e4f2a-1234-7000-8000-000000000042\",\"constraint\":\"test_items_name_key\",\"keys\":{\"name\":\"fixture\"},\"conflicts\":1,\"rows\":[{\"uuid\":\"u1\"}]}"
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err04",
+     "title": "Record already exists",
+     "status": 409,
+     "detail": "duplicate key",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR04",
+     "severity": "MEDIUM",
+     "extra": {
+      "uuid": "018e4f2a-1234-7000-8000-000000000042",
+      "constraint": "test_items_name_key",
+      "keys": {
+       "name": "fixture"
+      },
+      "issues": [
+       {
+        "uuid": "u1"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "err05-unique-conflict-deleted",
+   "input": {
+    "code": "ERR05",
+    "message": "duplicate key on deleted",
+    "detail": "{\"uuid\":\"u-del\",\"constraint\":\"test_items_name_key\",\"conflicts\":1,\"rows\":[]}"
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err05",
+     "title": "Record already exists (deleted)",
+     "status": 409,
+     "detail": "duplicate key on deleted",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR05",
+     "severity": "MEDIUM",
+     "extra": {
+      "uuid": "u-del",
+      "constraint": "test_items_name_key",
+      "issues": [],
+      "deleted": true
+     }
+    }
+   }
+  },
+  {
+   "id": "err06-bulk-timeout",
+   "input": {
+    "code": "ERR06",
+    "message": "bulk tx exceeded wall-clock"
+   },
+   "outcome": {
+    "status": 408,
+    "body": {
+     "type": "urn:primebrick:err06",
+     "title": "Bulk operation timeout",
+     "status": 408,
+     "detail": "bulk tx exceeded wall-clock",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR06",
+     "severity": "HIGH"
+    }
+   }
+  },
+  {
+   "id": "err07-statement-timeout",
+   "input": {
+    "code": "57014",
+    "message": "canceling statement due to statement timeout"
+   },
+   "outcome": {
+    "status": 500,
+    "body": {
+     "type": "urn:primebrick:err07",
+     "title": "Statement timeout",
+     "status": 500,
+     "detail": "canceling statement due to statement timeout",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR07",
+     "severity": "HIGH"
+    }
+   }
+  },
+  {
+   "id": "err08-raw-unique-violation",
+   "input": {
+    "code": "23505",
+    "message": "duplicate key value violates unique constraint"
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err08",
+     "title": "Unique constraint violation",
+     "status": 409,
+     "detail": "duplicate key value violates unique constraint",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR08",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "err09-invalid-match-selector",
+   "input": {
+    "code": "ERR09",
+    "message": "matchBy prop note is not @Unique/@Key",
+    "detail": {
+     "matchBy": "note"
+    }
+   },
+   "outcome": {
+    "status": 422,
+    "body": {
+     "type": "urn:primebrick:err09",
+     "title": "Invalid match selector",
+     "status": 422,
+     "detail": "matchBy prop note is not @Unique/@Key",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR09",
+     "severity": "MEDIUM",
+     "extra": {
+      "matchBy": "note"
+     }
+    }
+   }
+  },
+  {
+   "id": "err10-identity-conflict",
+   "input": {
+    "code": "ERR10",
+    "message": "id+uuid incoherent",
+    "detail": {
+     "match": {
+      "id": 1
+     },
+     "table": "test_items"
+    }
+   },
+   "outcome": {
+    "status": 412,
+    "body": {
+     "type": "urn:primebrick:err10",
+     "title": "Identity conflict",
+     "status": 412,
+     "detail": "id+uuid incoherent",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR10",
+     "severity": "HIGH",
+     "extra": {
+      "match": {
+       "id": 1
+      },
+      "table": "test_items"
+     }
+    }
+   }
+  },
+  {
+   "id": "err11-circular-reference",
+   "input": {
+    "code": "ERR11",
+    "message": "reversed pair exists",
+    "detail": "{\"uuid\":\"u-pair\",\"constraint\":\"pair_idx\",\"keys\":{\"a\":\"1\"},\"conflicts\":1,\"rows\":[]}"
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err11",
+     "title": "Circular reference conflict",
+     "status": 409,
+     "detail": "reversed pair exists",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR11",
+     "severity": "MEDIUM",
+     "extra": {
+      "uuid": "u-pair",
+      "constraint": "pair_idx",
+      "keys": {
+       "a": "1"
+      },
+      "issues": []
+     }
+    }
+   }
+  },
+  {
+   "id": "err12-write-once-freeze",
+   "input": {
+    "code": "ERR12",
+    "message": "write-once frozen",
+    "detail": "{\"frozen\":1,\"rows\":[{\"uuid\":\"u1\",\"frozen_columns\":[\"code\"]}]}"
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "urn:primebrick:err12",
+     "title": "Write-once fields cannot be changed",
+     "status": 400,
+     "detail": "write-once frozen",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR12",
+     "severity": "MEDIUM",
+     "extra": {
+      "issues": [
+       {
+        "uuid": "u1",
+        "frozen_columns": [
+         "code"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "err13-page-size-exceeded",
+   "input": {
+    "code": "ERR13",
+    "message": "Invalid page_size \"251\" — maximum is 250"
+   },
+   "outcome": {
+    "status": 422,
+    "body": {
+     "type": "urn:primebrick:err13",
+     "title": "Page size exceeds maximum",
+     "status": 422,
+     "detail": "Invalid page_size \"251\" — maximum is 250",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR13",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "err14-reason-orphaning",
+   "input": {
+    "code": "ERR14",
+    "message": "deletion would orphan active path"
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "urn:primebrick:err14",
+     "title": "Reason deletion would orphan a graph path",
+     "status": 400,
+     "detail": "deletion would orphan active path",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR14",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "page-out-of-range",
+   "input": {
+    "code": "PAGE_OUT_OF_RANGE",
+    "message": "page 5 exceeds last_page 2",
+    "detail": {
+     "page": 5,
+     "last_page": 2,
+     "total": 30
+    }
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "/errors/validation-error",
+     "title": "Page out of range",
+     "status": 400,
+     "detail": "page 5 exceeds last_page 2",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "PAGE_OUT_OF_RANGE",
+     "severity": "MEDIUM",
+     "extra": {
+      "page": 5,
+      "last_page": 2,
+      "total": 30
+     }
+    }
+   }
+  },
+  {
+   "id": "not-found",
+   "input": {
+    "code": "NOT_FOUND",
+    "message": "The requested TestItemEntity could not be found"
+   },
+   "outcome": {
+    "status": 404,
+    "body": {
+     "type": "/errors/not-found",
+     "title": "Not found",
+     "status": 404,
+     "detail": "The requested TestItemEntity could not be found",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "NOT_FOUND",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "validation",
+   "input": {
+    "code": "VALIDATION",
+    "message": "Invalid filter field \"secret\" — allowed: name"
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "/errors/validation-error",
+     "title": "Validation error",
+     "status": 400,
+     "detail": "Invalid filter field \"secret\" — allowed: name",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "VALIDATION",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "unknown-column",
+   "input": {
+    "code": "UNKNOWN_COLUMN",
+    "message": "add: unknown column/property bogus"
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "/errors/validation-error",
+     "title": "Validation error",
+     "status": 400,
+     "detail": "add: unknown column/property bogus",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "UNKNOWN_COLUMN",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "multiple-rows",
+   "input": {
+    "code": "MULTIPLE_ROWS",
+    "message": "finder returned 2 rows"
+   },
+   "outcome": {
+    "status": 400,
+    "body": {
+     "type": "/errors/validation-error",
+     "title": "Validation error",
+     "status": 400,
+     "detail": "finder returned 2 rows",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "MULTIPLE_ROWS",
+     "severity": "MEDIUM"
+    }
+   }
+  },
+  {
+   "id": "err01-detail-as-object",
+   "input": {
+    "code": "ERR01",
+    "message": "Optimistic Concurrency Violation",
+    "detail": {
+     "stale": 2,
+     "entity": "test_item",
+     "table": "test_items",
+     "rows": [
+      {
+       "uuid": "u1"
+      },
+      {
+       "uuid": "u2"
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err01",
+     "title": "Optimistic concurrency violation",
+     "status": 409,
+     "detail": "Optimistic Concurrency Violation",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR01",
+     "severity": "HIGH",
+     "extra": {
+      "stale": 2,
+      "issues": [
+       {
+        "uuid": "u1"
+       },
+       {
+        "uuid": "u2"
+       }
+      ],
+      "entity": "test_item",
+      "table": "test_items"
+     }
+    }
+   }
+  },
+  {
+   "id": "err01-no-detail",
+   "input": {
+    "code": "ERR01",
+    "message": "Optimistic Concurrency Violation"
+   },
+   "outcome": {
+    "status": 409,
+    "body": {
+     "type": "urn:primebrick:err01",
+     "title": "Optimistic concurrency violation",
+     "status": 409,
+     "detail": "Optimistic Concurrency Violation",
+     "instance": "/api/v1/entities/test_item",
+     "internal_code": "ERR01",
+     "severity": "HIGH"
+    }
+   }
+  },
+  {
+   "id": "unknown-code-null",
+   "input": {
+    "code": "SOME_FUTURE_CODE",
+    "message": "unmapped"
+   },
+   "outcome": null
+  },
+  {
+   "id": "fle-secured-query-null",
+   "input": {
+    "code": "FLE_SECURED_QUERY",
+    "message": "sort references secured column 'secret_note' — secured columns are never SQL-queryable (the RAM query index is the only query plane); refusing the query instead of silently lying"
+   },
+   "outcome": null
+  },
+  {
+   "id": "no-code-null",
+   "input": {
+    "message": "plain error without a code"
+   },
+   "outcome": null
+  },
+  {
+   "id": "string-input-null",
+   "input": {
+    "non_error": "string"
+   },
+   "outcome": null
+  },
+  {
+   "id": "null-input-null",
+   "input": {
+    "non_error": "null-object"
+   },
+   "outcome": null
+  }
+ ]
+}

@@ -940,15 +940,15 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-21T18:26:15.672Z",
+      "measured_at": "2026-12-22T11:42:11.698Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-22T10:21:49.186Z",
+      "measured_at_py": "2026-12-22T11:42:18.618Z",
       "totals_py": {
-        "pass": 11,
-        "fail": 0
+        "pass": 3,
+        "fail": 8
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -961,42 +961,42 @@
         {
           "name": "migration-outcomes/apply/fresh-boot",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
@@ -1017,7 +1017,7 @@
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         },
@@ -1031,7 +1031,7 @@
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
           "rs": true
         }
@@ -4154,7 +4154,7 @@
         "pass": 0,
         "fail": 66
       },
-      "measured_at_cs": "2026-12-22T10:10:06.235Z",
+      "measured_at_cs": "2026-12-22T11:44:26.076Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5151,6 +5151,207 @@
           "py": true,
           "cs": null,
           "rs": true
+        }
+      ]
+    },
+    {
+      "surface": "dal-error-mapping",
+      "measured_at": "2026-12-22T11:40:33.324Z",
+      "totals": {
+        "pass": 26,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-22T11:40:36.199Z",
+      "totals_py": {
+        "pass": 26,
+        "fail": 0
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "measured_at_rs": null,
+      "totals_rs": null,
+      "cases": [
+        {
+          "name": "dal-error-mapping/err01-optimistic-concurrency",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err02-missing-version",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err03-record-vanished",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err04-unique-conflict",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err05-unique-conflict-deleted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err06-bulk-timeout",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err07-statement-timeout",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err08-raw-unique-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err09-invalid-match-selector",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err10-identity-conflict",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err11-circular-reference",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err12-write-once-freeze",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err13-page-size-exceeded",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err14-reason-orphaning",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/page-out-of-range",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/not-found",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/validation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/unknown-column",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/multiple-rows",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err01-detail-as-object",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err01-no-detail",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/unknown-code-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/fle-secured-query-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/no-code-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/string-input-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/null-input-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
         }
       ]
     }

@@ -65,6 +65,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "secret-vault-reader", golden: "golden/secret-vault-reader/vectors.json", testee: "harness/testees/ts/secret-vault-reader-testee.ts" },
   { surface: "boot-orchestration", golden: "golden/boot-orchestration/vectors.json", testee: "harness/testees/ts/boot-orchestration-testee.ts" },
   { surface: "logger-format", golden: "golden/logger-format/vectors.json", testee: "harness/testees/ts/logger-format-testee.ts" },
+  { surface: "dal-error-mapping", golden: "golden/dal-error-mapping/vectors.json", testee: "harness/testees/ts/dal-error-mapping-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -172,6 +173,9 @@ const PY_TESTEES: Record<string, string> = {
   "secret-vault-reader": "harness/testees/py/secret-vault-reader-testee.py",
   "boot-orchestration": "harness/testees/py/boot-orchestration-testee.py",
   "logger-format": "harness/testees/py/logger-format-testee.py",
+  // W-ERR.1 — registered after the fact, same doctrine as cs/rs: the 26/26
+  // real containerized execution was already green before this line existed.
+  "dal-error-mapping": "harness/testees/py/dal-error-mapping-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

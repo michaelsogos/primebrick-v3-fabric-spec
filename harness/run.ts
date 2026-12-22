@@ -387,6 +387,63 @@ if (golden.surface === "fabric-crypto") {
 }
 
 
+// ── dal-error-mapping surface driver (additive — W-ERR.1: the RFC 7807
+// error-mapping parity surface). One family: cases carry data-shaped error
+// facts + frozen outcomes; the testee materializes structural errors in its
+// own language, feeds its REAL mapper port, reports the outcome. Comparison
+// is deep-equal order-sensitive on the full {status, body} — key order in
+// the RFC 7807 body is wire contract. Null outcomes are the unmapped
+// negative family (parity-documented: FLE_SECURED_QUERY included). ──
+if (golden.surface === "dal-error-mapping") {
+  interface MapGolden {
+    cases: { id: string; input: Record<string, unknown>; outcome: unknown }[];
+  }
+  const mg = golden as unknown as MapGolden;
+  const INSTANCE = "/api/v1/entities/test_item";
+
+  const requests = mg.cases.map((c) => ({
+    id: c.id,
+    op: "map",
+    input: { error: c.input, instance: INSTANCE },
+  }));
+  const responses = await drive(requests);
+
+  const cases: { id: string; verdict: string; detail?: string }[] = [];
+  for (const c of mg.cases) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored: ${r.error}` }); continue; }
+    const v = (r.output as { v?: unknown })?.v;
+    if (v && typeof v === "object" && "__testee_import_error__" in (v as object)) {
+      cases.push({ id: c.id, verdict: "fail", detail: `testee import error: ${(v as never)["__testee_import_error__"]}` });
+      continue;
+    }
+    if (deepEqual(v, c.outcome)) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({
+      id: c.id, verdict: "fail",
+      detail: `outcome drift — expected ${JSON.stringify(c.outcome).slice(0, 200)} got ${JSON.stringify(v ?? null).slice(0, 200)}`,
+    });
+  }
+
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
 // ── fle-crypto surface driver (additive — W-FLE.1: field-level encryption
 // envelope parity). Three families: open_frozen (byte-exact interop on REAL
 // reference outputs frozen at extraction), seal_interop (the testee seals,
