@@ -3009,14 +3009,14 @@
     },
     {
       "surface": "entity-meta-merge",
-      "measured_at": "2026-12-21T18:27:19.368Z",
+      "measured_at": "2026-12-22T18:01:42.825Z",
       "totals": {
-        "pass": 5,
+        "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-21T18:28:51.098Z",
+      "measured_at_py": "2026-12-22T18:01:32.737Z",
       "totals_py": {
-        "pass": 5,
+        "pass": 10,
         "fail": 0
       },
       "measured_at_cs": null,
@@ -3047,6 +3047,41 @@
         },
         {
           "name": "entity-meta-merge/merge/order-rearranged",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/secured-auto-derived",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/secured-cold-contradiction-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/secured-cold-declared",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/secured-facts-authored-throws",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "entity-meta-merge/merge/secured-hot-declared",
           "ts": true,
           "py": true,
           "cs": null,
@@ -5172,6 +5207,20 @@
       "totals_rs": null,
       "cases": [
         {
+          "name": "dal-error-mapping/err01-detail-as-object",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/err01-no-detail",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
           "name": "dal-error-mapping/err01-optimistic-concurrency",
           "ts": true,
           "py": true,
@@ -5270,28 +5319,7 @@
           "rs": null
         },
         {
-          "name": "dal-error-mapping/page-out-of-range",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
-          "name": "dal-error-mapping/not-found",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
-          "name": "dal-error-mapping/validation",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
-          "name": "dal-error-mapping/unknown-column",
+          "name": "dal-error-mapping/fle-secured-query-null",
           "ts": true,
           "py": true,
           "cs": null,
@@ -5305,35 +5333,28 @@
           "rs": null
         },
         {
-          "name": "dal-error-mapping/err01-detail-as-object",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
-          "name": "dal-error-mapping/err01-no-detail",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
-          "name": "dal-error-mapping/unknown-code-null",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
-          "name": "dal-error-mapping/fle-secured-query-null",
-          "ts": true,
-          "py": true,
-          "cs": null,
-          "rs": null
-        },
-        {
           "name": "dal-error-mapping/no-code-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/not-found",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/null-input-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/page-out-of-range",
           "ts": true,
           "py": true,
           "cs": null,
@@ -5347,7 +5368,21 @@
           "rs": null
         },
         {
-          "name": "dal-error-mapping/null-input-null",
+          "name": "dal-error-mapping/unknown-code-null",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/unknown-column",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "dal-error-mapping/validation",
           "ts": true,
           "py": true,
           "cs": null,
