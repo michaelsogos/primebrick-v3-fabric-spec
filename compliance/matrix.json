@@ -945,10 +945,10 @@
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-22T11:42:18.618Z",
+      "measured_at_py": "2026-12-22T21:47:19.627Z",
       "totals_py": {
-        "pass": 3,
-        "fail": 8
+        "pass": 11,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -961,42 +961,42 @@
         {
           "name": "migration-outcomes/apply/fresh-boot",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/apply/idempotent-rerun",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/check/pending-not-applied",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/failure/atomic-rollback",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/gate/requires-review-approved",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "migration-outcomes/gate/requires-review-pending",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
@@ -1017,7 +1017,7 @@
         {
           "name": "migration-outcomes/tamper/immutable-registered-patch",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
@@ -1031,7 +1031,7 @@
         {
           "name": "migration-outcomes/tamper/manifest-sha-mismatch",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         }
@@ -1571,71 +1571,74 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-22T00:00:00.000Z",
+      "totals_rs": {
+        "pass": 9,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "config-resolution/config-changed/broadcast-payload-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/get-hit-null-and-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/invalidate-reload-sees-new-values",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/require-missing-null-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/typed-converters",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/shared-config/happy-path-wire-and-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/shared-config/no-responder-degrades-to-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/shared-config/timeout-degrades-to-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
