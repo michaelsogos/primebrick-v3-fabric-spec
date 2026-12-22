@@ -15,6 +15,10 @@
  *     these cases (python has no meta-derivation machinery — BLIND-E), the
  *     expectation file declares it, and the emitted matrix.md shows the red
  *     tile to every reader. Non-conformity is SIGNALED, not invisible.
+ *     EVOLUTION (W-DERIV.1, 2026-12-22): the wave this spec condemned has
+ *     LANDED — the python derivation machine is byte-conformant (66/66) and
+ *     this witness flipped: assertions now guard the green truth. Same
+ *     census, same extraction, same echo-proof construction.
  *  4. The measurement is echo-proof by construction: testees receive the
  *     entity DECLARATION as input data and must derive — no constant can be
  *     served, because the declaration space is open.
@@ -59,15 +63,23 @@ test("W6-3: TS reference passes every case — the derivation exists and is meas
   expect(r.pass).toBeGreaterThanOrEqual(7);
 });
 
-test("W6-4: python is MEASURED FAILING — the non-conformity is real red, not assumed", () => {
+test("W6-4: python is MEASURED GREEN — the derivation wave landed (W-DERIV.1 evolution, see header)", () => {
+  // EVOLUTION (W-DERIV.1, 2026-12-22): this assertion was the designed-red
+  // condemnation (`fail >= 1`). The python meta-derivation machine was ported
+  // byte-exact — the witness is now the permanent regression guard: any fail
+  // here is a derivation drift, never a moved frontier.
   const r = harness(VECTORS, "harness/testees/py/entity-meta-derivation-testee.py");
-  expect(r.fail).toBeGreaterThanOrEqual(1);
+  expect(r.fail).toBe(0);
+  expect(r.pass).toBeGreaterThanOrEqual(66);
 });
 
-test("W6-5: expectation declares designed-red with the wave note — governance coherence", () => {
+test("W6-5: expectation declares green with the closure note — governance coherence (W-DERIV.1 evolution)", () => {
+  // EVOLUTION (W-DERIV.1): the expectation was designed-red with the W6 wave
+  // note; the wave landed and the declaration flipped — a red measurement
+  // now fails the oracle immediately, per the semantics declaration.
   const e = JSON.parse(readFileSync(EXPECTATIONS, "utf8")) as { surfaces: Record<string, { verdict: string; note?: string }> };
-  expect(e.surfaces["entity-meta-derivation"]?.verdict).toBe("designed-red");
-  expect(e.surfaces["entity-meta-derivation"]?.note ?? "").toContain("W6");
+  expect(e.surfaces["entity-meta-derivation"]?.verdict).toBe("green");
+  expect(e.surfaces["entity-meta-derivation"]?.note ?? "").toContain("W-DERIV.1");
 });
 
 test("W6-6: the emitted matrix shows the red tile — the signal every lane reads", () => {

@@ -776,7 +776,7 @@
     "arrange": {
      "sql": [
       "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1','description 1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
-      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)"
+      "INSERT INTO \"__SCHEMA__\".list_items (uuid, name, description, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','item-2','description 2',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',2,NULL,NULL)"
      ]
     },
     "op": {
@@ -792,16 +792,16 @@
      "rows": [
       {
        "uuid": "<uuid-1>",
-       "name": "item-1",
-       "description": "description 1",
+       "name": "item-2",
+       "description": "description 2",
        "active": true,
        "created_at": "<ts-1>",
        "created_by": "fixture-seed",
-       "updated_at": "<ts-1>",
+       "updated_at": "<ts-2>",
        "updated_by": "fixture-seed",
        "version": {
         "k": "bigint",
-        "v": "1"
+        "v": "2"
        },
        "deleted_at": null,
        "deleted_by": null,
@@ -817,12 +817,12 @@
       },
       {
        "uuid": "<uuid-2>",
-       "name": "item-2",
-       "description": "description 2",
+       "name": "item-1",
+       "description": "description 1",
        "active": true,
        "created_at": "<ts-1>",
        "created_by": "fixture-seed",
-       "updated_at": "<ts-2>",
+       "updated_at": "<ts-1>",
        "updated_by": "fixture-seed",
        "version": {
         "k": "bigint",

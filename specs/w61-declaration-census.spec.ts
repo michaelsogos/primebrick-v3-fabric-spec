@@ -14,6 +14,10 @@
  * pure derivation, zero volatile content, echo-proof by construction
  * (the declaration space is open).
  *
+ * EVOLUTION (W-DERIV.1, 2026-12-22): the derivation wave this census
+ * condemned has LANDED — python is byte-conformant on the whole surface.
+ * The measured-red assertions flipped to green regression witnesses.
+ *
  * EVOLUTION (W6.2, same evening): the refusal plane joined the census —
  * 16 negative scenarios on top of the 17 positive ones: totals are now 33.
  * Also repaired a latent vacuity of this very spec: it read the ts report
@@ -62,15 +66,16 @@ describe("W6.1 — declaration census completion, frontier doubled and public", 
     }
   });
 
-  test("python measured-red on exactly the frontier it does not derive — the census is condemnation, never noise", () => {
+  test("python measured green on the whole frontier — the wave landed (W-DERIV.1 evolution, see header)", () => {
     const py = report("py");
-    // python fails the whole surface today (designed-red, W6.0) — the new
-    // scenarios must be measured-failing too, each with its own diff detail.
+    // EVOLUTION (W-DERIV.1): python derives the whole surface byte-exact —
+    // this assertion was the designed-red condemnation; it is now the
+    // permanent regression witness. A fail here is a derivation drift.
     const cases = py.cases ?? [];
     for (const id of NEW_SCENARIOS) {
       const c = cases.find((x: { id: string }) => x.id === id);
       expect(c, `python case ${id} must exist in the measurement`).toBeDefined();
-      expect(c.verdict, `python must be measured-RED on ${id} — a pass here means the frontier moved (update expectations!) or the measurement is vacuous`).toBe("fail");
+      expect(c.verdict, `python must be measured-GREEN on ${id} — a fail here is a derivation drift, never noise`).toBe("pass");
     }
   });
 
@@ -89,7 +94,10 @@ describe("W6.1 — declaration census completion, frontier doubled and public", 
     const row = matrix.surfaces.find((s: { surface: string }) => s.surface === "entity-meta-derivation");
     expect(row).toBeDefined();
     expect(row.totals.fail).toBe(0);
-    expect(row.totals_py.pass).toBe(0);
+    // EVOLUTION (W-DERIV.1): totals_py was asserted {pass: 0} — the wave
+    // landed; python now passes every case of the census.
+    expect(row.totals_py.fail).toBe(0);
+    expect(row.totals_py.pass).toBeGreaterThanOrEqual(NEW_SCENARIOS.length);
     const names = new Set(row.cases.map((c: { name: string }) => c.name));
     for (const id of NEW_SCENARIOS) expect(names, `${id} must be public`).toContain(`entity-meta-derivation/${id}`);
   });

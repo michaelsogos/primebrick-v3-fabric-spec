@@ -1,0 +1,2030 @@
+{
+ "surface": "fle-query-plane",
+ "version": 1,
+ "generated_by": "extract-fle-query-plane.ts — real chain: fixture entity (hot+cold secured) → Dal gateway with fixed-DEK fake custody → makeEntityService.list on live PG; arrangement ciphertext frozen as input data (deterministic fixture sealer), wire-shaped query descriptors, positional volatile masking",
+ "cases": [
+  {
+   "id": "filter/equality-fast-path",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "=",
+        "value": "alpha-apple"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/equality-deleted-included",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "=",
+        "value": "alpha-apple"
+       }
+      ],
+      "deleted_records": "INCLUDED"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-5",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": "<ts-3>",
+       "deleted_by": "fixture-seed",
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "150"
+       },
+       "cold_note": "cold-five",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": "fixture-seed",
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/ilike-substring-wrap",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "ILIKE",
+        "value": "apple"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/like-underscore-wildcard",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "LIKE",
+        "value": "beta-banan_"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/like-case-sensitive-miss",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "LIKE",
+        "value": "BETA%"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/in-list",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "IN",
+        "value": [
+         "alpha-apple",
+         "gamma-cherry"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/not-in-tristate",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "NOT IN",
+        "value": [
+         "alpha-apple"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/is-null",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "IS NULL",
+        "value": null
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/is-not-null",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "IS NOT NULL",
+        "value": null
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/not-equal-tristate",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "!=",
+        "value": "alpha-apple"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/numeric-gt-typed",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_number",
+        "op": ">",
+        "value": "50"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/numeric-equality",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_number",
+        "op": "=",
+        "value": 9
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/mixed-and-exactness",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "ILIKE",
+        "value": "alpha"
+       },
+       {
+        "field": "active",
+        "op": "=",
+        "value": true
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/or-connector-cross-plane",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "connector": "OR",
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "=",
+        "value": "beta-banana"
+       },
+       {
+        "field": "name",
+        "op": "=",
+        "value": "item-3"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "filter/impossible-and-empty",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "secret_text",
+        "op": "=",
+        "value": "zzz-nope"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/cross-plane-union",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "alpha"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/secured-scope-hit",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "beta",
+      "search_in": "secret_text"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "search/secured-only-zero-empty",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "search": "zzz-nothing",
+      "search_in": "secret_text"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "0"
+     }
+    }
+   }
+  },
+  {
+   "id": "sort/secured-asc-nulls-last",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "secret_text",
+      "sort_dir": "asc"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-4>",
+       "name": "item-4",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-4>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": null,
+       "secret_number": null,
+       "cold_note": "cold-four",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "4"
+     }
+    }
+   }
+  },
+  {
+   "id": "sort/secured-desc-nulls-first",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "secret_text",
+      "sort_dir": "desc"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-4",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": null,
+       "secret_number": null,
+       "cold_note": "cold-four",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-4>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-4>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "4"
+     }
+    }
+   }
+  },
+  {
+   "id": "sort/numeric-typed",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "secret_number",
+      "sort_dir": "asc"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-1",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "alpha-apple",
+       "secret_number": {
+        "k": "bigint",
+        "v": "9"
+       },
+       "cold_note": "cold-one",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "alpha-item",
+       "active": false,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "beta-banana",
+       "secret_number": {
+        "k": "bigint",
+        "v": "100"
+       },
+       "cold_note": "cold-two",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-3>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-4>",
+       "name": "item-4",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-4>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": null,
+       "secret_number": null,
+       "cold_note": "cold-four",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 1,
+     "page_size": 25,
+     "total": {
+      "k": "bigint",
+      "v": "4"
+     }
+    }
+   }
+  },
+  {
+   "id": "sort/secured-page2-slice",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "secret_text",
+      "sort_dir": "asc",
+      "page": "2",
+      "page_size": "2"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "returned",
+    "result": {
+     "rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "item-3",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "gamma-cherry",
+       "secret_number": {
+        "k": "bigint",
+        "v": "200"
+       },
+       "cold_note": null,
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "item-4",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-seed",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-seed",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": null,
+       "secret_number": null,
+       "cold_note": "cold-four",
+       "created_by_name": "fixture-seed",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-seed",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     ],
+     "page": 2,
+     "page_size": 2,
+     "total": {
+      "k": "bigint",
+      "v": "4"
+     }
+    }
+   }
+  },
+  {
+   "id": "cold/filter-refuses",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "filters": [
+       {
+        "field": "cold_note",
+        "op": "=",
+        "value": "cold-one"
+       }
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "ValidationError: Invalid filter field \"cold_note\" — allowed: active, anonymized_at, created_at, created_by, deleted_at, deleted_by, name, secret_number, secret_text, updated_at, updated_by, uuid, version",
+    "error_code": "VALIDATION"
+   }
+  },
+  {
+   "id": "cold/sort-refuses",
+   "input": {
+    "arrange": {
+     "sql": [
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000001','item-1',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-01T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000001','enc:v1:00000000-0000-7000-8000-000000000001:6GY6wuT5NaE-9cCkyyxEmpO0vFYbY_2piIa2Gtlc2yyvuhfU_q7e','enc:v1:00000000-0000-7000-8000-000000000001:-qqF2MGMI4gxY5CMZHvm5-WW0n-TjgHjyGmzn94','enc:v1:00000000-0000-7000-8000-000000000001:79_QrG2P2KUNuGgGWRIHKfsmdr7RR8NCanwDr3Dj4oGULaCU')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000002','alpha-item',false,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-02T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000002','enc:v1:00000000-0000-7000-8000-000000000002:p3gPDLTp0sKLM_uJ33KeNweX5m_XVIaCTipL00dBg_pjmbsKglvI','enc:v1:00000000-0000-7000-8000-000000000002:e7UmEJS3f212xKFoAcZeDlIAscSd9bT2C0gGpkBZFA','enc:v1:00000000-0000-7000-8000-000000000002:NYJah841cpO5cMTZ2eftUT_SD6mGhbqCB9swmNqp0X6gm-i5')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000003','item-3',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-03T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000003','enc:v1:00000000-0000-7000-8000-000000000003:FgxO8B-C4DYL3hgtWmcy5FSJHFEu0waOmwzN7cnjpBJp4wqaafTx-A','enc:v1:00000000-0000-7000-8000-000000000003:7-in1dAi_ibXi6pTWyJXZtgPSj1mfHGRSVzW8XSnRQ',NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000004','item-4',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-04T00:00:00.000Z','fixture-seed',1,NULL,NULL)",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000004',NULL,NULL,'enc:v1:00000000-0000-7000-8000-000000000004:PPGA7gE-gfpNswC-KWK1SQ85CpxUA76oJX5F38ypAPkWrP2huw')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items (uuid, name, active, created_at, created_by, updated_at, updated_by, version, deleted_at, deleted_by) VALUES ('00000000-0000-7000-8000-000000000005','item-5',true,'2025-01-01T00:00:00.000Z','fixture-seed','2025-01-05T00:00:00.000Z','fixture-seed',1,'2025-01-02T00:00:00.000Z','fixture-seed')",
+      "INSERT INTO \"__SCHEMA__\".fle_query_items_pii (entity_uuid, secret_text, secret_number, cold_note) VALUES ('00000000-0000-7000-8000-000000000005','enc:v1:00000000-0000-7000-8000-000000000005:8EWdFBpIRy30KXw5c6Pbhj3iijkkSrKsBeUbFipYnPrGQdON8nkL','enc:v1:00000000-0000-7000-8000-000000000005:qqwkY4C9_x6BdqbTy9pjOLuGS8JrU9KYtlHYQU9eMw','enc:v1:00000000-0000-7000-8000-000000000005:I4SE81TC5ttmkERqH9WoF5cTOeBKeMekLU8Phis8qgHS159OqQ')"
+     ]
+    },
+    "op": {
+     "kind": "list",
+     "query": {
+      "sort_key": "cold_note",
+      "sort_dir": "asc"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "FleSecuredQueryError: sort references secured column 'cold_note' — secured columns are never SQL-queryable (the RAM query index is the only query plane); refusing the query instead of silently lying",
+    "error_code": "FLE_SECURED_QUERY"
+   }
+  }
+ ]
+}
