@@ -1656,71 +1656,74 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-22T22:40:15.577Z",
+      "totals_rs": {
+        "pass": 9,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "auth-gateway-identity/cache/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/cache/load-before-init-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/cache/load-invalidate-reload",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/deserialize/full-headers-exact-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/deserialize/missing-headers-empty-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/serialize/full-user-exact-headers",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/serialize/minimal-user-optional-fields-absent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/verify/missing-identity-user-context-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/verify/resolved-user-pass-through",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },

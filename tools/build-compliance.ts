@@ -136,6 +136,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W14 — registered after the fact: the 9/9 harness measurement on
   // the live fixture broker :4229 exists before this line does, never the reverse.
   "config-resolution": "harness/testees/rs/config-resolution.rs",
+  // RS-W15 — registered after the fact: the 9/9 harness measurement
+  // exists before this line does, never the reverse.
+  "auth-gateway-identity": "harness/testees/rs/auth-gateway-identity.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

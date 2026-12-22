@@ -56,6 +56,9 @@ mod entity_meta_adapter;
 #[path = "../config-resolution.rs"]
 mod config_resolution_adapter;
 
+#[path = "../auth-gateway-identity.rs"]
+mod auth_gateway_identity_adapter;
+
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
     let stdin = std::io::stdin();
@@ -124,6 +127,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "service-lifecycle" => service_lifecycle_adapter::execute(op, input),
         "entity-meta" => entity_meta_adapter::execute(op, input),
         "config-resolution" => config_resolution_adapter::execute(op, input),
+        "auth-gateway-identity" => auth_gateway_identity_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }

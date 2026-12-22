@@ -1,0 +1,272 @@
+{
+  "$comment": "semantic invariants for extraction goldens \u2014 closed world: every vectors.json golden surface must be declared here or in exempt. positive_kind: the outcome kind values a positive case must carry (per-surface vocabulary). non_positive_ids: cases whose outcome is legitimately non-positive, verified BIDIRECTIONALLY (they must NOT carry positive kind). Cases not listed are positive by default \u2014 a new negative case that goes undeclared fails loudly, never silently green. Bootstrapped from the verified-healthy post-HOTFIX-MIG goldens 2026-12-23, then authored.",
+  "surfaces": {
+    "auth-gateway-identity": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "cache-runtime": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "conflict/guarded-write-evicts-key"
+      ]
+    },
+    "config-resolution": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "entity-crud-core": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "construction/duplicate-nonclonable-throws",
+        "construction/export-without-meta-throws"
+      ]
+    },
+    "entity-export-engine": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "entity-extended-ops": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "entity-list-composition": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "deleted/invalid-rejected",
+        "filters/invalid-field-rejected",
+        "filters/invalid-op-rejected",
+        "pagination/invalid-page-negative",
+        "pagination/invalid-page-nonnumeric",
+        "pagination/invalid-page-size-zero",
+        "pagination/invalid-page-zero",
+        "pagination/out-of-range-probe",
+        "pagination/page-size-over-max",
+        "search/search-in-invalid-fail-closed",
+        "search/search-in-nonsearchable-active",
+        "sorting/invalid-key-rejected"
+      ]
+    },
+    "entity-meta-merge": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "merge/secured-cold-contradiction-throws",
+        "merge/secured-facts-authored-throws",
+        "merge/unknown-column-key"
+      ]
+    },
+    "events": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "add/unique-conflict-zero-events"
+      ]
+    },
+    "http-provenance": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "http-server-boot": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "microservice-boot-env": {
+      "positive_kind": [
+        "resolved"
+      ],
+      "non_positive_ids": [
+        "neg/database-schema-reserved-env",
+        "neg/dotenv-extra-key",
+        "neg/empty-schema-list",
+        "neg/invalid-database-url",
+        "neg/malformed-schema-list",
+        "neg/missing-database-url",
+        "neg/missing-required-custom-env"
+      ]
+    },
+    "migration-outcomes": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "guard/empty-registry-incomplete",
+        "guard/first-boot-refusal",
+        "tamper/immutable-registered-patch",
+        "tamper/manifest-missing",
+        "tamper/manifest-sha-mismatch"
+      ]
+    },
+    "nav-derivation": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "neg/group-path-leaf-collision-throws",
+        "neg/missing-table-name-throws"
+      ]
+    },
+    "read-path": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "find-by-page/invalid-page-validation",
+        "find-by-uuid/invalid-uuid-validation",
+        "find-by-uuid/missing-throw",
+        "find/no-match-throw"
+      ]
+    },
+    "ref-display-joins": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "route-apikey-auth": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "route-auth-rbac": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "route-mfa-stepup": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "route-sse-stream": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "route-traffic-enforcement": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "construction/body-capable-needs-keying-throws",
+        "construction/exempt-without-reason-throws",
+        "construction/unknown-class-throws",
+        "construction/user-key-plus-ip-only-throws"
+      ]
+    },
+    "rpc-route-dispatch": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "construction/mfa-non-user-throws",
+        "construction/no-permissions-throws",
+        "construction/wildcard-not-last-throws"
+      ]
+    },
+    "schema-domain": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "configure/empty-schemas-throws",
+        "configure/invalid-schema-name-throws",
+        "configure/invalid-shared-table-throws",
+        "resolve/pinned-outside-domain-throws"
+      ]
+    },
+    "sequence-runtime": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "atomicity/write-failure-rolls-counter-back",
+        "refusal/raw-literal-rejected"
+      ]
+    },
+    "service-lifecycle": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": []
+    },
+    "service-routes-composition": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "construction/cta-without-backing-route-throws",
+        "construction/duplicate-custom-op-throws",
+        "construction/entity-op-unknown-entity-throws",
+        "construction/invalid-cta-chrome-throws"
+      ]
+    },
+    "write-modes-runtime": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "write-once/freeze-atomic-normal-untouched",
+        "write-once/frozen-after-create",
+        "write-once/null-out-refused",
+        "write-once/same-value-resend-refused"
+      ]
+    },
+    "write-path": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "add/empty-payload-validation",
+        "add/unique-conflict-live",
+        "delete/record-vanished",
+        "update/missing-version",
+        "update/no-fields",
+        "update/stale-version"
+      ]
+    }
+  },
+  "exempt": {
+    "ext-json": "pure mapping envelope \u2014 positive sections (ser/des/seal/hydrate) and neg sections are separated by envelope construction, so positivity is structural and already byte-frozen; wrong-value corruption has no refusal channel to invariant-ize without oracle duplication",
+    "fabric-crypto": "pure mapping envelope \u2014 positive sections (ser/des/seal/hydrate) and neg sections are separated by envelope construction, so positivity is structural and already byte-frozen; wrong-value corruption has no refusal channel to invariant-ize without oracle duplication",
+    "type-mapping": "pure mapping envelope \u2014 positive sections (ser/des/seal/hydrate) and neg sections are separated by envelope construction, so positivity is structural and already byte-frozen; wrong-value corruption has no refusal channel to invariant-ize without oracle duplication",
+    "fle-crypto": "pure mapping envelope \u2014 positive sections (ser/des/seal/hydrate) and neg sections are separated by envelope construction, so positivity is structural and already byte-frozen; wrong-value corruption has no refusal channel to invariant-ize without oracle duplication",
+    "fle-mesh-crypto": "pure mapping envelope \u2014 positive sections (ser/des/seal/hydrate) and neg sections are separated by envelope construction, so positivity is structural and already byte-frozen; wrong-value corruption has no refusal channel to invariant-ize without oracle duplication",
+    "boot-orchestration": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "dal-error-mapping": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "entity-authoring-parity": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "entity-meta-derivation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "http-crud": "outcomes are status/body wire pairs where error statuses (RBAC denial, validation 422) are LEGITIMATE positive content \u2014 no positive/negative shape separation exists without per-case semantics",
+    "iana-pair-validation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "logger-format": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "message-key-provider": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "schema-ddl-generation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "secret-vault-reader": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "sql-generation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+    "entity-meta": "single-document golden (meta/test_item.json, no vectors.json cases) \u2014 byte-frozen document, no per-case outcomes to classify"
+  }
+}
