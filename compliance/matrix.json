@@ -20,7 +20,7 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T12:00:31.265Z",
+      "measured_at_rs": "2026-12-22T18:13:51.253Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -360,7 +360,7 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T12:00:39.330Z",
+      "measured_at_rs": "2026-12-22T18:14:03.719Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -497,7 +497,7 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T12:00:47.670Z",
+      "measured_at_rs": "2026-12-22T18:14:23.187Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:01:04.069Z",
+      "measured_at_rs": "2026-12-22T18:14:50.033Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -940,19 +940,19 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-21T18:26:15.672Z",
+      "measured_at": "2026-12-22T21:18:02.374Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-22T10:21:49.186Z",
+      "measured_at_py": "2026-12-22T21:18:07.096Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:01:11.946Z",
+      "measured_at_rs": "2026-12-22T21:21:26.969Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,7 +1051,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:01:20.081Z",
+      "measured_at_rs": "2026-12-22T18:15:18.258Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1143,7 +1143,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:01:28.361Z",
+      "measured_at_rs": "2026-12-22T18:15:30.020Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -1284,7 +1284,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:01:40.585Z",
+      "measured_at_rs": "2026-12-22T18:15:47.193Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -1351,7 +1351,7 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-22T12:01:49.497Z",
+      "measured_at_rs": "2026-12-22T18:15:59.515Z",
       "totals_rs": {
         "pass": 13,
         "fail": 0
@@ -1464,7 +1464,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:02:03.238Z",
+      "measured_at_rs": "2026-12-22T18:16:14.803Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -1542,7 +1542,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:02:12.912Z",
+      "measured_at_rs": "2026-12-22T18:16:46.474Z",
       "totals_rs": {
         "pass": 1,
         "fail": 0
@@ -1571,71 +1571,74 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-22T21:21:47.674Z",
+      "totals_rs": {
+        "pass": 9,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "config-resolution/config-changed/broadcast-payload-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/get-hit-null-and-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/invalidate-reload-sees-new-values",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/require-missing-null-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/loader/typed-converters",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/shared-config/happy-path-wire-and-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/shared-config/no-responder-degrades-to-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "config-resolution/shared-config/timeout-degrades-to-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
@@ -3012,14 +3015,14 @@
     },
     {
       "surface": "entity-meta-merge",
-      "measured_at": "2026-12-22T18:01:42.825Z",
+      "measured_at": "2026-12-21T18:27:19.368Z",
       "totals": {
-        "pass": 10,
+        "pass": 5,
         "fail": 0
       },
-      "measured_at_py": "2026-12-22T18:01:32.737Z",
+      "measured_at_py": "2026-12-21T18:28:51.098Z",
       "totals_py": {
-        "pass": 10,
+        "pass": 5,
         "fail": 0
       },
       "measured_at_cs": null,
@@ -3057,36 +3060,36 @@
         },
         {
           "name": "entity-meta-merge/merge/secured-auto-derived",
-          "ts": true,
-          "py": true,
+          "ts": null,
+          "py": null,
           "cs": null,
           "rs": null
         },
         {
           "name": "entity-meta-merge/merge/secured-cold-contradiction-throws",
-          "ts": true,
-          "py": true,
+          "ts": null,
+          "py": null,
           "cs": null,
           "rs": null
         },
         {
           "name": "entity-meta-merge/merge/secured-cold-declared",
-          "ts": true,
-          "py": true,
+          "ts": null,
+          "py": null,
           "cs": null,
           "rs": null
         },
         {
           "name": "entity-meta-merge/merge/secured-facts-authored-throws",
-          "ts": true,
-          "py": true,
+          "ts": null,
+          "py": null,
           "cs": null,
           "rs": null
         },
         {
           "name": "entity-meta-merge/merge/secured-hot-declared",
-          "ts": true,
-          "py": true,
+          "ts": null,
+          "py": null,
           "cs": null,
           "rs": null
         },
@@ -5163,7 +5166,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-22T12:00:55.852Z",
+      "measured_at_rs": "2026-12-22T18:14:36.501Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
