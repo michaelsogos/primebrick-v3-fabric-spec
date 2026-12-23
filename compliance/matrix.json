@@ -2073,78 +2073,81 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-23T00:45:52.091Z",
+      "totals_rs": {
+        "pass": 10,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "route-apikey-auth/deny/bearer-non-pbk-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/deny/expired-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/deny/inactive-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/deny/missing-authorization-header",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/deny/port-missing-500",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/deny/unknown-key-invalid",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/deny/valid-key-insufficient-permissions",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/happy/apikey-format-user-resolved",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/happy/bearer-pbk-format-equivalent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "route-apikey-auth/happy/system-key-rbac-bypass",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },

@@ -150,6 +150,10 @@ const RS_TESTEES: Record<string, string> = {
   // the real wire (user chain + rbac enforced) exists before this line
   // does, never the reverse.
   "route-auth-rbac": "harness/testees/rs/route-auth-rbac.rs",
+  // RS-W19 — registered after the fact: the 10/10 harness measurement on
+  // the real wire (sha256 key lookup + ordered taxonomy) exists before
+  // this line does, never the reverse.
+  "route-apikey-auth": "harness/testees/rs/route-apikey-auth.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
