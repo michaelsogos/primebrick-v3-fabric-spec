@@ -2744,8 +2744,11 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-23T10:29:07.065Z",
+      "totals_rs": {
+        "pass": 42,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "entity-list-composition/deleted/default-excluded",
