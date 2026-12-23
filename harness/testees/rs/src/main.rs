@@ -88,6 +88,8 @@ mod entity_extended_ops_adapter;
 mod entity_list_composition_adapter;
 #[path = "../entity-meta-merge.rs"]
 mod entity_meta_merge_adapter;
+#[path = "../nav-derivation.rs"]
+mod nav_derivation_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -169,6 +171,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "entity-extended-ops" => entity_extended_ops_adapter::execute(op, input),
         "entity-list-composition" => entity_list_composition_adapter::execute(op, input),
         "entity-meta-merge" => entity_meta_merge_adapter::execute(op, input),
+        "nav-derivation" => nav_derivation_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
