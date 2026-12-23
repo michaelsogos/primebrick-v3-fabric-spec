@@ -3060,80 +3060,83 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
       "cases": [
         {
           "name": "entity-meta-merge/merge/authored-default-override",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/canonical-audit-family",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/hidden-opt-out",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/order-rearranged",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/secured-auto-derived",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/secured-cold-contradiction-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/secured-cold-declared",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/secured-facts-authored-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/secured-hot-declared",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "entity-meta-merge/merge/unknown-column-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
-      ]
+      ],
+      "measured_at_rs": "2026-12-23T11:11:08.745Z",
+      "totals_rs": {
+        "pass": 10,
+        "fail": 0
+      }
     },
     {
       "surface": "nav-derivation",
