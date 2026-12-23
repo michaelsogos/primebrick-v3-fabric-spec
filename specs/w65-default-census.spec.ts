@@ -95,10 +95,13 @@ describe("W6.5 — default family censused, fixture fidelity corrected", () => {
     expect(report.totals).toEqual({ pass: 66, fail: 0 });
   });
 
-  test("python measured on the same census — the frontier is public, never assumed", () => {
+  test("python measured green on the same census — the wave landed (W-DERIV.1 evolution)", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
+    // EVOLUTION (W-DERIV.1): the assertion was `fail >= 41` — the designed-red
+    // condemnation. The python derivation machine is byte-conformant on the
+    // full census; this is now the permanent regression witness.
     expect(report.totals.pass + report.totals.fail).toBe(66);
-    expect(report.totals.fail).toBeGreaterThanOrEqual(41);
+    expect(report.totals).toEqual({ pass: 66, fail: 0 });
   });
 
   test("the public scoreboard shows the complete census — 66 cases in the matrix row", () => {

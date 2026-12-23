@@ -128,7 +128,7 @@
       "golden": "golden/service-lifecycle/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 7
+        "cases": 8
       }
     },
     {
@@ -268,7 +268,7 @@
       "golden": "golden/entity-list-composition/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 39
+        "cases": 42
       }
     },
     {
@@ -279,7 +279,7 @@
       "golden": "golden/entity-meta-merge/vectors.json",
       "golden_format_version": 1,
       "counts": {
-        "cases": 5
+        "cases": 10
       }
     },
     {
@@ -478,6 +478,17 @@
       "golden_format_version": 1,
       "counts": {
         "cases": 26
+      }
+    },
+    {
+      "surface": "fle-query-plane",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/fle-query-plane/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 24
       }
     }
   ]

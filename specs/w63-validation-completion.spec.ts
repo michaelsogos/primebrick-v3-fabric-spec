@@ -56,12 +56,15 @@ describe("W6.3 — validation completion, the refusal plane fully censused", () 
     }
   });
 
-  test("python is measured on every W6.3 scenario — the frontier is public, never assumed", () => {
+  test("python is measured green on every W6.3 scenario — the refusal plane landed (W-DERIV.1 evolution)", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
+    // EVOLUTION (W-DERIV.1): the derivation wave landed — python rejects the
+    // invalid combinations byte-exact. This assertion was the designed-red
+    // condemnation; it is now the permanent regression witness.
     for (const id of W63_NEGATIVE_IDS) {
       const c = report.cases.find((x: { id: string }) => x.id === id) as { verdict: string } | undefined;
       expect(c, `python case ${id} must exist in the measurement`).toBeDefined();
-      expect(c!.verdict, `python must be measured-RED on ${id} — a pass here means the frontier moved (update expectations!) or the measurement is vacuous`).toBe("fail");
+      expect(c!.verdict, `python must be measured-GREEN on ${id} — a fail here is a validation drift, never noise`).toBe("pass");
     }
   });
 

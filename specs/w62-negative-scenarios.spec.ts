@@ -71,14 +71,15 @@ describe("W6.2 — negative scenarios census, the refusal plane is contract", ()
     }
   });
 
-  test("python measured-red on every W6.2 negative — designed-red frontier recorded, never assumed", () => {
+  test("python measured green on every W6.2 negative — the refusal plane landed (W-DERIV.1 evolution)", () => {
     const report = JSON.parse(readFileSync("harness/out/compliance/entity-meta-derivation.py.json", "utf8"));
-    // the frontier is wide by design — but measurement itself is the contract:
-    // a pass here means the wave landed (flip expectations then), absence means unmeasured
+    // EVOLUTION (W-DERIV.1): python rejects the same invalid combinations
+    // byte-exact — the designed-red condemnation is now the permanent
+    // regression witness. A fail here is a validation drift.
     for (const id of NEGATIVE_IDS) {
-      const c = report.cases.find((x: { id: string }) => x.id === id);
+      const c = (report.cases ?? []).find((x: { id: string }) => x.id === id);
       expect(c, `python measurement missing ${id}`).toBeDefined();
-      expect(c.verdict, `python must be measured-RED on ${id}`).toBe("fail");
+      expect(c.verdict, `python must be measured-GREEN on ${id}`).toBe("pass");
     }
   });
 
