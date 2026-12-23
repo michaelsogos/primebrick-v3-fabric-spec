@@ -160,6 +160,10 @@ const RS_TESTEES: Record<string, string> = {
   // the real wire (mfa consume chain, chain-order proofs) exists before
   // this line does, never the reverse.
   "route-mfa-stepup": "harness/testees/rs/route-mfa-stepup.rs",
+  // RS-W21 — registered after the fact: the 7/7 harness measurement on
+  // the real wire (lazy writer, exact SSE framing over real HTTP) exists
+  // before this line does, never the reverse.
+  "route-sse-stream": "harness/testees/rs/route-sse-stream.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
