@@ -68,6 +68,8 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "dal-error-mapping", golden: "golden/dal-error-mapping/vectors.json", testee: "harness/testees/ts/dal-error-mapping-testee.ts" },
   // W-FLE.5 — RAM query index for hot FLE-secured columns + list planner extraction
   { surface: "fle-query-plane", golden: "golden/fle-query-plane/vectors.json", testee: "harness/testees/ts/fle-query-plane-testee.ts" },
+  // W-FLE.6 — the erasure circle: crypto-shredding primitive + post-oblio read/write semantics
+  { surface: "fle-erasure", golden: "golden/fle-erasure/vectors.json", testee: "harness/testees/ts/fle-erasure-testee.ts" },
 ];
 // Native-language testees measured in addition to the TS reference (WP1.a+).
 // Additive: a surface appears here only when a real native implementation
@@ -193,6 +195,8 @@ const PY_TESTEES: Record<string, string> = {
   // W-FLE.5 — registered after the fact: the 24/24 byte-exact measurement
   // exists before this line does, never the reverse (registration doctrine).
   "fle-query-plane": "harness/testees/py/fle-query-plane-testee.py",
+  // W-FLE.6 — same doctrine: the 9/9 byte-exact measurement precedes registration.
+  "fle-erasure": "harness/testees/py/fle-erasure-testee.py",
 };
 
 const OUT_DIR = "harness/out/compliance";

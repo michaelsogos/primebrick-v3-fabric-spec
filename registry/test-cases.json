@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 670,
+    "total": 679,
     "negative": 29
   },
   "cases": [
@@ -1924,6 +1924,60 @@
     {
       "name": "fabric-crypto/seal/with-sensitive-headers",
       "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/obliviate/absent-row-noop",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/obliviate/happy-path",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/obliviate/multi-target-batch",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/obliviate/no-key-noop",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/obliviate/repeat-key-guard",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/obliviate/soft-deleted-target",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/read-after-erasure/absence-contrast",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/write-after-erasure/plaintext-allowed",
+      "surface": "fle-erasure",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "fle-erasure/write-after-erasure/refused-secured",
+      "surface": "fle-erasure",
       "kind": "vector-corpus",
       "negative": false
     },
