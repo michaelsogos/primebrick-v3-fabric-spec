@@ -62,6 +62,18 @@ mod auth_gateway_identity_adapter;
 #[path = "../http-server-boot.rs"]
 mod http_server_boot_adapter;
 
+#[path = "../rpc-route-dispatch.rs"]
+mod rpc_route_dispatch_adapter;
+
+#[path = "../route-auth-rbac.rs"]
+mod route_auth_rbac_adapter;
+
+#[path = "../route-apikey-auth.rs"]
+mod route_apikey_auth_adapter;
+
+#[path = "../route-mfa-stepup.rs"]
+mod route_mfa_stepup_adapter;
+
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
     let stdin = std::io::stdin();
@@ -132,6 +144,10 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "config-resolution" => config_resolution_adapter::execute(op, input),
         "auth-gateway-identity" => auth_gateway_identity_adapter::execute(op, input),
         "http-server-boot" => http_server_boot_adapter::execute(op, input),
+        "rpc-route-dispatch" => rpc_route_dispatch_adapter::execute(op, input),
+        "route-auth-rbac" => route_auth_rbac_adapter::execute(op, input),
+        "route-apikey-auth" => route_apikey_auth_adapter::execute(op, input),
+        "route-mfa-stepup" => route_mfa_stepup_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
