@@ -2575,8 +2575,11 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-23T09:35:23.544Z",
+      "totals_rs": {
+        "pass": 21,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "entity-extended-ops/denial/bulk-items-bad-uuid",

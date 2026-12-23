@@ -173,6 +173,11 @@ const RS_TESTEES: Record<string, string> = {
   // reasons guards, permission-derived registration) exists before this
   // line does, never the reverse.
   "entity-crud-core": "harness/testees/rs/entity-crud-core.rs",
+  // RS-W24 — registered after the fact: the 21/21 harness measurement over
+  // the real extended operations (normalizing validators, check-exists
+  // unique-probe derivation, audit-actors capability route) exists before
+  // this line does, never the reverse.
+  "entity-extended-ops": "harness/testees/rs/entity-extended-ops.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
