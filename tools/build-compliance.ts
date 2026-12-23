@@ -168,6 +168,11 @@ const RS_TESTEES: Record<string, string> = {
   // the real wire (traffic chain before auth, ip-key derivation, fail-open,
   // success reward) exists before this line does, never the reverse.
   "route-traffic-enforcement": "harness/testees/rs/route-traffic-enforcement.rs",
+  // RS-W23 — registered after the fact: the 14/14 harness measurement over
+  // the real entity CRUD factory (bracket-query parser, envelope/version/
+  // reasons guards, permission-derived registration) exists before this
+  // line does, never the reverse.
+  "entity-crud-core": "harness/testees/rs/entity-crud-core.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
