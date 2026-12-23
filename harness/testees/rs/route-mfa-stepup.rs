@@ -203,6 +203,7 @@ fn build_router(outcome: &Value) -> Result<primebrick_sdk::http_server::RouteHan
     let deps = RouterDeps {
         api_key_port: None,
         mfa_consume: Some(fixture_consume(outcome)),
+        ..Default::default()
     };
     make_rpc_router_with_deps(routes, Some(deps)).map_err(|e| e.message)
 }

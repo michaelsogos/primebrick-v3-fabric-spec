@@ -137,6 +137,7 @@ fn build_router(port_mode: &str) -> Result<primebrick_sdk::http_server::RouteHan
             Some(Some(fixture_api_key_port()))
         },
         mfa_consume: None,
+        ..Default::default()
     };
     make_rpc_router_with_deps(vec![route], Some(deps)).map_err(|e| e.message)
 }

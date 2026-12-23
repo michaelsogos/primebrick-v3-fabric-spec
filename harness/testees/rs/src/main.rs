@@ -77,6 +77,9 @@ mod route_mfa_stepup_adapter;
 #[path = "../route-sse-stream.rs"]
 mod route_sse_stream_adapter;
 
+#[path = "../route-traffic-enforcement.rs"]
+mod route_traffic_enforcement_adapter;
+
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
     let stdin = std::io::stdin();
@@ -152,6 +155,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "route-apikey-auth" => route_apikey_auth_adapter::execute(op, input),
         "route-mfa-stepup" => route_mfa_stepup_adapter::execute(op, input),
         "route-sse-stream" => route_sse_stream_adapter::execute(op, input),
+        "route-traffic-enforcement" => route_traffic_enforcement_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
