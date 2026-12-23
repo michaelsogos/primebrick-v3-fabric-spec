@@ -164,6 +164,10 @@ const RS_TESTEES: Record<string, string> = {
   // the real wire (lazy writer, exact SSE framing over real HTTP) exists
   // before this line does, never the reverse.
   "route-sse-stream": "harness/testees/rs/route-sse-stream.rs",
+  // RS-W22 — registered after the fact: the 17/17 harness measurement on
+  // the real wire (traffic chain before auth, ip-key derivation, fail-open,
+  // success reward) exists before this line does, never the reverse.
+  "route-traffic-enforcement": "harness/testees/rs/route-traffic-enforcement.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
