@@ -37,7 +37,7 @@ import { join } from "node:path";
 const goldenDir = process.argv[2] ?? "golden";
 
 interface Decl {
-  surfaces: Record<string, { positive_kind: string[]; non_positive_ids: string[] }>;
+  surfaces: Record<string, { positive_kind: string[]; non_positive_ids: string[]; non_positive_steps?: string[] }>;
   exempt: Record<string, string>;
 }
 
@@ -85,6 +85,40 @@ for (const dir of dirs) {
 
   for (const c of cases) {
     casesChecked++;
+    // multi-step scenario outcomes (W-FLE.6 fle-erasure is the first): the
+    // outcome is a frozen sequence of per-step results, each carrying its
+    // own kind — positivity is per-step, never a single top-level value.
+    // A step may legitimately refuse when the refusal IS the contractual
+    // evidence under census (e.g. the post-erasure secured write must
+    // throw): those positions are declared in non_positive_steps as
+    // "<case-id>#<step-index>" and verified bidirectionally, same doctrine
+    // as non_positive_ids — undeclared thrown steps fail loudly, never
+    // silently green.
+    const steps = c.outcome?.steps;
+    if (Array.isArray(steps)) {
+      const declaredSteps = rule.non_positive_steps ?? [];
+      for (let i = 0; i < steps.length; i++) {
+        const stepKind = (steps[i] as { kind?: unknown })?.kind;
+        const posKey = `${c.id}#${i}`;
+        if (typeof stepKind !== "string") {
+          violations.push(`${surface}/${c.id}#${i}: scenario step carries no kind vocabulary — schema drift or wrong surface classification`);
+          continue;
+        }
+        const expectStepNonPositive = declaredSteps.includes(posKey);
+        const stepIsPositive = rule.positive_kind.includes(stepKind);
+        if (!expectStepNonPositive && !stepIsPositive) {
+          violations.push(
+            `${surface}/${c.id}#${i}: POSITIVE scenario step carries outcome kind '${stepKind}' (positive requires ${rule.positive_kind.join("/")}) — the happy path refuses mid-scenario: extraction environment corrupt or reference broken, never freeze this silently`,
+          );
+        }
+        if (expectStepNonPositive && stepIsPositive) {
+          violations.push(
+            `${surface}/${c.id}#${i}: declared non-positive but step outcome kind '${stepKind}' IS positive — the refusal channel broke or the declaration is stale`,
+          );
+        }
+      }
+      continue;
+    }
     const kind = c.outcome?.kind;
     if (typeof kind !== "string") {
       violations.push(`${surface}/${c.id}: outcome carries no kind vocabulary in a kind-declared surface — schema drift or wrong surface classification`);
@@ -107,6 +141,18 @@ for (const dir of dirs) {
   for (const np of rule.non_positive_ids) {
     if (!ids.has(np)) {
       violations.push(`${surface}: non_positive_ids entry '${np}' does not exist in the golden — stale declaration, prune or re-classify`);
+    }
+  }
+
+  // staleness check for scenario-step declarations — an entry is live only
+  // if it addresses an existing step of an existing case in THIS golden.
+  for (const np of rule.non_positive_steps ?? []) {
+    const [npCase, npIdx] = np.split("#");
+    const target = cases.find((c) => c.id === npCase);
+    const steps = target?.outcome?.steps;
+    const idx = Number(npIdx);
+    if (!target || !Array.isArray(steps) || !Number.isInteger(idx) || idx < 0 || idx >= steps.length) {
+      violations.push(`${surface}: non_positive_steps entry '${np}' does not address an existing scenario step — stale declaration, prune or re-classify`);
     }
   }
 }

@@ -16,6 +16,7 @@
 import { maskMigVolatileDeep } from "../tools/migrations-fixture.ts";
 import { maskWriteVolatileDeep } from "../tools/write-fixture.ts";
 import { maskExportVolatileDeep } from "../tools/entity-export-fixture.ts";
+import { maskEraVolatile } from "../tools/fle-erasure-fixture.ts";
 import { openFieldValue as fleOracleOpen } from "../../primebrick-dal-v3/src/crypto/field-seal.ts";
 import { InternalKmsProvider } from "../../primebrick-v3-sdk/src/kms/internal-kms-provider.ts";
 import { RedisMeshRootStore } from "../../primebrick-v3-sdk/src/kms/redis-mesh-root-store.ts";
@@ -967,7 +968,7 @@ async function driveScenarioSurface(
     // outcomes (uuid/timestamp values random per run), the runner substitutes
     // <uuid-N>/<ts-N> in first-appearance order — positions are deterministic
     // because scenario execution is deterministic.
-    const masked = surface === "entity-export-engine" ? maskExportVolatileDeep(out.v) : maskWriteVolatileDeep(out.v);
+    const masked = surface === "entity-export-engine" ? maskExportVolatileDeep(out.v) : surface === "fle-erasure" ? maskEraVolatile(out.v) : maskWriteVolatileDeep(out.v);
     if (!deepEqual(masked, c.outcome)) {
       const exp = JSON.stringify(c.outcome);
       const got = JSON.stringify(masked);
@@ -1008,6 +1009,7 @@ if (golden.surface === "write-modes-runtime") await driveScenarioSurface("write-
 if (golden.surface === "read-path") await driveScenarioSurface("read-path", "read-run", "read-outcome");
 if (golden.surface === "entity-list-composition") await driveScenarioSurface("entity-list-composition", "list-composition-run", "list-composition-outcome");
 if (golden.surface === "fle-query-plane") await driveScenarioSurface("fle-query-plane", "fle-query-plane-run", "fle-query-plane-outcome");
+if (golden.surface === "fle-erasure") await driveScenarioSurface("fle-erasure", "fle-erasure-run", "fle-erasure-outcome");
 if (golden.surface === "entity-meta-merge") await driveScenarioSurface("entity-meta-merge", "meta-merge-run", "meta-merge-outcome");
 if (golden.surface === "nav-derivation") await driveScenarioSurface("nav-derivation", "nav-derivation-run", "nav-derivation-outcome");
 if (golden.surface === "entity-meta-derivation") await driveScenarioSurface("entity-meta-derivation", "entity-meta-derivation-run", "entity-meta-derivation-outcome");

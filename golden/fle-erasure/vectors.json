@@ -1,0 +1,1188 @@
+{
+ "surface": "fle-erasure",
+ "version": 1,
+ "generated_by": "extract-fle-erasure.ts — real chain: fixture entity (hot+cold secured) → REAL write path over the TRUE MeshDekCustody (documented in-memory mesh double) → REAL obliviateRows primitive on live PG → REAL read/write paths post-oblio; step-sequence outcomes frozen in order, ciphertext positional-masked (crypto never the surface), uuids/timestamps positional-masked (token identity is the relation observable), final semantic table projection",
+ "cases": [
+  {
+   "id": "obliviate/happy-path",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "inspect"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [
+        {
+         "uuid": "<uuid-1>",
+         "name": "Mario Rossi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-2>"
+         },
+         "version": 2,
+         "soft_deleted": false
+        }
+       ],
+       "crypto_keys": [
+        {
+         "subject_id": "<uuid-1>",
+         "wrapped_present": false,
+         "destroyed_at": {
+          "k": "instant",
+          "v": "<ts-2>"
+         }
+        }
+       ],
+       "pii_rows": [
+        {
+         "entity_uuid": "<uuid-1>",
+         "secret_text_present": true,
+         "cold_note_present": true
+        }
+       ]
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       },
+       "version": 2,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "obliviate/no-key-noop",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Luigi Verdi",
+       "active": true
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "inspect"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Luigi Verdi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [
+        {
+         "uuid": "<uuid-1>",
+         "name": "Luigi Verdi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-2>"
+         },
+         "version": 2,
+         "soft_deleted": false
+        }
+       ],
+       "crypto_keys": [],
+       "pii_rows": []
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Luigi Verdi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       },
+       "version": 2,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [],
+     "pii_rows": []
+    }
+   }
+  },
+  {
+   "id": "obliviate/soft-deleted-target",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "delete",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "inspect"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "2"
+       },
+       "deleted_at": "<ts-2>",
+       "deleted_by": "fixture-actor",
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [
+        {
+         "uuid": "<uuid-1>",
+         "name": "Mario Rossi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         },
+         "version": 3,
+         "soft_deleted": true
+        }
+       ],
+       "crypto_keys": [
+        {
+         "subject_id": "<uuid-1>",
+         "wrapped_present": false,
+         "destroyed_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         }
+        }
+       ],
+       "pii_rows": [
+        {
+         "entity_uuid": "<uuid-1>",
+         "secret_text_present": true,
+         "cold_note_present": true
+        }
+       ]
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       },
+       "version": 3,
+       "soft_deleted": true
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "obliviate/repeat-key-guard",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "inspect"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "inspect"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [
+        {
+         "uuid": "<uuid-1>",
+         "name": "Mario Rossi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-2>"
+         },
+         "version": 2,
+         "soft_deleted": false
+        }
+       ],
+       "crypto_keys": [
+        {
+         "subject_id": "<uuid-1>",
+         "wrapped_present": false,
+         "destroyed_at": {
+          "k": "instant",
+          "v": "<ts-2>"
+         }
+        }
+       ],
+       "pii_rows": [
+        {
+         "entity_uuid": "<uuid-1>",
+         "secret_text_present": true,
+         "cold_note_present": true
+        }
+       ]
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [
+        {
+         "uuid": "<uuid-1>",
+         "name": "Mario Rossi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         },
+         "version": 3,
+         "soft_deleted": false
+        }
+       ],
+       "crypto_keys": [
+        {
+         "subject_id": "<uuid-1>",
+         "wrapped_present": false,
+         "destroyed_at": {
+          "k": "instant",
+          "v": "<ts-2>"
+         }
+        }
+       ],
+       "pii_rows": [
+        {
+         "entity_uuid": "<uuid-1>",
+         "secret_text_present": true,
+         "cold_note_present": true
+        }
+       ]
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       },
+       "version": 3,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "obliviate/multi-target-batch",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Anna Bianchi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r2"
+     },
+     {
+      "kind": "obliviate",
+      "targets": [
+       "r1",
+       "r2"
+      ]
+     },
+     {
+      "kind": "inspect"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-2>",
+       "name": "Anna Bianchi",
+       "active": true,
+       "created_at": "<ts-2>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [
+        {
+         "uuid": "<uuid-1>",
+         "name": "Mario Rossi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         },
+         "version": 2,
+         "soft_deleted": false
+        },
+        {
+         "uuid": "<uuid-2>",
+         "name": "Anna Bianchi",
+         "active": true,
+         "anonymized_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         },
+         "version": 2,
+         "soft_deleted": false
+        }
+       ],
+       "crypto_keys": [
+        {
+         "subject_id": "<uuid-1>",
+         "wrapped_present": false,
+         "destroyed_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         }
+        },
+        {
+         "subject_id": "<uuid-2>",
+         "wrapped_present": false,
+         "destroyed_at": {
+          "k": "instant",
+          "v": "<ts-3>"
+         }
+        }
+       ],
+       "pii_rows": [
+        {
+         "entity_uuid": "<uuid-1>",
+         "secret_text_present": true,
+         "cold_note_present": true
+        },
+        {
+         "entity_uuid": "<uuid-2>",
+         "secret_text_present": true,
+         "cold_note_present": true
+        }
+       ]
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       },
+       "version": 2,
+       "soft_deleted": false
+      },
+      {
+       "uuid": "<uuid-2>",
+       "name": "Anna Bianchi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       },
+       "version": 2,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       }
+      },
+      {
+       "subject_id": "<uuid-2>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-3>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      },
+      {
+       "entity_uuid": "<uuid-2>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "obliviate/absent-row-noop",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "obliviate",
+      "uuid_from": "00000000-0000-7000-8000-000000000001"
+     },
+     {
+      "kind": "inspect"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "base_rows": [],
+       "crypto_keys": [],
+       "pii_rows": []
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [],
+     "crypto_keys": [],
+     "pii_rows": []
+    }
+   }
+  },
+  {
+   "id": "read-after-erasure/absence-contrast",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "get",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "get",
+      "uuid_from": "r1"
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata",
+       "created_by_name": "fixture-actor",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-actor",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "2"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": "<ts-2>",
+       "created_by_name": "fixture-actor",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-actor",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       },
+       "version": 2,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "write-after-erasure/refused-secured",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "get",
+      "uuid_from": "r1",
+      "save_as": "cur"
+     },
+     {
+      "kind": "update",
+      "uuid_from": "cur",
+      "payload": {
+       "secret_text": "tentativo-di-resurrezione",
+       "version": "$ref"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "2"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": "<ts-2>",
+       "created_by_name": "fixture-actor",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-actor",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     },
+     {
+      "kind": "thrown",
+      "error": "FleKeyDestroyedError: crypto key for subject <uuid-1> was destroyed — the data is erased by construction and custody never resurrects it",
+      "error_code": "FLE_KEY_DESTROYED"
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       },
+       "version": 2,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "write-after-erasure/plaintext-allowed",
+   "input": {
+    "arrange": {
+     "sql": []
+    },
+    "steps": [
+     {
+      "kind": "add",
+      "payload": {
+       "name": "Mario Rossi",
+       "active": true,
+       "secret_text": "codice-fiscale-xyz",
+       "cold_note": "nota interna riservata"
+      },
+      "save_as": "r1"
+     },
+     {
+      "kind": "obliviate",
+      "uuid_from": "r1"
+     },
+     {
+      "kind": "get",
+      "uuid_from": "r1",
+      "save_as": "cur"
+     },
+     {
+      "kind": "update",
+      "uuid_from": "cur",
+      "payload": {
+       "name": "Mario Rossi (corretto)",
+       "version": "$ref"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "steps": [
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-1>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "1"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": null
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-2>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "2"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": "<ts-2>",
+       "created_by_name": "fixture-actor",
+       "created_by_ref_entity": null,
+       "created_by_ref_key": null,
+       "updated_by_name": "fixture-actor",
+       "updated_by_ref_entity": null,
+       "updated_by_ref_key": null,
+       "deleted_by_name": null,
+       "deleted_by_ref_entity": null,
+       "deleted_by_ref_key": null
+      }
+     },
+     {
+      "kind": "returned",
+      "result": {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi (corretto)",
+       "active": true,
+       "created_at": "<ts-1>",
+       "created_by": "fixture-actor",
+       "updated_at": "<ts-3>",
+       "updated_by": "fixture-actor",
+       "version": {
+        "k": "bigint",
+        "v": "3"
+       },
+       "deleted_at": null,
+       "deleted_by": null,
+       "anonymized_at": "<ts-2>"
+      }
+     }
+    ],
+    "tables": {
+     "base_rows": [
+      {
+       "uuid": "<uuid-1>",
+       "name": "Mario Rossi (corretto)",
+       "active": true,
+       "anonymized_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       },
+       "version": 3,
+       "soft_deleted": false
+      }
+     ],
+     "crypto_keys": [
+      {
+       "subject_id": "<uuid-1>",
+       "wrapped_present": false,
+       "destroyed_at": {
+        "k": "instant",
+        "v": "<ts-2>"
+       }
+      }
+     ],
+     "pii_rows": [
+      {
+       "entity_uuid": "<uuid-1>",
+       "secret_text_present": true,
+       "cold_note_present": true
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

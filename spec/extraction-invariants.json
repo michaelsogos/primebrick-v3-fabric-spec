@@ -79,6 +79,24 @@
         "add/unique-conflict-zero-events"
       ]
     },
+    "fle-erasure": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [],
+      "non_positive_steps": [
+        "write-after-erasure/refused-secured#3"
+      ]
+    },
+    "fle-query-plane": {
+      "positive_kind": [
+        "returned"
+      ],
+      "non_positive_ids": [
+        "cold/filter-refuses",
+        "cold/sort-refuses"
+      ]
+    },
     "http-provenance": {
       "positive_kind": [
         "returned"
