@@ -154,6 +154,10 @@ const RS_TESTEES: Record<string, string> = {
   // the real wire (sha256 key lookup + ordered taxonomy) exists before
   // this line does, never the reverse.
   "route-apikey-auth": "harness/testees/rs/route-apikey-auth.rs",
+  // RS-W20 — registered after the fact: the 8/8 harness measurement on
+  // the real wire (mfa consume chain, chain-order proofs) exists before
+  // this line does, never the reverse.
+  "route-mfa-stepup": "harness/testees/rs/route-mfa-stepup.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
