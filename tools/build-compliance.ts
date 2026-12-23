@@ -182,6 +182,9 @@ const RS_TESTEES: Record<string, string> = {
   // live PG exists before this line does, never the reverse.
   "entity-list-composition": "harness/testees/rs/entity-list-composition.rs",
   "entity-meta-merge": "harness/testees/rs/entity-meta-merge.rs",
+  // RS-W27 — registered after the fact: the 19/19 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "nav-derivation": "harness/testees/rs/nav-derivation.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
