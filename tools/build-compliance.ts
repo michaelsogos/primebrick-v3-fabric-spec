@@ -178,6 +178,9 @@ const RS_TESTEES: Record<string, string> = {
   // unique-probe derivation, audit-actors capability route) exists before
   // this line does, never the reverse.
   "entity-extended-ops": "harness/testees/rs/entity-extended-ops.rs",
+  // RS-W25 — registered after the fact: the 42/42 harness measurement on
+  // live PG exists before this line does, never the reverse.
+  "entity-list-composition": "harness/testees/rs/entity-list-composition.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
