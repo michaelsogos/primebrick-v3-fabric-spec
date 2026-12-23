@@ -142,6 +142,10 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W16 — registered after the fact: the 11/11 harness measurement on
   // the real axum wire exists before this line does, never the reverse.
   "http-server-boot": "harness/testees/rs/http-server-boot.rs",
+  // RS-W17 — registered after the fact: the 18/18 harness measurement on
+  // the real wire (router mounted on the W16 server) exists before this
+  // line does, never the reverse.
+  "rpc-route-dispatch": "harness/testees/rs/rpc-route-dispatch.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
