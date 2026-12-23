@@ -84,6 +84,8 @@ mod route_traffic_enforcement_adapter;
 mod entity_crud_core_adapter;
 #[path = "../entity-extended-ops.rs"]
 mod entity_extended_ops_adapter;
+#[path = "../entity-list-composition.rs"]
+mod entity_list_composition_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -163,6 +165,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "route-traffic-enforcement" => route_traffic_enforcement_adapter::execute(op, input),
         "entity-crud-core" => entity_crud_core_adapter::execute(op, input),
         "entity-extended-ops" => entity_extended_ops_adapter::execute(op, input),
+        "entity-list-composition" => entity_list_composition_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
