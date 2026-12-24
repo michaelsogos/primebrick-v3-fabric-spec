@@ -111,13 +111,6 @@ fn build_route_handler(
     }
 }
 
-fn now_ms() -> f64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs_f64() * 1000.0)
-        .unwrap_or(0.0)
-}
-
 /// Fire a real HTTP request over a real TCP connection — raw HTTP/1.1, zero
 /// client library: the wire capture is the measurement.
 async fn fire_request(

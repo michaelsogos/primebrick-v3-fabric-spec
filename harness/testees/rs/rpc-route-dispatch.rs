@@ -8,7 +8,7 @@ use std::sync::{Arc, OnceLock};
 
 use futures_util::future::BoxFuture;
 use primebrick_core::{OrderedObject, Value};
-use primebrick_sdk::http_server::{HttpResponse, PipelineError, ServerConfig, create_http_server};
+use primebrick_sdk::http_server::{ServerConfig, create_http_server};
 use primebrick_sdk::rpc_router::{
     RouterError, RpcContext, RpcRoute, ValidationIssue, ValidatorThrow, make_rpc_router,
 };

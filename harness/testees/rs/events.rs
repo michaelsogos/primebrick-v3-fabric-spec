@@ -289,7 +289,8 @@ async fn settle_events(js: &async_nats::jetstream::Context) -> Result<(), String
 async fn purge_fixture_events(js: &async_nats::jetstream::Context) {
     if let Ok(stream) = js.get_stream(ENTITY_EVENTS_STREAM).await {
         let _ = stream
-            .purge_subject(format!("events.{EVENTS_SERVICE_CODE}.>"))
+            .purge()
+            .filter(format!("events.{EVENTS_SERVICE_CODE}.>"))
             .await;
     }
 }

@@ -9,7 +9,6 @@ use primebrick_core::Value;
 use primebrick_dal_pg::entity;
 use primebrick_dal_pg::meta::PrimebrickEntity;
 use primebrick_dal_pg::sqlgen::{self, Step};
-use primebrick_dal_pg::time::OffsetDateTime;
 
 /// test_item — the conformance entity, mirroring
 /// primebrick-us-v3/boilerplate test_item_entity.ts. `enabled` needs no
