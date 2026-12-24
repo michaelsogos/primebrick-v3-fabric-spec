@@ -129,6 +129,7 @@ fn test_item_router_config(meta: Value) -> RouterConfig {
         custom_ops: Vec::new(),
         dict_facet: None,
         relation_facet: None,
+        export: None,
     }
 }
 

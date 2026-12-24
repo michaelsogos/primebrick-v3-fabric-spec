@@ -15,3 +15,6 @@ harness/testees/py/__pycache__/
 
 # tribunal run artifacts — regenerable measurement output, never contract
 reports/
+
+# rs composite build artifacts (in-place cargo runs; harness builds in the out/ overlay)
+harness/testees/rs/target/

@@ -218,6 +218,7 @@ fn build_handler(input: &Value) -> Result<primebrick_sdk::http_server::RouteHand
         custom_ops: vec![],
         dict_facet: None,
         relation_facet: None,
+        export: None,
     };
     make_entity_router(&cfg, service, EntitySchemas::default()).map_err(|e| e.message)
 }
