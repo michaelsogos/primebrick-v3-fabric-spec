@@ -101,10 +101,21 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
 
 // The rust docker target mirrors the cs one shape-for-shape: read-only
 // source mounts of the lane repo plus the implementation repos the
-// composite path-references, rw overlay for build artifacts only, cargo
-// registry/git cache volumes mirroring the chain invocations, curated env
-// forwarding. stdout is the PROTOCOL channel — build noise surfaces on
-// stderr only when the build fails, then the run dies loud.
+// composite path-references, cargo registry/git cache volumes mirroring
+// the chain invocations, curated env forwarding. stdout is the PROTOCOL
+// channel — build noise surfaces on stderr only when the build fails,
+// then the run dies loud.
+//
+// CARGO_TARGET_DIR is a linux-native named volume, never the virtiofs
+// bind — measured 2026-12-24 (rs-lane, lane plan ledger): the identical
+// incremental rebuild after a one-file touch costs 72s through the bind
+// vs 24s on the volume, and the warm no-op fingerprint scan alone costs
+// 61s through the bind vs 0.7s on the volume (85×): every measure was
+// paying a minute of pure mount overhead before compiling anything.
+// Cargo's own target-dir locking serializes concurrent measures exactly
+// as it did on the shared bind — no concurrency semantics change. The
+// harness/out rw mount stays host-coherent: evidence artifacts are small
+// outputs, not the hot path.
 function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const image = process.env.PRIMEBRICK_RS_DOCKER_IMAGE ?? "primebrick-v3-core-rs:dev";
   const adapterId = file.replace(/\\/g, "/").split("/").pop()!.replace(/\.rs$/, "");
@@ -137,7 +148,8 @@ function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
     if (v && /(_URL|_HOST|_PORT)$/.test(k)) forwarded.set(k, v);
   }
   for (const [k, v] of forwarded) args.push("-e", `${k}=${v}`);
-  const target = `${containerRepo}/harness/out/rs-target`;
+  args.push("-v", "primebrick-rs-testee-target:/cargo-target");
+  const target = "/cargo-target";
   const script = `CARGO_TARGET_DIR=${target} cargo build --release --locked --manifest-path ${containerRepo}/harness/testees/rs/Cargo.toml > /tmp/rs-testee-build.log 2>&1 || { cat /tmp/rs-testee-build.log >&2; exit 1; }; exec ${target}/release/rs-testee ${adapterId}`;
   args.push(image, "bash", "-c", script);
   return { cmd: "docker", args };

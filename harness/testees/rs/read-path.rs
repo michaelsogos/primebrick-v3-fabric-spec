@@ -15,7 +15,7 @@ use std::sync::OnceLock;
 use primebrick_core::Value;
 use primebrick_dal_pg::entity;
 use primebrick_dal_pg::executor::{
-    ReadFilter, ReadSort, decode_row, execute_exists, execute_find, execute_find_all,
+    ReadFilter, ReadSort, execute_exists, execute_find, execute_find_all,
     execute_find_by_id, execute_find_by_page, execute_find_by_uuid, write_meta_from_entity,
 };
 use primebrick_dal_pg::meta::PrimebrickEntity;
