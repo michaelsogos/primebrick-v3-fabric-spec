@@ -191,6 +191,7 @@ const RS_TESTEES: Record<string, string> = {
   // never the reverse — measured inside the lane conformance-box,
   // never on the host (2026-12-24 docker-dev doctrine).
   "entity-export-engine": "harness/testees/rs/entity-export-engine.rs",
+  "service-routes-composition": "harness/testees/rs/service-routes-composition.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

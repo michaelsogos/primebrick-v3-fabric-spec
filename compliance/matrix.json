@@ -1840,7 +1840,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:54:04.004Z",
+      "measured_at_rs": "2026-12-24T18:12:05.099Z",
       "totals_rs": {
         "pass": 18,
         "fail": 0
@@ -1988,7 +1988,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:54:14.917Z",
+      "measured_at_rs": "2026-12-24T18:13:31.985Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -2455,7 +2455,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T16:14:37.384Z",
+      "measured_at_rs": "2026-12-24T18:07:59.222Z",
       "totals_rs": {
         "pass": 14,
         "fail": 0
@@ -2575,7 +2575,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T16:19:57.919Z",
+      "measured_at_rs": "2026-12-24T18:11:00.017Z",
       "totals_rs": {
         "pass": 21,
         "fail": 0
@@ -2744,7 +2744,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T16:19:29.233Z",
+      "measured_at_rs": "2026-12-24T18:10:19.318Z",
       "totals_rs": {
         "pass": 42,
         "fail": 0
@@ -3060,7 +3060,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T16:16:53.195Z",
+      "measured_at_rs": "2026-12-24T18:08:34.690Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -3152,7 +3152,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T16:18:53.570Z",
+      "measured_at_rs": "2026-12-24T18:09:35.320Z",
       "totals_rs": {
         "pass": 19,
         "fail": 0
@@ -3307,7 +3307,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T16:12:34.728Z",
+      "measured_at_rs": "2026-12-24T18:11:28.383Z",
       "totals_rs": {
         "pass": 35,
         "fail": 0
@@ -3574,50 +3574,53 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-24T18:06:39.855Z",
+      "totals_rs": {
+        "pass": 6,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "service-routes-composition/construction/cta-without-backing-route-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-routes-composition/construction/duplicate-custom-op-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-routes-composition/construction/entity-op-unknown-entity-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-routes-composition/construction/invalid-cta-chrome-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-routes-composition/happy/composed-service-end-user-surface",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "service-routes-composition/happy/cta-authored-override-merge",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
