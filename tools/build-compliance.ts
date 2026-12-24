@@ -185,6 +185,12 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W27 — registered after the fact: the 19/19 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "nav-derivation": "harness/testees/rs/nav-derivation.rs",
+  // RS-W28 — registered after the fact: the 35/35 harness measurement on
+  // the real export surface (csv/html/xlsx dialects, template recreation,
+  // appendix masking, denial taxonomy) exists before this line does,
+  // never the reverse — measured inside the lane conformance-box,
+  // never on the host (2026-12-24 docker-dev doctrine).
+  "entity-export-engine": "harness/testees/rs/entity-export-engine.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
