@@ -92,6 +92,8 @@ mod entity_meta_merge_adapter;
 mod nav_derivation_adapter;
 #[path = "../entity-export-engine.rs"]
 mod entity_export_engine_adapter;
+#[path = "../service-routes-composition.rs"]
+mod service_routes_composition_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -175,6 +177,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "entity-meta-merge" => entity_meta_merge_adapter::execute(op, input),
         "nav-derivation" => nav_derivation_adapter::execute(op, input),
         "entity-export-engine" => entity_export_engine_adapter::execute(op, input),
+        "service-routes-composition" => service_routes_composition_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
