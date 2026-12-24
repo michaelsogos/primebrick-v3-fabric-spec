@@ -140,6 +140,10 @@
       "verdict": "green",
       "note": "W-ERR.1 surface: the DAL\u2192RFC7807 error-mapper parity \u2014 python map_dal_error reproduces the reference census byte-exactly (status/type/title/severity/extra shape), including the frozen bigint asymmetry (count key absent on the jsonb-string detail path, present on the native-object path) and the psycopg sqlstate/diag seam. Designed green: the measurement IS the parity, a red cell means a mapper drift in either chain"
     },
+    "fle-erasure": {
+      "verdict": "green",
+      "note": "measured 9/9 green 2026-12-23 — evidence committed in matrix; registration-after-the-fact mirrored mechanically by rs-lane during the shared-suite repair (cross-lane assistance, zero judgment: cells all true, totals_py pass 9 fail 0)"
+    },
     "fle-query-plane": {
       "verdict": "green",
       "note": "W-FLE.5 surface: RAM query index for hot FLE-secured columns + list planner extraction \u2014 24/24 byte-exact tribunal green on first measurement."

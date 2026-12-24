@@ -34,6 +34,11 @@ tokio-postgres = "=0.7.19"
 async-nats = { version = "=0.53.0", default-features = false, features = ["jetstream"] }
 futures-util = "=0.3.34"
 
+# RS-W28 adapter — the xlsx end-user-semantics projection reads what the
+# engine wrote; pins mirror the product register (export lane admission).
+umya-spreadsheet = "=4.0.0-beta.1"
+jiff = { version = "=1.0.3", features = ["tzdb-bundle-always"] }
+
 [[bin]]
 name = "rs-testee"
 path = "src/main.rs"
