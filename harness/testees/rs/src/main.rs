@@ -96,6 +96,8 @@ mod entity_export_engine_adapter;
 mod service_routes_composition_adapter;
 #[path = "../microservice-boot-env.rs"]
 mod microservice_boot_env_adapter;
+#[path = "../message-key-provider.rs"]
+mod message_key_provider_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -181,6 +183,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "entity-export-engine" => entity_export_engine_adapter::execute(op, input),
         "service-routes-composition" => service_routes_composition_adapter::execute(op, input),
         "microservice-boot-env" => microservice_boot_env_adapter::execute(op, input),
+        "message-key-provider" => message_key_provider_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
