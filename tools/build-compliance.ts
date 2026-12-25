@@ -191,6 +191,13 @@ const RS_TESTEES: Record<string, string> = {
   // never the reverse — measured inside the lane conformance-box,
   // never on the host (2026-12-24 docker-dev doctrine).
   "entity-export-engine": "harness/testees/rs/entity-export-engine.rs",
+  "service-routes-composition": "harness/testees/rs/service-routes-composition.rs",
+  "microservice-boot-env": "harness/testees/rs/microservice-boot-env.rs",
+  "message-key-provider": "harness/testees/rs/message-key-provider.rs",
+  "secret-vault-reader": "harness/testees/rs/secret-vault-reader.rs",
+  // RS-W33 — registered after the fact: the 9/9 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "boot-orchestration": "harness/testees/rs/boot-orchestration.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

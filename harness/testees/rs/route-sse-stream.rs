@@ -53,7 +53,7 @@ fn materialize(value: &Value) -> Value {
             }
             let mut out = OrderedObject::new();
             for (k, v) in obj.iter() {
-                out.insert(k.clone(), materialize(v));
+                out.insert(k, materialize(v));
             }
             Value::Object(out)
         }
