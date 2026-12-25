@@ -207,7 +207,7 @@ fn build_registrar(
     provider: &Arc<MessageKeyProvider>,
     input: &Value,
     op_kind: &str,
-) -> Arc<ServiceRegistrar> {
+) -> Arc<ServiceRegistrar<MessageKeyProvider>> {
     let mut cfg = scenario_config(obj_get(input, "config"));
     if op_kind == "periodic_reregister" {
         // compressed-time cadence, exact mirror of the TS fixture op:

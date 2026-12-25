@@ -195,6 +195,9 @@ const RS_TESTEES: Record<string, string> = {
   "microservice-boot-env": "harness/testees/rs/microservice-boot-env.rs",
   "message-key-provider": "harness/testees/rs/message-key-provider.rs",
   "secret-vault-reader": "harness/testees/rs/secret-vault-reader.rs",
+  // RS-W33 — registered after the fact: the 9/9 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "boot-orchestration": "harness/testees/rs/boot-orchestration.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

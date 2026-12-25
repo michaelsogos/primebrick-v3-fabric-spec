@@ -100,9 +100,16 @@ mod microservice_boot_env_adapter;
 mod message_key_provider_adapter;
 #[path = "../secret-vault-reader.rs"]
 mod secret_vault_reader_adapter;
+#[path = "../boot-orchestration.rs"]
+mod boot_orchestration_adapter;
+#[path = "../boot-entry-mode.rs"]
+mod boot_entry_mode;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
+    if adapter == "--boot-entry" {
+        std::process::exit(boot_entry_mode::run());
+    }
     let stdin = std::io::stdin();
     let stdout = std::io::stdout();
     let mut out = stdout.lock();
@@ -187,6 +194,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "microservice-boot-env" => microservice_boot_env_adapter::execute(op, input),
         "message-key-provider" => message_key_provider_adapter::execute(op, input),
         "secret-vault-reader" => secret_vault_reader_adapter::execute(op, input),
+        "boot-orchestration" => boot_orchestration_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
