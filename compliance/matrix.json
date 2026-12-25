@@ -3851,71 +3851,74 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-25T21:11:29.415Z",
+      "totals_rs": {
+        "pass": 9,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "boot-orchestration/construction/unbranded-route-handler-rejected",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/happy/boot-degraded-migration",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/happy/boot-happy",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/happy/graceful-shutdown",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/happy/migration-remediation-unlatches-onready",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-foreign-name-ignored",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-foreign-scope-ignored",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-loss-stays-stale",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-matching-refresh",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
