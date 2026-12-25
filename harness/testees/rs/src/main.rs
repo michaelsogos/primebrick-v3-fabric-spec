@@ -94,6 +94,8 @@ mod nav_derivation_adapter;
 mod entity_export_engine_adapter;
 #[path = "../service-routes-composition.rs"]
 mod service_routes_composition_adapter;
+#[path = "../microservice-boot-env.rs"]
+mod microservice_boot_env_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -178,6 +180,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "nav-derivation" => nav_derivation_adapter::execute(op, input),
         "entity-export-engine" => entity_export_engine_adapter::execute(op, input),
         "service-routes-composition" => service_routes_composition_adapter::execute(op, input),
+        "microservice-boot-env" => microservice_boot_env_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
