@@ -194,6 +194,7 @@ const RS_TESTEES: Record<string, string> = {
   "service-routes-composition": "harness/testees/rs/service-routes-composition.rs",
   "microservice-boot-env": "harness/testees/rs/microservice-boot-env.rs",
   "message-key-provider": "harness/testees/rs/message-key-provider.rs",
+  "secret-vault-reader": "harness/testees/rs/secret-vault-reader.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

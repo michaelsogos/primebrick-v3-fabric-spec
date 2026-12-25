@@ -3787,50 +3787,53 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-25T19:56:04.559Z",
+      "totals_rs": {
+        "pass": 6,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "secret-vault-reader/construction/invalid-schema-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "secret-vault-reader/happy/read-single-generation",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "secret-vault-reader/happy/read-window-two-generations",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "secret-vault-reader/happy/reader-feeds-message-key-provider",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "secret-vault-reader/neg/empty-vault-returns-null",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "secret-vault-reader/neg/unknown-ref-returns-null",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
