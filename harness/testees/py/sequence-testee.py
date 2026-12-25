@@ -9,12 +9,10 @@ tools/sequence-fixture.ts contractually; the implementation under test is
 the python executor, imported from the sibling checkout SOURCE — never a
 copy.
 
-HONEST FRONTIER NOTE: python has no sequence machinery — no seq fact on
-columns, no counter catalog, no atomic allocation, no directive parsing.
-`numero` is a PLAIN varchar here: omission writes null, raw literals land
-verbatim, directives are foreign objects the executor cannot even adapt.
-The measured red IS the port frontier (registry/python-expectations
-designed-red entry) — never a stub, never a simulated failure.
+W-SEQNOW.1: the python sequence runtime exists — seq facts propagate to
+the write meta, the catalog materializes deterministically, the counter
+claim is the byte-exact atomic INSERT..ON CONFLICT, directives parse
+through the canonical core engine. This testee measures the REAL port.
 """
 
 import json
@@ -58,10 +56,8 @@ SEQ_ACTOR = "fixture-actor"
 INT8_OID = 20
 
 # ── fixture entity — the AUTHORING form, declaration-order mirror of the TS
-#    SeqOrderEntity. W-DX.3: `numero` now DECLARES the sequence fact exactly
-#    like the TS @SequenceField — authoring parity reached. The executor does
-#    not consume the fact yet (no counter catalog, no atomic allocation) —
-#    the measured red IS the engine frontier, never a simulated failure. ────
+#    SeqOrderEntity (tools/sequence-fixture.ts): @SequenceField({pattern:
+#    "ORD-{seq:5}", step: 1n, start: 1n, tz: "UTC"}) — byte-exact contract. ──
 @entity("seq_orders", schema=SEQ_SCHEMA, audit_trail=True)
 class SeqOrderEntity(Auditable):
     id: int = key(pg_type="bigint")
@@ -69,7 +65,7 @@ class SeqOrderEntity(Auditable):
     note: str | None = column(pg_type="varchar")
     required_col: str = column(pg_type="varchar")
     numero: str | None = column(pg_type="varchar", sequence={
-        "pattern": "ORD-{yyyy}-{seq:5}", "step": 1, "start": 1, "tz": "Europe/Rome",
+        "pattern": "ORD-{seq:5}", "step": 1, "start": 1, "tz": "UTC",
     })
 
 
@@ -265,23 +261,56 @@ def format_error(exc: Exception):
     return f"{type(exc).__name__}: {exc}", code
 
 
+def _seq_numero_uuid():
+    """The deterministic catalog uuid of the column's default binding —
+    directives name it without a lookup roundtrip (mirror of the TS
+    fixture's SEQ_NUMERO_UUID)."""
+    from primebrick_dal.meta_derivation import sequence_bound_uuid
+
+    return sequence_bound_uuid("seq_orders.numero")
+
+
+SEQ_NUMERO_UUID = _seq_numero_uuid()
+
+
+def revive_payload(payload):
+    """Mirror of the TS fixture revivePayload: step/start travel as decimal
+    strings on the wire (JSON carries no bigint) and revive to int; the
+    symbolic catalog uuid placeholder resolves to the deterministic binding
+    uuid — fixture-owned wire representation, identical in every port."""
+    import re as _re
+
+    def revive(node, key=None):
+        if isinstance(node, str):
+            if node == "__SEQNUM_UUID__":
+                return SEQ_NUMERO_UUID
+            if key in ("step", "start") and _re.fullmatch(r"-?\d+", node):
+                return int(node)
+            return node
+        if isinstance(node, list):
+            return [revive(x) for x in node]
+        if isinstance(node, dict):
+            return {k: revive(v, key=k) for k, v in node.items()}
+        return node
+
+    return revive(dict(payload))
+
+
 def execute_scenario(scenario: dict) -> dict:
     conn = connect()
     try:
         reset_schema(conn)
         for stmt in (scenario.get("arrange") or {}).get("sql", []):
-            # python has no binding-uuid derivation — the placeholder resolves
-            # to the deterministic value the TS fixture documents on the wire
             conn.execute(
                 stmt.replace("__SCHEMA__", SEQ_SCHEMA)
-                    .replace("__SEQNUM_UUID__", "468a72b3-1db0-54b2-b0de-85b392904b3d")
+                    .replace("__SEQNUM_UUID__", SEQ_NUMERO_UUID)
             )
         ops_out = []
         for op in scenario.get("ops", []):
             kind = op["kind"]
             actor = SEQ_ACTOR
             try:
-                payload = dict(op.get("payload") or {})
+                payload = revive_payload(op.get("payload") or {})
                 if kind == "add":
                     result = execute_add(conn, SEQ_ORDER, payload, actor)
                 elif kind == "update":
