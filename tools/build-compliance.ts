@@ -193,6 +193,7 @@ const RS_TESTEES: Record<string, string> = {
   "entity-export-engine": "harness/testees/rs/entity-export-engine.rs",
   "service-routes-composition": "harness/testees/rs/service-routes-composition.rs",
   "microservice-boot-env": "harness/testees/rs/microservice-boot-env.rs",
+  "message-key-provider": "harness/testees/rs/message-key-provider.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

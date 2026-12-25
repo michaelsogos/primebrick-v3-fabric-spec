@@ -3723,50 +3723,53 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-25T19:18:00.099Z",
+      "totals_rs": {
+        "pass": 6,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "message-key-provider/happy/boot-refresh-ready-current-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "message-key-provider/happy/refresh-rotation-swaps-current",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "message-key-provider/happy/window-old-generation-openable",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "message-key-provider/neg/current-generation-absent-not-ready",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "message-key-provider/neg/missing-material-not-ready",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "message-key-provider/neg/unknown-generation-miss",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
