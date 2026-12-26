@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "semantics": "The declared python conformance truth per measured surface. green = every canonical case passes, fail 0 exactly. designed-red = the surface is measured and the tribunal MUST still be condemning it (fail >= 1, at least one case false) because the implementation is a ratified pending wave \u2014 the note carries the wave reference. A designed-red surface going all-green FAILS the oracle until the expectation flips; a green surface going red FAILS immediately. Expectations are hand-maintained governance, machine-enforced by the oracle specs.",
+  "semantics": "The declared python conformance truth per measured surface. green = every canonical case passes, fail 0 exactly. designed-red = the surface is measured and the tribunal MUST still be condemning it (fail >= 1, at least one case false) because the implementation is a ratified pending wave — the note carries the wave reference. A designed-red surface going all-green FAILS the oracle until the expectation flips; a green surface going red FAILS immediately. Expectations are hand-maintained governance, machine-enforced by the oracle specs.",
   "surfaces": {
     "auth-gateway-identity": {
       "verdict": "green"
@@ -106,39 +106,39 @@
     },
     "entity-meta-derivation": {
       "verdict": "green",
-      "note": "W-DERIV.1 closed 2026-12-22: python meta-derivation machine ported byte-exact \u2014 66/66 tribunal green, anonymized_at privacy-by-construction injected. Expectation flip owed by that wave, reconciled in W-FLE.5 closure."
+      "note": "W-DERIV.1 closed 2026-12-22: python meta-derivation machine ported byte-exact — 66/66 tribunal green, anonymized_at privacy-by-construction injected. Expectation flip owed by that wave, reconciled in W-FLE.5 closure."
     },
     "schema-ddl-generation": {
       "verdict": "designed-red",
-      "note": "W7.1 surface: python has no schema-diff pipeline at all \u2014 no snapshot, no compare, no emitter; the empty-patch drift IS the non-conformity signal; flips green as the emission wave lands"
+      "note": "W7.1 surface: python has no schema-diff pipeline at all — no snapshot, no compare, no emitter; the empty-patch drift IS the non-conformity signal; flips green as the emission wave lands"
     },
     "write-modes-runtime": {
-      "verdict": "designed-red",
-      "note": "W8.1 surface: python has no writeMode implementation at all \u2014 Column lacks the fact, no freeze enforcement, no echo exclusion, no service-projection exclusion, audit funnel carries values. The measured red IS the port frontier; flips green as the writeMode port wave lands"
+      "verdict": "green",
+      "note": "writeMode port wave landed: python machinery green — 13/13 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "ref-display-joins": {
-      "verdict": "designed-red",
-      "note": "W8.2 surface: python has no reference-display machinery at all \u2014 no entity registry, no display templates, no @Ref join composition (MP-01 evidence). Composed reads carry raw uuids with no _name projection. The measured red IS the port frontier; flips green as the display-join port wave lands"
+      "verdict": "green",
+      "note": "display-join port wave landed: python machinery green — 7/7 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "iana-pair-validation": {
       "verdict": "designed-red",
-      "note": "W8.3 surface: python has no field-validation machinery at all \u2014 zero hits for check_entity_fields/incomplete_pair/entity_field_validator in dal-py and sdk-py (MP-06 evidence). Every incomplete pair write is silently accepted. The measured red IS the port frontier; flips green as the validation port wave lands"
+      "note": "W8.3 surface: python has no field-validation machinery at all — zero hits for check_entity_fields/incomplete_pair/entity_field_validator in dal-py and sdk-py (MP-06 evidence). Every incomplete pair write is silently accepted. The measured red IS the port frontier; flips green as the validation port wave lands"
     },
     "sequence-runtime": {
-      "verdict": "designed-red",
-      "note": "W8.4 surface: python has no sequence machinery at all \u2014 no @SequenceField fact on columns, no counter catalog, no atomic allocation, no directive parsing. Writes land with the column null or the literal accepted verbatim. The measured red IS the port frontier; flips green as the sequence port wave lands"
+      "verdict": "green",
+      "note": "sequence port wave landed: python machinery green — 9/9 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "cache-runtime": {
       "verdict": "designed-red",
-      "note": "W8.5 surface: python has no cache machinery at all \u2014 no @Cached fact, no withCache wrapper, no Redis port, no invalidation; reads never populate keys, writes never evict, warns never fire. The red also carries the int8 representation divergence already public in write-modes/sequence-runtime (python tags bigint consciously, the TS pg driver returns strings). The measured red IS the port frontier; flips green as the cache port wave lands"
+      "note": "W8.5 surface: python has no cache machinery at all — no @Cached fact, no withCache wrapper, no Redis port, no invalidation; reads never populate keys, writes never evict, warns never fire. The red also carries the int8 representation divergence already public in write-modes/sequence-runtime (python tags bigint consciously, the TS pg driver returns strings). The measured red IS the port frontier; flips green as the cache port wave lands"
     },
     "entity-authoring-parity": {
       "verdict": "green",
-      "note": "W-DX.2 surface: the permanent authoring-parity condemnation \u2014 the python authoring layer (W-DX.1) derives the same canonical meta facts as the TS static chain. Designed green: the measurement IS the parity, a red cell means an authoring drift in either chain"
+      "note": "W-DX.2 surface: the permanent authoring-parity condemnation — the python authoring layer (W-DX.1) derives the same canonical meta facts as the TS static chain. Designed green: the measurement IS the parity, a red cell means an authoring drift in either chain"
     },
     "dal-error-mapping": {
       "verdict": "green",
-      "note": "W-ERR.1 surface: the DAL\u2192RFC7807 error-mapper parity \u2014 python map_dal_error reproduces the reference census byte-exactly (status/type/title/severity/extra shape), including the frozen bigint asymmetry (count key absent on the jsonb-string detail path, present on the native-object path) and the psycopg sqlstate/diag seam. Designed green: the measurement IS the parity, a red cell means a mapper drift in either chain"
+      "note": "W-ERR.1 surface: the DAL→RFC7807 error-mapper parity — python map_dal_error reproduces the reference census byte-exactly (status/type/title/severity/extra shape), including the frozen bigint asymmetry (count key absent on the jsonb-string detail path, present on the native-object path) and the psycopg sqlstate/diag seam. Designed green: the measurement IS the parity, a red cell means a mapper drift in either chain"
     },
     "fle-erasure": {
       "verdict": "green",
@@ -146,7 +146,7 @@
     },
     "fle-query-plane": {
       "verdict": "green",
-      "note": "W-FLE.5 surface: RAM query index for hot FLE-secured columns + list planner extraction \u2014 24/24 byte-exact tribunal green on first measurement."
+      "note": "W-FLE.5 surface: RAM query index for hot FLE-secured columns + list planner extraction — 24/24 byte-exact tribunal green on first measurement."
     }
   }
 }
