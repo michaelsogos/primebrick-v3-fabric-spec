@@ -1,22 +1,23 @@
 """
-iana-pair-testee (python) — thin stdin/stdout adapter reporting the TRUTHFUL
-output of the python implementation for the datetime/zone pair-validation
-surface. Per harness/testee-protocol.md iana-pair-run op.
+iana-pair-testee (python) — thin stdin/stdout adapter over the REAL python
+validation stack for the datetime/zone pair-validation surface. Per
+harness/testee-protocol.md iana-pair-run op.
 
-HONEST FRONTIER NOTE: python has no field-validation machinery at all —
-grep check_entity_fields / incomplete_pair / entity_field_validator over
-primebrick-v3-dal-py and primebrick-v3-sdk-py returns zero hits (MP-06
-evidence, verified in session). The python write path applies NO pair
-atomicity enforcement: a write carrying exactly one of the instant/zone
-pair is ACCEPTED, always. The truthful output of the python implementation
-for every validation scenario is therefore: zero issues at the core level,
-the envelope returned at the http level. The measured drift against the
-reference outcomes IS the port frontier (registry/python-expectations
-designed-red entry) — never a stub failure, never a simulated throw: it is
-what python genuinely does today, and it is genuinely wrong.
+Mirror of the TS reference testee: same fixture shape (the appointments
+entity — starts_at instant + starts_at_tz zone partner, iana_of binding),
+same two-level outcome projection (core check_entity_fields raw issues +
+http entity_field_validator throw/return shape), same deterministic
+string-only contract. The served meta derives through
+with_column_constraints — class facts, never hand-authored.
+
+Implementation resolution mirrors write-testee.py: the lane checkouts are
+mounted read-only into the conformance container; sys.path insertion is
+freshness doctrine (the harness measures the post-merge implementation,
+never a stale copy).
 """
 
 import json
+import os
 import sys
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
@@ -24,21 +25,98 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
 if sys.stdin.encoding and sys.stdin.encoding.lower() != "utf-8":
     sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 
+# freshness doctrine — the harness mounts the implementation checkouts at
+# these container paths; dal-py imports primebrick_core since the sequence
+# engine merge, so BOTH siblings must resolve.
+for candidate in (
+    "/impl/dal-py/src",
+    "/impl/core-py/src",
+    "/impl/sdk-py/src",
+    "/primebrick-v3-dal-py/src",
+    "/primebrick-v3-core-py/src",
+    "/primebrick-v3-sdk-py/src",
+):
+    if os.path.isdir(candidate) and candidate not in sys.path:
+        sys.path.insert(0, candidate)
 
-def emit_outcome(input_scenario):
-    """No validation machinery exists in the python implementation today —
-    acceptance is the truthful output, the drift is the measured frontier."""
-    entity = (input_scenario.get("op") or {}).get("entity") or {}
-    return {
-        "core": {"issues": []},
-        "http": {"kind": "returned", "result": {"entity": entity}},
-    }
+# ── fixture entity — mirror of tools/iana-pair-fixture.ts: the measured unit
+#    is the REAL enforcement stack, exactly as wired into every entity router
+#    by default. Both levels consume the SAME served meta derived through
+#    with_column_constraints (the datetime_iana_toggle fact is a class
+#    binding — authoring it is drift). ─────────────────────────────────────
+from primebrick_dal.authoring import Auditable, column, entity, key  # noqa: E402
+from primebrick_dal.meta_merge import with_column_constraints  # noqa: E402
+
+
+@entity("iana_appointments")
+class IanaAppointmentEntity(Auditable):
+    uuid: str = key(pg_type="uuid")
+    title: str = column(length=255, nullable=False)
+    starts_at: str | None = column(pg_type="timestamptz", nullable=True)
+    starts_at_tz: str | None = column(pg_type="text", nullable=True, iana_of="starts_at")
+
+
+IANA_DECL = IanaAppointmentEntity.__entity_decl__
+
+AUTHORED_META = {
+    "entity": "iana_appointment",
+    "translation_key": "iana_appointment",
+    "entities_ns": "fixture",
+    "uid": "uuid",
+    "display_field": "title",
+    "columns": [
+        {"key": "title", "label_key": "fixture.entities.iana_appointment.fields.title", "type": "text", "order": 10},
+        {"key": "starts_at", "label_key": "fixture.entities.iana_appointment.fields.starts_at", "type": "datetime", "order": 20},
+        {"key": "starts_at_tz", "label_key": "fixture.entities.iana_appointment.fields.starts_at_tz", "type": "text", "order": 30},
+    ],
+    "table": {
+        "default_view": "table",
+        "default_sort": {"key": "updated_at", "dir": "desc"},
+        "default_page_size": 25,
+        "page_size_options": [25],
+    },
+}
+
+
+def served_meta():
+    import copy
+
+    return with_column_constraints(copy.deepcopy(AUTHORED_META), IANA_DECL)
+
+
+def execute_scenario(scenario):
+    """Mirror of executeIanaPairScenario — both enforcement levels over the
+    SAME served meta. Deterministic by construction: issues are plain string
+    arrays, the http error shape is the exact ValidationError wire contract."""
+    from primebrick_core.field_validation import check_entity_fields
+    from primebrick_sdk.entity_field_validator import entity_field_validator
+
+    meta = served_meta()
+    partial = scenario["op"].get("phase") == "update"
+    wire_entity = scenario["op"].get("entity") or {}
+
+    # ── core level — the raw predicate outcome. ─────────────────────────
+    issues = check_entity_fields(meta, wire_entity, partial=partial)
+
+    # ── http level — the wired validator envelope/throw shape. ──────────
+    validator = entity_field_validator(meta, partial=partial)
+    try:
+        result = validator({"entity": wire_entity})
+        http = {"kind": "returned", "result": result}
+    except Exception as err:
+        http = {
+            "kind": "thrown",
+            "error": f"{getattr(err, 'name', type(err).__name__)}: {err}",
+            "error_code": getattr(err, "internal_code", None),
+            "issues": (getattr(err, "extra", None) or {}).get("issues"),
+        }
+    return {"core": {"issues": issues}, "http": http}
 
 
 def handle(req):
     if req.get("op") != "iana-pair-run":
         raise ValueError(f"unsupported op {req.get('op')}")
-    return {"k": "iana-pair-outcome", "v": emit_outcome(req["input"])}
+    return {"k": "iana-pair-outcome", "v": execute_scenario(req["input"])}
 
 
 def main():
