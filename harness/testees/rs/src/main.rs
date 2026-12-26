@@ -47,6 +47,9 @@ mod events_adapter;
 #[path = "../schema-domain.rs"]
 mod schema_domain_adapter;
 
+#[path = "../schema-ddl-generation.rs"]
+mod schema_ddl_generation_adapter;
+
 #[path = "../service-lifecycle.rs"]
 mod service_lifecycle_adapter;
 
@@ -181,6 +184,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "read-path" => read_path_adapter::execute(op, input),
         "events" => events_adapter::execute(op, input),
         "schema-domain" => schema_domain_adapter::execute(op, input),
+        "schema-ddl-generation" => schema_ddl_generation_adapter::execute(op, input),
         "service-lifecycle" => service_lifecycle_adapter::execute(op, input),
         "entity-meta" => entity_meta_adapter::execute(op, input),
         "config-resolution" => config_resolution_adapter::execute(op, input),
