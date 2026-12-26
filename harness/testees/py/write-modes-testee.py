@@ -232,6 +232,50 @@ def describe_plain(node):
     return node
 
 
+# ── service-row projection — the reference describeValue tags by NATIVE type
+#    (typeof x === "bigint"), which python cannot reproduce: python int is
+#    arbitrary-precision and carries no int4/int8 split. The semantic rule the
+#    reference encode(decode) path applies (column-pg-io.ts:201-209 — jsType
+#    bigint codec OR the @AuditableField(VERSION) pin: int4 STORAGE, bigint TS
+#    representation by doctrine, "the type annotation never lies at runtime")
+#    is reproduced here by schema knowledge: a scalar int is enveloped when its
+#    column is int8-storage OR carries the VERSION audit pin. `total` in the
+#    list envelope is COUNT-backed — int8 by PG type and BigInt(total) by the
+#    reference service contract — so it is enveloped structurally; page and
+#    page_size are userland numbers in both languages, never enveloped. On the
+#    real wire nothing of this is observable: ext-json emits bare number tokens
+#    in both languages — the envelope exists only inside conformance outcome
+#    projections, because JSON cannot hold a native JS bigint. ──────────────
+def describe_svc_node(value, col):
+    if isinstance(value, datetime):
+        return {"k": "instant", "v": js_iso(value)}
+    bigint_semantic = col is not None and (
+        col.pg_type in ("int8", "bigint") or col.audit == AUDIT_VERSION
+    )
+    if bigint_semantic and isinstance(value, int) and not isinstance(value, bool):
+        return {"k": "bigint", "v": str(value)}
+    if isinstance(value, list):
+        return [describe_svc_node(v, None) for v in value]
+    if isinstance(value, dict):
+        return {k: describe_svc_node(v, None) for k, v in value.items()}
+    return value
+
+
+def describe_svc_result(result, decl):
+    cols = {c.name: c for c in decl.columns}
+    if isinstance(result, dict) and "rows" in result and "total" in result:
+        out = dict(result)
+        out["rows"] = [
+            {key: describe_svc_node(value, cols.get(key)) for key, value in row.items()}
+            for row in result["rows"]
+        ]
+        total = result["total"]
+        if isinstance(total, int) and not isinstance(total, bool):
+            out["total"] = {"k": "bigint", "v": str(total)}
+        return out
+    return {key: describe_svc_node(value, cols.get(key)) for key, value in result.items()}
+
+
 def project_result(result: dict) -> dict:
     out = {}
     for key, value in result.items():
@@ -310,10 +354,11 @@ def execute_scenario(scenario: dict) -> dict:
                     meta=fixture_meta(),
                     actor=lambda: actor,
                 )
+                svc_decl = fixture_entity()
                 if kind == "svc-list":
-                    projected = describe_plain(_stringify_uuids(service.list({})))
+                    projected = describe_svc_result(_stringify_uuids(service.list({})), svc_decl)
                 else:
-                    projected = describe_plain(_stringify_uuids(service.get(op["uuid"])))
+                    projected = describe_svc_result(_stringify_uuids(service.get(op["uuid"])), svc_decl)
             else:
                 raise RuntimeError(f"unknown op kind {kind}")
             return {
