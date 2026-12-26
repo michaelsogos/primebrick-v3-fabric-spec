@@ -4815,10 +4815,10 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:46:10.448Z",
+      "measured_at_py": "2026-12-26T16:47:22.929Z",
       "totals_py": {
-        "pass": 1,
-        "fail": 12
+        "pass": 13,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4828,63 +4828,63 @@
         {
           "name": "write-modes-runtime/write-once/first-set-from-null-allowed",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-once/freeze-atomic-normal-untouched",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-once/frozen-after-create",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-once/null-out-refused",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-once/same-value-resend-refused",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-once/update-without-key-succeeds",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-only/add-echo-excluded",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-only/audit-fact-of-change-insert",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-only/audit-fact-of-change-update",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -4898,21 +4898,21 @@
         {
           "name": "write-modes-runtime/write-only/service-get-excluded",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-only/service-list-excluded",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "write-modes-runtime/write-only/update-echo-excluded",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -4925,10 +4925,10 @@
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:46:13.487Z",
+      "measured_at_py": "2026-12-26T16:46:54.994Z",
       "totals_py": {
-        "pass": 0,
-        "fail": 7
+        "pass": 7,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4938,49 +4938,49 @@
         {
           "name": "ref-display-joins/linked/composite-template-rendered-get",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ref-display-joins/linked/composite-template-rendered-list",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ref-display-joins/multi-ref/two-targets-same-row",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ref-display-joins/null-ref/name-null-propagates",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ref-display-joins/orphan-ref/fallback-raw-uuid-text",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ref-display-joins/partial-null-token/empty-segment-rendered",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "ref-display-joins/unregistered-target/no-join-no-name",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -5068,10 +5068,10 @@
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:46:18.442Z",
+      "measured_at_py": "2026-12-26T16:47:22.883Z",
       "totals_py": {
-        "pass": 1,
-        "fail": 8
+        "pass": 9,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -5081,49 +5081,49 @@
         {
           "name": "sequence-runtime/atomicity/write-failure-rolls-counter-back",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sequence-runtime/directive/at-fixed-date-renders-date-tokens",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sequence-runtime/directive/step-start-honored",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sequence-runtime/directive/uuid-allocation-shares-series",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sequence-runtime/omission/catalog-materialized-on-first-use",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sequence-runtime/omission/first-allocation-renders-start",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "sequence-runtime/omission/increments-on-second-write",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
@@ -5137,7 +5137,7 @@
         {
           "name": "sequence-runtime/refusal/raw-literal-rejected",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }

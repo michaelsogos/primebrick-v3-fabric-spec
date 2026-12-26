@@ -10,12 +10,13 @@ tools/ref-display-fixture.ts contractually; the implementation under test is
 the python composition, imported from the sibling checkout SOURCE — never a
 copy.
 
-HONEST FRONTIER NOTE: python has no reference-display machinery — no entity
-registry, no display templates, no @Ref join composition (MP-01 documented
-in the evidence pack). The composed reads return the raw uuid columns with
-no `<col>_name` projection at all. The measured red IS the port frontier
-(registry/python-expectations designed-red entry) — never a stub, never a
-simulated failure.
+W-REFJOIN: the machinery landed — entity registry, display templates, @Ref
+join composition. The testee mirrors the fixture contract exactly: targets
+register first (composite template on customer, single-token on carrier),
+the referrer after; the ghost target is never built anywhere, so its
+degradation is structural. Projection rows carry the semantic bigint tagging
+the write-testee established (version is doctrine-bigint at the service
+boundary even at int4 storage; total is COUNT(*) int8 physics).
 """
 
 import json
@@ -64,6 +65,50 @@ INT8_OID = 20
 #    plain uuid columns here — the divergence IS the measurement. ──────────
 
 
+def customer_entity():
+    return EntityDecl(
+        entity_class="RefCustomerEntity",
+        table="ref_customers",
+        schema=RD_SCHEMA,
+        columns=(
+            Column("id", "bigint", key=True, nullable=False, identity=True),
+            Column("uuid", "text", unique=True, nullable=False),
+            Column("ragione_sociale", "varchar", length=255, nullable=False),
+            Column("codice", "varchar", length=50, nullable=True),
+            Column("created_at", "timestamptz", audit=AUDIT_CREATED_AT, nullable=False),
+            Column("created_by", "text", audit=AUDIT_CREATED_BY, nullable=False),
+            Column("updated_at", "timestamptz", audit=AUDIT_UPDATED_AT, nullable=False),
+            Column("updated_by", "text", audit=AUDIT_UPDATED_BY, nullable=False),
+            Column("version", "int4", audit=AUDIT_VERSION, nullable=False),
+        ),
+        domain_columns=(
+            Column("ragione_sociale", "varchar", length=255, nullable=False),
+            Column("codice", "varchar", length=50, nullable=True),
+        ),
+    )
+
+
+def carrier_entity():
+    return EntityDecl(
+        entity_class="RefCarrierEntity",
+        table="ref_carriers",
+        schema=RD_SCHEMA,
+        columns=(
+            Column("id", "bigint", key=True, nullable=False, identity=True),
+            Column("uuid", "text", unique=True, nullable=False),
+            Column("label", "varchar", length=255, nullable=False),
+            Column("created_at", "timestamptz", audit=AUDIT_CREATED_AT, nullable=False),
+            Column("created_by", "text", audit=AUDIT_CREATED_BY, nullable=False),
+            Column("updated_at", "timestamptz", audit=AUDIT_UPDATED_AT, nullable=False),
+            Column("updated_by", "text", audit=AUDIT_UPDATED_BY, nullable=False),
+            Column("version", "int4", audit=AUDIT_VERSION, nullable=False),
+        ),
+        domain_columns=(
+            Column("label", "varchar", length=255, nullable=False),
+        ),
+    )
+
+
 def order_entity():
     return EntityDecl(
         entity_class="RefOrderEntity",
@@ -73,9 +118,9 @@ def order_entity():
             Column("id", "bigint", key=True, nullable=False, identity=True),
             Column("uuid", "text", unique=True, nullable=False),
             Column("note", "varchar", length=255, nullable=False),
-            Column("customer_uuid", "uuid", nullable=True),
-            Column("carrier_uuid", "uuid", nullable=True),
-            Column("ghost_uuid", "uuid", nullable=True),
+            Column("customer_uuid", "uuid", nullable=True, ref_entity="ref_customer"),
+            Column("carrier_uuid", "uuid", nullable=True, ref_entity="ref_carrier"),
+            Column("ghost_uuid", "uuid", nullable=True, ref_entity="ref_ghost"),
             Column("created_at", "timestamptz", audit=AUDIT_CREATED_AT, nullable=False),
             Column("created_by", "text", audit=AUDIT_CREATED_BY, nullable=False),
             Column("updated_at", "timestamptz", audit=AUDIT_UPDATED_AT, nullable=False),
@@ -84,9 +129,9 @@ def order_entity():
         ),
         domain_columns=(
             Column("note", "varchar", length=255, nullable=False),
-            Column("customer_uuid", "uuid", nullable=True),
-            Column("carrier_uuid", "uuid", nullable=True),
-            Column("ghost_uuid", "uuid", nullable=True),
+            Column("customer_uuid", "uuid", nullable=True, ref_entity="ref_customer"),
+            Column("carrier_uuid", "uuid", nullable=True, ref_entity="ref_carrier"),
+            Column("ghost_uuid", "uuid", nullable=True, ref_entity="ref_ghost"),
         ),
     )
 
@@ -181,13 +226,19 @@ def _stringify_uuids(node):
     return node
 
 
-def describe_plain(node):
+def describe_plain(node, _key=None):
     if isinstance(node, datetime):
         return {"k": "instant", "v": js_iso(node)}
     if isinstance(node, list):
         return [describe_plain(x) for x in node]
     if isinstance(node, dict):
-        return {k: describe_plain(v) for k, v in node.items()}
+        return {k: describe_plain(v, k) for k, v in node.items()}
+    # semantic bigint tagging (service-boundary doctrine, the write-testee
+    # precedent): `version` is bigint-represented at the reference service
+    # edge even at int4 storage (the type annotation never lies at runtime);
+    # `total` is COUNT(*) — int8 physics by construction.
+    if isinstance(node, int) and not isinstance(node, bool) and _key in ("version", "total"):
+        return {"k": "bigint", "v": str(node)}
     return node
 
 
@@ -214,6 +265,32 @@ def execute_scenario(scenario: dict) -> dict:
         op = scenario["op"]
         try:
             conn.execute(f'SET search_path TO "{RD_SCHEMA}"')
+            # registration order mirrors the reference fixture exactly:
+            # targets first (composite template on customer, single-token on
+            # carrier), the referrer after — the ghost target never builds
+            # anywhere, so its degradation is structural.
+            make_entity_service(
+                conn,
+                entity=customer_entity(),
+                meta={
+                    "entity": "ref_customer", "translation_key": "ref_customer", "entities_ns": "fixture",
+                    "uid": "uuid", "display_field": "ragione_sociale", "columns": [],
+                    "table": {"default_view": "table", "default_sort": {"key": "updated_at", "dir": "desc"}, "default_page_size": 25, "page_size_options": [25]},
+                },
+                actor=lambda: "fixture-actor",
+                display="${ragione_sociale} (${codice})",
+            )
+            make_entity_service(
+                conn,
+                entity=carrier_entity(),
+                meta={
+                    "entity": "ref_carrier", "translation_key": "ref_carrier", "entities_ns": "fixture",
+                    "uid": "uuid", "display_field": "label", "columns": [],
+                    "table": {"default_view": "table", "default_sort": {"key": "updated_at", "dir": "desc"}, "default_page_size": 25, "page_size_options": [25]},
+                },
+                actor=lambda: "fixture-actor",
+                display="${label}",
+            )
             service = make_entity_service(
                 conn,
                 entity=order_entity(),
