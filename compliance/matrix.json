@@ -15,12 +15,12 @@
         "pass": 45,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-23T00:53:14.659Z",
+      "measured_at_cs": "2026-12-26T11:54:39.409Z",
       "totals_cs": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-23T11:50:51.517Z",
+      "measured_at_rs": "2026-12-26T19:05:07.837Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -355,12 +355,12 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-23T00:53:21.068Z",
+      "measured_at_cs": "2026-12-26T11:55:28.966Z",
       "totals_cs": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-23T11:51:01.593Z",
+      "measured_at_rs": "2026-12-26T19:05:34.359Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -492,12 +492,12 @@
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-23T00:53:27.424Z",
+      "measured_at_cs": "2026-12-26T11:56:32.606Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-23T11:51:11.630Z",
+      "measured_at_rs": "2026-12-26T19:05:57.856Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -778,7 +778,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:51:32.347Z",
+      "measured_at_rs": "2026-12-26T19:06:52.446Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -952,7 +952,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:51:43.148Z",
+      "measured_at_rs": "2026-12-26T19:07:16.119Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1051,7 +1051,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:51:52.990Z",
+      "measured_at_rs": "2026-12-26T19:07:48.853Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1143,7 +1143,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:52:04.481Z",
+      "measured_at_rs": "2026-12-26T19:08:17.685Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -1284,7 +1284,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:52:20.736Z",
+      "measured_at_rs": "2026-12-26T19:08:46.600Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -1346,12 +1346,12 @@
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-23T00:53:34.883Z",
+      "measured_at_cs": "2026-12-26T11:58:15.290Z",
       "totals_cs": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-23T11:52:33.541Z",
+      "measured_at_rs": "2026-12-26T19:09:14.130Z",
       "totals_rs": {
         "pass": 13,
         "fail": 0
@@ -1464,7 +1464,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:52:49.356Z",
+      "measured_at_rs": "2026-12-26T19:09:41.049Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -1542,7 +1542,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:53:01.093Z",
+      "measured_at_rs": "2026-12-26T19:10:11.243Z",
       "totals_rs": {
         "pass": 1,
         "fail": 0
@@ -1571,7 +1571,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:53:17.611Z",
+      "measured_at_rs": "2026-12-26T19:10:42.199Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -1656,7 +1656,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:53:30.916Z",
+      "measured_at_rs": "2026-12-26T19:11:10.140Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -1741,7 +1741,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:53:51.493Z",
+      "measured_at_rs": "2026-12-26T19:11:32.049Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1840,7 +1840,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T18:12:05.099Z",
+      "measured_at_rs": "2026-12-26T19:11:58.597Z",
       "totals_rs": {
         "pass": 18,
         "fail": 0
@@ -1988,7 +1988,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-24T18:13:31.985Z",
+      "measured_at_rs": "2026-12-26T19:12:25.185Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -2073,7 +2073,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:54:26.352Z",
+      "measured_at_rs": "2026-12-26T19:13:02.921Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -2165,7 +2165,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:54:36.643Z",
+      "measured_at_rs": "2026-12-26T19:13:44.504Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -2243,7 +2243,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:54:48.086Z",
+      "measured_at_rs": "2026-12-26T19:14:12.762Z",
       "totals_rs": {
         "pass": 7,
         "fail": 0
@@ -2314,7 +2314,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:55:00.509Z",
+      "measured_at_rs": "2026-12-26T19:14:40.632Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -3567,7 +3567,7 @@
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:47:59.167Z",
+      "measured_at_py": "2026-12-26T18:57:41.588Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3631,7 +3631,7 @@
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:48:02.972Z",
+      "measured_at_py": "2026-12-26T18:58:09.268Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3716,7 +3716,7 @@
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:48:05.914Z",
+      "measured_at_py": "2026-12-26T18:58:33.665Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3780,7 +3780,7 @@
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:48:09.465Z",
+      "measured_at_py": "2026-12-26T18:59:02.664Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
@@ -3844,7 +3844,7 @@
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:48:51.037Z",
+      "measured_at_py": "2026-12-26T19:00:14.938Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
@@ -3929,7 +3929,7 @@
         "pass": 15,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:49:09.755Z",
+      "measured_at_py": "2026-12-26T19:01:03.943Z",
       "totals_py": {
         "pass": 15,
         "fail": 0
@@ -4258,7 +4258,7 @@
         "pass": 66,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-23T15:16:24.171Z",
+      "measured_at_cs": "2026-12-26T11:58:23.656Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
@@ -5156,10 +5156,10 @@
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:44:29.590Z",
+      "measured_at_py": "2026-12-26T19:04:38.363Z",
       "totals_py": {
-        "pass": 0,
-        "fail": 8
+        "pass": 8,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -5169,56 +5169,56 @@
         {
           "name": "cache-runtime/conflict/guarded-write-evicts-key",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/failure/cache-down-read-falls-through",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/failure/cache-down-write-succeeds",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/read/hit-serves-cached-truth",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/read/miss-populates-cache",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/read/non-cached-entity-passes-through",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/write/add-never-invalidates",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         },
         {
           "name": "cache-runtime/write/update-invalidates-prefix",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null
         }
@@ -5238,7 +5238,7 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-23T11:51:22.791Z",
+      "measured_at_rs": "2026-12-26T19:06:23.148Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
@@ -5274,7 +5274,7 @@
         "pass": 26,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:49:12.605Z",
+      "measured_at_py": "2026-12-26T19:01:26.731Z",
       "totals_py": {
         "pass": 26,
         "fail": 0
@@ -5478,7 +5478,7 @@
         "pass": 24,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:49:17.253Z",
+      "measured_at_py": "2026-12-26T19:01:54.742Z",
       "totals_py": {
         "pass": 24,
         "fail": 0
@@ -5665,7 +5665,7 @@
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-23T11:49:21.195Z",
+      "measured_at_py": "2026-12-26T19:02:17.109Z",
       "totals_py": {
         "pass": 9,
         "fail": 0

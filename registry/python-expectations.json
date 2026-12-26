@@ -121,16 +121,16 @@
       "note": "display-join port wave landed: python machinery green — 7/7 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "iana-pair-validation": {
-      "verdict": "designed-red",
-      "note": "W8.3 surface: python has no field-validation machinery at all — zero hits for check_entity_fields/incomplete_pair/entity_field_validator in dal-py and sdk-py (MP-06 evidence). Every incomplete pair write is silently accepted. The measured red IS the port frontier; flips green as the validation port wave lands"
+      "verdict": "green",
+      "note": "validation port wave landed: python machinery green — 8/8 fresh conformance measurement inside the rs conformance-box 2026-12-26 (py-lane sweep evidence, verified in RS-W38 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "sequence-runtime": {
       "verdict": "green",
       "note": "sequence port wave landed: python machinery green — 9/9 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "cache-runtime": {
-      "verdict": "designed-red",
-      "note": "W8.5 surface: python has no cache machinery at all — no @Cached fact, no withCache wrapper, no Redis port, no invalidation; reads never populate keys, writes never evict, warns never fire. The red also carries the int8 representation divergence already public in write-modes/sequence-runtime (python tags bigint consciously, the TS pg driver returns strings). The measured red IS the port frontier; flips green as the cache port wave lands"
+      "verdict": "green",
+      "note": "cache port wave landed in develop (W-CACHE merge): python machinery green — 8/8 fresh conformance measurement inside the rs conformance-box 2026-12-26 on the merged testee bytes (RS-W38 merge integration, independent verification of the wave's published truth). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
     "entity-authoring-parity": {
       "verdict": "green",
