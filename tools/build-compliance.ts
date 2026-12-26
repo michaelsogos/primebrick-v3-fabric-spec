@@ -204,6 +204,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W35 — registered after the fact: the 25/25 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "http-provenance": "harness/testees/rs/http-provenance.rs",
+  // RS-W-ERR.1 — registered after the fact: the 26/26 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "dal-error-mapping": "harness/testees/rs/dal-error-mapping.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
