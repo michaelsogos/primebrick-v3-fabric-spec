@@ -4747,64 +4747,67 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-26T17:20:32.919Z",
+      "totals_rs": {
+        "pass": 8,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "schema-ddl-generation/create/audit-trail-artifact",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/defaults-family",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/field-secured-pii-extension",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/foreign-keys-inline",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/indexes-class-and-column",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/partition-retention-partman",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/plain-columns-type-inventory",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-ddl-generation/create/unique-singles-and-groups",
           "ts": true,
           "py": false,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
