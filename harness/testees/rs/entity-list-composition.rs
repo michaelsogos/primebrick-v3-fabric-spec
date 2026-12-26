@@ -254,7 +254,7 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
 
     let outcome: Result<Value, String> = async {
         let meta = ext_json_parse(FIXTURE_META_JSON).map_err(|e| format!("fixture meta parse: {e}"))?;
-        let service = make_entity_service(client, &ListItemEntity::META, meta, LIST_ACTOR)
+        let service = make_entity_service(client, &ListItemEntity::META, meta, LIST_ACTOR, None)
             .map_err(|e| format!("{}: {}", e.js_name, e.message))?;
         let query = obj_get(input, "op")
             .and_then(|o| obj_get(o, "query"))

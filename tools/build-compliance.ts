@@ -214,6 +214,8 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W38 — registered after the fact: the 13/13 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "write-modes-runtime": "harness/testees/rs/write-modes.rs",
+  // RS-W39 — same doctrine: the 7/7 measurement exists before this line.
+  "ref-display-joins": "harness/testees/rs/ref-display.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

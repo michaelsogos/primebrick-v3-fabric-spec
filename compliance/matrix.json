@@ -4938,57 +4938,60 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-26T21:11:59.674Z",
+      "totals_rs": {
+        "pass": 7,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "ref-display-joins/linked/composite-template-rendered-get",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "ref-display-joins/linked/composite-template-rendered-list",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "ref-display-joins/multi-ref/two-targets-same-row",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "ref-display-joins/null-ref/name-null-propagates",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "ref-display-joins/orphan-ref/fallback-raw-uuid-text",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "ref-display-joins/partial-null-token/empty-segment-rendered",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "ref-display-joins/unregistered-target/no-join-no-name",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
