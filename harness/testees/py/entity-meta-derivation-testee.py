@@ -24,6 +24,12 @@ if not (_DAL_SRC / "primebrick_dal" / "meta_derivation.py").exists():
     sys.exit(2)
 sys.path.insert(0, str(_DAL_SRC))
 
+# meta_derivation resolves primebrick_core.sequence at import time
+# (W-SEQNOW.1 — the sequence engine lives in core-py): the core sibling
+# checkout must ride sys.path too, same freshness doctrine.
+_CORE_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-core-py" / "src"
+sys.path.insert(0, str(_CORE_SRC))
+
 from primebrick_dal.meta_derivation import (  # noqa: E402
     JsError,
     derive_persistence_meta,
