@@ -218,6 +218,8 @@ const RS_TESTEES: Record<string, string> = {
   "ref-display-joins": "harness/testees/rs/ref-display.rs",
   // RS-W40 — same doctrine: the 8/8 measurement exists before this line.
   "iana-pair-validation": "harness/testees/rs/iana-pair.rs",
+  // RS-W41 — same doctrine: the 9/9 measurement exists before this line.
+  "sequence-runtime": "harness/testees/rs/sequence.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
