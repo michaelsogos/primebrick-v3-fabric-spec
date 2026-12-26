@@ -434,6 +434,7 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
                     &WriteModeItemEntity::META,
                     wm_item_meta(),
                     &actor,
+                    None,
                 );
                 match service {
                     Ok(svc) => {
