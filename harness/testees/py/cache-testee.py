@@ -280,8 +280,12 @@ def execute_scenario(scenario: dict) -> dict:
                     ops_out.append(thrown)
                     break  # fixture contract: the scenario stops at the first throw
 
+            # outcome contract (cache-fixture.ts:22): kind is the LAST op
+            # disposition — "thrown" when the scenario broke on a throw,
+            # "returned" otherwise — never a constant
+            last_kind = ops_out[-1]["kind"] if ops_out else "returned"
             return {
-                "kind": "cache-scenario-outcome",
+                "kind": last_kind,
                 "ops": ops_out,
                 "warns": logger.warns,
                 "redis": project_redis(redis_client),
