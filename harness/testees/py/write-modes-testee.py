@@ -10,11 +10,11 @@ tools/write-modes-fixture.ts contractually; the implementation under test is
 the python executor/composition, imported from the sibling checkout SOURCE —
 never a copy.
 
-HONEST FRONTIER NOTE: python has no writeMode concept — WriteColumn carries
-no write_mode fact, the executor enforces no freeze, excludes nothing from
-echoes, the service projection excludes nothing, the audit funnel persists
-values. The measured red IS the port frontier (registry/python-expectations
-designed-red entry) — never a stub, never a simulated failure.
+W-WMODE.1 NOTE: the writeMode port landed — authoring carries the facts,
+the executor enforces the freeze byte-exact, echoes/projections exclude
+write-only, the audit funnel keeps bare facts-of-change. This adapter
+declares the facts in both construction forms (decorated authoring +
+manual EntityDecl) mirroring tools/write-modes-fixture.ts.
 """
 
 import json
@@ -77,8 +77,8 @@ class WriteModeItemEntity(Auditable):
     id: int = key(pg_type="bigint")
     uuid: UUID = column(pg_type="uuid")
     name: str = column(pg_type="varchar")
-    codice: str | None = column(pg_type="varchar")
-    secret_note: str | None = column()
+    codice: str | None = column(pg_type="varchar", write_mode="once")
+    secret_note: str | None = column(write_mode="only")
 
 
 WRITE_MODE_ITEM = write_meta_from_decl(WriteModeItemEntity.__entity_decl__)
@@ -93,8 +93,8 @@ def fixture_entity():
             Column("id", "bigint", key=True, nullable=False, identity=True),
             Column("uuid", "text", unique=True, nullable=False),
             Column("name", "varchar", length=255, nullable=False),
-            Column("codice", "varchar", length=255, nullable=True),
-            Column("secret_note", "text", nullable=True),
+            Column("codice", "varchar", length=255, nullable=True, write_mode="once"),
+            Column("secret_note", "text", nullable=True, write_mode="only"),
             Column("created_at", "timestamptz", audit=AUDIT_CREATED_AT, nullable=False),
             Column("created_by", "text", audit=AUDIT_CREATED_BY, nullable=False),
             Column("updated_at", "timestamptz", audit=AUDIT_UPDATED_AT, nullable=False),
