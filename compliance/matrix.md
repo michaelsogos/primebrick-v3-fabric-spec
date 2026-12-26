@@ -45,7 +45,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | schema-ddl-generation | + | - |  |  |
 | write-modes-runtime | + | + |  |  |
 | ref-display-joins | + | + |  |  |
-| iana-pair-validation | + | - |  |  |
+| iana-pair-validation | + | + |  |  |
 | sequence-runtime | + | + |  |  |
 | cache-runtime | + | - |  |  |
 | entity-authoring-parity | + | + |  | + |
