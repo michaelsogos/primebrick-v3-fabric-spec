@@ -110,6 +110,8 @@ mod logger_format_adapter;
 mod http_provenance_adapter;
 #[path = "../dal-error-mapping.rs"]
 mod dal_error_mapping_adapter;
+#[path = "../entity-meta-derivation.rs"]
+mod entity_meta_derivation_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -204,6 +206,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "logger-format" => logger_format_adapter::execute(op, input),
         "http-provenance" => http_provenance_adapter::execute(op, input),
         "dal-error-mapping" => dal_error_mapping_adapter::execute(op, input),
+        "entity-meta-derivation" => entity_meta_derivation_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
