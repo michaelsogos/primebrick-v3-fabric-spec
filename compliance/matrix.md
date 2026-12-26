@@ -43,10 +43,10 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | http-provenance | + | + |  | + |
 | entity-meta-derivation | + | + | + |  |
 | schema-ddl-generation | + | - |  |  |
-| write-modes-runtime | + | - |  |  |
+| write-modes-runtime | + | + |  |  |
 | ref-display-joins | + | - |  |  |
 | iana-pair-validation | + | - |  |  |
-| sequence-runtime | + | - |  |  |
+| sequence-runtime | + | + |  |  |
 | cache-runtime | + | - |  |  |
 | entity-authoring-parity | + | + |  | + |
 | dal-error-mapping | + | + |  | + |
