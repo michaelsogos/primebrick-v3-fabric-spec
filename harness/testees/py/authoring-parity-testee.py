@@ -24,6 +24,13 @@ if not (_IMPL_SRC / "primebrick_dal" / "authoring.py").exists():
     sys.exit(2)
 sys.path.insert(0, str(_IMPL_SRC))
 
+# the authoring chain resolves primebrick_core.sequence at import time
+# (W-SEQNOW.1 — the sequence engine lives in core-py): the core sibling
+# checkout must ride sys.path too, same freshness doctrine (write-testee
+# carries the same two-line repair since the FLE waves).
+_CORE_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-core-py" / "src"
+sys.path.insert(0, str(_CORE_SRC))
+
 from primebrick_dal.authoring import Auditable, Deletable, EntityBase, column, entity, key  # noqa: E402
 
 
