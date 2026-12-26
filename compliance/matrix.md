@@ -47,7 +47,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | ref-display-joins | + | + |  |  |
 | iana-pair-validation | + | + |  |  |
 | sequence-runtime | + | + |  |  |
-| cache-runtime | + | - |  |  |
+| cache-runtime | + | + |  |  |
 | entity-authoring-parity | + | + |  | + |
 | dal-error-mapping | + | + |  | + |
 | fle-query-plane | + | + |  |  |
