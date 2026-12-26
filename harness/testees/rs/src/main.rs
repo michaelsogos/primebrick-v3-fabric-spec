@@ -44,6 +44,9 @@ mod write_modes_adapter;
 #[path = "../ref-display.rs"]
 mod ref_display_adapter;
 
+#[path = "../iana-pair.rs"]
+mod iana_pair_adapter;
+
 #[path = "../read-path.rs"]
 mod read_path_adapter;
 
@@ -189,6 +192,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "write-path" => write_path_adapter::execute(op, input),
         "write-modes" => write_modes_adapter::execute(op, input),
         "ref-display" => ref_display_adapter::execute(op, input),
+        "iana-pair" => iana_pair_adapter::execute(op, input),
         "read-path" => read_path_adapter::execute(op, input),
         "events" => events_adapter::execute(op, input),
         "schema-domain" => schema_domain_adapter::execute(op, input),
