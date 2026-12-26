@@ -211,6 +211,9 @@ const RS_TESTEES: Record<string, string> = {
   // exists before this line does, never the reverse (registration doctrine).
   "entity-meta-derivation": "harness/testees/rs/entity-meta-derivation.rs",
   "schema-ddl-generation": "harness/testees/rs/schema-ddl-generation.rs",
+  // RS-W38 — registered after the fact: the 13/13 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "write-modes-runtime": "harness/testees/rs/write-modes.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

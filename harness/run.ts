@@ -941,6 +941,33 @@ if (golden.surface === "migration-outcomes") {
   process.exit(failC === 0 ? 0 : 1);
 }
 
+// ── engine-specific error identity is NOT contractual (W-CACHE.1 amendment,
+//    py-lane ledger arch-polyglot-python-microservices.md). Ratified precedent:
+//    the neg semantics already exclude the engine exception-class prefix
+//    (header comment above). cache-runtime is the first surface where
+//    runtime-infrastructure error text enters the outcome: the cache-down
+//    warns freeze node-redis's "Error: The client is closed", which no other
+//    runtime can ever emit — redis-py raises "Error 111 connecting to …".
+//    The behavior contract stays byte-exact (channel, warn count, prefix
+//    shape, entity, uuid); only the engine error tail after the final
+//    separator normalizes — on BOTH sides, so the reference measurement is
+//    trivially unaffected (identical text normalizes identical). Frozen
+//    goldens are never touched; extraction is unchanged. ──────────────────
+const ENGINE_WARN_RE = /^(\[cache\] [a-z-]+ failed for [^:]+): .*$/;
+function normalizeEngineWarnErrorsDeep(value: unknown): unknown {
+  if (typeof value === "string") {
+    const m = value.match(ENGINE_WARN_RE);
+    return m ? `${m[1]}: <engine-error>` : value;
+  }
+  if (Array.isArray(value)) return value.map(normalizeEngineWarnErrorsDeep);
+  if (value !== null && typeof value === "object") {
+    const o: Record<string, unknown> = {};
+    for (const k of Object.keys(value as object)) o[k] = normalizeEngineWarnErrorsDeep((value as never)[k]);
+    return o;
+  }
+  return value;
+}
+
 // ── behavioral scenario surface driver — shared by write-path (WP2-write)
 //    and read-path (WP2-read): behavioral outcomes on live PG, positional
 //    volatile masking runner-side, never the testee. The ONLY per-surface
@@ -981,9 +1008,9 @@ async function driveScenarioSurface(
     // <uuid-N>/<ts-N> in first-appearance order — positions are deterministic
     // because scenario execution is deterministic.
     const masked = surface === "entity-export-engine" ? maskExportVolatileDeep(out.v) : surface === "fle-erasure" ? maskEraVolatile(out.v) : maskWriteVolatileDeep(out.v);
-    if (!deepEqual(masked, c.outcome)) {
-      const exp = JSON.stringify(c.outcome);
-      const got = JSON.stringify(masked);
+    if (!deepEqual(normalizeEngineWarnErrorsDeep(masked), normalizeEngineWarnErrorsDeep(c.outcome))) {
+      const exp = JSON.stringify(normalizeEngineWarnErrorsDeep(c.outcome));
+      const got = JSON.stringify(normalizeEngineWarnErrorsDeep(masked));
       let i = 0;
       while (i < Math.min(exp.length, got.length) && exp[i] === got[i]) i++;
       cases.push({

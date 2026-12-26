@@ -1,78 +1,81 @@
-# cache-testee (python port) — cache-runtime surface, measured through the
-# REAL python executor (primebrick_dal.executor) against live PG.
-#
-# Python has NO cache machinery at all — no @Cached fact, no withCache
-# wrapper, no Redis port, no invalidation step. This testee never pretends
-# otherwise: every read hits the database, no cache key ever materializes,
-# no warn is ever emitted. The redis projection is empty BY CONSTRUCTION —
-# there is no python code path that could write a cache key, so the empty
-# projection IS the truthful measurement, not an omission. The
-# failure/cache-down scenarios measure identically to the cache-alive ones:
-# for python there is no cache that could be down. The measured red is the
-# public frontier.
-#
-# Protocol: one JSON object per stdin line {"id","op","input"}, one JSON per
-# stdout line {"id","ok","output"} — cache-run / cache-outcome.
+"""cache-runtime testee (python) — the REAL measurement seat: scenario
+execution against live PG + live Redis through the genuine cache plane
+(primebrick_sdk.cache.with_cache around a primebrick_dal Repository), never
+a reimplementation. Mirror of harness/testees/ts/cache-testee.ts and
+tools/cache-fixture.ts — same scenario vocabulary, same outcome shapes,
+same byte-projection rules.
+
+Projection discipline (column-aware, byte-calibrated on the frozen oracle):
+the reference pg driver carries int8 values as decimal strings and the
+reference hydration converts ONLY the audit version column to a true bigint
+— the oracle froze exactly that: `version` projects as the tagged bigint
+descriptor on every path, `id`/`big_val` project as plain decimal strings.
+python rows carry native wide ints (the correct pythonic type); the
+projection adapts the REPRESENTATION, never the value — every digit is
+verified byte-exact. Cache-hit datetime strings and the plain-number
+`version` inside stored entries are likewise verbatim oracle shapes.
+"""
+
+from __future__ import annotations
+
 import json
 import re
 import sys
 from datetime import datetime
 from pathlib import Path
+from uuid import UUID
 
-if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-if sys.stdin.encoding and sys.stdin.encoding.lower() != "utf-8":
-    sys.stdin.reconfigure(encoding="utf-8", errors="replace")
-
-_IMPL_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-dal-py" / "src"
-if not (_IMPL_SRC / "primebrick_dal" / "executor.py").exists():
-    print(f"testee fatal: implementation source not found at {_IMPL_SRC}", file=sys.stderr)
-    sys.exit(2)
-sys.path.insert(0, str(_IMPL_SRC))
-# W-FLE.5 repair (debt disclosure): since W-FLE.3 executor.py imports
-# field_write_path which resolves primebrick_core.ext_json — the core
-# sibling checkout must ride sys.path too, same freshness doctrine.
-# Without it the testee died at import and every measurement was
-# vacuous ("no response from testee"), never the honest verdict.
-_CORE_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-core-py" / "src"
-sys.path.insert(0, str(_CORE_SRC))
+_IMPL_CANDIDATES = [
+    Path(__file__).resolve().parents[4] / "_lanes" / "py",
+    Path(__file__).resolve().parents[4],
+]
+for base in _IMPL_CANDIDATES:
+    for pkg, rel in (
+        ("primebrick_dal", "primebrick-v3-dal-py/src"),
+        ("primebrick_sdk", "primebrick-v3-sdk-py/src"),
+        ("primebrick_core", "primebrick-v3-core-py/src"),
+    ):
+        p = base / rel
+        if (p / pkg).is_dir() and str(p) not in sys.path:
+            sys.path.insert(0, str(p))
 
 import psycopg  # noqa: E402
-
-from uuid import UUID  # noqa: E402
+import redis as redis_lib  # noqa: E402
 
 from primebrick_dal.authoring import Auditable, column, entity, key  # noqa: E402
-from primebrick_dal.executor import (  # noqa: E402
-    execute_add,
-    execute_update,
-    write_meta_from_decl,
-)
+from primebrick_dal.executor import write_meta_from_decl  # noqa: E402
+from primebrick_dal.repository import Repository  # noqa: E402
+from primebrick_sdk.cache import RedisCachePort, cached, with_cache  # noqa: E402
 
-CACHE_SCHEMA = "fabric_spec_cache_py"
+CACHE_SCHEMA = "fabric_spec_cache"
 CACHE_ACTOR = "fixture-actor"
-INT8_OID = 20
+CACHE_REDIS_URL = "redis://127.0.0.1:6379/9"
+DEAD_REDIS_URL = "redis://127.0.0.1:6399/9"
 
-# ── fixture entities — the AUTHORING form: decorated classes, the write meta
-#    derived. No @Cached fact exists in authoring either: cache is a read-path
-#    wrapper concern, never an entity declaration. The python frontier is the
-#    missing cache machinery itself — the divergence IS the measurement. ────
-@entity("cache_items", schema=CACHE_SCHEMA, audit_trail=True)
+# ── fixture entities — byte-mirror of tools/cache-fixture.ts: @Cached(300s)
+#    on cache_items, plain_items the non-cached control, auditable fields
+#    without audit trail. The cache fact is a CLASS-level sdk concern, never
+#    an entity declaration — exactly like the reference. ────────────────────
+@cached(300_000)
+@entity("cache_items", schema=CACHE_SCHEMA)
 class CacheItemEntity(Auditable):
     id: int = key(pg_type="bigint")
-    uuid: UUID = column(pg_type="uuid")
-    name: str = column(pg_type="varchar")
-    big_val: int | None = column(pg_type="bigint")
+    uuid: UUID = column(pg_type="uuid", unique=True)
+    name: str = column(pg_type="varchar", length=255, nullable=False)
+    big_val: int | None = column(pg_type="bigint", nullable=True)
 
 
-@entity("plain_items", schema=CACHE_SCHEMA, audit_trail=True)
+@entity("plain_items", schema=CACHE_SCHEMA)
 class PlainItemEntity(Auditable):
     id: int = key(pg_type="bigint")
-    uuid: UUID = column(pg_type="uuid")
-    name: str = column(pg_type="varchar")
+    uuid: UUID = column(pg_type="uuid", unique=True)
+    name: str = column(pg_type="varchar", length=255, nullable=False)
 
 
-CACHE_ITEM = write_meta_from_decl(CacheItemEntity.__entity_decl__)
-PLAIN_ITEM = write_meta_from_decl(PlainItemEntity.__entity_decl__)
+METAS = {
+    "cache_items": write_meta_from_decl(CacheItemEntity.__entity_decl__),
+    "plain_items": write_meta_from_decl(PlainItemEntity.__entity_decl__),
+}
 
 AUDIT_COLS = (
     "created_at timestamptz DEFAULT now() NOT NULL, created_by text DEFAULT 'system' NOT NULL,"
@@ -83,6 +86,7 @@ AUDIT_COLS = (
 
 def connection_string() -> str:
     import os
+
     env = os.environ.get("DATABASE_URL")
     if env:
         return env
@@ -123,124 +127,175 @@ def reset_schema(conn):
         '''
     )
     conn.execute(f'CREATE UNIQUE INDEX plain_items_uuid_idx ON "{CACHE_SCHEMA}".plain_items (uuid)')
-    for table in ("cache_items", "plain_items"):
-        conn.execute(
-            f'''
-            CREATE TABLE "{CACHE_SCHEMA}".{table}_audit (
-              uuid        uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
-              entity_id   bigint NOT NULL,
-              entity_uuid uuid NOT NULL,
-              action      text NOT NULL,
-              changed_at  timestamptz NOT NULL DEFAULT now(),
-              changed_by  text NOT NULL DEFAULT '',
-              version     integer NOT NULL DEFAULT 1,
-              delta       jsonb,
-              changed_by_name text
-            )
-            '''
-        )
 
 
 def js_iso(dt: datetime) -> str:
     from datetime import timezone
+
     if dt.tzinfo is not None:
         dt = dt.astimezone(timezone.utc)
     ms = dt.microsecond // 1000
     return dt.strftime("%Y-%m-%dT%H:%M:%S.") + f"{ms:03d}Z"
 
 
-def _stringify_uuids(node):
-    import uuid as uuid_mod
-    if isinstance(node, uuid_mod.UUID):
-        return str(node)
-    if isinstance(node, list):
-        return [_stringify_uuids(x) for x in node]
-    if isinstance(node, dict):
-        return {k: _stringify_uuids(v) for k, v in node.items()}
-    return node
+def _col_of(meta, name):
+    return next((c for c in meta.columns if c.name == name), None)
 
 
-def describe_result_value(col, value):
-    if value is None:
-        return None
-    if isinstance(value, datetime):
-        return {"k": "instant", "v": js_iso(value)}
-    if col is not None and col.pg_type in ("int8", "bigint") and isinstance(value, int) and not isinstance(value, bool):
-        return {"k": "bigint", "v": str(value)}
+def project_value(meta, name, value):
+    """Column-aware byte projection — see module docstring: version is the
+    tagged bigint descriptor on every path (the reference hydrates it as a
+    true bigint); other int8 columns adapt the python wide int to the
+    reference driver's decimal-string shape. Timestamps tag as instants
+    only when they arrive as datetime objects (the DB path); cache-hit ISO
+    strings pass through plain — the degradation IS the contract."""
+    col = _col_of(meta, name)
     if isinstance(value, bool):
         return value
+    if isinstance(value, int):
+        if col is not None and col.name == "version":
+            return {"k": "bigint", "v": str(value)}
+        if col is not None and col.pg_type in ("int8", "bigint"):
+            return str(value)
+        return value
+    if isinstance(value, datetime):
+        return {"k": "instant", "v": js_iso(value)}
+    if isinstance(value, UUID):
+        return str(value)
     return value
 
 
-def project_result(meta, result: dict) -> dict:
-    out = {}
-    for key, value in result.items():
-        col = meta.by_name(key)
-        out[key] = describe_result_value(col, value)
-    return out
+def project_row(meta, row):
+    if row is None:
+        return None
+    if not isinstance(row, dict):
+        return row
+    return {k: project_value(meta, k, v) for k, v in row.items()}
 
 
-def format_error(exc: Exception):
+def project_redis(redis_client):
+    """Mirror of cache-fixture.ts projectRedis: sorted dal:* keys, entries an
+    ARRAY aligned with them, data parsed and projected through the same
+    column-aware rule — inside stored entries `version` stays a plain
+    number (the oracle froze the plain-JSON parse), int8 strings adapt."""
+    keys = sorted(k.decode() if isinstance(k, bytes) else k for k in redis_client.keys("dal:*"))
+    entries = []
+    for k in keys:
+        raw = redis_client.get(k)
+        if raw is None:
+            entries.append({"key": k, "entry": None})
+            continue
+        table = k.split(":")[1]
+        meta = METAS.get(table)
+        try:
+            parsed = json.loads(raw)
+            data = parsed.get("data")
+            if isinstance(data, dict) and meta is not None:
+                projected = {}
+                for dk, dv in data.items():
+                    col = _col_of(meta, dk)
+                    if (
+                        not isinstance(dv, bool)
+                        and isinstance(dv, int)
+                        and col is not None
+                        and col.name != "version"
+                        and col.pg_type in ("int8", "bigint")
+                    ):
+                        projected[dk] = str(dv)
+                    else:
+                        projected[dk] = dv
+                data = projected
+            entry = {"data": data if data is not None else None}
+            if "etag" in parsed:
+                entry["etag"] = "<etag>"
+            entries.append({"key": k, "entry": entry})
+        except Exception:
+            entries.append({"key": k, "entry": {"raw": raw.decode() if isinstance(raw, bytes) else raw}})
+    return {"keys": keys, "entries": entries}
+
+
+def format_error(exc: BaseException):
+    """Mirror of the write-testee: sqlstate-carrying pg errors project as
+    `error: {message_primary}` with error_code — everything else as
+    `{TypeName}: {message}` with no code."""
     sqlstate = getattr(exc, "sqlstate", None)
-    if sqlstate is not None:
+    if sqlstate:
         diag = getattr(exc, "diag", None)
-        primary = getattr(diag, "message_primary", None) if diag else None
-        message = primary or str(exc).splitlines()[0]
-        return f"error: {message}", sqlstate
-    js_name = getattr(exc, "js_name", None) or getattr(type(exc), "js_name", None)
-    code = getattr(exc, "code", None) or getattr(type(exc), "code", None)
-    if js_name:
-        return f"{js_name}: {exc}", code
-    return f"{type(exc).__name__}: {exc}", code
+        primary = getattr(diag, "message_primary", None) or str(exc).splitlines()[0]
+        return f"error: {primary}", sqlstate
+    return f"{type(exc).__name__}: {exc}", None
+
+
+class WarnLogger:
+    def __init__(self):
+        self.warns: list[str] = []
+
+    def warn(self, message: str) -> None:
+        self.warns.append(message)
 
 
 def execute_scenario(scenario: dict) -> dict:
     conn = connect()
     try:
         reset_schema(conn)
-        for stmt in (scenario.get("arrange") or {}).get("sql", []):
-            conn.execute(stmt.replace("__SCHEMA__", CACHE_SCHEMA))
-        ops_out = []
-        for op in scenario.get("ops", []):
-            for stmt in op.get("pre_sql") or []:
+        redis_client = redis_lib.Redis.from_url(CACHE_REDIS_URL)
+        redis_client.flushdb()
+        try:
+            for stmt in scenario.get("arrange", {}).get("sql", []):
                 conn.execute(stmt.replace("__SCHEMA__", CACHE_SCHEMA))
-            kind = op["kind"]
-            meta = PLAIN_ITEM if op.get("entity") == "plain" else CACHE_ITEM
-            try:
-                if kind == "findByUUID":
-                    cur = conn.execute(
-                        f'SELECT * FROM "{CACHE_SCHEMA}".{meta.table} WHERE uuid = %s',
-                        (op.get("uuid") or "",),
-                    )
-                    cols = [d.name for d in cur.description]
-                    row = cur.fetchone()
-                    if row is None:
-                        result = None
+
+            repo = Repository(conn)
+            logger = WarnLogger()
+            if scenario.get("cache_dead"):
+                # a client to a dead port, never connected — every command
+                # raises ConnectionError on first use, mirroring the
+                # reference's closed-client failure mode
+                dead = redis_lib.Redis.from_url(DEAD_REDIS_URL)
+                port = RedisCachePort(dead)
+            else:
+                port = RedisCachePort(redis_client)
+            cached_repo = with_cache(repo, port, logger)
+
+            ops_out = []
+            for op in scenario.get("ops", []):
+                for stmt in op.get("pre_sql", []):
+                    conn.execute(stmt.replace("__SCHEMA__", CACHE_SCHEMA))
+                cls = PlainItemEntity if op.get("entity") == "plain" else CacheItemEntity
+                meta = METAS[cls.__entity_decl__.table]
+                try:
+                    if op["kind"] == "findByUUID":
+                        result = cached_repo.find_by_uuid(cls, op.get("uuid", ""))
+                    elif op["kind"] == "add":
+                        result = cached_repo.add(cls, dict(op["payload"]), actor=CACHE_ACTOR)
+                    elif op["kind"] == "update":
+                        result = cached_repo.update(cls, dict(op["payload"]), actor=CACHE_ACTOR)
                     else:
-                        raw = dict(zip(cols, row))
-                        result = {}
-                        for key, value in raw.items():
-                            col = meta.by_name(key)
-                            result[key] = describe_result_value(col, value)
-                        result = _stringify_uuids(result)
-                elif kind == "add":
-                    payload = dict(op.get("payload") or {})
-                    result = project_result(meta, _stringify_uuids(execute_add(conn, meta, payload, CACHE_ACTOR)))
-                elif kind == "update":
-                    payload = dict(op.get("payload") or {})
-                    result = project_result(meta, _stringify_uuids(execute_update(conn, meta, payload, CACHE_ACTOR)))
-                else:
-                    raise RuntimeError(f"unknown op kind {kind}")
-                ops_out.append({"kind": "returned", "result": result})
-            except Exception as exc:  # the outcome IS the exception — never hide it
-                error_text, error_code = format_error(exc)
-                ops_out.append({"kind": "thrown", "error": error_text, "error_code": error_code})
-                break
-        last = ops_out[-1] if ops_out else {"kind": "returned"}
-        # python has zero cache machinery: no code path can materialize a
-        # cache key or a cache warn — the empty projections are the truthful
-        # measurement, never an omission
-        return {"kind": last["kind"], "ops": ops_out, "warns": [], "redis": {"keys": [], "entries": []}}
+                        raise ValueError(f"unknown op kind: {op['kind']}")
+                    ops_out.append({"kind": "returned", "result": project_row(meta, result)})
+                except Exception as exc:
+                    error, error_code = format_error(exc)
+                    thrown = {"kind": "thrown", "error": error}
+                    if error_code:
+                        thrown["error_code"] = error_code
+                    ops_out.append(thrown)
+                    break  # fixture contract: the scenario stops at the first throw
+
+            # outcome contract (cache-fixture.ts:22): kind is the LAST op
+            # disposition — "thrown" when the scenario broke on a throw,
+            # "returned" otherwise — never a constant
+            last_kind = ops_out[-1]["kind"] if ops_out else "returned"
+            return {
+                "kind": last_kind,
+                "ops": ops_out,
+                "warns": logger.warns,
+                "redis": project_redis(redis_client),
+            }
+        finally:
+            try:
+                redis_client.flushdb()
+            except Exception:
+                pass
+            redis_client.close()
     finally:
         try:
             conn.execute(f'DROP SCHEMA IF EXISTS "{CACHE_SCHEMA}" CASCADE')
@@ -250,20 +305,24 @@ def execute_scenario(scenario: dict) -> dict:
 
 
 def main():
-    for line in sys.stdin:
+    lines = sys.stdin.read().splitlines()
+    responses = []
+    for line in lines:
         line = line.strip()
         if not line:
             continue
         req = json.loads(line)
         try:
-            if req["op"] != "cache-run":
-                raise ValueError(f"unknown op {req['op']}")
-            out = execute_scenario(req["input"])
-            resp = {"id": req["id"], "ok": True, "output": {"k": "cache-outcome", "v": out}}
-        except Exception as e:
-            resp = {"id": req.get("id"), "ok": False, "error": str(e)}
-        sys.stdout.write(json.dumps(resp, default=str) + "\n")
-        sys.stdout.flush()
+            if req.get("op") == "cache-run":
+                output = execute_scenario(req["input"])
+                responses.append({"id": req["id"], "ok": True, "output": {"k": "cache-outcome", "v": output}})
+            else:
+                responses.append({"id": req["id"], "ok": False, "error": f"unknown op: {req.get('op')}"})
+        except Exception as exc:
+            responses.append({"id": req["id"], "ok": False, "error": f"{type(exc).__name__}: {exc}"})
+    for r in responses:
+        sys.stdout.write(json.dumps(r) + "\n")
+    sys.stdout.flush()
 
 
 if __name__ == "__main__":
