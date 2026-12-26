@@ -25,19 +25,21 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
 if sys.stdin.encoding and sys.stdin.encoding.lower() != "utf-8":
     sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 
-# freshness doctrine — the harness mounts the implementation checkouts at
-# these container paths; dal-py imports primebrick_core since the sequence
-# engine merge, so BOTH siblings must resolve.
-for candidate in (
-    "/impl/dal-py/src",
-    "/impl/core-py/src",
-    "/impl/sdk-py/src",
-    "/primebrick-v3-dal-py/src",
-    "/primebrick-v3-core-py/src",
-    "/primebrick-v3-sdk-py/src",
-):
-    if os.path.isdir(candidate) and candidate not in sys.path:
-        sys.path.insert(0, candidate)
+# freshness doctrine — the implementation resolves from the sibling
+# checkouts SOURCE (write-testee.py pattern): parents[4] is the workspace
+# root inside the conformance container mount, never a copy. dal-py imports
+# primebrick_core since the sequence engine merge and this surface consumes
+# primebrick_sdk directly, so ALL THREE siblings must ride sys.path.
+from pathlib import Path  # noqa: E402
+
+_ROOT = Path(__file__).resolve().parents[4]
+for sibling in ("primebrick-v3-dal-py", "primebrick-v3-core-py", "primebrick-v3-sdk-py"):
+    src = _ROOT / sibling / "src"
+    if not src.is_dir():
+        print(f"testee fatal: implementation source not found at {src}", file=sys.stderr)
+        sys.exit(2)
+    if str(src) not in sys.path:
+        sys.path.insert(0, str(src))
 
 # ── fixture entity — mirror of tools/iana-pair-fixture.ts: the measured unit
 #    is the REAL enforcement stack, exactly as wired into every entity router
