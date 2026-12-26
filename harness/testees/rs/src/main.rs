@@ -104,6 +104,10 @@ mod secret_vault_reader_adapter;
 mod boot_orchestration_adapter;
 #[path = "../boot-entry-mode.rs"]
 mod boot_entry_mode;
+#[path = "../logger-format.rs"]
+mod logger_format_adapter;
+#[path = "../http-provenance.rs"]
+mod http_provenance_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -195,6 +199,8 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "message-key-provider" => message_key_provider_adapter::execute(op, input),
         "secret-vault-reader" => secret_vault_reader_adapter::execute(op, input),
         "boot-orchestration" => boot_orchestration_adapter::execute(op, input),
+        "logger-format" => logger_format_adapter::execute(op, input),
+        "http-provenance" => http_provenance_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
