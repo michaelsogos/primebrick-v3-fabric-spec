@@ -1,0 +1,3943 @@
+{
+ "surface": "field-value-validation",
+ "version": 1,
+ "generated_by": "tools/extract-field-value-validation.ts — extraction output, never hand-edit",
+ "cases": [
+  {
+   "id": "boolean/true-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "flag",
+       "type": "boolean"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "flag": {
+       "k": "bool",
+       "v": true
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "boolean/false-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "flag",
+       "type": "boolean"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "flag": {
+       "k": "bool",
+       "v": false
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "boolean/string-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "flag",
+       "type": "boolean"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "flag": {
+       "k": "string",
+       "v": "true"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "flag",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.boolean"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boolean/number-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "flag",
+       "pg_type": "boolean"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "flag": {
+       "k": "number",
+       "v": 1
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "flag",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.boolean"
+     }
+    ]
+   }
+  },
+  {
+   "id": "int/valid",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 42
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "int/bigint-wire-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "bigint",
+       "v": "42"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "int/string-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "string",
+       "v": "42"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "qty",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "int/min-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4",
+       "min": 10
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 5
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "qty",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":10}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "int/min-boundary-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4",
+       "min": 10
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 10
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "int/max-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4",
+       "max": 100
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 101
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "qty",
+      "code": "too_big",
+      "message": "app.common.validation.maximum|{\"max\":100}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "int/max-boundary-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4",
+       "max": 100
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 100
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "int/unsigned-negative-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4",
+       "unsigned": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": -3
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "qty",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":0}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "int/float-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 4.5
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "bigint/huge-wire-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "big",
+       "pg_type": "int8"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "big": {
+       "k": "bigint",
+       "v": "9007199254740993"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "bigint/min-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "big",
+       "pg_type": "int8",
+       "min": 0
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "big": {
+       "k": "bigint",
+       "v": "-1"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "big",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":0}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "decimal/canonical-string-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric(12,2)"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "string",
+       "v": "12.50"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "decimal/number-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "number",
+       "v": 12.5
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "decimal/bigint-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "bigint",
+       "v": "12"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "decimal/junk-string-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "string",
+       "v": "abc"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "price",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "decimal/bool-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "bool",
+       "v": true
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "price",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "decimal/exact-precision-min-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric",
+       "min": 0.01
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "string",
+       "v": "0.001"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "price",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":0.01}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "decimal/exact-precision-boundary-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric",
+       "min": 0.01
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "string",
+       "v": "0.0100"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "decimal/max-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric",
+       "max": 100
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "string",
+       "v": "100.01"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "price",
+      "code": "too_big",
+      "message": "app.common.validation.maximum|{\"max\":100}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "decimal/unsigned-negative-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "price",
+       "pg_type": "numeric",
+       "unsigned": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "price": {
+       "k": "string",
+       "v": "-0.01"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "price",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":0}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "decimal/money-format-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "amount",
+       "format": "money"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "amount": {
+       "k": "string",
+       "v": "9999999999.99"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "json/valid-shape-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "object",
+        "required": [
+         "name"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "object",
+       "v": {
+        "name": {
+         "k": "string",
+         "v": "alpha"
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "json/root-type-mismatch-is-schema-mismatch",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "object"
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "a string"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.expected_type.object"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/enum-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "enum": [
+         "a",
+         "b"
+        ]
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "c"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "not_in_vocab",
+      "message": "app.common.validation.not_in_vocab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/const-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "const": "fixed"
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "other"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.must_equal|{\"value\":\"\\\"fixed\\\"\"}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/string-minlength",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "string",
+        "minLength": 3
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "ab"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "too_small",
+      "message": "app.common.validation.min_chars|{\"count\":3}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/string-maxlength",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "string",
+        "maxLength": 3
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "abcd"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "too_big",
+      "message": "app.common.validation.max_chars|{\"count\":3}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/format-email-in-schema",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "string",
+        "format": "email"
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "not-an-email"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "invalid_string",
+      "message": "app.common.validation.email"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/pattern-mismatch",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "ABC"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "invalid_string",
+      "message": "app.common.validation.regex_mismatch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/format-failure-suppresses-redundant-pattern",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "string",
+        "format": "email",
+        "pattern": "^[^s@]+@[^s@]+.[^s@]+$"
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "string",
+       "v": "bad"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "invalid_string",
+      "message": "app.common.validation.email"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/numeric-minimum",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "number",
+        "minimum": 10
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "number",
+       "v": 5
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":10}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/numeric-exclusive-maximum",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "number",
+        "exclusiveMaximum": 10
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "number",
+       "v": 10
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "too_big",
+      "message": "app.common.validation.exclusive_maximum|{\"max\":10}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/numeric-multiple-of",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "number",
+        "multipleOf": 3
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "number",
+       "v": 7
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.multiple_of|{\"of\":3}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/array-minitems",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "array",
+        "minItems": 2
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "array",
+       "v": [
+        {
+         "k": "number",
+         "v": 1
+        }
+       ]
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload",
+      "code": "too_small",
+      "message": "app.common.validation.min_items|{\"count\":2}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/array-items-recursion-path",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "array",
+       "v": [
+        {
+         "k": "string",
+         "v": "ok"
+        },
+        {
+         "k": "number",
+         "v": 42
+        }
+       ]
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload.[1]",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.expected_type.string"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/object-required-missing",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "object",
+        "required": [
+         "name"
+        ]
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "object",
+       "v": {}
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload.name",
+      "code": "required",
+      "message": "app.common.validation.required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/object-nested-property-path",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "object",
+        "properties": {
+         "inner": {
+          "type": "object",
+          "properties": {
+           "leaf": {
+            "type": "number"
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "object",
+       "v": {
+        "inner": {
+         "k": "object",
+         "v": {
+          "leaf": {
+           "k": "string",
+           "v": "not a number"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload.inner.leaf",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.expected_type.number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/additional-properties-checked",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb",
+       "json_schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "number"
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "object",
+       "v": {
+        "any_key": {
+         "k": "string",
+         "v": "text"
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "payload.any_key",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.expected_type.number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "json/no-schema-passes-anything",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "payload",
+       "pg_type": "jsonb"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "payload": {
+       "k": "object",
+       "v": {
+        "totally": {
+         "k": "array",
+         "v": [
+          {
+           "k": "string",
+           "v": "free"
+          },
+          {
+           "k": "number",
+           "v": 42
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "str/max-length-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "max_length": 5
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "string",
+       "v": "too long title"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "title",
+      "code": "too_big",
+      "message": "app.common.validation.max_chars|{\"count\":5}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "str/min-length-violation",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "min_length": 3
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "string",
+       "v": "ab"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "title",
+      "code": "too_small",
+      "message": "app.common.validation.min_chars|{\"count\":3}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "str/pattern-mismatch",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "type": "string",
+       "pattern": "^[A-Z]+$"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "string",
+       "v": "abc"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "code",
+      "code": "invalid_string",
+      "message": "app.common.validation.regex_mismatch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "str/pattern-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "type": "string",
+       "pattern": "^[A-Z]+$"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "string",
+       "v": "ABC"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "str/format-failure-suppresses-redundant-pattern",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "email",
+       "type": "string",
+       "format": "email",
+       "pattern": "^[^s@]+@[^s@]+.[^s@]+$"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "email": {
+       "k": "string",
+       "v": "not-an-email"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "email",
+      "code": "invalid_string",
+      "message": "app.common.validation.email"
+     }
+    ]
+   }
+  },
+  {
+   "id": "str/non-string-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "number",
+       "v": 42
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "title",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.string"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/email-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "email"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "a@b.com"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/email-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "email"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "nope"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.email"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/url-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "url"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "https://example.com/x"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/url-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "url"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "not a url"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.url"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/nats-subject-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "nats_subject"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "orders.created"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/nats-subject-wildcard-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "nats_subject"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "orders.>"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/nats-subject-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "nats_subject"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "orders..created"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.nats_subject"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/schedule-spec-every-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "schedule_spec"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "@every 5m"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/schedule-spec-cron-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "schedule_spec"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "*/15 * * * *"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/schedule-spec-below-min-interval",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "schedule_spec"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "@every 30s"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.schedule_spec_min_interval"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/schedule-spec-junk-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "schedule_spec"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "whenever you like"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.schedule_spec"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/color-hex-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "color_hex"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "#1a2b3c"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/color-hex-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "color_hex"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "red"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.color_hex"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/phone-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "phone"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "+39 02 123456"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/phone-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "phone"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "abc"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.phone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/date-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "date"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "2026-02-28"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/date-nonexistent-calendar-day-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "date"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "2026-02-30"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/datetime-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "datetime"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "2026-03-15T10:30:00.000Z"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/datetime-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "datetime"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "not a datetime at all"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.datetime"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/time-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "time"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "23:59"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/time-24h-overflow-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "time"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "24:00"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.time"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/identifier-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "identifier"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "micha-test-rule-1"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/identifier-leading-separator-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "identifier"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "-leading"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.identifier"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/snake-key-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "snake_key"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "order_line_2"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/snake-key-uppercase-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "snake_key"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "OrderLine"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.snake_key"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/dotted-key-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "dotted_key"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "a.b_c.d"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/dotted-key-leading-dot-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "dotted_key"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": ".a.b"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.dotted_key"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/dotted-glob-wildcard-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "dotted_glob"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "orders.*"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/dotted-glob-double-star-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "dotted_glob"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "orders.**"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.dotted_glob"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/slug-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "slug"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "my-slug-1"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/slug-uppercase-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "slug"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "My-Slug"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.slug"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/no-space-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "no_space"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "oneword"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/no-space-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "no_space"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "two words"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.no_space"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/lang-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "lang"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "pt-BR"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/lang-uppercase-root-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "lang"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "EN"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.lang"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/sequence-pattern-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "sequence_pattern"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "ORD-{seq:5}"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/sequence-pattern-broken-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "sequence_pattern"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "ORD-{counter"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.sequence_pattern"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/revive-interval-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "revive_interval"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "15 days"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/revive-interval-at-pin-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "revive_interval"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "at 2027-01-01T00:00:00Z"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/revive-interval-junk-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "revive_interval"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "in a while"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.revive_interval"
+     }
+    ]
+   }
+  },
+  {
+   "id": "format/revive-offset-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "revive_offset"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "1 month"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/revive-offset-until-pin-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "revive_offset"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "until 2027-01-01T00:00:00Z"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "format/revive-offset-junk-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "v",
+       "type": "string",
+       "format": "revive_offset"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "v": {
+       "k": "string",
+       "v": "forever"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "v",
+      "code": "invalid_string",
+      "message": "app.common.validation.revive_offset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "badge/scalar-in-vocab-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "perms",
+       "type": "badge",
+       "badge": {
+        "values": {
+         "read": {},
+         "write": {}
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "perms": {
+       "k": "string",
+       "v": "read"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "badge/scalar-out-of-vocab-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "perms",
+       "type": "badge",
+       "badge": {
+        "values": {
+         "read": {},
+         "write": {}
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "perms": {
+       "k": "string",
+       "v": "admin"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "perms",
+      "code": "not_in_vocab",
+      "message": "app.common.validation.not_in_vocab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "badge/array-value-all-in-vocab",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "perms",
+       "type": "badge",
+       "badge": {
+        "values": {
+         "read": {},
+         "write": {}
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "perms": {
+       "k": "array",
+       "v": [
+        {
+         "k": "string",
+         "v": "read"
+        },
+        {
+         "k": "string",
+         "v": "write"
+        }
+       ]
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "perms",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.string"
+     }
+    ]
+   }
+  },
+  {
+   "id": "badge/array-value-one-out",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "perms",
+       "type": "badge",
+       "badge": {
+        "values": {
+         "read": {},
+         "write": {}
+        }
+       }
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "perms": {
+       "k": "array",
+       "v": [
+        {
+         "k": "string",
+         "v": "read"
+        },
+        {
+         "k": "string",
+         "v": "admin"
+        }
+       ]
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "perms",
+      "code": "invalid_type",
+      "message": "app.common.validation.expected_type.string"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seq/uuid-select-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "string",
+         "v": "550e8400-e29b-41d4-a716-446655440000"
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "seq/uuid-object-select-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "object",
+         "v": {
+          "uuid": {
+           "k": "string",
+           "v": "550e8400-e29b-41d4-a716-446655440000"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "seq/expr-form-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "object",
+         "v": {
+          "pattern": {
+           "k": "string",
+           "v": "ORD-{seq:5}"
+          },
+          "step": {
+           "k": "bigint",
+           "v": "1"
+          },
+          "start": {
+           "k": "bigint",
+           "v": "1"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "seq/literal-string-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "string",
+       "v": "ORD-00001"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "code",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.sequence_directive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seq/non-uuid-string-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "string",
+         "v": "not-a-uuid"
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "code",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.sequence_directive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seq/expr-number-step-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "object",
+         "v": {
+          "pattern": {
+           "k": "string",
+           "v": "ORD-{seq:5}"
+          },
+          "step": {
+           "k": "number",
+           "v": 1
+          },
+          "start": {
+           "k": "number",
+           "v": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "code",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.sequence_directive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seq/expr-broken-pattern-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "object",
+         "v": {
+          "pattern": {
+           "k": "string",
+           "v": "ORD-{counter"
+          },
+          "step": {
+           "k": "bigint",
+           "v": "1"
+          },
+          "start": {
+           "k": "bigint",
+           "v": "1"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "code",
+      "code": "schema_mismatch",
+      "message": "app.common.validation.sequence_directive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seq/expr-render-overflows-max-length",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "code",
+       "format": "sequence",
+       "max_length": 10
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "code": {
+       "k": "object",
+       "v": {
+        "seq": {
+         "k": "object",
+         "v": {
+          "pattern": {
+           "k": "string",
+           "v": "VERYLONGPREFIX-{seq:10}"
+          },
+          "step": {
+           "k": "bigint",
+           "v": "1"
+          },
+          "start": {
+           "k": "bigint",
+           "v": "1"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "code",
+      "code": "too_big",
+      "message": "app.common.validation.max_chars|{\"count\":10}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/required-missing-on-create",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "nullable": false
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {}
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "title",
+      "code": "required",
+      "message": "app.common.validation.required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/required-missing-skipped-on-partial",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "nullable": false
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {}
+    },
+    "partial": true
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "entity/present-null-nonnullable-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "nullable": false
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "null"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "title",
+      "code": "required",
+      "message": "app.common.validation.required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/present-empty-string-nonnullable-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "nullable": false
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "string",
+       "v": ""
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "title",
+      "code": "required",
+      "message": "app.common.validation.required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/present-null-nullable-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string",
+       "nullable": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "null"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "entity/managed-columns-exempt",
+   "input": {
+    "meta": {
+     "uid": "uuid",
+     "columns": [
+      {
+       "key": "uuid",
+       "type": "string",
+       "nullable": false
+      },
+      {
+       "key": "created_at",
+       "type": "string",
+       "nullable": false,
+       "audited": true
+      },
+      {
+       "key": "owner_id",
+       "type": "string",
+       "nullable": false,
+       "managed": true
+      },
+      {
+       "key": "full_name",
+       "type": "string",
+       "nullable": false,
+       "kind": "calculated"
+      },
+      {
+       "key": "display",
+       "type": "string",
+       "nullable": false,
+       "kind": "virtual"
+      },
+      {
+       "key": "code",
+       "type": "string",
+       "nullable": false,
+       "seq": {
+        "pattern": "A-{seq:3}"
+       }
+      },
+      {
+       "key": "created_on",
+       "type": "string",
+       "nullable": false,
+       "db_default": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {}
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "entity/managed-present-empty-still-refused",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "created_at",
+       "type": "string",
+       "nullable": false,
+       "audited": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "created_at": {
+       "k": "string",
+       "v": ""
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "created_at",
+      "code": "required",
+      "message": "app.common.validation.required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/immutable-refused-on-partial",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "owner",
+       "type": "string",
+       "immutable": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "owner": {
+       "k": "string",
+       "v": "new-owner"
+      }
+     }
+    },
+    "partial": true
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "owner",
+      "code": "immutable",
+      "message": "app.common.validation.immutable"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/immutable-accepted-on-create",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "owner",
+       "type": "string",
+       "immutable": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "owner": {
+       "k": "string",
+       "v": "first-owner"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "entity/write-once-frozen-with-existing-value",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "pin",
+       "type": "string",
+       "write_once": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "string",
+       "v": "9999"
+      }
+     }
+    },
+    "partial": true,
+    "existing": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "string",
+       "v": "1234"
+      }
+     }
+    }
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "pin",
+      "code": "write_once",
+      "message": "app.common.validation.write_once"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/write-once-same-value-still-frozen",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "pin",
+       "type": "string",
+       "write_once": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "string",
+       "v": "1234"
+      }
+     }
+    },
+    "partial": true,
+    "existing": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "string",
+       "v": "1234"
+      }
+     }
+    }
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "pin",
+      "code": "write_once",
+      "message": "app.common.validation.write_once"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/write-once-first-write-accepted",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "pin",
+       "type": "string",
+       "write_once": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "string",
+       "v": "1234"
+      }
+     }
+    },
+    "partial": true,
+    "existing": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "null"
+      }
+     }
+    }
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "entity/write-once-without-existing-vacuous",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "pin",
+       "type": "string",
+       "write_once": true
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "pin": {
+       "k": "string",
+       "v": "1234"
+      }
+     }
+    },
+    "partial": true
+   },
+   "outcome": {
+    "issues": []
+   }
+  },
+  {
+   "id": "entity/multi-issue-canonical-order",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "qty",
+       "pg_type": "int4",
+       "min": 1
+      },
+      {
+       "key": "email",
+       "type": "string",
+       "format": "email"
+      },
+      {
+       "key": "title",
+       "type": "string",
+       "nullable": false
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "qty": {
+       "k": "number",
+       "v": 0
+      },
+      "email": {
+       "k": "string",
+       "v": "bad"
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": [
+     {
+      "path": "qty",
+      "code": "too_small",
+      "message": "app.common.validation.minimum|{\"min\":1}"
+     },
+     {
+      "path": "email",
+      "code": "invalid_string",
+      "message": "app.common.validation.email"
+     },
+     {
+      "path": "title",
+      "code": "required",
+      "message": "app.common.validation.required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "entity/unknown-keys-ignored",
+   "input": {
+    "meta": {
+     "columns": [
+      {
+       "key": "title",
+       "type": "string"
+      }
+     ]
+    },
+    "entity": {
+     "k": "object",
+     "v": {
+      "title": {
+       "k": "string",
+       "v": "ok"
+      },
+      "unknown_key": {
+       "k": "string",
+       "v": "anything"
+      },
+      "another": {
+       "k": "number",
+       "v": 42
+      }
+     }
+    },
+    "partial": false
+   },
+   "outcome": {
+    "issues": []
+   }
+  }
+ ]
+}

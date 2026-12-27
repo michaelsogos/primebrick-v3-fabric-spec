@@ -124,6 +124,10 @@
       "verdict": "green",
       "note": "validation port wave landed: python machinery green — 8/8 fresh conformance measurement inside the rs conformance-box 2026-12-26 (py-lane sweep evidence, verified in RS-W38 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
+    "field-value-validation": {
+      "verdict": "green",
+      "note": "W-VALID landed 2026-12-27: the complete value-level machine ported byte-exact — numeric_kind (decimal exact via stdlib Decimal), json_schema_check portable subset, check_field_value (sequence directives first, strict boolean, numeric exactness, full format vocabulary, badge vocabularies), parse_sequence_directive (bigint-only step/start), check_entity_fields completion (immutable/write_once). Measured 119/119 in the governed tribunal against the machine checkout (core-py merge f8d64c9). Byte-parity divergences ledgered in the module docstring (ISO-only datetime, URL acceptance emulation fringe)."
+    },
     "sequence-runtime": {
       "verdict": "green",
       "note": "sequence port wave landed: python machinery green — 9/9 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
