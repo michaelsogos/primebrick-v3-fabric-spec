@@ -5,22 +5,22 @@
   "surfaces": [
     {
       "surface": "ext-json",
-      "measured_at": "2026-12-27T14:30:51.833Z",
+      "measured_at": "2026-12-27T18:01:27.328Z",
       "totals": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:32:59.946Z",
+      "measured_at_py": "2026-12-27T18:03:25.345Z",
       "totals_py": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-27T14:37:32.541Z",
+      "measured_at_cs": "2026-12-27T18:06:28.889Z",
       "totals_cs": {
         "pass": 45,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-27T14:38:25.354Z",
+      "measured_at_rs": "2026-12-27T18:06:56.339Z",
       "totals_rs": {
         "pass": 45,
         "fail": 0
@@ -345,22 +345,22 @@
     },
     {
       "surface": "fabric-crypto",
-      "measured_at": "2026-12-27T14:30:52.855Z",
+      "measured_at": "2026-12-27T18:01:28.462Z",
       "totals": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:02.480Z",
+      "measured_at_py": "2026-12-27T18:03:27.155Z",
       "totals_py": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-27T14:37:44.180Z",
+      "measured_at_cs": "2026-12-27T18:06:35.553Z",
       "totals_cs": {
         "pass": 16,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-27T14:38:28.379Z",
+      "measured_at_rs": "2026-12-27T18:06:58.508Z",
       "totals_rs": {
         "pass": 16,
         "fail": 0
@@ -482,22 +482,22 @@
     },
     {
       "surface": "type-mapping",
-      "measured_at": "2026-12-27T14:30:59.489Z",
+      "measured_at": "2026-12-27T18:01:34.920Z",
       "totals": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:26.294Z",
+      "measured_at_py": "2026-12-27T18:03:40.130Z",
       "totals_py": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-27T14:37:56.534Z",
+      "measured_at_cs": "2026-12-27T18:06:42.512Z",
       "totals_cs": {
         "pass": 37,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-27T14:38:31.543Z",
+      "measured_at_rs": "2026-12-27T18:07:00.920Z",
       "totals_rs": {
         "pass": 37,
         "fail": 0
@@ -766,19 +766,19 @@
     },
     {
       "surface": "sql-generation",
-      "measured_at": "2026-12-27T14:30:54.106Z",
+      "measured_at": "2026-12-27T18:01:29.789Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:05.119Z",
+      "measured_at_py": "2026-12-27T18:03:29.162Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:38:37.497Z",
+      "measured_at_rs": "2026-12-27T18:07:05.309Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -844,12 +844,12 @@
     },
     {
       "surface": "http-crud",
-      "measured_at": "2026-12-27T14:31:01.714Z",
+      "measured_at": "2026-12-27T18:01:36.945Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:09.259Z",
+      "measured_at_py": "2026-12-27T18:03:31.562Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
@@ -940,19 +940,19 @@
     },
     {
       "surface": "migration-outcomes",
-      "measured_at": "2026-12-27T14:31:03.395Z",
+      "measured_at": "2026-12-27T18:01:38.931Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:31.975Z",
+      "measured_at_py": "2026-12-27T18:03:42.461Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:38:40.928Z",
+      "measured_at_rs": "2026-12-27T18:07:07.530Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1039,19 +1039,19 @@
     },
     {
       "surface": "write-path",
-      "measured_at": "2026-12-27T14:31:07.347Z",
+      "measured_at": "2026-12-27T18:01:42.735Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:36.306Z",
+      "measured_at_py": "2026-12-27T18:03:45.061Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:38:44.164Z",
+      "measured_at_rs": "2026-12-27T18:07:09.783Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -1131,19 +1131,19 @@
     },
     {
       "surface": "read-path",
-      "measured_at": "2026-12-27T14:31:21.317Z",
+      "measured_at": "2026-12-27T18:01:57.989Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:02.794Z",
+      "measured_at_py": "2026-12-27T18:04:06.455Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:38:47.430Z",
+      "measured_at_rs": "2026-12-27T18:07:11.567Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -1272,19 +1272,19 @@
     },
     {
       "surface": "events",
-      "measured_at": "2026-12-27T14:31:33.557Z",
+      "measured_at": "2026-12-27T18:02:10.233Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:21.808Z",
+      "measured_at_py": "2026-12-27T18:04:21.411Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:38:55.087Z",
+      "measured_at_rs": "2026-12-27T18:07:17.551Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -1336,22 +1336,22 @@
     },
     {
       "surface": "schema-domain",
-      "measured_at": "2026-12-27T14:31:34.466Z",
+      "measured_at": "2026-12-27T18:02:11.297Z",
       "totals": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:24.550Z",
+      "measured_at_py": "2026-12-27T18:04:23.677Z",
       "totals_py": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-27T14:38:09.462Z",
+      "measured_at_cs": "2026-12-27T18:06:48.409Z",
       "totals_cs": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-27T14:38:58.041Z",
+      "measured_at_rs": "2026-12-27T18:07:19.411Z",
       "totals_rs": {
         "pass": 13,
         "fail": 0
@@ -1452,19 +1452,19 @@
     },
     {
       "surface": "service-lifecycle",
-      "measured_at": "2026-12-27T14:31:39.437Z",
+      "measured_at": "2026-12-27T18:02:16.299Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:31.457Z",
+      "measured_at_py": "2026-12-27T18:04:30.259Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:04.729Z",
+      "measured_at_rs": "2026-12-27T18:07:24.525Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -1530,19 +1530,19 @@
     },
     {
       "surface": "entity-meta",
-      "measured_at": "2026-12-27T14:30:56.228Z",
+      "measured_at": "2026-12-27T18:01:32.276Z",
       "totals": {
         "pass": 1,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:14.364Z",
+      "measured_at_py": "2026-12-27T18:03:34.275Z",
       "totals_py": {
         "pass": 1,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:07.556Z",
+      "measured_at_rs": "2026-12-27T18:07:26.179Z",
       "totals_rs": {
         "pass": 1,
         "fail": 0
@@ -1559,19 +1559,19 @@
     },
     {
       "surface": "config-resolution",
-      "measured_at": "2026-12-27T14:31:46.015Z",
+      "measured_at": "2026-12-27T18:02:22.624Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:40.288Z",
+      "measured_at_py": "2026-12-27T18:04:39.734Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:15.355Z",
+      "measured_at_rs": "2026-12-27T18:07:33.205Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -1644,19 +1644,19 @@
     },
     {
       "surface": "auth-gateway-identity",
-      "measured_at": "2026-12-27T14:31:46.906Z",
+      "measured_at": "2026-12-27T18:02:23.499Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:43.399Z",
+      "measured_at_py": "2026-12-27T18:04:41.937Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:18.259Z",
+      "measured_at_rs": "2026-12-27T18:07:35.262Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -1729,19 +1729,19 @@
     },
     {
       "surface": "http-server-boot",
-      "measured_at": "2026-12-27T14:31:49.688Z",
+      "measured_at": "2026-12-27T18:02:25.700Z",
       "totals": {
         "pass": 11,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:49.635Z",
+      "measured_at_py": "2026-12-27T18:04:46.240Z",
       "totals_py": {
         "pass": 11,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:21.636Z",
+      "measured_at_rs": "2026-12-27T18:07:36.883Z",
       "totals_rs": {
         "pass": 11,
         "fail": 0
@@ -1828,19 +1828,19 @@
     },
     {
       "surface": "rpc-route-dispatch",
-      "measured_at": "2026-12-27T14:31:51.175Z",
+      "measured_at": "2026-12-27T18:02:26.890Z",
       "totals": {
         "pass": 18,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:53.214Z",
+      "measured_at_py": "2026-12-27T18:04:48.600Z",
       "totals_py": {
         "pass": 18,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:24.656Z",
+      "measured_at_rs": "2026-12-27T18:07:38.512Z",
       "totals_rs": {
         "pass": 18,
         "fail": 0
@@ -1976,19 +1976,19 @@
     },
     {
       "surface": "route-auth-rbac",
-      "measured_at": "2026-12-27T14:31:52.567Z",
+      "measured_at": "2026-12-27T18:02:28.068Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:56.785Z",
+      "measured_at_py": "2026-12-27T18:04:50.877Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:27.750Z",
+      "measured_at_rs": "2026-12-27T18:07:40.308Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -2061,19 +2061,19 @@
     },
     {
       "surface": "route-apikey-auth",
-      "measured_at": "2026-12-27T14:31:53.961Z",
+      "measured_at": "2026-12-27T18:02:29.281Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:00.300Z",
+      "measured_at_py": "2026-12-27T18:04:53.086Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:30.987Z",
+      "measured_at_rs": "2026-12-27T18:07:42.002Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -2153,19 +2153,19 @@
     },
     {
       "surface": "route-mfa-stepup",
-      "measured_at": "2026-12-27T14:31:55.330Z",
+      "measured_at": "2026-12-27T18:02:30.485Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:03.596Z",
+      "measured_at_py": "2026-12-27T18:04:55.298Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:33.536Z",
+      "measured_at_rs": "2026-12-27T18:07:43.741Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -2231,19 +2231,19 @@
     },
     {
       "surface": "route-sse-stream",
-      "measured_at": "2026-12-27T14:31:56.622Z",
+      "measured_at": "2026-12-27T18:02:31.637Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:07.158Z",
+      "measured_at_py": "2026-12-27T18:04:57.753Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:36.173Z",
+      "measured_at_rs": "2026-12-27T18:07:45.500Z",
       "totals_rs": {
         "pass": 7,
         "fail": 0
@@ -2302,19 +2302,19 @@
     },
     {
       "surface": "route-traffic-enforcement",
-      "measured_at": "2026-12-27T14:31:57.961Z",
+      "measured_at": "2026-12-27T18:02:32.667Z",
       "totals": {
         "pass": 17,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:10.850Z",
+      "measured_at_py": "2026-12-27T18:05:00.406Z",
       "totals_py": {
         "pass": 17,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:38.467Z",
+      "measured_at_rs": "2026-12-27T18:07:47.214Z",
       "totals_rs": {
         "pass": 17,
         "fail": 0
@@ -2443,19 +2443,19 @@
     },
     {
       "surface": "entity-crud-core",
-      "measured_at": "2026-12-27T14:31:59.700Z",
+      "measured_at": "2026-12-27T18:02:33.929Z",
       "totals": {
         "pass": 14,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:14.184Z",
+      "measured_at_py": "2026-12-27T18:05:02.784Z",
       "totals_py": {
         "pass": 14,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:40.933Z",
+      "measured_at_rs": "2026-12-27T18:07:49.239Z",
       "totals_rs": {
         "pass": 14,
         "fail": 0
@@ -2563,19 +2563,19 @@
     },
     {
       "surface": "entity-extended-ops",
-      "measured_at": "2026-12-27T14:32:05.948Z",
+      "measured_at": "2026-12-27T18:02:38.281Z",
       "totals": {
         "pass": 21,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:17.308Z",
+      "measured_at_py": "2026-12-27T18:05:05.030Z",
       "totals_py": {
         "pass": 21,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:43.199Z",
+      "measured_at_rs": "2026-12-27T18:07:51.254Z",
       "totals_rs": {
         "pass": 21,
         "fail": 0
@@ -2732,19 +2732,19 @@
     },
     {
       "surface": "entity-list-composition",
-      "measured_at": "2026-12-27T14:32:02.057Z",
+      "measured_at": "2026-12-27T18:02:35.579Z",
       "totals": {
         "pass": 42,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:07.459Z",
+      "measured_at_py": "2026-12-27T18:04:10.019Z",
       "totals_py": {
         "pass": 42,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:45.833Z",
+      "measured_at_rs": "2026-12-27T18:07:53.884Z",
       "totals_rs": {
         "pass": 42,
         "fail": 0
@@ -3048,19 +3048,19 @@
     },
     {
       "surface": "entity-meta-merge",
-      "measured_at": "2026-12-27T14:32:03.066Z",
+      "measured_at": "2026-12-27T18:02:36.293Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:09.801Z",
+      "measured_at_py": "2026-12-27T18:04:11.725Z",
       "totals_py": {
         "pass": 10,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:48.147Z",
+      "measured_at_rs": "2026-12-27T18:07:55.647Z",
       "totals_rs": {
         "pass": 10,
         "fail": 0
@@ -3140,19 +3140,19 @@
     },
     {
       "surface": "nav-derivation",
-      "measured_at": "2026-12-27T14:32:04.144Z",
+      "measured_at": "2026-12-27T18:02:36.996Z",
       "totals": {
         "pass": 19,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:13.321Z",
+      "measured_at_py": "2026-12-27T18:04:14.165Z",
       "totals_py": {
         "pass": 19,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:50.833Z",
+      "measured_at_rs": "2026-12-27T18:07:57.106Z",
       "totals_rs": {
         "pass": 19,
         "fail": 0
@@ -3295,19 +3295,19 @@
     },
     {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-27T14:32:08.308Z",
+      "measured_at": "2026-12-27T18:02:39.975Z",
       "totals": {
         "pass": 35,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:22.054Z",
+      "measured_at_py": "2026-12-27T18:05:08.217Z",
       "totals_py": {
         "pass": 35,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:54.132Z",
+      "measured_at_rs": "2026-12-27T18:07:59.112Z",
       "totals_rs": {
         "pass": 35,
         "fail": 0
@@ -3562,19 +3562,19 @@
     },
     {
       "surface": "service-routes-composition",
-      "measured_at": "2026-12-27T14:32:10.357Z",
+      "measured_at": "2026-12-27T18:02:41.189Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:25.769Z",
+      "measured_at_py": "2026-12-27T18:05:10.792Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:56.356Z",
+      "measured_at_rs": "2026-12-27T18:08:01.007Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -3626,19 +3626,19 @@
     },
     {
       "surface": "microservice-boot-env",
-      "measured_at": "2026-12-27T14:32:11.483Z",
+      "measured_at": "2026-12-27T18:02:41.878Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:29.068Z",
+      "measured_at_py": "2026-12-27T18:05:13.305Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:39:58.816Z",
+      "measured_at_rs": "2026-12-27T18:08:02.708Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -3711,19 +3711,19 @@
     },
     {
       "surface": "message-key-provider",
-      "measured_at": "2026-12-27T14:32:12.549Z",
+      "measured_at": "2026-12-27T18:02:42.541Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:32.205Z",
+      "measured_at_py": "2026-12-27T18:05:15.456Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:01.549Z",
+      "measured_at_rs": "2026-12-27T18:08:04.406Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -3775,19 +3775,19 @@
     },
     {
       "surface": "secret-vault-reader",
-      "measured_at": "2026-12-27T14:32:14.352Z",
+      "measured_at": "2026-12-27T18:02:43.666Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:35:35.596Z",
+      "measured_at_py": "2026-12-27T18:05:17.927Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:03.982Z",
+      "measured_at_rs": "2026-12-27T18:08:05.940Z",
       "totals_rs": {
         "pass": 6,
         "fail": 0
@@ -3839,19 +3839,19 @@
     },
     {
       "surface": "boot-orchestration",
-      "measured_at": "2026-12-27T14:32:48.906Z",
+      "measured_at": "2026-12-27T18:03:15.641Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:36:23.098Z",
+      "measured_at_py": "2026-12-27T18:05:54.565Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:30.806Z",
+      "measured_at_rs": "2026-12-27T18:08:31.803Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -3924,19 +3924,19 @@
     },
     {
       "surface": "logger-format",
-      "measured_at": "2026-12-27T14:32:51.372Z",
+      "measured_at": "2026-12-27T18:03:17.969Z",
       "totals": {
         "pass": 15,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:36:58.810Z",
+      "measured_at_py": "2026-12-27T18:06:07.868Z",
       "totals_py": {
         "pass": 15,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:33.991Z",
+      "measured_at_rs": "2026-12-27T18:08:33.708Z",
       "totals_rs": {
         "pass": 15,
         "fail": 0
@@ -4051,19 +4051,19 @@
     },
     {
       "surface": "http-provenance",
-      "measured_at": "2026-12-27T14:31:48.117Z",
+      "measured_at": "2026-12-27T18:02:24.543Z",
       "totals": {
         "pass": 25,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:34:46.375Z",
+      "measured_at_py": "2026-12-27T18:04:44.099Z",
       "totals_py": {
         "pass": 25,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:36.626Z",
+      "measured_at_rs": "2026-12-27T18:08:35.755Z",
       "totals_rs": {
         "pass": 25,
         "fail": 0
@@ -4248,22 +4248,22 @@
     },
     {
       "surface": "entity-meta-derivation",
-      "measured_at": "2026-12-27T14:30:57.296Z",
+      "measured_at": "2026-12-27T18:01:33.163Z",
       "totals": {
         "pass": 66,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:18.123Z",
+      "measured_at_py": "2026-12-27T18:03:36.330Z",
       "totals_py": {
         "pass": 66,
         "fail": 0
       },
-      "measured_at_cs": "2026-12-27T14:38:21.873Z",
+      "measured_at_cs": "2026-12-27T18:06:54.202Z",
       "totals_cs": {
         "pass": 66,
         "fail": 0
       },
-      "measured_at_rs": "2026-12-27T14:40:41.922Z",
+      "measured_at_rs": "2026-12-27T18:08:40.215Z",
       "totals_rs": {
         "pass": 66,
         "fail": 0
@@ -4735,19 +4735,19 @@
     },
     {
       "surface": "schema-ddl-generation",
-      "measured_at": "2026-12-27T14:30:58.403Z",
+      "measured_at": "2026-12-27T18:01:34.041Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:22.162Z",
+      "measured_at_py": "2026-12-27T18:03:38.366Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:44.562Z",
+      "measured_at_rs": "2026-12-27T18:08:42.543Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -4813,19 +4813,19 @@
     },
     {
       "surface": "write-modes-runtime",
-      "measured_at": "2026-12-27T14:31:11.789Z",
+      "measured_at": "2026-12-27T18:01:47.396Z",
       "totals": {
         "pass": 13,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:40.206Z",
+      "measured_at_py": "2026-12-27T18:03:47.714Z",
       "totals_py": {
         "pass": 13,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:47.367Z",
+      "measured_at_rs": "2026-12-27T18:08:44.927Z",
       "totals_rs": {
         "pass": 13,
         "fail": 0
@@ -4926,19 +4926,19 @@
     },
     {
       "surface": "ref-display-joins",
-      "measured_at": "2026-12-27T14:31:13.007Z",
+      "measured_at": "2026-12-27T18:01:48.755Z",
       "totals": {
         "pass": 7,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:44.176Z",
+      "measured_at_py": "2026-12-27T18:03:50.404Z",
       "totals_py": {
         "pass": 7,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:50.270Z",
+      "measured_at_rs": "2026-12-27T18:08:46.945Z",
       "totals_rs": {
         "pass": 7,
         "fail": 0
@@ -4997,19 +4997,19 @@
     },
     {
       "surface": "iana-pair-validation",
-      "measured_at": "2026-12-27T14:31:14.350Z",
+      "measured_at": "2026-12-27T18:01:50.234Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:48.056Z",
+      "measured_at_py": "2026-12-27T18:03:52.810Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:52.652Z",
+      "measured_at_rs": "2026-12-27T18:08:48.975Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -5074,20 +5074,872 @@
       ]
     },
     {
+      "surface": "field-value-validation",
+      "measured_at": "2026-12-27T18:01:51.121Z",
+      "totals": {
+        "pass": 119,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-27T18:03:54.422Z",
+      "totals_py": {
+        "pass": 119,
+        "fail": 0
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "measured_at_rs": null,
+      "totals_rs": null,
+      "cases": [
+        {
+          "name": "field-value-validation/badge/array-value-all-in-vocab",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/badge/array-value-one-out",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/badge/scalar-in-vocab-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/badge/scalar-out-of-vocab-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/bigint/huge-wire-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/bigint/min-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/boolean/false-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/boolean/number-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/boolean/string-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/boolean/true-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/bigint-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/bool-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/canonical-string-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/exact-precision-boundary-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/exact-precision-min-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/junk-string-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/max-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/money-format-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/number-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/decimal/unsigned-negative-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/immutable-accepted-on-create",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/immutable-refused-on-partial",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/managed-columns-exempt",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/managed-present-empty-still-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/multi-issue-canonical-order",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/present-empty-string-nonnullable-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/present-null-nonnullable-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/present-null-nullable-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/required-missing-on-create",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/required-missing-skipped-on-partial",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/unknown-keys-ignored",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/write-once-first-write-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/write-once-frozen-with-existing-value",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/write-once-same-value-still-frozen",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/entity/write-once-without-existing-vacuous",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/color-hex-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/color-hex-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/date-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/date-nonexistent-calendar-day-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/datetime-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/datetime-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/dotted-glob-double-star-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/dotted-glob-wildcard-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/dotted-key-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/dotted-key-leading-dot-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/email-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/email-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/identifier-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/identifier-leading-separator-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/lang-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/lang-uppercase-root-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/nats-subject-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/nats-subject-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/nats-subject-wildcard-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/no-space-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/no-space-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/phone-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/phone-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/revive-interval-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/revive-interval-at-pin-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/revive-interval-junk-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/revive-offset-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/revive-offset-junk-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/revive-offset-until-pin-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/schedule-spec-below-min-interval",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/schedule-spec-cron-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/schedule-spec-every-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/schedule-spec-junk-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/sequence-pattern-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/sequence-pattern-broken-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/slug-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/slug-uppercase-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/snake-key-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/snake-key-uppercase-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/time-24h-overflow-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/time-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/url-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/format/url-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/bigint-wire-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/float-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/max-boundary-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/max-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/min-boundary-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/min-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/string-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/unsigned-negative-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/int/valid",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/additional-properties-checked",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/array-items-recursion-path",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/array-minitems",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/const-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/enum-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/format-email-in-schema",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/format-failure-suppresses-redundant-pattern",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/no-schema-passes-anything",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/numeric-exclusive-maximum",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/numeric-minimum",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/numeric-multiple-of",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/object-nested-property-path",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/object-required-missing",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/pattern-mismatch",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/root-type-mismatch-is-schema-mismatch",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/string-maxlength",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/string-minlength",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/json/valid-shape-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/expr-broken-pattern-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/expr-form-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/expr-number-step-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/expr-render-overflows-max-length",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/literal-string-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/non-uuid-string-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/uuid-object-select-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/seq/uuid-select-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/str/format-failure-suppresses-redundant-pattern",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/str/max-length-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/str/min-length-violation",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/str/non-string-refused",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/str/pattern-accepted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "field-value-validation/str/pattern-mismatch",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
       "surface": "sequence-runtime",
-      "measured_at": "2026-12-27T14:31:15.805Z",
+      "measured_at": "2026-12-27T18:01:52.630Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:51.962Z",
+      "measured_at_py": "2026-12-27T18:03:57.344Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:55.248Z",
+      "measured_at_rs": "2026-12-27T18:08:51.205Z",
       "totals_rs": {
         "pass": 9,
         "fail": 0
@@ -5160,19 +6012,19 @@
     },
     {
       "surface": "cache-runtime",
-      "measured_at": "2026-12-27T14:31:17.254Z",
+      "measured_at": "2026-12-27T18:01:54.116Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:56.434Z",
+      "measured_at_py": "2026-12-27T18:04:01.048Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:57.676Z",
+      "measured_at_rs": "2026-12-27T18:08:53.352Z",
       "totals_rs": {
         "pass": 8,
         "fail": 0
@@ -5238,19 +6090,19 @@
     },
     {
       "surface": "entity-authoring-parity",
-      "measured_at": "2026-12-27T14:31:19.843Z",
+      "measured_at": "2026-12-27T18:01:56.442Z",
       "totals": {
         "pass": 3,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:33:58.821Z",
+      "measured_at_py": "2026-12-27T18:04:03.430Z",
       "totals_py": {
         "pass": 3,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:38:34.416Z",
+      "measured_at_rs": "2026-12-27T18:07:03.282Z",
       "totals_rs": {
         "pass": 3,
         "fail": 0
@@ -5281,19 +6133,19 @@
     },
     {
       "surface": "dal-error-mapping",
-      "measured_at": "2026-12-27T14:32:52.533Z",
+      "measured_at": "2026-12-27T18:03:19.052Z",
       "totals": {
         "pass": 26,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:37:03.634Z",
+      "measured_at_py": "2026-12-27T18:06:10.393Z",
       "totals_py": {
         "pass": 26,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-27T14:40:39.130Z",
+      "measured_at_rs": "2026-12-27T18:08:38.036Z",
       "totals_rs": {
         "pass": 26,
         "fail": 0
@@ -5485,12 +6337,12 @@
     },
     {
       "surface": "fle-query-plane",
-      "measured_at": "2026-12-27T14:32:55.545Z",
+      "measured_at": "2026-12-27T18:03:21.741Z",
       "totals": {
         "pass": 24,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:37:08.448Z",
+      "measured_at_py": "2026-12-27T18:06:13.808Z",
       "totals_py": {
         "pass": 24,
         "fail": 0
@@ -5672,12 +6524,12 @@
     },
     {
       "surface": "fle-erasure",
-      "measured_at": "2026-12-27T14:32:57.493Z",
+      "measured_at": "2026-12-27T18:03:23.526Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-27T14:37:14.038Z",
+      "measured_at_py": "2026-12-27T18:06:17.340Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
