@@ -42,7 +42,7 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | logger-format | + | + |  | + |
 | http-provenance | + | + |  | + |
 | entity-meta-derivation | + | + | + | + |
-| schema-ddl-generation | + | - |  | + |
+| schema-ddl-generation | + | + |  | + |
 | write-modes-runtime | + | + |  | + |
 | ref-display-joins | + | + |  | + |
 | iana-pair-validation | + | + |  | + |
