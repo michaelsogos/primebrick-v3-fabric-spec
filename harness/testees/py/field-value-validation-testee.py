@@ -44,7 +44,10 @@ def materialize(desc):
     if k == "bigint":
         return int(v)
     if k == "number":
-        return v
+        # JS number — the non-bigint numeric type: materializes as float so
+        # the implementation can mirror typeof distinctions exactly (wire
+        # integers travel tagged-bigint and land as python int).
+        return float(v)
     if k == "string":
         return v
     if k == "bool":
