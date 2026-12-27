@@ -127,7 +127,9 @@ function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   // main checkout both resolve, the sibling path math holds at /ws depth.
   const testeeRepo = rel.split(sep)[0]!;
   const containerRepo = `/ws/${testeeRepo}`;
-  const args = ["run", "--rm", "-i", "--network", "host"];
+  const args = ["run", "--rm", "-i", "--network", "host",
+    "--name", `spec-harness-rs-${adapterId}-${process.pid}`,
+    "--label", "com.docker.compose.project=prime-bricks-specs"];
   // implementation repos the composite path-references — RS-W04 extended
   // the graph: core-rs now depends on primebrick-decimal-rs (the semantic
   // Decimal type of the extended value model) and the type-mapping testee
@@ -189,7 +191,9 @@ function csDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const testeeRepo = rel.split(sep)[0]!;
   const containerRepo = `/ws/${testeeRepo}`;
   const containerCsproj = `${containerRepo}/harness/testees/cs/PrimeBrick.FabricSpec.Testees.csproj`;
-  const args = ["run", "--rm", "-i", "--network", "host"];
+  const args = ["run", "--rm", "-i", "--network", "host",
+    "--name", `spec-harness-cs-${adapterId}-${process.pid}`,
+    "--label", "com.docker.compose.project=prime-bricks-specs"];
   // read-only source mounts — the lane repo and the implementation repos the
   // composite references. nuget-cache volume mirrors the chain invocations.
   // implementation repos the composite references — additive per surface:
@@ -250,7 +254,9 @@ function dockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   // :4229, dev PG :5432) resolve byte-identically without a single rewrite
   // or testee edit. Requires Docker Desktop ≥4.29ish (verified on 29.8);
   // on Linux docker it is native. Ledgered constraint of the docker target.
-  const args = ["run", "--rm", "-i", "--network", "host"];
+  const args = ["run", "--rm", "-i", "--network", "host",
+    "--name", `spec-harness-py-${adapterId}-${process.pid}`,
+    "--label", "com.docker.compose.project=prime-bricks-specs"];
   // lane-aware (CS-W01): the spec repo dir name is derived from the testee
   // path — lane worktrees (primebrick-v3-fabric-spec-<lane>) mount at their
   // own name so the computed container path actually exists inside.
