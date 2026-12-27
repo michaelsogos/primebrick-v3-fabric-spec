@@ -220,6 +220,7 @@ const RS_TESTEES: Record<string, string> = {
   "iana-pair-validation": "harness/testees/rs/iana-pair.rs",
   // RS-W41 — same doctrine: the 9/9 measurement exists before this line.
   "sequence-runtime": "harness/testees/rs/sequence.rs",
+  "cache-runtime": "harness/testees/rs/cache.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {

@@ -49,6 +49,8 @@ mod iana_pair_adapter;
 
 #[path = "../sequence.rs"]
 mod sequence_adapter;
+#[path = "../cache.rs"]
+mod cache_adapter;
 
 #[path = "../read-path.rs"]
 mod read_path_adapter;
@@ -197,6 +199,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "ref-display" => ref_display_adapter::execute(op, input),
         "iana-pair" => iana_pair_adapter::execute(op, input),
         "sequence" => sequence_adapter::execute(op, input),
+        "cache" => cache_adapter::execute(op, input),
         "read-path" => read_path_adapter::execute(op, input),
         "events" => events_adapter::execute(op, input),
         "schema-domain" => schema_domain_adapter::execute(op, input),
