@@ -211,6 +211,16 @@ const RS_TESTEES: Record<string, string> = {
   // exists before this line does, never the reverse (registration doctrine).
   "entity-meta-derivation": "harness/testees/rs/entity-meta-derivation.rs",
   "schema-ddl-generation": "harness/testees/rs/schema-ddl-generation.rs",
+  // RS-W38 — registered after the fact: the 13/13 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "write-modes-runtime": "harness/testees/rs/write-modes.rs",
+  // RS-W39 — same doctrine: the 7/7 measurement exists before this line.
+  "ref-display-joins": "harness/testees/rs/ref-display.rs",
+  // RS-W40 — same doctrine: the 8/8 measurement exists before this line.
+  "iana-pair-validation": "harness/testees/rs/iana-pair.rs",
+  // RS-W41 — same doctrine: the 9/9 measurement exists before this line.
+  "sequence-runtime": "harness/testees/rs/sequence.rs",
+  "cache-runtime": "harness/testees/rs/cache.rs",
 };
 
 const PY_TESTEES: Record<string, string> = {
