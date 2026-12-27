@@ -437,6 +437,17 @@
       }
     },
     {
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "spec_chapter": null,
+      "spec_version": null,
+      "golden": "golden/field-value-validation/vectors.json",
+      "golden_format_version": 1,
+      "counts": {
+        "cases": 119
+      }
+    },
+    {
       "surface": "sequence-runtime",
       "kind": "vector-corpus",
       "spec_chapter": null,

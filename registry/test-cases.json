@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 679,
+    "total": 798,
     "negative": 29
   },
   "cases": [
@@ -1924,6 +1924,720 @@
     {
       "name": "fabric-crypto/seal/with-sensitive-headers",
       "surface": "fabric-crypto",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/badge/array-value-all-in-vocab",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/badge/array-value-one-out",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/badge/scalar-in-vocab-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/badge/scalar-out-of-vocab-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/bigint/huge-wire-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/bigint/min-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/boolean/false-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/boolean/number-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/boolean/string-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/boolean/true-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/bigint-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/bool-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/canonical-string-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/exact-precision-boundary-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/exact-precision-min-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/junk-string-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/max-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/money-format-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/number-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/decimal/unsigned-negative-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/immutable-accepted-on-create",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/immutable-refused-on-partial",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/managed-columns-exempt",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/managed-present-empty-still-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/multi-issue-canonical-order",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/present-empty-string-nonnullable-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/present-null-nonnullable-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/present-null-nullable-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/required-missing-on-create",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/required-missing-skipped-on-partial",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/unknown-keys-ignored",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/write-once-first-write-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/write-once-frozen-with-existing-value",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/write-once-same-value-still-frozen",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/entity/write-once-without-existing-vacuous",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/color-hex-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/color-hex-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/date-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/date-nonexistent-calendar-day-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/datetime-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/datetime-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/dotted-glob-double-star-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/dotted-glob-wildcard-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/dotted-key-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/dotted-key-leading-dot-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/email-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/email-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/identifier-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/identifier-leading-separator-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/lang-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/lang-uppercase-root-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/nats-subject-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/nats-subject-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/nats-subject-wildcard-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/no-space-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/no-space-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/phone-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/phone-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/revive-interval-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/revive-interval-at-pin-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/revive-interval-junk-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/revive-offset-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/revive-offset-junk-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/revive-offset-until-pin-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/schedule-spec-below-min-interval",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/schedule-spec-cron-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/schedule-spec-every-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/schedule-spec-junk-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/sequence-pattern-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/sequence-pattern-broken-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/slug-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/slug-uppercase-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/snake-key-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/snake-key-uppercase-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/time-24h-overflow-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/time-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/url-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/format/url-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/bigint-wire-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/float-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/max-boundary-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/max-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/min-boundary-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/min-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/string-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/unsigned-negative-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/int/valid",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/additional-properties-checked",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/array-items-recursion-path",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/array-minitems",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/const-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/enum-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/format-email-in-schema",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/format-failure-suppresses-redundant-pattern",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/no-schema-passes-anything",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/numeric-exclusive-maximum",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/numeric-minimum",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/numeric-multiple-of",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/object-nested-property-path",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/object-required-missing",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/pattern-mismatch",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/root-type-mismatch-is-schema-mismatch",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/string-maxlength",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/string-minlength",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/json/valid-shape-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/expr-broken-pattern-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/expr-form-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/expr-number-step-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/expr-render-overflows-max-length",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/literal-string-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/non-uuid-string-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/uuid-object-select-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/seq/uuid-select-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/str/format-failure-suppresses-redundant-pattern",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/str/max-length-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/str/min-length-violation",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/str/non-string-refused",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/str/pattern-accepted",
+      "surface": "field-value-validation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "field-value-validation/str/pattern-mismatch",
+      "surface": "field-value-validation",
       "kind": "vector-corpus",
       "negative": false
     },

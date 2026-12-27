@@ -124,6 +124,10 @@
       "verdict": "green",
       "note": "validation port wave landed: python machinery green — 8/8 fresh conformance measurement inside the rs conformance-box 2026-12-26 (py-lane sweep evidence, verified in RS-W38 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
     },
+    "field-value-validation": {
+      "verdict": "designed-red",
+      "note": "W-VALID.1 contract created 2026-12-27: 119-case extraction of the reference checkEntityFields/checkFieldValue/jsonSchemaCheck machine (type coherence, format vocabulary, numeric exactness, json_schema embedding, sequence directives, immutable/write_once). The python port of the value-level machine does not exist yet — the W-IANA subset covers presence/required only. Expectation flip lands with the wave."
+    },
     "sequence-runtime": {
       "verdict": "green",
       "note": "sequence port wave landed: python machinery green — 9/9 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
