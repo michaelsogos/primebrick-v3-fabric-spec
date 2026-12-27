@@ -5172,64 +5172,67 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-27T12:14:29.131Z",
+      "totals_rs": {
+        "pass": 8,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "cache-runtime/conflict/guarded-write-evicts-key",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/failure/cache-down-read-falls-through",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/failure/cache-down-write-succeeds",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/read/hit-serves-cached-truth",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/read/miss-populates-cache",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/read/non-cached-entity-passes-through",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/write/add-never-invalidates",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "cache-runtime/write/update-invalidates-prefix",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },

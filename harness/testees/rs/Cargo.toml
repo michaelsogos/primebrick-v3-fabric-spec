@@ -39,6 +39,11 @@ futures-util = "=0.3.34"
 umya-spreadsheet = "=4.0.0-beta.1"
 jiff = { version = "=1.0.3", features = ["tzdb-bundle-always"] }
 
+# RS-W42 adapter — the cache fixture owns raw redis access for arrange/
+# projection (keys/flushdb/get), mirroring the python testee; the pin mirrors
+# the product register ratification (same exact version+features, zero drift).
+redis = { version = "=1.8.5", default-features = false, features = ["tokio-comp"] }
+
 [[bin]]
 name = "rs-testee"
 path = "src/main.rs"
