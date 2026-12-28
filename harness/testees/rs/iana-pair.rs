@@ -98,7 +98,9 @@ fn execute_scenario(input: &Value) -> Result<Value, String> {
         .ok_or("scenario op.entity is not an object")?;
 
     // ── core level — the raw predicate outcome. ─────────────────────────
-    let issues = check_entity_fields(&meta, entity_obj, partial);
+    let issues = check_entity_fields(&meta, entity_obj, partial, None, &|name: &str| {
+        jiff::tz::TimeZone::get(name).is_ok()
+    });
     let issues_wire: Vec<Value> = issues
         .iter()
         .map(primebrick_core::field_validation::FieldIssue::to_wire)
