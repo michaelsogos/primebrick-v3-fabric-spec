@@ -6581,71 +6581,74 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-28T21:14:31.256Z",
+      "totals_rs": {
+        "pass": 9,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "fle-erasure/obliviate/absent-row-noop",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/obliviate/happy-path",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/obliviate/multi-target-batch",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/obliviate/no-key-noop",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/obliviate/repeat-key-guard",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/obliviate/soft-deleted-target",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/read-after-erasure/absence-contrast",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/write-after-erasure/plaintext-allowed",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "fle-erasure/write-after-erasure/refused-secured",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     }
