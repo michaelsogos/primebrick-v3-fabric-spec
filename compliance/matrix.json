@@ -4782,10 +4782,10 @@
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:40:12.213Z",
+      "measured_at_py": "2026-12-28T21:50:16.662Z",
       "totals_py": {
-        "pass": 0,
-        "fail": 8
+        "pass": 8,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4798,56 +4798,56 @@
         {
           "name": "schema-ddl-generation/create/audit-trail-artifact",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/defaults-family",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/field-secured-pii-extension",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/foreign-keys-inline",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/indexes-class-and-column",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/partition-retention-partman",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/plain-columns-type-inventory",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         },
         {
           "name": "schema-ddl-generation/create/unique-singles-and-groups",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": true
         }
