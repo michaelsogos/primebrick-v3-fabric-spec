@@ -15,10 +15,15 @@ if sys.stdin.encoding and sys.stdin.encoding.lower() != "utf-8":
     sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 
 _IMPL_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-dal-py" / "src"
-if not (_IMPL_SRC / "primebrick_dal").exists():
-    print(f"testee fatal: implementation source not found at {_IMPL_SRC}", file=sys.stderr)
-    sys.exit(2)
-sys.path.insert(0, str(_IMPL_SRC))
+# dal → core dependency is architectural (wire concerns live in core-py):
+# the seq-bound derivation pulls sequence_bound_uuid → primebrick_core.sequence
+# — same sibling-path pattern as authoring-parity/config-resolution testees.
+_CORE_SRC = Path(__file__).resolve().parents[4] / "primebrick-v3-core-py" / "src"
+for src, probe in ((_IMPL_SRC, "primebrick_dal"), (_CORE_SRC, "primebrick_core")):
+    if not (src / probe).exists():
+        print(f"testee fatal: implementation source not found at {src}", file=sys.stderr)
+        sys.exit(2)
+    sys.path.insert(0, str(src))
 
 # The merge machinery under test — the W1 surface closing the circular
 # entity-meta measurement. Absent module = the RED this wave exists to close.
@@ -83,6 +88,28 @@ def fixture_entity(key: str):
                 Column("anonymized_at", "timestamptz", nullable=True, write_once=True),
             ),
             domain_columns=("name", "note", "secret_note", "hot_note"),
+        )
+    if key == "merge_seq":
+        return EntityDecl(
+            entity_class="MergeSeqEntity",
+            table="merge_seq_items",
+            schema="fixture",
+            columns=(
+                Column("id", "bigint", key=True),
+                Column("uuid", "text", unique=True, nullable=False),
+                Column("name", "varchar", length=120, nullable=False),
+                # the sequence-bound column — mirror of the TS fixture's
+                # @SequenceField({pattern, step 1n, start 1n}) @Column varchar(30)
+                Column("doc_number", "varchar", length=30, nullable=True, sequence={"pattern": "INV-{seq:5}", "step": 1, "start": 1}),
+                Column("created_at", "timestamptz", nullable=False, audit="created_at"),
+                Column("created_by", "text", nullable=False, audit="created_by"),
+                Column("updated_at", "timestamptz", nullable=False, audit="updated_at"),
+                Column("updated_by", "text", nullable=False, audit="updated_by"),
+                Column("version", "int4", nullable=False, audit="version"),
+                Column("deleted_at", "timestamptz", nullable=True, deletable="deleted_at"),
+                Column("deleted_by", "text", nullable=True, deletable="deleted_by"),
+            ),
+            domain_columns=("name", "doc_number"),
         )
     raise RuntimeError(f"unknown fixture entity {key}")
 

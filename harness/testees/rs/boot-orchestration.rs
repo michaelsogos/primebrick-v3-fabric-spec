@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use futures_util::StreamExt;
 use primebrick_core::{OrderedObject, Value};
-use primebrick_sdk::nats_events::{MessageKeyMaterial, MessageKeyProvider};
+use primebrick_sdk::message_key_provider::{MESSAGE_KEY_PART_A, MessageKeyMaterial, MessageKeyProvider};
 use primebrick_sdk::service_registrar::{
     decode_inbound_message, encode_outbound_message,
 };
@@ -113,15 +113,22 @@ async fn ensure_wiring(nc: &async_nats::Client) -> Result<&'static Wiring, Strin
     }
     // the driver decodes frames sealed with EITHER generation — exactly like
     // a live BE inside the retained key window.
-    let mut provider = MessageKeyProvider::new();
-    provider.refresh(Some(&MessageKeyMaterial {
-        generation: Some(1),
-        generations: vec![
-            (1, FIXTURE_PART_B.to_string()),
-            (2, FIXTURE_PART_B_GEN2.to_string()),
-        ],
-    }));
-    let provider = Arc::new(provider);
+    let provider = MessageKeyProvider::new(
+        Box::new(|| {
+            Box::pin(async {
+                Some(MessageKeyMaterial {
+                    generation: 1,
+                    generations: vec![
+            ("1".to_string(), FIXTURE_PART_B.to_string()),
+            ("2".to_string(), FIXTURE_PART_B_GEN2.to_string()),
+                    ],
+                })
+            })
+        }),
+        MESSAGE_KEY_PART_A,
+        std::time::Duration::from_millis(500),
+    );
+    provider.refresh().await;
     let buffer: Arc<Mutex<Vec<CapturedFrame>>> = Arc::new(Mutex::new(Vec::new()));
     for subject in [
         "service.register",

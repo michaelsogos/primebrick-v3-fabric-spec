@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use futures_util::StreamExt;
 use primebrick_core::{OrderedObject, Value};
-use primebrick_sdk::nats_events::{MessageKeyMaterial, MessageKeyProvider};
+use primebrick_sdk::message_key_provider::{MESSAGE_KEY_PART_A, MessageKeyMaterial, MessageKeyProvider};
 use primebrick_sdk::service_registrar::{
     SERVICE_SUBJECT_GATEWAY_ONLINE, SERVICE_SUBJECT_HEARTBEAT, SERVICE_SUBJECT_REGISTER,
     SERVICE_SUBJECT_UNREGISTER, ServiceRegistrar, encode_outbound_message,
@@ -175,15 +175,21 @@ async fn execute_scenario(input: &Value) -> Result<Value, String> {
     let nc = async_nats::connect(&url)
         .await
         .map_err(|e| format!("nats connect {url}: {e}"))?;
-    let material = MessageKeyMaterial {
-        generation: Some(1),
-        generations: vec![(1, FIXTURE_PART_B.to_string())],
-    };
-    let provider = Arc::new({
-        let mut p = MessageKeyProvider::new();
-        p.refresh(Some(&material));
-        p
-    });
+    let provider = MessageKeyProvider::new(
+        Box::new(|| {
+            Box::pin(async {
+                Some(MessageKeyMaterial {
+                    generation: 1,
+                    generations: vec![
+            ("1".to_string(), FIXTURE_PART_B.to_string()),
+                    ],
+                })
+            })
+        }),
+        MESSAGE_KEY_PART_A,
+        std::time::Duration::from_millis(500),
+    );
+    provider.refresh().await;
     let capture = wire_fixture(&nc, &provider).await?;
 
     let outcome = execute_op(input, &nc, &provider, &capture).await;
