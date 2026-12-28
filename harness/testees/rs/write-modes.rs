@@ -409,11 +409,11 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
         }
 
         let outcome = match kind {
-            "add" => match execute_add(client, &meta, &payload, &actor).await {
+            "add" => match execute_add(client, &meta, &payload, &actor, None).await {
                 Ok(raw) => Outcome::Rows(raw),
                 Err(e) => Outcome::DalThrown(e),
             },
-            "update" => match execute_update(client, &meta, &payload, &actor).await {
+            "update" => match execute_update(client, &meta, &payload, &actor, None).await {
                 Ok(raw) => Outcome::Rows(raw),
                 Err(e) => Outcome::DalThrown(e),
             },

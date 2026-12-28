@@ -214,6 +214,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W52 — registered after the fact: the 119/119 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "field-value-validation": "harness/testees/rs/field-value-validation.rs",
+  // RS-W53 — registered after the fact: the 9/9 harness measurement on
+  // live PG exists before this line does, never the reverse.
+  "fle-erasure": "harness/testees/rs/fle-erasure.rs",
   "schema-ddl-generation": "harness/testees/rs/schema-ddl-generation.rs",
   // RS-W38 — registered after the fact: the 13/13 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
