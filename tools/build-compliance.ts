@@ -338,6 +338,55 @@ if (!emitOnly) {
     const report = JSON.parse(readFileSync(out, "utf8"));
     console.log(`  ${surface} [rs]: PASS ${report.totals.pass} FAIL ${report.totals.fail}`);
   }
+
+  // ── surface-alerts clearing (W-ALARM.3, ratified design): this run measured
+  // the CURRENT golden corpus by construction, so a zero-fail report written
+  // in this pass is fresh evidence of alignment. An awaiting entry clears only
+  // when EVERY language (py/cs/rs) is green-or-not-owed — designed-red never
+  // clears (the ratification covered the cases that existed when written,
+  // never the evolved corpus). Green requires the full canonical census
+  // measured — a short-count green would be a lie.
+  try {
+    const alertsPath = "registry/surface-alerts.json";
+    if (existsSync(alertsPath)) {
+      const { applyMeasurements } = await import("./lib/surface-alerts.ts");
+      const alerts = JSON.parse(readFileSync(alertsPath, "utf8"));
+      const expectations = existsSync("registry/expectations.json")
+        ? JSON.parse(readFileSync("registry/expectations.json", "utf8"))
+        : { languages: { py: { surfaces: {} }, cs: { surfaces: {} }, rs: { surfaces: {} } } };
+      const registryCases = JSON.parse(readFileSync("registry/test-cases.json", "utf8")) as { cases: { surface: string }[] };
+      const census = new Map<string, number>();
+      for (const c of registryCases.cases) census.set(c.surface, (census.get(c.surface) ?? 0) + 1);
+      const green: Record<string, string[]> = {};
+      const langTables: [string, Record<string, string>][] = [
+        ["py", PY_TESTEES],
+        ["cs", CS_TESTEES],
+        ["rs", RS_TESTEES],
+      ];
+      for (const [lang, table] of langTables) {
+        for (const surface of Object.keys(table)) {
+          const p = `${OUT_DIR}/${surface}.${lang}.json`;
+          if (!existsSync(p)) continue;
+          const rep = JSON.parse(readFileSync(p, "utf8")) as { totals: { pass: number; fail: number } };
+          const total = census.get(surface) ?? 0;
+          if (rep.totals.fail === 0 && rep.totals.pass === total && total > 0) {
+            if (!green[surface]) green[surface] = [];
+            green[surface].push(lang);
+          }
+        }
+      }
+      const next = applyMeasurements({ alerts, green, languages: ["py", "cs", "rs"], expectations, now: new Date().toISOString() });
+      const newlyAligned = next.alerts.filter(
+        (a: { status: string; surface: string }, i: number) => a.status === "aligned" && alerts.alerts[i]?.status === "awaiting-alignment",
+      );
+      if (newlyAligned.length > 0 || JSON.stringify(next) !== JSON.stringify(alerts)) {
+        writeFileSync(alertsPath, `${JSON.stringify(next, null, 2)}\n`);
+        for (const a of newlyAligned) console.log(`  surface-alerts: ${a.surface} ALIGNED — measured green/not-owed across py/cs/rs on the current corpus`);
+      }
+    }
+  } catch (e) {
+    console.warn(`  surface-alerts clearing failed (the matrix emission is unaffected) — ${String(e).slice(0, 160)}`);
+  }
 }
 
 // ── phase 2: deterministic emission from the reports ────────────────────────

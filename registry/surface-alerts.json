@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "semantics": "Machine-maintained conformance-drift alarm registry (W-ALARM.3). Entries are born when extraction drift regenerates a surface's golden corpus, refresh on re-drift (never duplicate), and clear to aligned only when the fresh compliance matrix measures the surface green for every language (py/cs/rs) or the language carries a ratified not-owed expectation. designed-red NEVER clears \u2014 the ratification covered the cases that existed when written, never the evolved corpus. overrides records every --force-drift-acknowledged release \u2014 a human act, visible forever, never silent. NEVER hand-edited: written only by tools/lib/surface-alerts.ts consumers (check-extraction-diff, build-compliance, release-chain).",
+  "alerts": [],
+  "overrides": []
+}

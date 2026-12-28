@@ -22,7 +22,7 @@ const MATRIX_JSON = "compliance/matrix.json";
 
 // Python conformance expectations derive from TWO independent canonical
 // sources, never hardcoded in this spec (W1 governance evolution 2026-12-16):
-//   registry/python-expectations.json — the DECLARED verdict per measured
+//   registry/expectations.json (languages.py) — the DECLARED verdict per measured
 //     surface: green (every case passes) or designed-red (the tribunal must
 //     still condemn — implementation is a ratified pending wave; the note
 //     carries the wave). A designed-red surface going all-green fails this
@@ -32,7 +32,7 @@ const MATRIX_JSON = "compliance/matrix.json";
 //     against the golden corpora by golden-format.spec.ts.
 // Hardcoding either here would duplicate truth and drift silently.
 interface PyExpectation { verdict: "green" | "designed-red"; note?: string }
-const PY_EXPECTATIONS = (JSON.parse(readFileSync("registry/python-expectations.json", "utf8")) as { surfaces: Record<string, PyExpectation> }).surfaces;
+const PY_EXPECTATIONS = (JSON.parse(readFileSync("registry/expectations.json", "utf8")) as { languages: { py: { surfaces: Record<string, PyExpectation> } } }).languages.py.surfaces;
 // census source: registry/test-cases.json — the canonical logical census,
 // machine-generated from the golden corpora with harness semantics baked in
 // (crypto open-roundtrip replays count as logical cases; snapshot surfaces
@@ -251,7 +251,7 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       if (PY_DESIGNED_RED_SURFACES.has(surface)) {
         // the tribunal MUST still be condemning — when the implementation wave
         // lands, fail hits 0, this assertion fails, and the expectation flip in
-        // registry/python-expectations.json becomes the governance record of the landing
+        // registry/expectations.json becomes the governance record of the landing
         expect(raw.totals_py, `${surface} designed-red must carry totals_py`).not.toBeNull();
         expect(raw.totals_py!.fail, `${surface} designed-red must still condemn (fail >= 1) — if the wave landed, flip the expectation`).toBeGreaterThanOrEqual(1);
         expect(raw.totals_py!.pass + raw.totals_py!.fail, `${surface} measured cases must equal the canonical census`).toBe(count);

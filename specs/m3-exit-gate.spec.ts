@@ -21,7 +21,7 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     // surface is harness-executed for the reference; hardcoding the list here
     // duplicated truth and silently lagged the surface census (W1 governance)
     const green = (JSON.parse(readFileSync("spec/manifest.json", "utf8")).surfaces as { surface: string }[]).map((s) => s.surface);
-    const PY_EXPECT = (JSON.parse(readFileSync("registry/python-expectations.json", "utf8")) as { surfaces: Record<string, { verdict: string }> }).surfaces;
+    const PY_EXPECT = (JSON.parse(readFileSync("registry/expectations.json", "utf8")) as { languages: { py: { surfaces: Record<string, { verdict: string }> } } }).languages.py.surfaces;
     const bySurface = new Map(matrix.surfaces.map((s: any) => [s.surface, s]));
     for (const surface of green) {
       const s: any = bySurface.get(surface);
