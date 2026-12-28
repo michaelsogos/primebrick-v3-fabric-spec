@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 798,
+    "total": 804,
     "negative": 29
   },
   "cases": [
@@ -1509,6 +1509,42 @@
     },
     {
       "name": "entity-meta-merge/merge/secured-hot-declared",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/seq-bound-derived",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/seq-format-authored-throws",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/seq-identity-authored-throws",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/seq-surface-config-merges",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/seq-without-binding-throws",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/system-generated-authored-throws",
       "surface": "entity-meta-merge",
       "kind": "vector-corpus",
       "negative": false

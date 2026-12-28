@@ -104,6 +104,48 @@ pub struct MergeSecuredEntity {
     pub anonymized_at: Option<primebrick_dal_pg::time::OffsetDateTime>,
 }
 
+/// merge_seq — the seq-bound family: `doc_number` carries the @SequenceField
+/// binding, so the merge derives format:"sequence" + system_generated +
+/// seq.uuid/seq.name (`<table>.<field>`, deterministic uuid) and refuses every
+/// hand-authored restatement. Mirrors MergeSeqEntity in
+/// tools/meta-merge-fixture.ts.
+#[allow(dead_code)]
+#[entity(table = "merge_seq_items", schema = "fixture")]
+pub struct MergeSeqEntity {
+    #[key]
+    #[column(pg_type = "bigint")]
+    pub id: i64,
+    #[unique]
+    #[column(pg_type = "text")]
+    pub uuid: String,
+    #[column(pg_type = "varchar", length = 120)]
+    pub name: String,
+    #[sequence_field(pattern = "INV-{seq:5}", step = 1, start = 1)]
+    #[column(pg_type = "varchar", length = 30)]
+    pub doc_number: Option<String>,
+    #[audit_field("created_at")]
+    #[column(pg_type = "timestamptz")]
+    pub created_at: primebrick_dal_pg::time::OffsetDateTime,
+    #[audit_field("created_by")]
+    #[column(pg_type = "text")]
+    pub created_by: String,
+    #[audit_field("updated_at")]
+    #[column(pg_type = "timestamptz")]
+    pub updated_at: primebrick_dal_pg::time::OffsetDateTime,
+    #[audit_field("updated_by")]
+    #[column(pg_type = "text")]
+    pub updated_by: String,
+    #[audit_field("version")]
+    #[column(pg_type = "int4")]
+    pub version: i32,
+    #[deletable_field("deleted_at")]
+    #[column(pg_type = "timestamptz")]
+    pub deleted_at: Option<primebrick_dal_pg::time::OffsetDateTime>,
+    #[deletable_field("deleted_by")]
+    #[column(pg_type = "text")]
+    pub deleted_by: Option<String>,
+}
+
 fn obj_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     v.as_object().and_then(|o| o.get(key))
 }
@@ -116,6 +158,7 @@ pub fn execute(op: &str, input: &Value) -> Result<Value, String> {
             let entity_meta = match entity_key {
                 "merge_item" => &MergeItemEntity::META,
                 "merge_secured" => &MergeSecuredEntity::META,
+                "merge_seq" => &MergeSeqEntity::META,
                 other => return Err(format!("unknown fixture entity {other}")),
             };
             let outcome = match with_column_constraints(&authored, entity_meta) {
