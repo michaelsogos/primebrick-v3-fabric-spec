@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use futures_util::StreamExt;
 use primebrick_core::{OrderedObject, Value};
 use primebrick_sdk::config_loader::{ConfigLoader, ConfigRepositoryPort, ConfigRow};
-use primebrick_sdk::nats_events::{MessageKeyMaterial, MessageKeyProvider};
+use primebrick_sdk::message_key_provider::{MESSAGE_KEY_PART_A, MessageKeyMaterial, MessageKeyProvider};
 use primebrick_sdk::service_registrar::{decode_inbound_message, encode_outbound_message};
 use primebrick_sdk::shared_config::{
     CONFIG_CHANGED_SUBJECT, SHARED_CONFIG_SUBJECT, fetch_shared_config, subscribe_config_changed,
@@ -262,15 +262,19 @@ async fn connect_fixture() -> Result<(async_nats::Client, Arc<MessageKeyProvider
     let nc = async_nats::connect(&url)
         .await
         .map_err(|e| format!("nats connect {url}: {e}"))?;
-    let material = MessageKeyMaterial {
-        generation: Some(1),
-        generations: vec![(1, FIXTURE_PART_B.to_string())],
-    };
-    let provider = Arc::new({
-        let mut p = MessageKeyProvider::new();
-        p.refresh(Some(&material));
-        p
-    });
+    let provider = MessageKeyProvider::new(
+        Box::new(|| {
+            Box::pin(async {
+                Some(MessageKeyMaterial {
+                    generation: 1,
+                    generations: vec![("1".to_string(), FIXTURE_PART_B.to_string())],
+                })
+            })
+        }),
+        MESSAGE_KEY_PART_A,
+        std::time::Duration::from_millis(500),
+    );
+    provider.refresh().await;
     Ok((nc, provider))
 }
 
