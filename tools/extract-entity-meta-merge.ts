@@ -174,6 +174,113 @@ const CASES: { id: string; scenario: MergeScenario }[] = [
       },
     },
   },
+  // ── W-SEQDER.1 — the sequence-binding merge contract. The fixture carries
+  // a @SequenceField-bound varchar column (doc_number, pattern INV-{seq:5}).
+  // derived: the column declared bare (label/type/order) — the merge serves
+  // format:"sequence" + system_generated:true + seq.uuid/seq.name deterministic
+  // (column-constraints.ts:185-194), never authored.
+  {
+    id: "merge/seq-bound-derived",
+    scenario: {
+      entity: "merge_seq",
+      authored: {
+        entity: "merge_seq",
+        translation_key: "merge_seq",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_seq.fields.name", type: "text", order: 10 },
+          { key: "doc_number", label_key: "fixture.entities.merge_seq.fields.doc_number", type: "text", order: 20 },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
+  // surface-config half merges under the derived identity: authored
+  // modes/default_mode/allow_create survive, uuid/name arrive from the binding.
+  {
+    id: "merge/seq-surface-config-merges",
+    scenario: {
+      entity: "merge_seq",
+      authored: {
+        entity: "merge_seq",
+        translation_key: "merge_seq",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_seq.fields.name", type: "text", order: 10 },
+          { key: "doc_number", label_key: "fixture.entities.merge_seq.fields.doc_number", type: "text", order: 20, seq: { modes: ["select"], default_mode: "select", allow_create: false } },
+        ],
+      },
+    },
+  },
+  // format authored on the bound column — construction error byte-exact.
+  {
+    id: "merge/seq-format-authored-throws",
+    scenario: {
+      entity: "merge_seq",
+      authored: {
+        entity: "merge_seq",
+        translation_key: "merge_seq",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "doc_number", label_key: "fixture.entities.merge_seq.fields.doc_number", type: "text", order: 20, format: "sequence" },
+        ],
+      },
+    },
+  },
+  // seq.uuid/seq.name authored — the binding owns them, construction error.
+  {
+    id: "merge/seq-identity-authored-throws",
+    scenario: {
+      entity: "merge_seq",
+      authored: {
+        entity: "merge_seq",
+        translation_key: "merge_seq",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "doc_number", label_key: "fixture.entities.merge_seq.fields.doc_number", type: "text", order: 20, seq: { uuid: "00000000-0000-5000-8000-000000000000" } },
+        ],
+      },
+    },
+  },
+  // format:"sequence" authored on a NON-bound column (merge_item.name) —
+  // the class owns the binding, construction error.
+  {
+    id: "merge/seq-without-binding-throws",
+    scenario: {
+      entity: "merge_item",
+      authored: {
+        ...FRAG.basic(),
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_item.fields.name", type: "text", order: 10, format: "sequence" },
+        ],
+      },
+    },
+  },
+  // system_generated authored — derived from the binding, never by hand.
+  {
+    id: "merge/system-generated-authored-throws",
+    scenario: {
+      entity: "merge_seq",
+      authored: {
+        entity: "merge_seq",
+        translation_key: "merge_seq",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "doc_number", label_key: "fixture.entities.merge_seq.fields.doc_number", type: "text", order: 20, system_generated: true },
+        ],
+      },
+    },
+  },
 ];
 
 const out: { id: string; input: unknown; outcome: unknown }[] = [];
