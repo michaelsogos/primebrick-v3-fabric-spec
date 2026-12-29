@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 804,
+    "total": 805,
     "negative": 29
   },
   "cases": [
@@ -1479,6 +1479,12 @@
     },
     {
       "name": "entity-meta-merge/merge/order-rearranged",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/ref-depends-on-preserved",
       "surface": "entity-meta-merge",
       "kind": "vector-corpus",
       "negative": false

@@ -279,7 +279,7 @@
    "golden": "golden/entity-meta-merge/vectors.json",
    "golden_format_version": 1,
    "counts": {
-    "cases": 16
+    "cases": 17
    }
   },
   {
