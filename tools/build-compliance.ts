@@ -220,6 +220,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W54 — same doctrine: the 24/24 harness measurement on live PG
   // exists before this line does, never the reverse.
   "fle-query-plane": "harness/testees/rs/fle-query-plane.rs",
+  // RS-W55 — same doctrine: the 11/11 harness measurement exists before
+  // this line does, never the reverse.
+  "http-crud": "harness/testees/rs/http-crud.rs",
   "schema-ddl-generation": "harness/testees/rs/schema-ddl-generation.rs",
   // RS-W38 — registered after the fact: the 13/13 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
