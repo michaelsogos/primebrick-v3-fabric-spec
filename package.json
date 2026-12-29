@@ -13,6 +13,7 @@
     "extract:sql": "bun tools/extract-sql.ts",
     "extract:http": "bun tools/extract-http.ts",
     "extract:migrations": "bun tools/extract-migrations.ts",
+    "extract:schema-diff-evolution": "bun tools/extract-schema-diff-evolution.ts",
     "extract:meta": "bun tools/extract-meta.ts",
     "check:extraction": "bun tools/check-extraction-diff.ts",
     "build": "bun tools/check-extraction-diff.ts",

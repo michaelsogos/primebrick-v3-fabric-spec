@@ -114,6 +114,10 @@
           "verdict": "green",
           "note": "W-DDL landed 2026-12-27: python schema-diff pipeline ported byte-exact (snapshot, compare, emitter incl. rename heuristics) \u2014 8/8 tribunal green post-merge, compliance:update governed measurement. Expectation flip IS the governance record of the landing, per the W-DERIV.1 precedent."
         },
+        "schema-diff-evolution": {
+          "verdict": "green",
+          "note": "wave feat-schema-diff-evolution-plane landed: the evolution-plane golden (add-column/drift/rename-heuristics ladder vs synthetic non-empty database) extracted reference-side, python port measured 12/12 byte-exact at first measurement — the port preceded the contract and was already conforming. cs/rs mirrors written, foreign lanes measure in their conformance boxes per the cross-lane protocol."
+        },
         "write-modes-runtime": {
           "verdict": "green",
           "note": "writeMode port wave landed: python machinery green \u2014 13/13 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."

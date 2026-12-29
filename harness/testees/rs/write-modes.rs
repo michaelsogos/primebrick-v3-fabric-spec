@@ -429,11 +429,12 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
             }
             "svc-list" | "svc-get" => {
                 // the COMPOSED level — exactly how bricks obtain their service.
+                let actor_supplied = actor.clone();
                 let service = make_entity_service(
                     client,
                     &WriteModeItemEntity::META,
                     wm_item_meta(),
-                    &actor,
+                    move || actor_supplied.clone(),
                     None,
                 );
                 match service {

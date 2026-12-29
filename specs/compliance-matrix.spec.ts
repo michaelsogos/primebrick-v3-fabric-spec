@@ -102,20 +102,20 @@ describe("matrix artifacts — exist, machine-generated, schema-valid", () => {
 });
 
 describe("the OTel table — rows are surfaces, columns are languages", () => {
-  test("matrix.md table carries exactly the 37 surfaces as rows and ts/py/cs/rs as columns (W37: schema-ddl-generation joined)", () => {
+  test("matrix.md table carries exactly the 38 surfaces as rows and ts/py/cs/rs as columns (wave schema-diff-evolution-plane: the evolution surface joined)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation", "schema-diff-evolution"]) {
       expect(md.includes(surface), `matrix.md missing row ${surface}`).toBe(true);
     }
     const headerLine = md.split("\n").find((l) => l.includes("ts") && l.includes("py") && l.includes("cs") && l.includes("rs") && l.includes("|"));
     expect(headerLine, "matrix.md missing language column header").toBeTruthy();
   });
 
-  test("ts column is + exactly on the thirty-seven harness-executed surfaces (W37: schema-ddl-generation joined)", () => {
+  test("ts column is + exactly on the thirty-eight harness-executed surfaces (wave schema-diff-evolution-plane: the evolution surface joined)", () => {
     const md = readFileSync(MATRIX_MD, "utf8");
     const rows = md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---") && !/^\|\s*surface/i.test(l));
     const rowOf = (surface: string) => rows.find((l) => l.includes(surface));
-    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation"]) {
+    for (const surface of ["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "http-crud", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation", "schema-diff-evolution"]) {
       const row = rowOf(surface);
       expect(row, `missing row ${surface}`).toBeTruthy();
       // the ts cell (first cell after the surface name) carries +

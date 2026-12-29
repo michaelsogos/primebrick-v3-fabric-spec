@@ -276,6 +276,7 @@ fn dal_rethrow(err: primebrick_dal_pg::executor::DalError) -> primebrick_sdk::rp
         type_name: err.js_name.unwrap_or("Error").to_string(),
         message: err.message.clone(),
         internal_code: err.code.map(str::to_string),
+        detail: err.detail.clone().map(primebrick_core::Value::Str),
         status: None,
     })
 }

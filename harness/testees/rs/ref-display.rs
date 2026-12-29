@@ -407,17 +407,17 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
                 client,
                 &RefCustomerEntity::META,
                 customer_meta(),
-                RD_ACTOR,
+                || RD_ACTOR.to_string(),
                 Some("${ragione_sociale} (${codice})"),
             )?;
             make_entity_service(
                 client,
                 &RefCarrierEntity::META,
                 carrier_meta(),
-                RD_ACTOR,
+                || RD_ACTOR.to_string(),
                 Some("${label}"),
             )?;
-            make_entity_service(client, &RefOrderEntity::META, order_meta(), RD_ACTOR, None)
+            make_entity_service(client, &RefOrderEntity::META, order_meta(), || RD_ACTOR.to_string(), None)
         })();
 
         let outcome = match construction {
