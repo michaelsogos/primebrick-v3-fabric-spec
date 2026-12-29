@@ -31,6 +31,8 @@ mod fle_mesh_crypto_adapter;
 mod fle_erasure_adapter;
 #[path = "../fle-query-plane.rs"]
 mod fle_query_plane_adapter;
+#[path = "../http-crud.rs"]
+mod http_crud_adapter;
 #[path = "../type-mapping.rs"]
 mod type_mapping_adapter;
 
@@ -204,6 +206,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "fle-mesh-crypto" => fle_mesh_crypto_adapter::execute(op, input),
         "fle-erasure" => fle_erasure_adapter::execute(op, input),
         "fle-query-plane" => fle_query_plane_adapter::execute(op, input),
+        "http-crud" => http_crud_adapter::execute(op, input),
         "type-mapping" => type_mapping_adapter::execute(op, input),
         "entity-authoring-parity" => entity_authoring_parity_adapter::execute(op, input),
         "sql" => sql_adapter::execute(op, input),
