@@ -145,6 +145,7 @@ fn entity_body_schema(raw: Value) -> Result<Value, primebrick_sdk::rpc_router::V
     let reject = || primebrick_sdk::rpc_router::ValidatorThrow {
         message: "Request body must be { entity: {...} }".to_string(),
         issues: None,
+        preformed: None,
     };
     let Some(obj) = raw.as_object() else {
         return Err(reject());
