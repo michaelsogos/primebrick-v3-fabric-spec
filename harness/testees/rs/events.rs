@@ -453,10 +453,16 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
             None
         };
         let meta = write_meta_from_entity(&WriteItemEntity::META);
+        // the parallel type resolves the actor per-call through a supplier —
+        // mirror of the python reference callable-or-value anatomy (RS-W60:
+        // the port dropped it at birth, the repair restores it). The harness
+        // actor is scenario-fixed, so the supplier returns the same value at
+        // every resolution.
+        let actor_owned = actor.to_string();
         let svc = EntityService::new(
             client,
             &meta,
-            actor,
+            move || actor_owned.clone(),
             port.as_ref().map(|p| p as &dyn primebrick_dal_pg::entity_events::EntityEventPort),
             "write_item",
         );
