@@ -308,6 +308,7 @@ async fn fixture_main(scenario: &str, port: u16, nats_url: &str, trace_file: &st
         icon_type: "icon".to_string(),
         schemas: vec!["bootfixture".to_string()],
         part_of: "system".to_string(),
+        nav: Value::Null,
         service_version: "1.0.0".to_string(),
         init_dal: Box::new(move || {
             mark(&trace_init, "dal:init");
@@ -340,6 +341,7 @@ async fn fixture_main(scenario: &str, port: u16, nats_url: &str, trace_file: &st
             handler: ping_handler(),
             entity_names: vec!["fixture_item".to_string()],
             factory_branded: branded,
+            nav_decls: vec![],
         },
         endpoints: vec![("ping".to_string(), "/api/v1/actions/fixture-ping/abc".to_string())],
         internal_provenance: "off".to_string(),

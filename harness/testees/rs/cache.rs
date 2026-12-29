@@ -381,14 +381,14 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
                             Some(Value::Object(entries)) => entries.clone(),
                             _ => OrderedObject::new(),
                         };
-                        plane.add(client, meta, &payload, CACHE_ACTOR).await.map(Some)
+                        plane.add(client, meta, &payload, CACHE_ACTOR, None).await.map(Some)
                     }
                     "update" => {
                         let payload = match obj_get(&op, "payload") {
                             Some(Value::Object(entries)) => entries.clone(),
                             _ => OrderedObject::new(),
                         };
-                        plane.update(client, meta, &payload, CACHE_ACTOR).await.map(Some)
+                        plane.update(client, meta, &payload, CACHE_ACTOR, None).await.map(Some)
                     }
                     other => return Err(format!("unknown op kind: {other}")),
                 };

@@ -29,7 +29,7 @@ import { spawnSync } from "node:child_process";
 
 const VECTORS = "golden/entity-meta-derivation/vectors.json";
 const REGISTRY = "registry/test-cases.json";
-const EXPECTATIONS = "registry/python-expectations.json";
+const EXPECTATIONS = "registry/expectations.json";
 const MATRIX_MD = "compliance/matrix.md";
 
 function harness(vectors: string, testee: string): { pass: number; fail: number; raw: string } {
@@ -77,9 +77,9 @@ test("W6-5: expectation declares green with the closure note — governance cohe
   // EVOLUTION (W-DERIV.1): the expectation was designed-red with the W6 wave
   // note; the wave landed and the declaration flipped — a red measurement
   // now fails the oracle immediately, per the semantics declaration.
-  const e = JSON.parse(readFileSync(EXPECTATIONS, "utf8")) as { surfaces: Record<string, { verdict: string; note?: string }> };
-  expect(e.surfaces["entity-meta-derivation"]?.verdict).toBe("green");
-  expect(e.surfaces["entity-meta-derivation"]?.note ?? "").toContain("W-DERIV.1");
+  const e = JSON.parse(readFileSync(EXPECTATIONS, "utf8")) as { languages: { py: { surfaces: Record<string, { verdict: string; note?: string }> } } };
+  expect(e.languages.py.surfaces["entity-meta-derivation"]?.verdict).toBe("green");
+  expect(e.languages.py.surfaces["entity-meta-derivation"]?.note ?? "").toContain("W-DERIV.1");
 });
 
 test("W6-6: the emitted matrix shows the red tile — the signal every lane reads", () => {

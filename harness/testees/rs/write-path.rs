@@ -277,8 +277,8 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
         let actor = obj_get(op, "actor").and_then(|v| v.as_str()).unwrap_or("").to_string();
         let meta = write_meta_from_entity(&WriteItemEntity::META);
         let result: Result<primebrick_core::OrderedObject, DalError> = match kind {
-            "add" => execute_add(client, &meta, &payload, &actor).await,
-            "update" => execute_update(client, &meta, &payload, &actor).await,
+            "add" => execute_add(client, &meta, &payload, &actor, None).await,
+            "update" => execute_update(client, &meta, &payload, &actor, None).await,
             "delete" => execute_delete(client, &meta, &payload, &actor).await,
             "restore" => execute_restore(client, &meta, &payload, &actor).await,
             other => return Err(format!("unknown op kind {other}")),

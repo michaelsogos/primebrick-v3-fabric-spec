@@ -14,9 +14,10 @@
  * Exit 0: all surfaces fresh (byte-identical). Exit 1: drift or extractor failure.
  */
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { applyDrift, EMPTY_ALERTS, type AlertsFile } from "./lib/surface-alerts.ts";
 
 const SURFACES: readonly [string, string][] = [
   ["ext-json", "tools/extract-ext-json.ts"],
@@ -91,6 +92,68 @@ if (invFailed) {
 if (drifted.length > 0) {
   console.error(`extraction-diff: DRIFT — ${drifted.length} golden file(s) no longer match extraction:`);
   for (const f of drifted) console.error(`  ${f}`);
+
+  // ── surface-alerts write-path (W-ALARM.3, ratified design): the golden drift
+  // IS the surface-evolution event — the alert entries are written IN PLACE so
+  // the same commit that lands the re-extraction carries the alarm state, zero
+  // magic, same author, same reviewable evidence. If the drift is judged a
+  // regression and reverted, the alert state reverts with it — correct by
+  // construction. The canonical case diff comes from regenerating the test
+  // registry (machine-generated per doctrine) and comparing against HEAD.
+  try {
+    spawnSync("bun", ["tools/build-test-registry.ts"], { encoding: "utf8", timeout: 60_000 });
+    const headCases = new Map<string, Set<string>>();
+    const curCases = new Map<string, Set<string>>();
+    const fill = (json: string, into: Map<string, Set<string>>) => {
+      for (const c of (JSON.parse(json) as { cases: { name: string; surface: string }[] }).cases) {
+        if (!into.has(c.surface)) into.set(c.surface, new Set());
+        into.get(c.surface)!.add(c.name);
+      }
+    };
+    const head = spawnSync("git", ["show", "HEAD:registry/test-cases.json"], { encoding: "utf8" });
+    if ((head.status ?? 1) === 0) fill(head.stdout, headCases);
+    if (existsSync("registry/test-cases.json")) fill(readFileSync("registry/test-cases.json", "utf8"), curCases);
+    const casesDiff: Record<string, { added: string[]; removed: string[] }> = {};
+    for (const [surface, names] of curCases) {
+      const before = headCases.get(surface) ?? new Set<string>();
+      const added = [...names].filter((n) => !before.has(n)).map((n) => n.slice(surface.length + 1));
+      const removed = [...before].filter((n) => !names.has(n)).map((n) => n.slice(surface.length + 1));
+      if (added.length || removed.length) casesDiff[surface] = { added, removed };
+    }
+    for (const [surface, before] of headCases) {
+      if (!curCases.has(surface)) casesDiff[surface] = { added: [], removed: [...before].map((n) => n.slice(surface.length + 1)) };
+    }
+
+    const manifest = JSON.parse(readFileSync("spec/manifest.json", "utf8")) as { surfaces: { surface: string; golden: string }[] };
+    const surfaceOf = (goldenFile: string): string | null => {
+      let best: string | null = null;
+      let bestLen = -1;
+      for (const s of manifest.surfaces) {
+        const dir = s.golden.slice(0, s.golden.lastIndexOf("/"));
+        if ((goldenFile === s.golden || goldenFile.startsWith(`${dir}/`)) && dir.length > bestLen) {
+          best = s.surface;
+          bestLen = dir.length;
+        }
+      }
+      return best;
+    };
+
+    const alertsPath = "registry/surface-alerts.json";
+    const current: AlertsFile = existsSync(alertsPath) ? JSON.parse(readFileSync(alertsPath, "utf8")) : structuredClone(EMPTY_ALERTS);
+    const next = applyDrift({ alerts: current, driftedFiles: drifted, surfaceOf, casesDiff, now: new Date().toISOString() });
+    writeFileSync(alertsPath, `${JSON.stringify(next, null, 2)}\n`);
+    const touched = next.alerts.filter((a) => a.status === "awaiting-alignment");
+    if (touched.length > 0) {
+      console.error("extraction-diff: ⚠ SURFACE ALERTS written to registry/surface-alerts.json — commit them WITH the golden diff:");
+      for (const a of touched) {
+        console.error(`  ${a.surface}: awaiting-alignment since ${a.first_detected_at}${a.cases_added.length ? ` (+${a.cases_added.length} cases)` : ""}`);
+      }
+      console.error("extraction-diff: TS release chains DEAD-STOP while any alert is open — alignment is owed by py/cs/rs lanes or a not-owed ratification");
+    }
+  } catch (e) {
+    console.error(`extraction-diff: surface-alerts write-path failed (the drift verdict stands) — ${String(e).slice(0, 200)}`);
+  }
+
   console.error("extraction-diff: tree left regenerated — review the git diff, decide spec-evolution vs regression, commit the decision");
   process.exit(1);
 }

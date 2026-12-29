@@ -14,6 +14,7 @@ import {
   Unique,
   Column,
   FieldSecured,
+  SequenceField,
   AuditableField,
   DeletableField,
   AuditableFieldType,
@@ -93,9 +94,43 @@ export class MergeSecuredEntity {
   deleted_by?: string;
 }
 
+// ── fixture entity C — the canonical family plus a sequence-bound varchar
+// column (W-SEQDER.1): the mirror of the production authoring shape (crm
+// customer_entity.ts:52-54). The merge must serve the derived facts —
+// format:"sequence", system_generated:true, seq.uuid/seq.name deterministic
+// — fuse the authored surface half (modes/default_mode/allow_create) UNDER
+// the bound identity, and refuse every hand-authored restatement. ────────
+@Entity("merge_seq_items")
+export class MergeSeqEntity {
+  @Key()
+  id!: bigint;
+  @Unique()
+  uuid!: UUID;
+  @Column({ pgType: "varchar", length: 120, nullable: false })
+  name!: string;
+  @SequenceField({ pattern: "INV-{seq:5}", step: 1n, start: 1n })
+  @Column({ pgType: "varchar", length: 30, nullable: true })
+  doc_number?: string;
+  @AuditableField(AuditableFieldType.CREATED_AT)
+  created_at!: Date;
+  @AuditableField(AuditableFieldType.CREATED_BY)
+  created_by!: string;
+  @AuditableField(AuditableFieldType.UPDATED_AT)
+  updated_at!: Date;
+  @AuditableField(AuditableFieldType.UPDATED_BY)
+  updated_by!: string;
+  @AuditableField(AuditableFieldType.VERSION)
+  version!: bigint;
+  @DeletableField(DeletableFieldType.DELETED_AT)
+  deleted_at?: Date;
+  @DeletableField(DeletableFieldType.DELETED_BY)
+  deleted_by?: string;
+}
+
 export const FIXTURE_ENTITIES = {
   merge_item: MergeItemEntity,
   merge_secured: MergeSecuredEntity,
+  merge_seq: MergeSeqEntity,
 } as const;
 export type FixtureEntityKey = keyof typeof FIXTURE_ENTITIES;
 

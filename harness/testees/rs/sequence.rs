@@ -355,8 +355,8 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
         };
         let payload = revive_payload(&payload);
         let result: Result<primebrick_core::OrderedObject, DalError> = match kind.as_str() {
-            "add" => execute_add(client, &meta, &payload, SEQ_ACTOR).await,
-            "update" => execute_update(client, &meta, &payload, SEQ_ACTOR).await,
+            "add" => execute_add(client, &meta, &payload, SEQ_ACTOR, None).await,
+            "update" => execute_update(client, &meta, &payload, SEQ_ACTOR, None).await,
             other => return Err(format!("unknown op kind {other}")),
         };
         match result {

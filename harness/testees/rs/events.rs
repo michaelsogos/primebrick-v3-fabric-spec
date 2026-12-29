@@ -22,9 +22,9 @@ use primebrick_dal_pg::entity_events::EntityService;
 use primebrick_dal_pg::executor::{DalError, write_meta_from_entity};
 use primebrick_dal_pg::meta::PrimebrickEntity;
 use primebrick_dal_pg::migrations::engine::bare_server_message;
+use primebrick_sdk::message_key_provider::{MESSAGE_KEY_PART_A, MessageKeyMaterial, MessageKeyProvider};
 use primebrick_sdk::nats_events::{
-    ENTITY_EVENTS_STREAM, MessageKeyMaterial, MessageKeyProvider, ensure_entity_events_stream,
-    make_nats_entity_event_port,
+    ENTITY_EVENTS_STREAM, ensure_entity_events_stream, make_nats_entity_event_port,
 };
 
 const WRITE_SCHEMA: &str = "fabric_spec_write";
@@ -361,7 +361,7 @@ async fn capture_fixture_events(
                     iv: tree.get("iv").and_then(|v| v.as_str()).unwrap_or("").to_string(),
                     data: tree.get("data").and_then(|v| v.as_str()).unwrap_or("").to_string(),
                 };
-                let opened = open_envelope(&envelope, |g| provider.key_for_generation(g))
+                let opened = open_envelope(&envelope, |g| provider.key_for_generation(g).map(|k| k.to_vec()))
                     .map_err(|e| format!("capture: unseal failed: {e}"))?;
                 let mut entry = OrderedObject::new();
                 entry.insert("subject", Value::string(msg.subject.to_string()));
@@ -423,12 +423,19 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
         }
         purge_fixture_events(&js).await;
 
-        let material = MessageKeyMaterial {
-            generation: Some(1),
-            generations: vec![(1, FIXTURE_PART_B.to_string())],
-        };
-        let mut provider = MessageKeyProvider::new();
-        provider.refresh(Some(&material));
+        let provider = MessageKeyProvider::new(
+        Box::new(|| {
+            Box::pin(async {
+                Some(MessageKeyMaterial {
+                    generation: 1,
+                    generations: vec![("1".to_string(), FIXTURE_PART_B.to_string())],
+                })
+            })
+        }),
+        MESSAGE_KEY_PART_A,
+        std::time::Duration::from_millis(500),
+    );
+        provider.refresh().await;
         ensure_entity_events_stream(&js).await?;
 
         let op = obj_get(input, "op").ok_or("missing op")?;

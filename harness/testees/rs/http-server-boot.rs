@@ -103,6 +103,7 @@ fn build_route_handler(
                         message: "fixture forbidden action".to_string(),
                         internal_code: Some("RBAC_PERMISSION_DENIED".to_string()),
                         status: Some(403),
+                        detail: None,
                     })
                 });
             f

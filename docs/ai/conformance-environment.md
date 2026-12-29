@@ -63,8 +63,10 @@ missing python report is a hard failure, never a silent blank.
      write-path, entity-*, migrations, …) — `DATABASE_URL` is plumbed by the
      runner from `../primebrick-dal-v3/.env` and forwarded into the
      container; never set it by hand.
-   - `nats-lifecycle-spec` container for service-lifecycle (fixture broker
-     on `:4229`).
+   - the lifecycle fixture broker for service-lifecycle — dev-stack governed,
+     never manual: `dev-stack start spec-env` births `spec-nats-lifecycle`
+     (group `prime-bricks-specs`, broker on `:4229`); `dev-stack stop spec-env`
+     removes it. Fixtures die by command, never by memory.
    - the dev NATS/PG stack for boot-orchestration (it boots real services).
 
 ## How to run — the only two invocations an agent needs

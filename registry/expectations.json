@@ -1,0 +1,166 @@
+{
+  "version": 2,
+  "semantics": "The declared conformance truth per measured surface per language \u2014 ONE multi-language file (user ratification 2026-12-28: 'a me sta bene anche fare un unico file per tutti'), successor of python-expectations.json v1. Verdicts: green = every canonical case passes, fail 0 exactly. designed-red = the surface is measured and the tribunal MUST still be condemning it (fail >= 1) because the implementation is a ratified pending wave \u2014 the note carries the wave reference; going all-green FAILS the oracle until the expectation flips, and a green surface going red FAILS immediately. not-owed = governance declaration that the surface is never owed by this language (satisfies surface-alert alignment). Expectations are hand-maintained governance, machine-enforced by the oracle specs. Languages: py, cs, rs \u2014 a language key exists even when empty so the shape is total.",
+  "languages": {
+    "py": {
+      "surfaces": {
+        "auth-gateway-identity": {
+          "verdict": "green"
+        },
+        "boot-orchestration": {
+          "verdict": "green"
+        },
+        "config-resolution": {
+          "verdict": "green"
+        },
+        "entity-crud-core": {
+          "verdict": "green"
+        },
+        "entity-export-engine": {
+          "verdict": "green"
+        },
+        "entity-extended-ops": {
+          "verdict": "green"
+        },
+        "entity-list-composition": {
+          "verdict": "green"
+        },
+        "entity-meta": {
+          "verdict": "green"
+        },
+        "entity-meta-merge": {
+          "verdict": "green"
+        },
+        "nav-derivation": {
+          "verdict": "green"
+        },
+        "events": {
+          "verdict": "green"
+        },
+        "ext-json": {
+          "verdict": "green"
+        },
+        "fabric-crypto": {
+          "verdict": "green"
+        },
+        "http-crud": {
+          "verdict": "green"
+        },
+        "http-server-boot": {
+          "verdict": "green"
+        },
+        "logger-format": {
+          "verdict": "green"
+        },
+        "message-key-provider": {
+          "verdict": "green"
+        },
+        "microservice-boot-env": {
+          "verdict": "green"
+        },
+        "migration-outcomes": {
+          "verdict": "green"
+        },
+        "read-path": {
+          "verdict": "green"
+        },
+        "route-apikey-auth": {
+          "verdict": "green"
+        },
+        "route-auth-rbac": {
+          "verdict": "green"
+        },
+        "route-mfa-stepup": {
+          "verdict": "green"
+        },
+        "route-sse-stream": {
+          "verdict": "green"
+        },
+        "route-traffic-enforcement": {
+          "verdict": "green"
+        },
+        "rpc-route-dispatch": {
+          "verdict": "green"
+        },
+        "schema-domain": {
+          "verdict": "green"
+        },
+        "secret-vault-reader": {
+          "verdict": "green"
+        },
+        "service-lifecycle": {
+          "verdict": "green"
+        },
+        "service-routes-composition": {
+          "verdict": "green"
+        },
+        "sql-generation": {
+          "verdict": "green"
+        },
+        "type-mapping": {
+          "verdict": "green"
+        },
+        "write-path": {
+          "verdict": "green"
+        },
+        "http-provenance": {
+          "verdict": "green"
+        },
+        "entity-meta-derivation": {
+          "verdict": "green",
+          "note": "W-DERIV.1 closed 2026-12-22: python meta-derivation machine ported byte-exact \u2014 66/66 tribunal green, anonymized_at privacy-by-construction injected. Expectation flip owed by that wave, reconciled in W-FLE.5 closure."
+        },
+        "schema-ddl-generation": {
+          "verdict": "green",
+          "note": "W-DDL landed 2026-12-27: python schema-diff pipeline ported byte-exact (snapshot, compare, emitter incl. rename heuristics) \u2014 8/8 tribunal green post-merge, compliance:update governed measurement. Expectation flip IS the governance record of the landing, per the W-DERIV.1 precedent."
+        },
+        "write-modes-runtime": {
+          "verdict": "green",
+          "note": "writeMode port wave landed: python machinery green \u2014 13/13 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
+        },
+        "ref-display-joins": {
+          "verdict": "green",
+          "note": "display-join port wave landed: python machinery green \u2014 7/7 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
+        },
+        "iana-pair-validation": {
+          "verdict": "green",
+          "note": "validation port wave landed: python machinery green \u2014 8/8 fresh conformance measurement inside the rs conformance-box 2026-12-26 (py-lane sweep evidence, verified in RS-W38 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
+        },
+        "field-value-validation": {
+          "verdict": "green",
+          "note": "W-VALID landed 2026-12-27: the complete value-level machine ported byte-exact \u2014 numeric_kind (decimal exact via stdlib Decimal), json_schema_check portable subset, check_field_value (sequence directives first, strict boolean, numeric exactness, full format vocabulary, badge vocabularies), parse_sequence_directive (bigint-only step/start), check_entity_fields completion (immutable/write_once). Measured 119/119 in the governed tribunal against the machine checkout (core-py merge f8d64c9). Byte-parity divergences ledgered in the module docstring (ISO-only datetime, URL acceptance emulation fringe)."
+        },
+        "sequence-runtime": {
+          "verdict": "green",
+          "note": "sequence port wave landed: python machinery green \u2014 9/9 fresh conformance measurement inside the rs conformance-box 2026-12-26 (RS-W36 merge integration). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
+        },
+        "cache-runtime": {
+          "verdict": "green",
+          "note": "cache port wave landed in develop (W-CACHE merge): python machinery green \u2014 8/8 fresh conformance measurement inside the rs conformance-box 2026-12-26 on the merged testee bytes (RS-W38 merge integration, independent verification of the wave's published truth). Expectation flip owed by the landing wave, reconciled here per the W-DERIV.1 precedent."
+        },
+        "entity-authoring-parity": {
+          "verdict": "green",
+          "note": "W-DX.2 surface: the permanent authoring-parity condemnation \u2014 the python authoring layer (W-DX.1) derives the same canonical meta facts as the TS static chain. Designed green: the measurement IS the parity, a red cell means an authoring drift in either chain"
+        },
+        "dal-error-mapping": {
+          "verdict": "green",
+          "note": "W-ERR.1 surface: the DAL\u2192RFC7807 error-mapper parity \u2014 python map_dal_error reproduces the reference census byte-exactly (status/type/title/severity/extra shape), including the frozen bigint asymmetry (count key absent on the jsonb-string detail path, present on the native-object path) and the psycopg sqlstate/diag seam. Designed green: the measurement IS the parity, a red cell means a mapper drift in either chain"
+        },
+        "fle-erasure": {
+          "verdict": "green",
+          "note": "measured 9/9 green 2026-12-23 \u2014 evidence committed in matrix; registration-after-the-fact mirrored mechanically by rs-lane during the shared-suite repair (cross-lane assistance, zero judgment: cells all true, totals_py pass 9 fail 0)"
+        },
+        "fle-query-plane": {
+          "verdict": "green",
+          "note": "W-FLE.5 surface: RAM query index for hot FLE-secured columns + list planner extraction \u2014 24/24 byte-exact tribunal green on first measurement."
+        }
+      }
+    },
+    "cs": {
+      "surfaces": {}
+    },
+    "rs": {
+      "surfaces": {}
+    }
+  }
+}
