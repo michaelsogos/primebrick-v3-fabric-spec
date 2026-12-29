@@ -390,7 +390,7 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
         client,
         &FleErasureItemEntity::META,
         meta,
-        FLE_ERA_ACTOR,
+        || FLE_ERA_ACTOR.to_string(),
         None,
     )
     .map_err(|e| format!("service construction: {}", e.message))?

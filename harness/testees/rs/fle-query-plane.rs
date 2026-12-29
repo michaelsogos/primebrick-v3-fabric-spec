@@ -358,7 +358,7 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
 
         let custody = std::sync::Arc::new(FakeCustody);
         let meta = fixture_composed_meta().map_err(|e| (e, None))?;
-        let service = EntityService::new(client, &FleQueryItemEntity::META, meta, FLE_QP_ACTOR, None)
+        let service = EntityService::new(client, &FleQueryItemEntity::META, meta, || FLE_QP_ACTOR.to_string(), None)
             .map_err(|e| (format!("Error: service construction: {}", e.message), None))?
             .with_fle_custody(Some(custody));
 
