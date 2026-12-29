@@ -372,10 +372,18 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
     // the PRODUCTION rust custody over the documented in-memory mesh double
     // — the destroy-check being measured is the real one, exactly like the
     // TS/python sides of the surface.
-    let mut mesh = MeshRootStore::new();
-    mesh.adopt_root(1, &FIXTURE_ROOT);
-    mesh.mark_anchor_sealed();
-    let custody = MeshDekCustody::new(&mesh);
+    // the mesh double is process-lifetime fixture state — OnceLock-static so
+    // the custody Arc satisfies the 'static registry contract of the query
+    // plane (the erasure surface never touches the registry, but the custody
+    // port shape is shared).
+    static MESH: OnceLock<MeshRootStore> = OnceLock::new();
+    let mesh = MESH.get_or_init(|| {
+        let mut m = MeshRootStore::new();
+        m.adopt_root(1, &FIXTURE_ROOT);
+        m.mark_anchor_sealed();
+        m
+    });
+    let custody = std::sync::Arc::new(MeshDekCustody::new(mesh));
 
     let meta = fixture_composed_meta()?;
     let service = EntityService::new(
@@ -386,7 +394,7 @@ async fn execute_scenario(client: &tokio_postgres::Client, input: &Value) -> Res
         None,
     )
     .map_err(|e| format!("service construction: {}", e.message))?
-    .with_fle_custody(Some(&custody as &dyn primebrick_dal_pg::field_write_path::FieldKeyCustody));
+    .with_fle_custody(Some(custody));
 
     let mut saved: std::collections::HashMap<String, Value> = std::collections::HashMap::new();
     let mut step_outcomes: Vec<Value> = Vec::new();
