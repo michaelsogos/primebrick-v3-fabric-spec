@@ -1,0 +1,1155 @@
+{
+  "surface": "schema-diff-evolution",
+  "version": 1,
+  "generated_by": "extract-schema-diff-evolution.ts — real buildEntitySnapshot/compareSnapshots/buildSqlPatchFromMetaDiff on materialized decorator classes against synthetic database snapshot documents; generatedAt normalized, zero volatile content",
+  "invariants": [
+    "input is the language-neutral wire-shaped declaration set plus a synthetic database snapshot (pg_catalog-flavored JSON, never a live database); output is the exact diff outcome and SQL patch bytes the production pipeline emits",
+    "evolution plane: the database snapshot is NON-empty by construction — the creation plane is censused upstream in schema-ddl-generation",
+    "the rename-ambiguity human gate is contract: ambiguous candidates surface userReviewRequired and the onlyIn* column lists stay unresolved — no language may auto-resolve what the reference gates",
+    "echo-proof by construction: the declaration × snapshot space is open, no constant can be served"
+  ],
+  "cases": [
+    {
+      "id": "evolve/add-column-clean",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_add",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "label",
+                "sql_name": "label",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_add": {
+              "schema": "public",
+              "name": "evo_add",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_add": {
+              "onlyInEntityColumns": [
+                "label"
+              ],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nALTER TABLE \"public\".\"evo_add\" ADD COLUMN IF NOT EXISTS \"label\" text;\n"
+      }
+    },
+    {
+      "id": "evolve/db-only-column-warning",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_drop",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_drop": {
+              "schema": "public",
+              "name": "evo_drop",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "legacy_notes": {
+                  "name": "legacy_notes",
+                  "ordinalPosition": 2,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_drop": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [
+                "legacy_notes"
+              ],
+              "likelyRenames": [],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\n-- WARN: DB-only column \"legacy_notes\" on public.evo_drop — not dropped\n"
+      }
+    },
+    {
+      "id": "evolve/rename-tier0-same-ordinal",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_ren0",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "displayName",
+                "sql_name": "display_name",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_ren0": {
+              "schema": "public",
+              "name": "evo_ren0",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "title": {
+                  "name": "title",
+                  "ordinalPosition": 2,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_ren0": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [
+                {
+                  "databaseColumn": "title",
+                  "entityColumn": "display_name",
+                  "matchTier": 0,
+                  "matchRule": "compatible_type_same_ordinal",
+                  "reasons": [
+                    "compatible_type:text",
+                    "same_ordinal_position"
+                  ],
+                  "suggestedSql": "ALTER TABLE \"public\".\"evo_ren0\" RENAME COLUMN \"title\" TO \"display_name\";"
+                }
+              ],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n\n-- Heuristic renames (no ambiguity flag on this table):\nALTER TABLE \"public\".\"evo_ren0\" RENAME COLUMN \"title\" TO \"display_name\";\n"
+      }
+    },
+    {
+      "id": "evolve/rename-tier1-adjacent-ordinal",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_ren1",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "displayName",
+                "sql_name": "display_name",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_ren1": {
+              "schema": "public",
+              "name": "evo_ren1",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "title": {
+                  "name": "title",
+                  "ordinalPosition": 3,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_ren1": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [
+                {
+                  "databaseColumn": "title",
+                  "entityColumn": "display_name",
+                  "matchTier": 1,
+                  "matchRule": "compatible_type_adjacent_ordinal",
+                  "reasons": [
+                    "compatible_type:text",
+                    "adjacent_ordinal_position"
+                  ],
+                  "suggestedSql": "ALTER TABLE \"public\".\"evo_ren1\" RENAME COLUMN \"title\" TO \"display_name\";"
+                }
+              ],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n\n-- Heuristic renames (no ambiguity flag on this table):\nALTER TABLE \"public\".\"evo_ren1\" RENAME COLUMN \"title\" TO \"display_name\";\n"
+      }
+    },
+    {
+      "id": "evolve/rename-tier2-delta-2",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_ren2",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "displayName",
+                "sql_name": "display_name",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_ren2": {
+              "schema": "public",
+              "name": "evo_ren2",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "title": {
+                  "name": "title",
+                  "ordinalPosition": 4,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_ren2": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [
+                {
+                  "databaseColumn": "title",
+                  "entityColumn": "display_name",
+                  "matchTier": 2,
+                  "matchRule": "compatible_type_ordinal_delta_2",
+                  "reasons": [
+                    "compatible_type:text",
+                    "ordinal_delta_2"
+                  ],
+                  "suggestedSql": "ALTER TABLE \"public\".\"evo_ren2\" RENAME COLUMN \"title\" TO \"display_name\";"
+                }
+              ],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n\n-- Heuristic renames (no ambiguity flag on this table):\nALTER TABLE \"public\".\"evo_ren2\" RENAME COLUMN \"title\" TO \"display_name\";\n"
+      }
+    },
+    {
+      "id": "evolve/rename-ambiguous-requires-user",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_amb",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "displayName",
+                "sql_name": "display_name",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_amb": {
+              "schema": "public",
+              "name": "evo_amb",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "title": {
+                  "name": "title",
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                },
+                "caption": {
+                  "name": "caption",
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "renameHeuristicUserReviewRequired": true,
+          "renameHeuristicAgentInstruction": "renameHeuristicUserReviewRequired is true: ambiguous rename candidates were detected. You MUST ask the user which renames (if any) to apply before running suggested ALTER ... RENAME COLUMN or generating migrations from likelyRenames.",
+          "tables": {
+            "public.evo_amb": {
+              "onlyInEntityColumns": [
+                "display_name"
+              ],
+              "onlyInDatabaseColumns": [
+                "title",
+                "caption"
+              ],
+              "likelyRenames": [
+                {
+                  "databaseColumn": "caption",
+                  "entityColumn": "display_name",
+                  "matchTier": 5,
+                  "matchRule": "compatible_type_ordinal_metadata_unavailable",
+                  "reasons": [
+                    "compatible_type:text",
+                    "ordinal_metadata_unavailable"
+                  ],
+                  "suggestedSql": "ALTER TABLE \"public\".\"evo_amb\" RENAME COLUMN \"caption\" TO \"display_name\";"
+                }
+              ],
+              "renameHeuristicUserReviewRequired": true,
+              "renameHeuristicAmbiguities": [
+                {
+                  "matchTier": 5,
+                  "matchRule": "compatible_type_ordinal_metadata_unavailable",
+                  "competingEntityColumns": [
+                    "display_name"
+                  ],
+                  "competingDatabaseColumns": [],
+                  "pairs": [
+                    {
+                      "entityColumn": "display_name",
+                      "databaseColumn": "caption"
+                    },
+                    {
+                      "entityColumn": "display_name",
+                      "databaseColumn": "title"
+                    }
+                  ]
+                }
+              ],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- WARN: renameHeuristicUserReviewRequired — ambiguous renames commented below; resolve before approval.\n\nALTER TABLE \"public\".\"evo_amb\" ADD COLUMN IF NOT EXISTS \"display_name\" text;\n-- ── review section (runs only after approval) ──\n\n/* Heuristic RENAME — ambiguity detected; uncomment after choice:\n-- ALTER TABLE \"public\".\"evo_amb\" RENAME COLUMN \"caption\" TO \"display_name\";\n*/\n\n-- WARN: DB-only column \"title\" on public.evo_amb — not dropped\n-- WARN: DB-only column \"caption\" on public.evo_amb — not dropped\n"
+      }
+    },
+    {
+      "id": "evolve/rename-tier5-ordinal-unavailable",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_ren5",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "displayName",
+                "sql_name": "display_name",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_ren5": {
+              "schema": "public",
+              "name": "evo_ren5",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "title": {
+                  "name": "title",
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_ren5": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [
+                {
+                  "databaseColumn": "title",
+                  "entityColumn": "display_name",
+                  "matchTier": 5,
+                  "matchRule": "compatible_type_ordinal_metadata_unavailable",
+                  "reasons": [
+                    "compatible_type:text",
+                    "ordinal_metadata_unavailable"
+                  ],
+                  "suggestedSql": "ALTER TABLE \"public\".\"evo_ren5\" RENAME COLUMN \"title\" TO \"display_name\";"
+                }
+              ],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n\n-- Heuristic renames (no ambiguity flag on this table):\nALTER TABLE \"public\".\"evo_ren5\" RENAME COLUMN \"title\" TO \"display_name\";\n"
+      }
+    },
+    {
+      "id": "evolve/type-mismatch-review",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_type",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "count",
+                "sql_name": "count",
+                "pg_type": "int8",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_type": {
+              "schema": "public",
+              "name": "evo_type",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "count": {
+                  "name": "count",
+                  "ordinalPosition": 2,
+                  "dataType": "integer",
+                  "typname": "int4",
+                  "formatType": "integer",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_type": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [],
+              "typeMismatches": [
+                {
+                  "column": "count",
+                  "entityComparable": "int8",
+                  "databaseComparable": "int4",
+                  "entityType": "int8",
+                  "databaseType": "integer",
+                  "entityTypname": "int8",
+                  "databaseTypname": "int4"
+                }
+              ],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n-- REVIEW type change \"count\" entity≈int8 db≈int4 (may rewrite the table)\nALTER TABLE \"public\".\"evo_type\" ALTER COLUMN \"count\" TYPE int8;\n"
+      }
+    },
+    {
+      "id": "evolve/nullability-default-mismatch",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_null",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "status",
+                "sql_name": "status",
+                "pg_type": "text",
+                "default_sql": "'draft'"
+              },
+              {
+                "property_key": "notes",
+                "sql_name": "notes",
+                "pg_type": "text"
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_null": {
+              "schema": "public",
+              "name": "evo_null",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "status": {
+                  "name": "status",
+                  "ordinalPosition": 2,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                },
+                "notes": {
+                  "name": "notes",
+                  "ordinalPosition": 3,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_null": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [],
+              "typeMismatches": [],
+              "nullabilityMismatches": [
+                {
+                  "column": "status",
+                  "entityNullable": false,
+                  "databaseNullable": true
+                },
+                {
+                  "column": "notes",
+                  "entityNullable": false,
+                  "databaseNullable": true
+                }
+              ],
+              "defaultMismatches": [
+                {
+                  "column": "status",
+                  "entityDefault": "'draft'",
+                  "databaseDefault": null
+                }
+              ],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n-- REVIEW nullability \"status\" entity=false db=true (SET NOT NULL fails on existing NULLs)\nALTER TABLE \"public\".\"evo_null\" ALTER COLUMN \"status\" SET NOT NULL;\n-- REVIEW nullability \"notes\" entity=false db=true (SET NOT NULL fails on existing NULLs)\nALTER TABLE \"public\".\"evo_null\" ALTER COLUMN \"notes\" SET NOT NULL;\n-- set default \"status\" → 'draft' (db=(none))\nALTER TABLE \"public\".\"evo_null\" ALTER COLUMN \"status\" SET DEFAULT 'draft';\n"
+      }
+    },
+    {
+      "id": "evolve/index-evolution-concurrently-and-equivalence",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_idx",
+            "schema": "public",
+            "index_specs": [
+              {
+                "name": "evo_idx_active_idx",
+                "columns": [
+                  {
+                    "name": "active"
+                  }
+                ]
+              }
+            ],
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "email",
+                "sql_name": "email",
+                "pg_type": "text",
+                "unique": true
+              },
+              {
+                "property_key": "active",
+                "sql_name": "active",
+                "pg_type": "boolean"
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_idx": {
+              "schema": "public",
+              "name": "evo_idx",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "email": {
+                  "name": "email",
+                  "ordinalPosition": 2,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": false
+                },
+                "active": {
+                  "name": "active",
+                  "ordinalPosition": 3,
+                  "dataType": "boolean",
+                  "typname": "bool",
+                  "formatType": "boolean",
+                  "isNullable": false
+                }
+              },
+              "indexes": [
+                {
+                  "name": "evo_idx_email_key",
+                  "columns": [
+                    "email"
+                  ],
+                  "using": "btree",
+                  "isUnique": true,
+                  "isConstraint": true
+                }
+              ],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_idx": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [
+                "evo_idx_active_idx"
+              ],
+              "onlyInDatabaseIndexes": [
+                "evo_idx_email_key"
+              ],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:segments\n-- generatedAt: NORMALIZED\n\n-- pb:begin-no-transaction\nCREATE INDEX CONCURRENTLY IF NOT EXISTS \"evo_idx_active_idx\" ON \"public\".\"evo_idx\" (\"active\");\n-- pb:end-no-transaction\n\n-- WARN: DB-only index \"evo_idx_email_key\" on public.evo_idx — not dropped\n"
+      }
+    },
+    {
+      "id": "evolve/fk-added-existing-table-review",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_fk_target",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              }
+            ]
+          },
+          {
+            "table_name": "evo_fk",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "targetUuid",
+                "sql_name": "target_uuid",
+                "pg_type": "uuid",
+                "foreign_key": "evo_fk_target",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_fk_target": {
+              "schema": "public",
+              "name": "evo_fk_target",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            },
+            "public.evo_fk": {
+              "schema": "public",
+              "name": "evo_fk",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "target_uuid": {
+                  "name": "target_uuid",
+                  "ordinalPosition": 2,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [],
+          "onlyInDatabaseTables": [],
+          "tables": {
+            "public.evo_fk": {
+              "onlyInEntityColumns": [],
+              "onlyInDatabaseColumns": [],
+              "likelyRenames": [],
+              "typeMismatches": [],
+              "nullabilityMismatches": [],
+              "defaultMismatches": [],
+              "onlyInEntityIndexes": [],
+              "onlyInDatabaseIndexes": [],
+              "indexMismatches": [],
+              "onlyInEntityForeignKeys": [
+                "evo_fk_target_uuid_fkey"
+              ],
+              "onlyInDatabaseForeignKeys": [],
+              "foreignKeyMismatches": []
+            }
+          }
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- pb:requires-review\n-- generatedAt: NORMALIZED\n\n-- ── review section (runs only after approval) ──\n-- REVIEW new foreign key \"evo_fk_target_uuid_fkey\" on existing table\nALTER TABLE \"public\".\"evo_fk\" ADD CONSTRAINT \"evo_fk_target_uuid_fkey\" FOREIGN KEY (\"target_uuid\") REFERENCES \"public\".\"evo_fk_target\" (\"uuid\") ON DELETE RESTRICT ON UPDATE NO ACTION;\n"
+      }
+    },
+    {
+      "id": "evolve/new-table-and-db-only-table",
+      "input": {
+        "decls": [
+          {
+            "table_name": "evo_brand_new",
+            "schema": "public",
+            "columns": [
+              {
+                "property_key": "uuid",
+                "sql_name": "uuid",
+                "key": true,
+                "pg_type": "uuid"
+              },
+              {
+                "property_key": "payload",
+                "sql_name": "payload",
+                "pg_type": "text",
+                "nullable": true
+              }
+            ]
+          }
+        ],
+        "database": {
+          "tables": {
+            "public.evo_legacy": {
+              "schema": "public",
+              "name": "evo_legacy",
+              "columns": {
+                "uuid": {
+                  "name": "uuid",
+                  "ordinalPosition": 1,
+                  "dataType": "uuid",
+                  "typname": "uuid",
+                  "formatType": "uuid",
+                  "isNullable": false,
+                  "isPrimaryKey": true,
+                  "defaultSql": "uuidv7()"
+                },
+                "ancient": {
+                  "name": "ancient",
+                  "ordinalPosition": 2,
+                  "dataType": "text",
+                  "typname": "text",
+                  "formatType": "text",
+                  "isNullable": true
+                }
+              },
+              "indexes": [],
+              "foreignKeys": []
+            }
+          }
+        }
+      },
+      "outcome": {
+        "diff": {
+          "version": 2,
+          "generatedAt": "NORMALIZED",
+          "onlyInEntityTables": [
+            "public.evo_brand_new"
+          ],
+          "onlyInDatabaseTables": [
+            "public.evo_legacy"
+          ],
+          "tables": {}
+        },
+        "patch": "-- Primebrick: entity → database patch\n-- generatedAt: NORMALIZED\n\nCREATE TABLE IF NOT EXISTS \"public\".\"evo_brand_new\" (\n  \"uuid\" uuid DEFAULT uuidv7() NOT NULL,\n  \"payload\" text,\n  PRIMARY KEY (\"uuid\")\n);\n\n-- WARN: table only in database: public.evo_legacy — not dropped\n"
+      }
+    }
+  ]
+}
