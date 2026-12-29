@@ -156,6 +156,7 @@ fn build_router() -> Result<primebrick_sdk::http_server::RouteHandler, String> {
                     message: Some("zip malformed".to_string()),
                 },
             ]),
+            preformed: None,
         })
     });
 
@@ -163,6 +164,7 @@ fn build_router() -> Result<primebrick_sdk::http_server::RouteHandler, String> {
         Err(ValidatorThrow {
             message: "bad shape".to_string(),
             issues: None,
+            preformed: None,
         })
     });
 

@@ -21,8 +21,10 @@ import { describeValue } from "./write-fixture.ts";
 /** Dedicated fixture broker — REQUIRED, never the dev-stack broker: the
  *  lifecycle subjects are fixed platform constants (no namespace isolation
  *  is possible without leaving the contract) and the real BE answers
- *  service.register with fleet-sealed acks. Run once:
- *    docker run -d --name nats-lifecycle-spec -p 4229:4222 nats:2.14.3
+ *  service.register with fleet-sealed acks. The broker is dev-stack governed
+ *  (v1.2 spec-env, ARC naming) — never a manual docker run:
+ *    dev-stack start spec-env     births spec-nats-lifecycle (group prime-bricks-specs)
+ *    dev-stack stop spec-env      removes it — fixtures die by command, never by memory
  *  Same server version as the dev stack — same wire truth, zero sharing. */
 export const LIFECYCLE_NATS_URL = process.env.LIFECYCLE_NATS_URL ?? "nats://127.0.0.1:4229";
 export const FIXTURE_PART_B = "FIXTURE-FAKE-parteB-lifecycle-surface";

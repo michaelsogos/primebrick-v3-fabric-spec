@@ -22,7 +22,7 @@ const MATRIX_JSON = "compliance/matrix.json";
 
 // Python conformance expectations derive from TWO independent canonical
 // sources, never hardcoded in this spec (W1 governance evolution 2026-12-16):
-//   registry/python-expectations.json — the DECLARED verdict per measured
+//   registry/expectations.json (languages.py) — the DECLARED verdict per measured
 //     surface: green (every case passes) or designed-red (the tribunal must
 //     still condemn — implementation is a ratified pending wave; the note
 //     carries the wave). A designed-red surface going all-green fails this
@@ -32,7 +32,7 @@ const MATRIX_JSON = "compliance/matrix.json";
 //     against the golden corpora by golden-format.spec.ts.
 // Hardcoding either here would duplicate truth and drift silently.
 interface PyExpectation { verdict: "green" | "designed-red"; note?: string }
-const PY_EXPECTATIONS = (JSON.parse(readFileSync("registry/python-expectations.json", "utf8")) as { surfaces: Record<string, PyExpectation> }).surfaces;
+const PY_EXPECTATIONS = (JSON.parse(readFileSync("registry/expectations.json", "utf8")) as { languages: { py: { surfaces: Record<string, PyExpectation> } } }).languages.py.surfaces;
 // census source: registry/test-cases.json — the canonical logical census,
 // machine-generated from the golden corpora with harness semantics baked in
 // (crypto open-roundtrip replays count as logical cases; snapshot surfaces
@@ -60,8 +60,8 @@ const CS_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "type-mapping
 // since RS-W04 owed this update and never paid. The set now mirrors the
 // regenerated matrix truth exactly: 27 fully-measured surfaces, counts
 // derived from matrix.json per-case cells, never hardcoded by memory.
-const RS_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "entity-authoring-parity", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation", "write-modes-runtime", "ref-display-joins", "iana-pair-validation", "sequence-runtime", "cache-runtime"]);
-const RS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "type-mapping": 37, "sql-generation": 8, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6, "schema-domain": 13, "service-lifecycle": 8, "entity-meta": 1, "config-resolution": 9, "auth-gateway-identity": 9, "http-server-boot": 11, "rpc-route-dispatch": 18, "route-auth-rbac": 9, "route-apikey-auth": 10, "route-mfa-stepup": 8, "route-sse-stream": 7, "route-traffic-enforcement": 17, "entity-crud-core": 14, "entity-extended-ops": 21, "entity-list-composition": 42, "entity-meta-merge": 10, "nav-derivation": 19, "entity-export-engine": 35, "service-routes-composition": 6, "entity-authoring-parity": 3, "microservice-boot-env": 9, "message-key-provider": 6, "secret-vault-reader": 6, "boot-orchestration": 9, "logger-format": 15, "http-provenance": 25, "dal-error-mapping": 26, "entity-meta-derivation": 66, "schema-ddl-generation": 8, "write-modes-runtime": 13, "ref-display-joins": 7, "iana-pair-validation": 8, "sequence-runtime": 9, "cache-runtime": 8 };
+const RS_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "config-resolution", "auth-gateway-identity", "http-server-boot", "rpc-route-dispatch", "route-auth-rbac", "route-apikey-auth", "route-mfa-stepup", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-export-engine", "service-routes-composition", "entity-authoring-parity", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "boot-orchestration", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation", "write-modes-runtime", "ref-display-joins", "iana-pair-validation", "sequence-runtime", "cache-runtime", "field-value-validation", "fle-erasure"]);
+const RS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "type-mapping": 37, "sql-generation": 8, "migration-outcomes": 11, "write-path": 10, "read-path": 17, "events": 6, "schema-domain": 13, "service-lifecycle": 8, "entity-meta": 1, "config-resolution": 9, "auth-gateway-identity": 9, "http-server-boot": 11, "rpc-route-dispatch": 18, "route-auth-rbac": 9, "route-apikey-auth": 10, "route-mfa-stepup": 8, "route-sse-stream": 7, "route-traffic-enforcement": 17, "entity-crud-core": 14, "entity-extended-ops": 21, "entity-list-composition": 42, "entity-meta-merge": 16, "nav-derivation": 19, "entity-export-engine": 35, "service-routes-composition": 6, "entity-authoring-parity": 3, "microservice-boot-env": 9, "message-key-provider": 6, "secret-vault-reader": 6, "boot-orchestration": 9, "logger-format": 15, "http-provenance": 25, "dal-error-mapping": 26, "entity-meta-derivation": 66, "schema-ddl-generation": 8, "write-modes-runtime": 13, "ref-display-joins": 7, "iana-pair-validation": 8, "sequence-runtime": 9, "cache-runtime": 8, "field-value-validation": 119, "fle-erasure": 9 };
 // CS-W02 MG1 expansion (ratified, build-compliance.ts CS_TESTEES): the oracle
 // had stayed behind at CS-W01 — the registration-after-the-fact record now
 // matches the real containerized measurements. Counts mirror the canonical census.
@@ -251,7 +251,7 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       if (PY_DESIGNED_RED_SURFACES.has(surface)) {
         // the tribunal MUST still be condemning — when the implementation wave
         // lands, fail hits 0, this assertion fails, and the expectation flip in
-        // registry/python-expectations.json becomes the governance record of the landing
+        // registry/expectations.json becomes the governance record of the landing
         expect(raw.totals_py, `${surface} designed-red must carry totals_py`).not.toBeNull();
         expect(raw.totals_py!.fail, `${surface} designed-red must still condemn (fail >= 1) — if the wave landed, flip the expectation`).toBeGreaterThanOrEqual(1);
         expect(raw.totals_py!.pass + raw.totals_py!.fail, `${surface} measured cases must equal the canonical census`).toBe(count);

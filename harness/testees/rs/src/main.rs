@@ -23,6 +23,16 @@ use primebrick_core::{ext_json_parse, ext_json_stringify, Value};
 mod ext_json_adapter;
 #[path = "../fabric-crypto.rs"]
 mod fabric_crypto_adapter;
+#[path = "../fle-crypto.rs"]
+mod fle_crypto_adapter;
+#[path = "../fle-mesh-crypto.rs"]
+mod fle_mesh_crypto_adapter;
+#[path = "../fle-erasure.rs"]
+mod fle_erasure_adapter;
+#[path = "../fle-query-plane.rs"]
+mod fle_query_plane_adapter;
+#[path = "../http-crud.rs"]
+mod http_crud_adapter;
 #[path = "../type-mapping.rs"]
 mod type_mapping_adapter;
 
@@ -129,6 +139,8 @@ mod http_provenance_adapter;
 mod dal_error_mapping_adapter;
 #[path = "../entity-meta-derivation.rs"]
 mod entity_meta_derivation_adapter;
+#[path = "../field-value-validation.rs"]
+mod field_value_validation_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -190,6 +202,11 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
     match adapter {
         "ext-json" => ext_json_adapter::execute(op, input),
         "fabric-crypto" => fabric_crypto_adapter::execute(op, input),
+        "fle-crypto" => fle_crypto_adapter::execute(op, input),
+        "fle-mesh-crypto" => fle_mesh_crypto_adapter::execute(op, input),
+        "fle-erasure" => fle_erasure_adapter::execute(op, input),
+        "fle-query-plane" => fle_query_plane_adapter::execute(op, input),
+        "http-crud" => http_crud_adapter::execute(op, input),
         "type-mapping" => type_mapping_adapter::execute(op, input),
         "entity-authoring-parity" => entity_authoring_parity_adapter::execute(op, input),
         "sql" => sql_adapter::execute(op, input),
@@ -230,6 +247,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "http-provenance" => http_provenance_adapter::execute(op, input),
         "dal-error-mapping" => dal_error_mapping_adapter::execute(op, input),
         "entity-meta-derivation" => entity_meta_derivation_adapter::execute(op, input),
+        "field-value-validation" => field_value_validation_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
