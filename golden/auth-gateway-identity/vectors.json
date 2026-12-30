@@ -42,7 +42,7 @@
         "op_kind": "serialize",
         "user": {
           "id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
-          "idp_code": "casdoor-org/alice.rossi",
+          "idp_code": "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
           "email": "alice.rossi@example.com",
           "name": "Alice Rossi",
           "roles": [
@@ -56,7 +56,7 @@
           ],
           "isAdmin": true,
           "isSystem": false,
-          "idp_org": "casdoor-org",
+          "idp_org": "acme",
           "idp_username": "alice.rossi",
           "locale": "it-IT"
         }
@@ -68,8 +68,8 @@
           "x-user-email": "alice.rossi@example.com",
           "x-user-name": "Alice Rossi",
           "x-user-roles": "admin,crm-manager",
-          "x-user-idp-code": "casdoor-org/alice.rossi",
-          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-code": "<uuid-2>",
+          "x-user-idp-org": "acme",
           "x-user-idp-username": "alice.rossi",
           "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
           "x-user-is-admin": "true",
@@ -113,7 +113,7 @@
         "op_kind": "serialize",
         "user": {
           "id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
-          "idp_code": "casdoor-org/alice.rossi",
+          "idp_code": "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
           "email": "alice.rossi@example.com",
           "name": "Alice Rossi",
           "roles": [
@@ -127,7 +127,7 @@
           ],
           "isAdmin": true,
           "isSystem": false,
-          "idp_org": "casdoor-org",
+          "idp_org": "acme",
           "idp_username": "alice.rossi",
           "locale": "it-IT",
           "org_uuid": "c4f8a1b2-2222-4a3b-8c4d-0000000000aa",
@@ -144,10 +144,10 @@
           "x-user-email": "alice.rossi@example.com",
           "x-user-name": "Alice Rossi",
           "x-user-roles": "admin,crm-manager",
-          "x-user-idp-code": "casdoor-org/alice.rossi",
-          "x-user-idp-org": "casdoor-org",
-          "x-user-org-uuid": "<uuid-2>",
-          "x-user-team-uuids": "<uuid-3>,<uuid-4>",
+          "x-user-idp-code": "<uuid-2>",
+          "x-user-idp-org": "acme",
+          "x-user-org-uuid": "<uuid-3>",
+          "x-user-team-uuids": "<uuid-4>,<uuid-5>",
           "x-user-idp-username": "alice.rossi",
           "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
           "x-user-is-admin": "true",
@@ -162,7 +162,7 @@
         "op_kind": "serialize",
         "user": {
           "id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
-          "idp_code": "casdoor-org/alice.rossi",
+          "idp_code": "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
           "email": "alice.rossi@example.com",
           "name": "Alice Rossi",
           "roles": [
@@ -176,7 +176,7 @@
           ],
           "isAdmin": true,
           "isSystem": false,
-          "idp_org": "casdoor-org",
+          "idp_org": "acme",
           "idp_username": "alice.rossi",
           "locale": "it-IT",
           "team_uuids": []
@@ -189,8 +189,8 @@
           "x-user-email": "alice.rossi@example.com",
           "x-user-name": "Alice Rossi",
           "x-user-roles": "admin,crm-manager",
-          "x-user-idp-code": "casdoor-org/alice.rossi",
-          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-code": "<uuid-2>",
+          "x-user-idp-org": "acme",
           "x-user-idp-username": "alice.rossi",
           "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
           "x-user-is-admin": "true",
@@ -208,8 +208,8 @@
           "x-user-email": "alice.rossi@example.com",
           "x-user-name": "Alice Rossi",
           "x-user-roles": "admin,crm-manager",
-          "x-user-idp-code": "casdoor-org/alice.rossi",
-          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-code": "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
+          "x-user-idp-org": "acme",
           "x-user-idp-username": "alice.rossi",
           "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
           "x-user-is-admin": "true",
@@ -221,7 +221,7 @@
         "kind": "returned",
         "user": {
           "id": "<uuid-1>",
-          "idp_code": "casdoor-org/alice.rossi",
+          "idp_code": "<uuid-2>",
           "email": "alice.rossi@example.com",
           "name": "Alice Rossi",
           "roles": [
@@ -235,7 +235,7 @@
           ],
           "isAdmin": true,
           "isSystem": false,
-          "idp_org": "casdoor-org",
+          "idp_org": "acme",
           "org_uuid": null,
           "team_uuids": [],
           "idp_username": "alice.rossi",
@@ -252,8 +252,8 @@
           "x-user-email": "alice.rossi@example.com",
           "x-user-name": "Alice Rossi",
           "x-user-roles": "admin,crm-manager",
-          "x-user-idp-code": "casdoor-org/alice.rossi",
-          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-code": "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
+          "x-user-idp-org": "acme",
           "x-user-idp-username": "alice.rossi",
           "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
           "x-user-is-admin": "true",
@@ -267,7 +267,7 @@
         "kind": "returned",
         "user": {
           "id": "<uuid-1>",
-          "idp_code": "casdoor-org/alice.rossi",
+          "idp_code": "<uuid-2>",
           "email": "alice.rossi@example.com",
           "name": "Alice Rossi",
           "roles": [
@@ -281,11 +281,11 @@
           ],
           "isAdmin": true,
           "isSystem": false,
-          "idp_org": "casdoor-org",
-          "org_uuid": "<uuid-2>",
+          "idp_org": "acme",
+          "org_uuid": "<uuid-3>",
           "team_uuids": [
-            "<uuid-3>",
-            "<uuid-4>"
+            "<uuid-4>",
+            "<uuid-5>"
           ],
           "idp_username": "alice.rossi",
           "locale": "it-IT"
@@ -325,8 +325,8 @@
           "x-user-email": "alice.rossi@example.com",
           "x-user-name": "Alice Rossi",
           "x-user-roles": "admin,crm-manager",
-          "x-user-idp-code": "casdoor-org/alice.rossi",
-          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-code": "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
+          "x-user-idp-org": "acme",
           "x-user-idp-username": "alice.rossi",
           "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
           "x-user-is-admin": "true",
@@ -338,7 +338,7 @@
         "kind": "returned",
         "user": {
           "id": "<uuid-1>",
-          "idp_code": "casdoor-org/alice.rossi",
+          "idp_code": "<uuid-2>",
           "email": "alice.rossi@example.com",
           "name": "Alice Rossi",
           "roles": [
@@ -352,7 +352,7 @@
           ],
           "isAdmin": true,
           "isSystem": false,
-          "idp_org": "casdoor-org",
+          "idp_org": "acme",
           "org_uuid": null,
           "team_uuids": [],
           "idp_username": "alice.rossi",

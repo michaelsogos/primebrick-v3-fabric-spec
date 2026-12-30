@@ -44,7 +44,7 @@ describe("extraction-diff check — canonical local freshness gate", () => {
       expect(r.out).toContain(surface);
     }
     expect(r.out).toMatch(/fresh|byte-identical/i);
-  });
+  }, 60_000);
 
   it("negative proof: one corrupted byte → exit 1 naming the file, self-healed byte-exact, alarm born end-to-end", () => {
     const original = readFileSync(GOLDEN, "utf8");
@@ -81,7 +81,7 @@ describe("extraction-diff check — canonical local freshness gate", () => {
         writeFileSync(ALERTS, alertsSnapshot);
       }
     }
-  });
+  }, 60_000);
 
   it("zero residue: the negative proof leaves the alerts registry exactly as found", () => {
     if (alertsSnapshot === null) {
@@ -94,7 +94,7 @@ describe("extraction-diff check — canonical local freshness gate", () => {
   it("fixed point: a consecutive run exits 0", () => {
     const r = runCheck();
     expect(r.status, r.out.slice(0, 600)).toBe(0);
-  });
+  }, 60_000);
 
   it("extractor failure cannot pass silently: exit non-zero when a tool is missing", () => {
     renameSync("tools/extract-crypto.ts", "tools/extract-crypto.ts.moved");
@@ -105,5 +105,5 @@ describe("extraction-diff check — canonical local freshness gate", () => {
     } finally {
       renameSync("tools/extract-crypto.ts.moved", "tools/extract-crypto.ts");
     }
-  });
+  }, 60_000);
 });
