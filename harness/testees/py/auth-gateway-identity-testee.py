@@ -54,8 +54,14 @@ def project_user(user):
         "isAdmin": user.get("is_admin") is True,
         "isSystem": user.get("is_system") is True,
         "idp_org": user.get("idp_org"),
-        "idp_username": user.get("idp_username"),
     }
+    # presence-conditional, positionally exact — mirror of the reference
+    # projection: deepEqual compares keys positionally
+    if "org_uuid" in user:
+        out["org_uuid"] = user["org_uuid"]
+    if "team_uuids" in user:
+        out["team_uuids"] = list(user["team_uuids"])
+    out["idp_username"] = user.get("idp_username")
     if "locale" in user:
         out["locale"] = user["locale"]
     return out
@@ -73,6 +79,8 @@ def user_from_input(data):
         "is_system": data.get("isSystem") is True,
         "idp_org": data.get("idp_org"),
         "idp_username": data.get("idp_username"),
+        **({"org_uuid": data["org_uuid"]} if "org_uuid" in data else {}),
+        **({"team_uuids": list(data["team_uuids"])} if "team_uuids" in data else {}),
         **({"locale": data["locale"]} if "locale" in data else {}),
     }
 

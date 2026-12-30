@@ -1834,86 +1834,104 @@
     },
     {
       "surface": "auth-gateway-identity",
-      "measured_at": "2026-12-26T18:13:28.913Z",
+      "measured_at": "2026-12-30T20:54:36.996Z",
       "totals": {
-        "pass": 9,
+        "pass": 12,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:50:49.807Z",
+      "measured_at_py": "2026-12-30T20:54:41.500Z",
       "totals_py": {
-        "pass": 9,
+        "pass": 12,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:11:10.140Z",
-      "totals_rs": {
-        "pass": 9,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "auth-gateway-identity/cache/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/cache/load-before-init-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/cache/load-invalidate-reload",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/deserialize/full-headers-exact-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/deserialize/missing-headers-empty-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/deserialize/org-team-headers-exact-parse",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/serialize/empty-team-uuids-header-absent",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/serialize/full-user-exact-headers",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/serialize/minimal-user-optional-fields-absent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
+        },
+        {
+          "name": "auth-gateway-identity/serialize/org-team-scoped-headers-emitted",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/verify/missing-identity-user-context-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/verify/resolved-user-pass-through",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },
@@ -2251,13 +2269,16 @@
     },
     {
       "surface": "route-apikey-auth",
-      "measured_at": "2026-12-30T19:47:13.000Z",
+      "measured_at": "2026-12-30T20:54:29.489Z",
       "totals": {
         "pass": 10,
         "fail": 0
       },
-      "measured_at_py": null,
-      "totals_py": null,
+      "measured_at_py": "2026-12-30T20:54:35.636Z",
+      "totals_py": {
+        "pass": 10,
+        "fail": 0
+      },
       "measured_at_cs": null,
       "totals_cs": null,
       "measured_at_rs": "2026-12-30T19:47:13.000Z",

@@ -21,11 +21,11 @@ cells: `+` conforming by harness execution · `-` measured and failing · blank 
 | service-lifecycle | + | + |  | + |
 | entity-meta | + | + |  | + |
 | config-resolution | + | + |  | + |
-| auth-gateway-identity | + | + |  | + |
+| auth-gateway-identity | + | + |  |  |
 | http-server-boot | + | + |  | + |
 | rpc-route-dispatch | + | + |  | + |
 | route-auth-rbac | + | + |  | + |
-| route-apikey-auth | + |  |  | + |
+| route-apikey-auth | + | + |  | + |
 | route-mfa-stepup | + | + |  | + |
 | route-sse-stream | + | + |  | + |
 | route-traffic-enforcement | + | + |  | + |
