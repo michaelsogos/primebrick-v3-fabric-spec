@@ -400,6 +400,100 @@ if (golden.surface === "fabric-crypto") {
 }
 
 
+// ── signature-ed25519 surface driver (additive — arch-module-certification
+// wave 1: the platform signature primitive contract). Ops: derive-public /
+// sign / verify / fingerprint, hex transport. Comparison byte-exact for
+// outputs; verify-ok expects boolean true, verify-reject expects boolean
+// false — an ERROR response on a reject case is a conformance failure (the
+// contract: mismatch is false, never an exception); neg expects the
+// contractual error code as substring. ──
+if (golden.surface === "signature-ed25519") {
+  interface SigGolden {
+    derive_public: { id: string; seed_hex: string; pub_hex: string }[];
+    sign: { id: string; seed_hex: string; message_hex: string; sig_hex: string }[];
+    verify_ok: { id: string; pub_hex: string; message_hex: string; sig_hex: string }[];
+    verify_reject: { id: string; pub_hex: string; message_hex: string; sig_hex: string }[];
+    fingerprint: { id: string; pub_hex: string; fingerprint_hex: string }[];
+    neg: { id: string; op: string; input: Record<string, string>; error: string }[];
+  }
+  const sg = golden as unknown as SigGolden;
+  const requests: { id: string; op: string; input: unknown }[] = [];
+  for (const c of sg.derive_public)
+    requests.push({ id: c.id, op: "derive-public", input: { seed_hex: c.seed_hex } });
+  for (const c of sg.sign)
+    requests.push({ id: c.id, op: "sign", input: { seed_hex: c.seed_hex, message_hex: c.message_hex } });
+  for (const c of [...sg.verify_ok, ...sg.verify_reject])
+    requests.push({ id: c.id, op: "verify", input: { pub_hex: c.pub_hex, message_hex: c.message_hex, sig_hex: c.sig_hex } });
+  for (const c of sg.fingerprint)
+    requests.push({ id: c.id, op: "fingerprint", input: { pub_hex: c.pub_hex } });
+  for (const c of sg.neg)
+    requests.push({ id: c.id, op: c.op, input: c.input });
+
+  const responses = await drive(requests);
+  const cases: Verdict[] = [];
+
+  const hexOut = (id: string, expected: string, what: string) => {
+    const r = responses.get(id);
+    if (!r) { cases.push({ id, verdict: "fail", detail: "no response from testee" }); return; }
+    if (!r.ok) { cases.push({ id, verdict: "fail", detail: `testee errored on ${what}: ${r.error}` }); return; }
+    const got = (r.output as unknown as { v: string }).v;
+    if (got === expected) cases.push({ id, verdict: "pass" });
+    else cases.push({ id, verdict: "fail", detail: `${what} mismatch — expected ${expected.slice(0, 80)} got ${String(got).slice(0, 80)}` });
+  };
+
+  for (const c of sg.derive_public) hexOut(c.id, c.pub_hex, "pub");
+  for (const c of sg.sign) hexOut(c.id, c.sig_hex, "sig");
+  for (const c of sg.fingerprint) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored on fingerprint: ${r.error}` }); continue; }
+    const got = (r.output as unknown as { v: string }).v;
+    if (got === c.fingerprint_hex) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `fingerprint mismatch — expected ${c.fingerprint_hex} got ${got}` });
+  }
+  const verifyCase = (c: { id: string; pub_hex: string; message_hex: string; sig_hex: string }, expected: boolean) => {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); return; }
+    if (!r.ok) {
+      // an error response on a verify case violates the core semantics —
+      // mismatch is boolean, NEVER an exception. Hardest on reject cases.
+      cases.push({ id: c.id, verdict: "fail", detail: `testee ERRORED on verify where boolean ${expected} was contractual: ${r.error}` });
+      return;
+    }
+    const got = (r.output as unknown as { v: unknown }).v;
+    if (got === expected) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `verify outcome mismatch — expected ${expected} got ${got}` });
+  };
+  for (const c of sg.verify_ok) verifyCase(c, true);
+  for (const c of sg.verify_reject) verifyCase(c, false);
+  for (const c of sg.neg) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (r.ok) { cases.push({ id: c.id, verdict: "fail", detail: "expected rejection but operation SUCCEEDED — malformed input accepted" }); continue; }
+    if ((r.error ?? "").includes(c.error)) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `error code mismatch — expected ${c.error} in ${JSON.stringify((r.error ?? "").slice(0, 160))}` });
+  }
+
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
+
 // ── field-value-validation surface driver (additive — W-VALID.1: the entity
 // field-value validation parity surface). Cases carry the language-neutral
 // input {meta, entity(tagged), partial, existing?(tagged)} verbatim; the

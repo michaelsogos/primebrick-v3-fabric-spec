@@ -157,6 +157,10 @@
         "fle-query-plane": {
           "verdict": "green",
           "note": "W-FLE.5 surface: RAM query index for hot FLE-secured columns + list planner extraction \u2014 24/24 byte-exact tribunal green on first measurement."
+        },
+        "signature-ed25519": {
+          "verdict": "green",
+          "note": "W-SIG.1 wave-1 cryptographic contract (module certification): 24/24 byte-exact green on first measurement, ts+py born aligned in the same wave by construction."
         }
       }
     },
