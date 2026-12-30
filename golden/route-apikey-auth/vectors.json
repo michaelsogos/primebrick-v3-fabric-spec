@@ -18,8 +18,8 @@
         "content_type": "application/json",
         "body": {
           "user": {
-            "id": "apikey:uuid-fixture-valid",
-            "idp_code": "apikey:uuid-fixture-valid",
+            "id": "machine:uuid-fixture-valid",
+            "idp_code": "machine:uuid-fixture-valid",
             "email": null,
             "name": "fixture-valid",
             "roles": [],
@@ -50,8 +50,8 @@
         "content_type": "application/json",
         "body": {
           "user": {
-            "id": "apikey:uuid-fixture-valid",
-            "idp_code": "apikey:uuid-fixture-valid",
+            "id": "machine:uuid-fixture-valid",
+            "idp_code": "machine:uuid-fixture-valid",
             "email": null,
             "name": "fixture-valid",
             "roles": [],
@@ -206,8 +206,8 @@
         "content_type": "application/json",
         "body": {
           "user": {
-            "id": "system",
-            "idp_code": "apikey:uuid-fixture-system",
+            "id": "machine:uuid-fixture-system",
+            "idp_code": "machine:uuid-fixture-system",
             "email": null,
             "name": "fixture-system",
             "roles": [],

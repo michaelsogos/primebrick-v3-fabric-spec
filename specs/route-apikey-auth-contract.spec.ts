@@ -66,11 +66,11 @@ describe("route api_key auth contract — machine credentials enforced on routes
     expect(byId("deny/expired-key").outcome.body.internal_code).toBe("AUTH_API_KEY_EXPIRED");
   });
 
-  test("the resolved user shape is contract — apikey: id prefix and key permissions", () => {
+  test("the resolved user shape is contract — machine: id prefix and key permissions", () => {
     const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
     const c = v.cases.find((x: { id: string }) => x.id === "happy/apikey-format-user-resolved");
     expect(c.outcome.status).toBe(200);
-    expect(String(c.outcome.body.user.id)).toMatch(/^apikey:/);
+    expect(String(c.outcome.body.user.id)).toMatch(/^machine:/);
     expect(c.outcome.body.user.isSystem).toBe(false);
     const sys = v.cases.find((x: { id: string }) => x.id === "happy/system-key-rbac-bypass");
     expect(sys.outcome.status).toBe(200);
