@@ -230,6 +230,7 @@ const RS_TESTEES: Record<string, string> = {
   // this line does, never the reverse.
   "http-crud": "harness/testees/rs/http-crud.rs",
   "schema-ddl-generation": "harness/testees/rs/schema-ddl-generation.rs",
+  "schema-diff-evolution": "harness/testees/rs/schema-diff-evolution.rs",
   // RS-W38 — registered after the fact: the 13/13 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "write-modes-runtime": "harness/testees/rs/write-modes.rs",
