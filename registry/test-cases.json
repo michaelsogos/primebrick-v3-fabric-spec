@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 805,
+    "total": 816,
     "negative": 29
   },
   "cases": [
@@ -1479,12 +1479,6 @@
     },
     {
       "name": "entity-meta-merge/merge/order-rearranged",
-      "surface": "entity-meta-merge",
-      "kind": "vector-corpus",
-      "negative": false
-    },
-    {
-      "name": "entity-meta-merge/merge/ref-depends-on-preserved",
       "surface": "entity-meta-merge",
       "kind": "vector-corpus",
       "negative": false
@@ -4174,6 +4168,78 @@
     {
       "name": "schema-ddl-generation/create/unique-singles-and-groups",
       "surface": "schema-ddl-generation",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/add-column-clean",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/db-only-column-warning",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/fk-added-existing-table-review",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/index-evolution-concurrently-and-equivalence",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/new-table-and-db-only-table",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/nullability-default-mismatch",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/rename-ambiguous-requires-user",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/rename-tier0-same-ordinal",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/rename-tier1-adjacent-ordinal",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/rename-tier2-delta-2",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/rename-tier5-ordinal-unavailable",
+      "surface": "schema-diff-evolution",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "schema-diff-evolution/evolve/type-mismatch-review",
+      "surface": "schema-diff-evolution",
       "kind": "vector-corpus",
       "negative": false
     },

@@ -9,9 +9,14 @@
  *    reference testees into harness/out/compliance/ (same environmental
  *    constraint as extraction — migration-outcomes needs the dev-machine
  *    live PG), then emit. This is `bun run compliance:update`.
- *  - --emit-only: skip execution, read the existing reports, emit. This
- *    phase is deterministic given the same reports — the oracle property
- *    the spec enforces byte-for-byte.
+ *  - --emit-only: skip execution, read the existing reports, compute the
+ *    emission bytes and compare them against the committed matrix — a
+ *    READ-ONLY oracle since 2026-12-30 (ratified user option A after the
+ *    measured corrosion incident: in partial lanes the local reports are
+ *    absent or stale and rewriting in place fabricated red cells wholesale,
+ *    804 cases cs/rs true→false in one suite run). Drift is a nonzero-exit
+ *    verdict, never a silent rewrite. This phase is deterministic given the
+ *    same reports — the oracle property the spec enforces byte-for-byte.
  *
  * Matrix semantics (OTel format): rows = surfaces, columns = languages
  * (ts/py/cs/rs). "+" = conforming by harness execution, "-" = measured
@@ -29,6 +34,7 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "entity-meta", golden: "golden/meta/test_item.json", testee: "harness/testees/ts/meta-testee.ts" },
   { surface: "entity-meta-derivation", golden: "golden/entity-meta-derivation/vectors.json", testee: "harness/testees/ts/entity-meta-derivation-testee.ts" },
   { surface: "schema-ddl-generation", golden: "golden/schema-ddl-generation/vectors.json", testee: "harness/testees/ts/schema-ddl-generation-testee.ts" },
+  { surface: "schema-diff-evolution", golden: "golden/schema-diff-evolution/vectors.json", testee: "harness/testees/ts/schema-diff-evolution-testee.ts" },
   { surface: "type-mapping", golden: "golden/type-mapping/vectors.json", testee: "harness/testees/ts/type-mapping-testee.ts" },
   { surface: "http-crud", golden: "golden/http/vectors.json", testee: "harness/testees/ts/http-testee.ts" },
   { surface: "migration-outcomes", golden: "golden/migrations/vectors.json", testee: "harness/testees/ts/migrations-testee.ts" },
@@ -244,6 +250,7 @@ const PY_TESTEES: Record<string, string> = {
   "entity-meta": "harness/testees/py/meta-testee.py",
   "entity-meta-derivation": "harness/testees/py/entity-meta-derivation-testee.py",
   "schema-ddl-generation": "harness/testees/py/schema-ddl-generation-testee.py",
+  "schema-diff-evolution": "harness/testees/py/schema-diff-evolution-testee.py",
   "type-mapping": "harness/testees/py/type-mapping-testee.py",
   "migration-outcomes": "harness/testees/py/migrations-testee.py",
   "write-path": "harness/testees/py/write-testee.py",
@@ -532,7 +539,34 @@ lines.push("");
 lines.push("- per-case detail, per-surface measurement timestamps and totals live in `matrix.json` (same generation, same oracle).");
 lines.push("");
 
+// ── the write boundary — emit-only is a READ-ONLY oracle since the
+//    corrosion lesson of 2026-12-29: in a lane whose foreign reports are
+//    absent or stale (mid-migration constellations), rewriting the committed
+//    matrix from local partial evidence fabricates red cells wholesale —
+//    804 cases cs/rs corroded true→false in one measured suite run. The
+//    oracle therefore computes the bytes, compares, and never writes: drift
+//    is a verdict, never a silent rewrite. Legitimate regeneration is the
+//    full mode below (compliance:update) — fresh measurements first, then
+//    the write. ────────────────────────────────────────────────────────────
+const jsonBytes = JSON.stringify(matrix, null, 2) + "\n";
+const mdBytes = lines.join("\n");
+if (emitOnly) {
+  let drift = false;
+  const curJson = existsSync("compliance/matrix.json") ? readFileSync("compliance/matrix.json", "utf8") : null;
+  const curMd = existsSync("compliance/matrix.md") ? readFileSync("compliance/matrix.md", "utf8") : null;
+  if (curJson !== jsonBytes) {
+    console.error("emit-only drift: compliance/matrix.json regeneration would change bytes — never written (read-only oracle). Restore/realign through the governed path, never through local emission in partial lanes.");
+    drift = true;
+  }
+  if (curMd !== mdBytes) {
+    console.error("emit-only drift: compliance/matrix.md regeneration would change bytes — never written (read-only oracle).");
+    drift = true;
+  }
+  if (drift) process.exit(1);
+  console.log(`emit-only oracle: matrix byte-identical across ${surfaceOrder.length} surfaces — zero writes`);
+  process.exit(0);
+}
 mkdirSync("compliance", { recursive: true });
-writeFileSync("compliance/matrix.json", JSON.stringify(matrix, null, 2) + "\n");
-writeFileSync("compliance/matrix.md", lines.join("\n"));
+writeFileSync("compliance/matrix.json", jsonBytes);
+writeFileSync("compliance/matrix.md", mdBytes);
 console.log(`compliance matrix emitted: ${surfaceOrder.length} surfaces × 4 languages`);

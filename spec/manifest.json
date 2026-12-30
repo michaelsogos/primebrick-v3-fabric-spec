@@ -404,6 +404,17 @@
    }
   },
   {
+   "surface": "schema-diff-evolution",
+   "kind": "vector-corpus",
+   "spec_chapter": null,
+   "spec_version": null,
+   "golden": "golden/schema-diff-evolution/vectors.json",
+   "golden_format_version": 1,
+   "counts": {
+    "cases": 12
+   }
+  },
+  {
    "surface": "write-modes-runtime",
    "kind": "vector-corpus",
    "spec_chapter": null,
