@@ -15,6 +15,7 @@ import {
   Column,
   FieldSecured,
   SequenceField,
+  Ref,
   AuditableField,
   DeletableField,
   AuditableFieldType,
@@ -127,10 +128,49 @@ export class MergeSeqEntity {
   deleted_by?: string;
 }
 
+// ── fixture entity D — the canonical family plus two @Ref-declared uuid
+// columns (residuo root 18 — depends_on cascade): the declaration path the
+// @Ref doc nominates for domain FK display refs. `customer_uuid` is the
+// cascade parent, `local_address_uuid` the dependent column a brick author
+// scopes with authored `depends_on`. The merge must derive type:"ref" +
+// ref.entity from the class facts on both, and preserve the authored
+// depends_on verbatim — derived facts and authored cascade facts coexist
+// on the same column, never stomp each other. ────────────────────────────
+@Entity("merge_ref_items")
+export class MergeRefEntity {
+  @Key()
+  id!: bigint;
+  @Unique()
+  uuid!: UUID;
+  @Column({ pgType: "varchar", length: 120, nullable: false })
+  name!: string;
+  @Column({ pgType: "uuid", nullable: true })
+  @Ref("customer")
+  customer_uuid?: string;
+  @Column({ pgType: "uuid", nullable: true })
+  @Ref("local_address")
+  local_address_uuid?: string;
+  @AuditableField(AuditableFieldType.CREATED_AT)
+  created_at!: Date;
+  @AuditableField(AuditableFieldType.CREATED_BY)
+  created_by!: string;
+  @AuditableField(AuditableFieldType.UPDATED_AT)
+  updated_at!: Date;
+  @AuditableField(AuditableFieldType.UPDATED_BY)
+  updated_by!: string;
+  @AuditableField(AuditableFieldType.VERSION)
+  version!: bigint;
+  @DeletableField(DeletableFieldType.DELETED_AT)
+  deleted_at?: Date;
+  @DeletableField(DeletableFieldType.DELETED_BY)
+  deleted_by?: string;
+}
+
 export const FIXTURE_ENTITIES = {
   merge_item: MergeItemEntity,
   merge_secured: MergeSecuredEntity,
   merge_seq: MergeSeqEntity,
+  merge_ref: MergeRefEntity,
 } as const;
 export type FixtureEntityKey = keyof typeof FIXTURE_ENTITIES;
 
