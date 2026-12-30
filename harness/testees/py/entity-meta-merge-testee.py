@@ -111,6 +111,31 @@ def fixture_entity(key: str):
             ),
             domain_columns=("name", "doc_number"),
         )
+    if key == "merge_ref":
+        return EntityDecl(
+            entity_class="MergeRefEntity",
+            table="merge_ref_items",
+            schema="fixture",
+            columns=(
+                Column("id", "bigint", key=True),
+                Column("uuid", "text", unique=True, nullable=False),
+                Column("name", "varchar", length=120, nullable=False),
+                # the two @Ref-declared uuid columns — mirror of the TS fixture's
+                # @Column({pgType:"uuid"}) @Ref("customer") / @Ref("local_address").
+                # The merge derives type:"ref" + ref.entity from these class facts;
+                # authored depends_on must survive verbatim on top of them.
+                Column("customer_uuid", "uuid", nullable=True, ref_entity="customer"),
+                Column("local_address_uuid", "uuid", nullable=True, ref_entity="local_address"),
+                Column("created_at", "timestamptz", nullable=False, audit="created_at"),
+                Column("created_by", "text", nullable=False, audit="created_by"),
+                Column("updated_at", "timestamptz", nullable=False, audit="updated_at"),
+                Column("updated_by", "text", nullable=False, audit="updated_by"),
+                Column("version", "int4", nullable=False, audit="version"),
+                Column("deleted_at", "timestamptz", nullable=True, deletable="deleted_at"),
+                Column("deleted_by", "text", nullable=True, deletable="deleted_by"),
+            ),
+            domain_columns=("name", "customer_uuid", "local_address_uuid"),
+        )
     raise RuntimeError(f"unknown fixture entity {key}")
 
 

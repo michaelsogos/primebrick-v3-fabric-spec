@@ -281,6 +281,38 @@ const CASES: { id: string; scenario: MergeScenario }[] = [
       },
     },
   },
+  // ── residuo root 18 — the depends_on cascade contract. The fixture
+  // carries two @Ref-declared uuid columns; the authored fragment mirrors
+  // the production cascade shape (crm customer_accounts/list-config.ts:31):
+  // the dependent column authors `depends_on` verbatim, the parent authors
+  // nothing. The merge must derive type:"ref" + ref.entity from the class
+  // facts on BOTH columns and preserve the authored depends_on byte-exact —
+  // derived facts and authored cascade facts coexist, never stomp. ────────
+  {
+    id: "merge/ref-depends-on-preserved",
+    scenario: {
+      entity: "merge_ref",
+      authored: {
+        entity: "merge_ref",
+        translation_key: "merge_ref",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_ref.fields.name", type: "text", order: 10 },
+          { key: "customer_uuid", label_key: "fixture.entities.merge_ref.fields.customer_uuid", type: "ref", order: 20 },
+          {
+            key: "local_address_uuid",
+            label_key: "fixture.entities.merge_ref.fields.local_address_uuid",
+            type: "ref",
+            order: 30,
+            depends_on: { field: "customer_uuid", filter_field: "customer_uuid" },
+          },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
 ];
 
 const out: { id: string; input: unknown; outcome: unknown }[] = [];

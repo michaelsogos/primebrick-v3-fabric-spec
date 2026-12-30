@@ -29,7 +29,7 @@
 //! honest mirror of the reference JSON.parse boundary, never a divergence.
 
 use primebrick_core::Value;
-use primebrick_dal_pg::meta_derivation::derive_outcome;
+use primebrick_dal_pg::meta_derivation::{derive_persistence_meta, materialize_decl};
 use primebrick_dal_pg::schema_diff::{build_entity_snapshot, build_sql_patch, compare_snapshots};
 
 fn obj_get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
@@ -49,7 +49,12 @@ pub fn execute(op: &str, input: &Value) -> Result<Value, String> {
             // document, emit the patch.
             let mut metas: Vec<Value> = Vec::new();
             for decl in &decls {
-                match derive_outcome(decl) {
+                // the meta flows INSERTION-ORDERED into the snapshot — the
+                // reference pipeline never serializes in-memory (serialize_meta
+                // key-sorting is the wire-canonical form of the meta surface,
+                // never the internal representation: column ordinals and
+                // mismatch scan order ride the declaration order).
+                match materialize_decl(decl).and_then(|spec| derive_persistence_meta(&spec)) {
                     Ok(meta) => metas.push(meta),
                     Err(err) => {
                         let outcome = Value::object([("thrown".to_string(), Value::string(err.render()))]);
@@ -69,17 +74,31 @@ pub fn execute(op: &str, input: &Value) -> Result<Value, String> {
                 .cloned()
                 .unwrap_or(Value::object([]));
             let db_snap = Value::object([
-                ("version".to_string(), Value::number(1)),
+                ("version".to_string(), Value::Number(1.0)),
                 ("generatedAt".to_string(), Value::string("2026-01-01T00:00:00.000Z")),
                 ("source".to_string(), Value::string("database")),
-                ("capturesDefaults".to_string(), Value::bool(true)),
+                ("capturesDefaults".to_string(), Value::Bool(true)),
                 ("tables".to_string(), db_tables),
             ]);
-            let mut diff = compare_snapshots(&snap, &db_snap);
+            let diff = compare_snapshots(&snap, &db_snap);
             // volatile normalization — the clock is noise, never contract.
-            if let Some(obj) = diff.as_object_mut() {
-                obj.insert("generatedAt".to_string(), Value::string("NORMALIZED"));
-            }
+            // OrderedObject is immutable-by-construction here: rebuild the
+            // top-level pairs with the normalized stamp (same shape the
+            // extraction boundary produces for the reference).
+            let diff = match diff {
+                Value::Object(obj) => {
+                    let mut pairs: Vec<(String, Value)> = Vec::new();
+                    for (k, v) in obj.iter() {
+                        if k == "generatedAt" {
+                            pairs.push(("generatedAt".to_string(), Value::string("NORMALIZED")));
+                        } else {
+                            pairs.push((k.to_string(), v.clone()));
+                        }
+                    }
+                    Value::object(pairs)
+                }
+                other => other,
+            };
             let patch = build_sql_patch(&snap, &diff);
             let outcome = Value::object([
                 ("diff".to_string(), diff),
