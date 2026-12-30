@@ -61,7 +61,33 @@ const CATALOG: Array<{ id: string; input: AuthScenarioInput }> = [
       },
     },
   },
+  {
+    id: "serialize/org-team-scoped-headers-emitted",
+    input: {
+      op_kind: "serialize",
+      user: {
+        ...FULL_USER,
+        org_uuid: "c4f8a1b2-2222-4a3b-8c4d-0000000000aa",
+        team_uuids: ["11111111-3333-4a4b-9c5d-0000000000a1", "22222222-4444-4a5b-ac6d-0000000000a2"],
+      },
+    },
+  },
+  {
+    id: "serialize/empty-team-uuids-header-absent",
+    input: { op_kind: "serialize", user: { ...FULL_USER, team_uuids: [] } },
+  },
   { id: "deserialize/full-headers-exact-user", input: { op_kind: "deserialize", headers: FULL_HEADERS } },
+  {
+    id: "deserialize/org-team-headers-exact-parse",
+    input: {
+      op_kind: "deserialize",
+      headers: {
+        ...FULL_HEADERS,
+        "x-user-org-uuid": "c4f8a1b2-2222-4a3b-8c4d-0000000000aa",
+        "x-user-team-uuids": "11111111-3333-4a4b-9c5d-0000000000a1,22222222-4444-4a5b-ac6d-0000000000a2",
+      },
+    },
+  },
   { id: "deserialize/missing-headers-empty-user", input: { op_kind: "deserialize", headers: {} } },
   { id: "verify/resolved-user-pass-through", input: { op_kind: "verify", headers: FULL_HEADERS } },
   { id: "verify/missing-identity-user-context-missing", input: { op_kind: "verify", headers: {} } },

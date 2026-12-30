@@ -108,6 +108,98 @@
       }
     },
     {
+      "id": "serialize/org-team-scoped-headers-emitted",
+      "input": {
+        "op_kind": "serialize",
+        "user": {
+          "id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "idp_code": "casdoor-org/alice.rossi",
+          "email": "alice.rossi@example.com",
+          "name": "Alice Rossi",
+          "roles": [
+            "admin",
+            "crm-manager"
+          ],
+          "permissions": [
+            "customer.read.all",
+            "customer.update.single",
+            "crm.customer_contact.read.all"
+          ],
+          "isAdmin": true,
+          "isSystem": false,
+          "idp_org": "casdoor-org",
+          "idp_username": "alice.rossi",
+          "locale": "it-IT",
+          "org_uuid": "c4f8a1b2-2222-4a3b-8c4d-0000000000aa",
+          "team_uuids": [
+            "11111111-3333-4a4b-9c5d-0000000000a1",
+            "22222222-4444-4a5b-ac6d-0000000000a2"
+          ]
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-name": "Alice Rossi",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-idp-code": "casdoor-org/alice.rossi",
+          "x-user-idp-org": "casdoor-org",
+          "x-user-org-uuid": "<uuid-2>",
+          "x-user-team-uuids": "<uuid-3>,<uuid-4>",
+          "x-user-idp-username": "alice.rossi",
+          "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false",
+          "x-user-locale": "it-IT"
+        }
+      }
+    },
+    {
+      "id": "serialize/empty-team-uuids-header-absent",
+      "input": {
+        "op_kind": "serialize",
+        "user": {
+          "id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "idp_code": "casdoor-org/alice.rossi",
+          "email": "alice.rossi@example.com",
+          "name": "Alice Rossi",
+          "roles": [
+            "admin",
+            "crm-manager"
+          ],
+          "permissions": [
+            "customer.read.all",
+            "customer.update.single",
+            "crm.customer_contact.read.all"
+          ],
+          "isAdmin": true,
+          "isSystem": false,
+          "idp_org": "casdoor-org",
+          "idp_username": "alice.rossi",
+          "locale": "it-IT",
+          "team_uuids": []
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "headers": {
+          "x-user-id": "<uuid-1>",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-name": "Alice Rossi",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-idp-code": "casdoor-org/alice.rossi",
+          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-username": "alice.rossi",
+          "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false",
+          "x-user-locale": "it-IT"
+        }
+      }
+    },
+    {
       "id": "deserialize/full-headers-exact-user",
       "input": {
         "op_kind": "deserialize",
@@ -144,6 +236,57 @@
           "isAdmin": true,
           "isSystem": false,
           "idp_org": "casdoor-org",
+          "org_uuid": null,
+          "team_uuids": [],
+          "idp_username": "alice.rossi",
+          "locale": "it-IT"
+        }
+      }
+    },
+    {
+      "id": "deserialize/org-team-headers-exact-parse",
+      "input": {
+        "op_kind": "deserialize",
+        "headers": {
+          "x-user-id": "b3f7c2a1-1111-4a2b-9c3d-000000000042",
+          "x-user-email": "alice.rossi@example.com",
+          "x-user-name": "Alice Rossi",
+          "x-user-roles": "admin,crm-manager",
+          "x-user-idp-code": "casdoor-org/alice.rossi",
+          "x-user-idp-org": "casdoor-org",
+          "x-user-idp-username": "alice.rossi",
+          "x-user-permissions": "customer.read.all,customer.update.single,crm.customer_contact.read.all",
+          "x-user-is-admin": "true",
+          "x-user-is-system": "false",
+          "x-user-locale": "it-IT",
+          "x-user-org-uuid": "c4f8a1b2-2222-4a3b-8c4d-0000000000aa",
+          "x-user-team-uuids": "11111111-3333-4a4b-9c5d-0000000000a1,22222222-4444-4a5b-ac6d-0000000000a2"
+        }
+      },
+      "outcome": {
+        "kind": "returned",
+        "user": {
+          "id": "<uuid-1>",
+          "idp_code": "casdoor-org/alice.rossi",
+          "email": "alice.rossi@example.com",
+          "name": "Alice Rossi",
+          "roles": [
+            "admin",
+            "crm-manager"
+          ],
+          "permissions": [
+            "customer.read.all",
+            "customer.update.single",
+            "crm.customer_contact.read.all"
+          ],
+          "isAdmin": true,
+          "isSystem": false,
+          "idp_org": "casdoor-org",
+          "org_uuid": "<uuid-2>",
+          "team_uuids": [
+            "<uuid-3>",
+            "<uuid-4>"
+          ],
           "idp_username": "alice.rossi",
           "locale": "it-IT"
         }
@@ -167,6 +310,8 @@
           "isAdmin": false,
           "isSystem": false,
           "idp_org": null,
+          "org_uuid": null,
+          "team_uuids": [],
           "idp_username": null
         }
       }
@@ -208,6 +353,8 @@
           "isAdmin": true,
           "isSystem": false,
           "idp_org": "casdoor-org",
+          "org_uuid": null,
+          "team_uuids": [],
           "idp_username": "alice.rossi",
           "locale": "it-IT"
         },

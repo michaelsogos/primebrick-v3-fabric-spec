@@ -53,8 +53,14 @@ export function projectUser(user: any): Record<string, unknown> {
     isAdmin: user.isAdmin,
     isSystem: user.isSystem,
     idp_org: user.idp_org,
-    idp_username: user.idp_username,
   };
+  // presence-conditional, positionally exact: deserializeAuthUserFromHeaders
+  // always carries both keys (null/[]), verifyApiKey never does — the wire
+  // truth is presence in the source object, and deepEqual compares keys
+  // positionally so they insert exactly where the contract expects them
+  if ("org_uuid" in user) out.org_uuid = user.org_uuid;
+  if ("team_uuids" in user) out.team_uuids = [...user.team_uuids];
+  out.idp_username = user.idp_username;
   if (user.locale !== undefined) out.locale = user.locale;
   return out;
 }
@@ -72,6 +78,8 @@ function userFromInput(input: Record<string, unknown>): any {
     isSystem: u.isSystem === true,
     idp_org: u.idp_org ?? null,
     idp_username: u.idp_username ?? null,
+    ...(u.org_uuid !== undefined ? { org_uuid: u.org_uuid } : {}),
+    ...(u.team_uuids !== undefined ? { team_uuids: u.team_uuids } : {}),
     ...(u.locale !== undefined ? { locale: u.locale } : {}),
   };
 }

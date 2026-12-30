@@ -174,7 +174,7 @@
    "golden": "golden/auth-gateway-identity/vectors.json",
    "golden_format_version": 1,
    "counts": {
-    "cases": 9
+    "cases": 12
    }
   },
   {
