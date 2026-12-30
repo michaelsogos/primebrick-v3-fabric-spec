@@ -10,14 +10,14 @@ import { maskWriteVolatileDeep } from "./write-fixture.ts";
 
 const FULL_USER = {
   id: "b3f7c2a1-1111-4a2b-9c3d-000000000042",
-  idp_code: "casdoor-org/alice.rossi",
+  idp_code: "9a1b2c3d-5555-4e6f-8a7b-0000000000c1",
   email: "alice.rossi@example.com",
   name: "Alice Rossi",
   roles: ["admin", "crm-manager"],
   permissions: ["customer.read.all", "customer.update.single", "crm.customer_contact.read.all"],
   isAdmin: true,
   isSystem: false,
-  idp_org: "casdoor-org",
+  idp_org: "acme",
   idp_username: "alice.rossi",
   locale: "it-IT",
 };

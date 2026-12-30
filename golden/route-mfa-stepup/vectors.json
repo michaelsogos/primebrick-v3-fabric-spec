@@ -40,6 +40,8 @@
             "isAdmin": false,
             "isSystem": false,
             "idp_org": "org-1",
+            "org_uuid": null,
+            "team_uuids": [],
             "idp_username": "fixture.user"
           }
         }

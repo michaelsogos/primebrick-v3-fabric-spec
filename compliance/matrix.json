@@ -1,7 +1,7 @@
 {
   "matrix_version": 1,
-  "generated_by": "tools/build-compliance.ts \u2014 machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
-  "semantics": "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured \u2014 blank is an honest statement, never a forgotten one",
+  "generated_by": "tools/build-compliance.ts — machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
+  "semantics": "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured — blank is an honest statement, never a forgotten one",
   "surfaces": [
     {
       "surface": "ext-json",
@@ -1834,107 +1834,104 @@
     },
     {
       "surface": "auth-gateway-identity",
-      "measured_at": "2026-12-30T20:54:36.996Z",
+      "measured_at": "2026-12-30T22:09:08.635Z",
       "totals": {
         "pass": 12,
         "fail": 0
       },
-      "measured_at_py": "2026-12-30T20:54:41.500Z",
+      "measured_at_py": "2026-12-30T22:09:34.869Z",
       "totals_py": {
         "pass": 12,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-30T22:13:37.000Z",
-      "totals_rs": {
-        "pass": 12,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "auth-gateway-identity/cache/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/cache/load-before-init-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/cache/load-invalidate-reload",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/deserialize/full-headers-exact-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/deserialize/missing-headers-empty-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/deserialize/org-team-headers-exact-parse",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/serialize/empty-team-uuids-header-absent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/serialize/full-user-exact-headers",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/serialize/minimal-user-optional-fields-absent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/serialize/org-team-scoped-headers-emitted",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/verify/missing-identity-user-context-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "auth-gateway-identity/verify/resolved-user-pass-through",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },
@@ -2187,86 +2184,83 @@
     },
     {
       "surface": "route-auth-rbac",
-      "measured_at": "2026-12-26T18:16:58.761Z",
+      "measured_at": "2026-12-30T22:09:10.425Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:52:57.953Z",
+      "measured_at_py": "2026-12-30T22:11:01.053Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:12:25.185Z",
-      "totals_rs": {
-        "pass": 9,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "route-auth-rbac/bypass/is-admin-no-permissions",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/deny/missing-identity-401",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/deny/missing-permission-403-exact",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/happy/granted-permission-user-populated",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/mode/all-granted-passes",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/mode/all-requires-every-permission",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/mode/any-single-match-passes",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/sentinel/authenticated-user-passes",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-auth-rbac/wildcard/prefix-covers-specific",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },
@@ -2364,79 +2358,76 @@
     },
     {
       "surface": "route-mfa-stepup",
-      "measured_at": "2026-12-26T18:18:48.911Z",
+      "measured_at": "2026-12-30T22:09:12.019Z",
       "totals": {
         "pass": 8,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:54:05.276Z",
+      "measured_at_py": "2026-12-30T22:11:06.605Z",
       "totals_py": {
         "pass": 8,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:13:44.504Z",
-      "totals_rs": {
-        "pass": 8,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "route-mfa-stepup/chain/mfa-after-rbac-pass",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/chain/missing-identity-401-before-mfa",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/chain/rbac-denied-before-mfa",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/deny/consume-reject-code-propagated",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/deny/consume-unavailable-503",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/deny/missing-token-403-exact",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/deny/user-mismatch-token",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "route-mfa-stepup/happy/valid-token-action-authorized",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },

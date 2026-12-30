@@ -29,6 +29,15 @@ const SURFACES: readonly [string, string][] = [
   ["http", "tools/extract-http.ts"],
   ["migrations", "tools/extract-migrations.ts"],
   ["field-value-validation", "tools/extract-field-value-validation.ts"],
+  // auth plane (wave py-auth-gate-ory-fixtures, user-ratified D3 2026-12-31) —
+  // the iam-merge proved these surfaces can rot silently: the reference moved
+  // (machine: actor grammar, org/team wire fields) and nothing noticed for two
+  // weeks because the gate never re-ran them.
+  ["auth-gateway-identity", "tools/extract-auth-gateway-identity.ts"],
+  ["route-apikey-auth", "tools/extract-route-apikey-auth.ts"],
+  ["route-auth-rbac", "tools/extract-route-auth-rbac.ts"],
+  ["route-mfa-stepup", "tools/extract-route-mfa-stepup.ts"],
+  ["http-provenance", "tools/extract-http-provenance.ts"],
 ];
 
 function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map<string, string> {
