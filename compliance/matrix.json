@@ -481,6 +481,193 @@
       ]
     },
     {
+      "surface": "signature-ed25519",
+      "measured_at": "2026-12-30T12:20:34.084Z",
+      "totals": {
+        "pass": 24,
+        "fail": 0
+      },
+      "measured_at_py": "2026-12-30T12:20:38.771Z",
+      "totals_py": {
+        "pass": 24,
+        "fail": 0
+      },
+      "measured_at_cs": null,
+      "totals_cs": null,
+      "measured_at_rs": null,
+      "totals_rs": null,
+      "cases": [
+        {
+          "name": "signature-ed25519/derive-public/seed-ff",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/derive-public/seed-mixed",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/derive-public/seed-seven",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/derive-public/seed-zero",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/fingerprint/seed-seven",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/fingerprint/seed-zero",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/neg/public-key-31-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/neg/seed-31-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/neg/seed-33-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/neg/signature-63-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/neg/signature-65-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/sign/binary-all-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/sign/different-key-same-message",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/sign/empty-message",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/sign/long-4kib",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/sign/primebrick-anchor",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/sign/utf8-multibyte",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-ok/binary-all-bytes",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-ok/empty-message",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-ok/primebrick-anchor",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-reject/flipped-message-byte",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-reject/flipped-signature-byte",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-reject/reversed-signature",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        },
+        {
+          "name": "signature-ed25519/verify-reject/wrong-public-key",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": null
+        }
+      ]
+    },
+    {
       "surface": "type-mapping",
       "measured_at": "2026-12-26T17:59:02.728Z",
       "totals": {
@@ -3053,19 +3240,19 @@
       "surface": "entity-meta-merge",
       "measured_at": "2026-12-28T15:23:09.512Z",
       "totals": {
-        "pass": 16,
+        "pass": 17,
         "fail": 0
       },
       "measured_at_py": "2026-12-28T15:23:55.382Z",
       "totals_py": {
-        "pass": 16,
+        "pass": 17,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
       "measured_at_rs": "2026-12-28T15:25:15.019Z",
       "totals_rs": {
-        "pass": 16,
+        "pass": 17,
         "fail": 0
       },
       "cases": [
@@ -3176,6 +3363,13 @@
         },
         {
           "name": "entity-meta-merge/merge/unknown-column-key",
+          "ts": true,
+          "py": true,
+          "cs": null,
+          "rs": true
+        },
+        {
+          "name": "entity-meta-merge/merge/ref-depends-on-preserved",
           "ts": true,
           "py": true,
           "cs": null,
@@ -4870,92 +5064,95 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-30T14:07:37.363Z",
+      "totals_rs": {
+        "pass": 12,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "schema-diff-evolution/evolve/add-column-clean",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/db-only-column-warning",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/rename-tier0-same-ordinal",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/rename-tier1-adjacent-ordinal",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/rename-tier2-delta-2",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/rename-ambiguous-requires-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/rename-tier5-ordinal-unavailable",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/type-mismatch-review",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/nullability-default-mismatch",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/index-evolution-concurrently-and-equivalence",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/fk-added-existing-table-review",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "schema-diff-evolution/evolve/new-table-and-db-only-table",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },

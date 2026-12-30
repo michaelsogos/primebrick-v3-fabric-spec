@@ -29,6 +29,22 @@
    }
   },
   {
+   "surface": "signature-ed25519",
+   "kind": "vector-corpus",
+   "spec_chapter": "spec/signature-ed25519.md",
+   "spec_version": "0.1.0",
+   "golden": "golden/signature-ed25519/vectors.json",
+   "golden_format_version": 1,
+   "counts": {
+    "derive_public": 4,
+    "sign": 6,
+    "verify_ok": 3,
+    "verify_reject": 4,
+    "fingerprint": 2,
+    "neg": 5
+   }
+  },
+  {
    "surface": "type-mapping",
    "kind": "vector-corpus",
    "spec_chapter": null,
@@ -279,7 +295,7 @@
    "golden": "golden/entity-meta-merge/vectors.json",
    "golden_format_version": 1,
    "counts": {
-    "cases": 16
+    "cases": 17
    }
   },
   {
