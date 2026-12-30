@@ -122,6 +122,16 @@ fn project_user(user: &Value) -> Value {
         Value::Bool(get("is_system").as_bool().unwrap_or(false)),
     );
     out.insert("idp_org", get("idp_org"));
+    // presence-conditional, positionally exact — mirror of the reference
+    // fixture projectUser (tools/auth-gateway-identity-fixture.ts:57-62):
+    // the keys insert only when present in the source user object;
+    // deserialize always carries them (null/[]), deepEqual is positional.
+    if let Some(v) = obj_get(user, "org_uuid") {
+        out.insert("org_uuid", v.clone());
+    }
+    if let Some(v) = obj_get(user, "team_uuids") {
+        out.insert("team_uuids", v.clone());
+    }
     out.insert("idp_username", get("idp_username"));
     Value::Object(out)
 }
