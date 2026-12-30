@@ -9,6 +9,7 @@
     "test": "bun test --timeout=30000 --parallel=1",
     "extract:ext-json": "bun tools/extract-ext-json.ts",
     "extract:crypto": "bun tools/extract-crypto.ts",
+    "extract:signature-ed25519": "bun tools/extract-signature-ed25519.ts",
     "extract:type-mapping": "bun tools/extract-type-mapping.ts",
     "extract:sql": "bun tools/extract-sql.ts",
     "extract:http": "bun tools/extract-http.ts",

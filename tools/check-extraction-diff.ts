@@ -22,6 +22,7 @@ import { applyDrift, EMPTY_ALERTS, type AlertsFile } from "./lib/surface-alerts.
 const SURFACES: readonly [string, string][] = [
   ["ext-json", "tools/extract-ext-json.ts"],
   ["crypto", "tools/extract-crypto.ts"],
+  ["signature-ed25519", "tools/extract-signature-ed25519.ts"],
   ["meta", "tools/extract-meta.ts"],
   ["type-mapping", "tools/extract-type-mapping.ts"],
   ["sql", "tools/extract-sql.ts"],

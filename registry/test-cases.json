@@ -3,8 +3,8 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 816,
-    "negative": 29
+    "total": 840,
+    "negative": 34
   },
   "cases": [
     {
@@ -4492,6 +4492,150 @@
     {
       "name": "service-routes-composition/happy/cta-authored-override-merge",
       "surface": "service-routes-composition",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/derive-public/seed-ff",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/derive-public/seed-mixed",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/derive-public/seed-seven",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/derive-public/seed-zero",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/fingerprint/seed-seven",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/fingerprint/seed-zero",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/neg/public-key-31-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "signature-ed25519/neg/seed-31-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "signature-ed25519/neg/seed-33-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "signature-ed25519/neg/signature-63-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "signature-ed25519/neg/signature-65-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": true
+    },
+    {
+      "name": "signature-ed25519/sign/binary-all-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/sign/different-key-same-message",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/sign/empty-message",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/sign/long-4kib",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/sign/primebrick-anchor",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/sign/utf8-multibyte",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-ok/binary-all-bytes",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-ok/empty-message",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-ok/primebrick-anchor",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-reject/flipped-message-byte",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-reject/flipped-signature-byte",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-reject/reversed-signature",
+      "surface": "signature-ed25519",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "signature-ed25519/verify-reject/wrong-public-key",
+      "surface": "signature-ed25519",
       "kind": "vector-corpus",
       "negative": false
     },

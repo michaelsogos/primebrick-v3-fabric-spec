@@ -30,6 +30,7 @@ import { spawnSync } from "node:child_process";
 const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = [
   { surface: "ext-json", golden: "golden/ext-json/vectors.json", testee: "harness/testees/ts/ext-json-testee.ts" },
   { surface: "fabric-crypto", golden: "golden/crypto/vectors.json", testee: "harness/testees/ts/crypto-testee.ts" },
+  { surface: "signature-ed25519", golden: "golden/signature-ed25519/vectors.json", testee: "harness/testees/ts/signature-ed25519-testee.ts" },
   { surface: "sql-generation", golden: "golden/sql/vectors.json", testee: "harness/testees/ts/sql-testee.ts" },
   { surface: "entity-meta", golden: "golden/meta/test_item.json", testee: "harness/testees/ts/meta-testee.ts" },
   { surface: "entity-meta-derivation", golden: "golden/entity-meta-derivation/vectors.json", testee: "harness/testees/ts/entity-meta-derivation-testee.ts" },
@@ -245,6 +246,9 @@ const RS_TESTEES: Record<string, string> = {
 const PY_TESTEES: Record<string, string> = {
   "ext-json": "harness/testees/py/ext-json-testee.py",
   "fabric-crypto": "harness/testees/py/crypto-testee.py",
+  // W-SIG.1 — registered after the fact: the 24/24 real containerized
+  // execution was already green before this line existed (registration doctrine).
+  "signature-ed25519": "harness/testees/py/signature-ed25519-testee.py",
   "sql-generation": "harness/testees/py/sql-testee.py",
   "http-crud": "harness/testees/py/http-testee.py",
   "entity-meta": "harness/testees/py/meta-testee.py",
