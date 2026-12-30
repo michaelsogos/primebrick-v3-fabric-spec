@@ -1,7 +1,7 @@
 {
   "matrix_version": 1,
-  "generated_by": "tools/build-compliance.ts — machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
-  "semantics": "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured — blank is an honest statement, never a forgotten one",
+  "generated_by": "tools/build-compliance.ts \u2014 machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
+  "semantics": "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured \u2014 blank is an honest statement, never a forgotten one",
   "surfaces": [
     {
       "surface": "ext-json",
@@ -1846,92 +1846,95 @@
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": null,
-      "totals_rs": null,
+      "measured_at_rs": "2026-12-30T22:13:37.000Z",
+      "totals_rs": {
+        "pass": 12,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "auth-gateway-identity/cache/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/cache/load-before-init-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/cache/load-invalidate-reload",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/deserialize/full-headers-exact-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/deserialize/missing-headers-empty-user",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/deserialize/org-team-headers-exact-parse",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/serialize/empty-team-uuids-header-absent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/serialize/full-user-exact-headers",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/serialize/minimal-user-optional-fields-absent",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/serialize/org-team-scoped-headers-emitted",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/verify/missing-identity-user-context-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         },
         {
           "name": "auth-gateway-identity/verify/resolved-user-pass-through",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": null
+          "rs": true
         }
       ]
     },
