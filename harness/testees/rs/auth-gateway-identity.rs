@@ -77,6 +77,8 @@ fn project_user(user: &Value) -> Value {
     out.insert("isAdmin", get("is_admin"));
     out.insert("isSystem", get("is_system"));
     out.insert("idp_org", get("idp_org"));
+    out.insert("org_uuid", get("org_uuid"));
+    out.insert("team_uuids", get("team_uuids"));
     out.insert("idp_username", get("idp_username"));
     if obj_get(user, "locale").is_some() {
         out.insert("locale", get("locale"));
@@ -98,6 +100,8 @@ fn user_from_input(data: &Value) -> Value {
         ("isAdmin", "is_admin"),
         ("isSystem", "is_system"),
         ("idp_org", "idp_org"),
+        ("org_uuid", "org_uuid"),
+        ("team_uuids", "team_uuids"),
         ("idp_username", "idp_username"),
         ("locale", "locale"),
     ] {
