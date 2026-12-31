@@ -204,11 +204,12 @@ function goDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const args = ["run", "--rm", "-i", "--network", "host"];
   args.push(...specTesteeDockerArgs("go"));
   // implementation repos the composite path-references: the codec lives in
-  // primebrick-v3-core-go, which depends on primebrick-decimal-go (the exact
-  // decimal leaf — the replace directives in the composite go.mod reach
-  // both). Every path-dependency repo must be mounted or go fails module
-  // resolution inside the container.
-  for (const repo of [testeeRepo, "primebrick-v3-core-go", "primebrick-decimal-go"]) {
+  // primebrick-v3-core-go, which depends on primebrick-decimal-go — the
+  // replace directives in the composite go.mod reach both; GO-W05 added
+  // primebrick-v3-dal-go, the derivation machine the entity testees measure.
+  // Every path-dependency repo must be mounted or go fails module resolution
+  // inside the container.
+  for (const repo of [testeeRepo, "primebrick-v3-core-go", "primebrick-decimal-go", "primebrick-v3-dal-go"]) {
     args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
   }
   args.push("-v", "primebrick-go-modcache:/go-modcache");

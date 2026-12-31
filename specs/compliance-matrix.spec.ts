@@ -69,8 +69,8 @@ const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabri
 // GO-W02 — registered after the fact, same doctrine as cs/rs: the 45/45
 // containerized execution through the central harness existed before these
 // lines did (registration after measurement, never before).
-const GO_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto"]);
-const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16 };
+const GO_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "entity-meta-derivation", "entity-authoring-parity"]);
+const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "entity-meta-derivation": 66, "entity-authoring-parity": 3 };
 
 interface MatrixJson {
   matrix_version: number;

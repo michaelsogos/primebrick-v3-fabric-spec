@@ -112,6 +112,10 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return extJSONExecute(op, input)
 	case "fabric-crypto":
 		return fabricCryptoExecute(op, input)
+	case "entity-meta-derivation":
+		return entityMetaDerivationExecute(op, input)
+	case "entity-authoring-parity":
+		return entityAuthoringParityExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
