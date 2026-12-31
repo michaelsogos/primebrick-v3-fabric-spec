@@ -11,8 +11,7 @@
           "verdict": "green"
         },
         "config-resolution": {
-          "verdict": "designed-red",
-          "note": "reference evolution absorbed 2026-12-31 in wave py-full-gate-coverage (security-lane tri-state fetch: degradation now yields null, never {}) \u2014 the py port returns the pre-evolution shape: measured red honestly, catch-up wave pending user ratification, never blanked"
+          "verdict": "green"
         },
         "entity-crud-core": {
           "verdict": "green"
