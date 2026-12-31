@@ -253,6 +253,9 @@ const GO_TESTEES: Record<string, string> = {
   // containerized execution was already green before this line existed
   // (registration after measurement, never before).
   "fabric-crypto": "harness/testees/go/fabric-crypto.go",
+  // GO-W05 — 66/66 + 3/3 measured green before registration, same doctrine.
+  "entity-meta-derivation": "harness/testees/go/entity-meta-derivation.go",
+  "entity-authoring-parity": "harness/testees/go/entity-authoring-parity.go",
 };
 
 const PY_TESTEES: Record<string, string> = {
