@@ -292,6 +292,8 @@
   "secret-vault-reader": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
   "sql-generation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
   "entity-meta": "single-document golden (meta/test_item.json, no vectors.json cases) \u2014 byte-frozen document, no per-case outcomes to classify",
-  "field-value-validation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)"
+  "field-value-validation": "snapshot extraction \u2014 no refusal kind vocabulary in outcomes; corruption mode is wrong-values not refusals, detection requires oracle duplication which is out of scope for this invariant generation (expansion is future governed work)",
+  "canonical-json": "pure serialization envelope \u2014 every case carries its canonical output byte-frozen inside the corpus itself, so a refusing or drifting extraction byte-drifts the golden verbatim; deterministic fixture inputs, no environment, the freshness gate is the complete invariant",
+  "brick-certification": "pure cryptographic algebra envelope \u2014 signatures, envelopes and verdicts are deterministic on fixture seeds and byte-frozen inside the corpus itself; a refusing extraction crashes the extractor or byte-drifts the corpus, both loud in the freshness gate"
  }
 }
