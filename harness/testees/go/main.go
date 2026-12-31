@@ -128,6 +128,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return entityMetaMergeExecute(op, input)
 	case "schema-domain":
 		return schemaDomainExecute(op, input)
+	case "nav-derivation":
+		return navDerivationExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
