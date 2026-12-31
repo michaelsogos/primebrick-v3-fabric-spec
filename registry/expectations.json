@@ -11,13 +11,15 @@
           "verdict": "green"
         },
         "config-resolution": {
-          "verdict": "green"
+          "verdict": "designed-red",
+          "note": "reference evolution absorbed 2026-12-31 in wave py-full-gate-coverage (security-lane tri-state fetch: degradation now yields null, never {}) \u2014 the py port returns the pre-evolution shape: measured red honestly, catch-up wave pending user ratification, never blanked"
         },
         "entity-crud-core": {
           "verdict": "green"
         },
         "entity-export-engine": {
-          "verdict": "green"
+          "verdict": "designed-red",
+          "note": "reference evolution absorbed 2026-12-31 in wave py-full-gate-coverage (P8 document-generation: the synchronous export stream is dead by design \u2014 every case now expects the uniform 405 export-channel-migrated) \u2014 the py port still serves the old sync stream: measured red honestly, catch-up wave pending user ratification, never blanked"
         },
         "entity-extended-ops": {
           "verdict": "green"
@@ -92,7 +94,8 @@
           "verdict": "green"
         },
         "service-routes-composition": {
-          "verdict": "green"
+          "verdict": "designed-red",
+          "note": "reference evolution absorbed 2026-12-31 in wave py-full-gate-coverage (cta merge: entity_custom_actions removed, expose_editing_value additive) \u2014 the py port projects the pre-evolution keys: measured red honestly, catch-up wave pending user ratification, never blanked"
         },
         "sql-generation": {
           "verdict": "green"
@@ -116,7 +119,7 @@
         },
         "schema-diff-evolution": {
           "verdict": "green",
-          "note": "wave feat-schema-diff-evolution-plane landed: the evolution-plane golden (add-column/drift/rename-heuristics ladder vs synthetic non-empty database) extracted reference-side, python port measured 12/12 byte-exact at first measurement — the port preceded the contract and was already conforming. cs/rs mirrors written, foreign lanes measure in their conformance boxes per the cross-lane protocol."
+          "note": "wave feat-schema-diff-evolution-plane landed: the evolution-plane golden (add-column/drift/rename-heuristics ladder vs synthetic non-empty database) extracted reference-side, python port measured 12/12 byte-exact at first measurement \u2014 the port preceded the contract and was already conforming. cs/rs mirrors written, foreign lanes measure in their conformance boxes per the cross-lane protocol."
         },
         "write-modes-runtime": {
           "verdict": "green",

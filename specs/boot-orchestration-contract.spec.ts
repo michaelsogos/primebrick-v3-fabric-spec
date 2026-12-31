@@ -12,28 +12,48 @@ function load(p: string) {
   return JSON.parse(readFileSync(p, "utf8"));
 }
 describe("boot orchestration — createMicroservice black-box contract", () => {
-  test("golden carries the five contractual cases", () => {
+  const CENSUS = [
+    "happy/boot-happy",
+    "happy/graceful-shutdown",
+    "happy/boot-degraded-migration",
+    "happy/migration-remediation-unlatches-onready",
+    "construction/unbranded-route-handler-rejected",
+    "vault-rotation-hint/hint-matching-refresh",
+    "vault-rotation-hint/hint-foreign-scope-ignored",
+    "vault-rotation-hint/hint-foreign-name-ignored",
+    "vault-rotation-hint/hint-loss-stays-stale",
+  ];
+  test("golden carries the nine contractual cases", () => {
     expect(existsSync(GOLDEN)).toBe(true);
     const ids = load(GOLDEN).cases.map((c: { id: string }) => c.id);
-    for (const id of [
-      "happy/boot-happy",
-      "happy/graceful-shutdown",
-      "happy/boot-degraded-migration",
-      "happy/migration-remediation-unlatches-onready",
-      "construction/unbranded-route-handler-rejected",
-    ])
-      expect(ids).toContain(id);
+    for (const id of CENSUS) expect(ids).toContain(id);
   });
-  for (const [lang, path] of [
-    ["typescript", "harness/out/report-boot-orchestration-ts.json"],
-    ["python", "harness/out/report-boot-orchestration-py.json"],
-  ] as const) {
-    test(`${lang} oracle measured green`, () => {
-      const r = load(path);
-      expect(r.totals).toEqual({ pass: 5, fail: 0 });
+  // Oracle semantics derive from registry/expectations.json — the governance
+  // record of intent. green = the tribunal must absolve every case exactly;
+  // designed-red = the implementation is a ratified pending wave: the
+  // measurement must exist, must cover the full census, and the tribunal
+  // MUST still be condemning (fail >= 1) — going all-green fails this oracle
+  // until the expectation flips (the wave landed, governance records it).
+  const pyVerdict: string = (load("registry/expectations.json") as { languages: { py: { surfaces: Record<string, { verdict: string }> } } })
+    .languages.py.surfaces["boot-orchestration"].verdict;
+  test("typescript oracle measured green", () => {
+    const r = load("harness/out/compliance/boot-orchestration.json");
+    expect(r.totals).toEqual({ pass: CENSUS.length, fail: 0 });
+    for (const c of r.cases) expect(c.verdict, `${c.id}: ${c.detail ?? ""}`).toBe("pass");
+  });
+  test("python oracle measured per declared expectation", () => {
+    const r = load("harness/out/compliance/boot-orchestration.py.json");
+    if (pyVerdict === "designed-red") {
+      expect(r.totals.pass + r.totals.fail, "the measurement covers the full canonical census").toBe(CENSUS.length);
+      expect(
+        r.totals.fail,
+        "designed-red must still condemn (fail >= 1) — if the conformance wave landed, flip registry/expectations.json",
+      ).toBeGreaterThanOrEqual(1);
+    } else {
+      expect(r.totals).toEqual({ pass: CENSUS.length, fail: 0 });
       for (const c of r.cases) expect(c.verdict, `${c.id}: ${c.detail ?? ""}`).toBe("pass");
-    });
-  }
+    }
+  });
   test("boot ordering is exact: dal before migration before config before auth, onReady once", () => {
     const v = load(GOLDEN);
     const happy = v.cases.find((c: { id: string }) => c.id === "happy/boot-happy").outcome;
@@ -96,13 +116,15 @@ describe("boot orchestration — createMicroservice black-box contract", () => {
     expect(bad.trace).toEqual(["dal:init", "config:findAll", "auth:load"]);
     expect(bad.register_payload).toBeNull();
   });
-  test("matrix wires both languages", () => {
+  test("matrix wires both languages per declared expectation", () => {
     const row = readFileSync("compliance/matrix.md", "utf8")
       .split(String.fromCharCode(10))
       .find((l) => l.startsWith("| boot-orchestration"));
     expect(row).toBeTruthy();
     const cells = row!.split("|").map((c) => c.trim());
-    expect(cells[2]).toBe("+");
-    expect(cells[3]).toBe("+");
+    expect(cells[2], "ts cell green — the reference is always conformant").toBe("+");
+    // designed-red publishes the measured red honestly: the cell is '-'
+    // (measured, condemned), never blank — blank would mean unmeasured.
+    expect(cells[3], "py cell coheres with the declared expectation").toBe(pyVerdict === "designed-red" ? "-" : "+");
   });
 });

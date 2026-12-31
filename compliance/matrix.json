@@ -1749,86 +1749,83 @@
     },
     {
       "surface": "config-resolution",
-      "measured_at": "2026-12-26T18:29:43.326Z",
+      "measured_at": "2026-12-30T23:53:11.991Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:50:17.476Z",
+      "measured_at_py": "2026-12-30T23:53:29.036Z",
       "totals_py": {
-        "pass": 9,
-        "fail": 0
+        "pass": 7,
+        "fail": 2
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:10:42.199Z",
-      "totals_rs": {
-        "pass": 9,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "config-resolution/config-changed/broadcast-payload-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/loader/get-before-load-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/loader/get-hit-null-and-missing",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/loader/invalidate-reload-sees-new-values",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/loader/require-missing-null-empty",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/loader/typed-converters",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/shared-config/happy-path-wire-and-shape",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/shared-config/no-responder-degrades-to-empty",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "config-resolution/shared-config/timeout-degrades-to-empty",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },
@@ -3546,332 +3543,326 @@
     },
     {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-26T18:26:20.780Z",
+      "measured_at": "2026-12-30T23:53:47.260Z",
       "totals": {
         "pass": 35,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:57:07.534Z",
+      "measured_at_py": "2026-12-30T23:54:10.553Z",
       "totals_py": {
-        "pass": 35,
-        "fail": 0
+        "pass": 1,
+        "fail": 34
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:17:57.464Z",
-      "totals_rs": {
-        "pass": 35,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "entity-export-engine/denial/file-type-invalid",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/numeric-pattern-culture-not-measured",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/numeric-pattern-currency-on-plain",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/numeric-pattern-on-datetime-column",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/numeric-pattern-scientific",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/pattern-iana-without-sibling",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/pattern-invalid-iana",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/pattern-no-tokens",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/pattern-on-string-column",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/pattern-time-token-on-dateonly",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/denial/pattern-zone-on-dateonly",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-canonical-america-new-york",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-canonical-europe-rome",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-canonical-utc",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-offset",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-america-new-york",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-europe-rome",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-utc",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-america-new-york",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-europe-rome",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-utc",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-en-gb-quoting",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-pattern-numeric-declared-culture",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/csv-pattern-numeric-invariant",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/html-it-it-formatting-escaping",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/html-it-it-pattern-culture",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/html-pattern-numeric-culture",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-america-new-york",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-europe-rome",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-utc",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-america-new-york",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-europe-rome",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-utc",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/happy/xlsx-pattern-numeric-numfmt",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "entity-export-engine/shape/route-absent-without-permission",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },
     {
       "surface": "service-routes-composition",
-      "measured_at": "2026-12-26T18:27:26.810Z",
+      "measured_at": "2026-12-30T23:53:31.368Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:57:41.588Z",
+      "measured_at_py": "2026-12-30T23:53:44.944Z",
       "totals_py": {
-        "pass": 6,
-        "fail": 0
+        "pass": 4,
+        "fail": 2
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:18:45.475Z",
-      "totals_rs": {
-        "pass": 6,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "service-routes-composition/construction/cta-without-backing-route-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "service-routes-composition/construction/duplicate-custom-op-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "service-routes-composition/construction/entity-op-unknown-entity-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "service-routes-composition/construction/invalid-cta-chrome-throws",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "service-routes-composition/happy/composed-service-end-user-surface",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "service-routes-composition/happy/cta-authored-override-merge",
           "ts": true,
-          "py": true,
+          "py": false,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },
@@ -4090,86 +4081,83 @@
     },
     {
       "surface": "boot-orchestration",
-      "measured_at": "2026-12-26T18:56:19.045Z",
+      "measured_at": "2026-12-31T01:32:35.984Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T19:00:14.938Z",
+      "measured_at_py": "2026-12-31T01:33:24.408Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:21:20.351Z",
-      "totals_rs": {
-        "pass": 9,
-        "fail": 0
-      },
+      "measured_at_rs": null,
+      "totals_rs": null,
       "cases": [
         {
           "name": "boot-orchestration/construction/unbranded-route-handler-rejected",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/happy/boot-degraded-migration",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/happy/boot-happy",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/happy/graceful-shutdown",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/happy/migration-remediation-unlatches-onready",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-foreign-name-ignored",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-foreign-scope-ignored",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-loss-stays-stale",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         },
         {
           "name": "boot-orchestration/vault-rotation-hint/hint-matching-refresh",
           "ts": true,
           "py": true,
           "cs": null,
-          "rs": true
+          "rs": null
         }
       ]
     },

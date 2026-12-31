@@ -47,11 +47,11 @@ describe("acceptance §7.3 — compliance matrix published, ts column green", ()
     // CS-W02 evolution (ratified, build-compliance.ts CS_TESTEES): cs is
     // container-measured on the ratified surfaces — null only outside them.
     // CS-W03 batch-12: entity-meta-derivation joins (66/66 byte-exact).
-    const CS_MEASURED = new Set(["ext-json", "fabric-crypto", "type-mapping", "schema-domain", "entity-meta-derivation"]);
+    const CS_MEASURED = new Set(["ext-json", "fabric-crypto", "type-mapping", "schema-domain", "entity-meta-derivation"]); // kept in sync with compliance-matrix.spec.ts CS_MEASURED_SURFACES
     // RS-W02/W03 evolution (ratified, same registration-after-the-fact
     // doctrine): rs is container-measured on ext-json and fabric-crypto —
     // null only outside them, the cs honesty shape mirrored exactly.
-    const RS_MEASURED = new Set(["ext-json", "fabric-crypto"]);
+    const RS_MEASURED = new Set(["ext-json", "fabric-crypto", "type-mapping", "sql-generation", "migration-outcomes", "write-path", "read-path", "events", "schema-domain", "service-lifecycle", "entity-meta", "http-server-boot", "rpc-route-dispatch", "route-apikey-auth", "route-sse-stream", "route-traffic-enforcement", "entity-crud-core", "entity-extended-ops", "entity-list-composition", "entity-meta-merge", "nav-derivation", "entity-authoring-parity", "microservice-boot-env", "message-key-provider", "secret-vault-reader", "logger-format", "http-provenance", "dal-error-mapping", "entity-meta-derivation", "schema-ddl-generation", "write-modes-runtime", "ref-display-joins", "iana-pair-validation", "sequence-runtime", "cache-runtime", "field-value-validation", "fle-erasure", "http-crud", "fle-query-plane", "schema-diff-evolution"]); // kept in sync with compliance-matrix.spec.ts RS_MEASURED_SURFACES
     for (const s of matrix.surfaces) {
       for (const c of s.cases) {
         if (RS_MEASURED.has(s.surface)) {
