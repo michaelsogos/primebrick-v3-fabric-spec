@@ -4332,10 +4332,10 @@
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-30T23:53:44.944Z",
+      "measured_at_py": "2026-12-31T11:09:21.220Z",
       "totals_py": {
-        "pass": 4,
-        "fail": 2
+        "pass": 6,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4377,7 +4377,7 @@
         {
           "name": "service-routes-composition/happy/composed-service-end-user-surface",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4385,7 +4385,7 @@
         {
           "name": "service-routes-composition/happy/cta-authored-override-merge",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
