@@ -17,8 +17,7 @@
           "verdict": "green"
         },
         "entity-export-engine": {
-          "verdict": "designed-red",
-          "note": "reference evolution absorbed 2026-12-31 in wave py-full-gate-coverage (P8 document-generation: the synchronous export stream is dead by design — every case now expects the uniform 405 export-channel-migrated) — the py port still serves the old sync stream: measured red honestly, catch-up wave pending user ratification, never blanked"
+          "verdict": "green"
         },
         "entity-extended-ops": {
           "verdict": "green"

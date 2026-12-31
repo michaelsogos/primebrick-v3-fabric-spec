@@ -4033,10 +4033,10 @@
         "pass": 35,
         "fail": 0
       },
-      "measured_at_py": "2026-12-30T23:54:10.553Z",
+      "measured_at_py": "2026-12-31T11:21:39.833Z",
       "totals_py": {
-        "pass": 1,
-        "fail": 34
+        "pass": 35,
+        "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
@@ -4046,7 +4046,7 @@
         {
           "name": "entity-export-engine/denial/file-type-invalid",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4054,7 +4054,7 @@
         {
           "name": "entity-export-engine/denial/numeric-pattern-culture-not-measured",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4062,7 +4062,7 @@
         {
           "name": "entity-export-engine/denial/numeric-pattern-currency-on-plain",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4070,7 +4070,7 @@
         {
           "name": "entity-export-engine/denial/numeric-pattern-on-datetime-column",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4078,7 +4078,7 @@
         {
           "name": "entity-export-engine/denial/numeric-pattern-scientific",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4086,7 +4086,7 @@
         {
           "name": "entity-export-engine/denial/pattern-iana-without-sibling",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4094,7 +4094,7 @@
         {
           "name": "entity-export-engine/denial/pattern-invalid-iana",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4102,7 +4102,7 @@
         {
           "name": "entity-export-engine/denial/pattern-no-tokens",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4110,7 +4110,7 @@
         {
           "name": "entity-export-engine/denial/pattern-on-string-column",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4118,7 +4118,7 @@
         {
           "name": "entity-export-engine/denial/pattern-time-token-on-dateonly",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4126,7 +4126,7 @@
         {
           "name": "entity-export-engine/denial/pattern-zone-on-dateonly",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4134,7 +4134,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-canonical-america-new-york",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4142,7 +4142,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-canonical-europe-rome",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4150,7 +4150,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-canonical-utc",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4158,7 +4158,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-offset",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4166,7 +4166,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-america-new-york",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4174,7 +4174,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-europe-rome",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4182,7 +4182,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-token-forms-utc",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4190,7 +4190,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-america-new-york",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4198,7 +4198,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-europe-rome",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4206,7 +4206,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-pattern-zone-grammar-utc",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4214,7 +4214,7 @@
         {
           "name": "entity-export-engine/happy/csv-en-gb-quoting",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4222,7 +4222,7 @@
         {
           "name": "entity-export-engine/happy/csv-pattern-numeric-declared-culture",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4230,7 +4230,7 @@
         {
           "name": "entity-export-engine/happy/csv-pattern-numeric-invariant",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4238,7 +4238,7 @@
         {
           "name": "entity-export-engine/happy/html-it-it-formatting-escaping",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4246,7 +4246,7 @@
         {
           "name": "entity-export-engine/happy/html-it-it-pattern-culture",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4254,7 +4254,7 @@
         {
           "name": "entity-export-engine/happy/html-pattern-numeric-culture",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4262,7 +4262,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-america-new-york",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4270,7 +4270,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-europe-rome",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4278,7 +4278,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-en-gb-table-semantics-utc",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4286,7 +4286,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-america-new-york",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4294,7 +4294,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-europe-rome",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4302,7 +4302,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-it-it-pattern-numfmt-culture-utc",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4310,7 +4310,7 @@
         {
           "name": "entity-export-engine/happy/xlsx-pattern-numeric-numfmt",
           "ts": true,
-          "py": false,
+          "py": true,
           "cs": null,
           "rs": null,
           "go": null
@@ -4332,7 +4332,7 @@
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-31T11:09:21.220Z",
+      "measured_at_py": "2026-12-31T11:09:21.459Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
