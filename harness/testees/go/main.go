@@ -122,6 +122,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return sqlGenerationExecute(op, input)
 	case "dal-error-mapping":
 		return dalErrorMappingExecute(op, input)
+	case "config-resolution":
+		return configResolutionExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
