@@ -66,6 +66,11 @@ const RS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabri
 // had stayed behind at CS-W01 — the registration-after-the-fact record now
 // matches the real containerized measurements. Counts mirror the canonical census.
 const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "type-mapping": 37, "schema-domain": 13, "entity-meta-derivation": 66 };
+// GO-W02 — registered after the fact, same doctrine as cs/rs: the 45/45
+// containerized execution through the central harness existed before these
+// lines did (registration after measurement, never before).
+const GO_MEASURED_SURFACES = new Set(["ext-json"]);
+const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -74,7 +79,7 @@ interface MatrixJson {
   surfaces: {
     surface: string;
     measured_at: string | null;
-    cases: { name: string; ts: boolean | null; py: boolean | null; cs: boolean | null; rs: boolean | null }[];
+    cases: { name: string; ts: boolean | null; py: boolean | null; cs: boolean | null; rs: boolean | null; go: boolean | null }[];
   }[];
 }
 
@@ -133,7 +138,7 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
       const raw = row.split("|");
       const cells = raw.slice(1, raw.length - 1).map((c) => c.trim());
       const surface = cells[0];
-      const [tsCell, pyCell, csCell, rsCell] = cells.slice(1);
+      const [tsCell, pyCell, csCell, rsCell, goCell] = cells.slice(1);
       // rs: measured green ONLY where a composite testee exists and the
       // containerized execution passed (RS-W02 ext-json, RS-W03 fabric-crypto);
       // blank elsewhere — same honesty doctrine as cs, never assumed.
@@ -141,6 +146,14 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
         expect(rsCell, `${surface} rs cell must carry the measured +`).toBe("+");
       } else {
         expect(rsCell, `rs cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
+      }
+      // go: measured green ONLY where a composite testee exists and the
+      // containerized execution passed (GO-W02 ext-json); blank elsewhere —
+      // same honesty doctrine as cs/rs, never assumed.
+      if (GO_MEASURED_SURFACES.has(surface)) {
+        expect(goCell, `${surface} go cell must carry the measured +`).toBe("+");
+      } else {
+        expect(goCell, `go cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
       }
       // cs: measured green ONLY where a composite testee exists (CS-W01
       // ext-json); blank elsewhere — same honesty doctrine as py
@@ -199,6 +212,7 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     const pyTrueBySurface: Record<string, number> = {};
     const csTrueBySurface: Record<string, number> = {};
     const rsTrueBySurface: Record<string, number> = {};
+    const goTrueBySurface: Record<string, number> = {};
     let pyNonNullOutsideMeasured = 0;
     let csNonNullOutsideMeasured = 0;
     for (const s of m.surfaces) {
@@ -208,6 +222,13 @@ describe("per-case detail — matrix.json joins the canonical registry with real
           if (c.rs === true) rsTrueBySurface[s.surface] = (rsTrueBySurface[s.surface] ?? 0) + 1;
         } else {
           expect(c.rs, `rs must be null on ${c.name}`).toBeNull();
+        }
+
+        if (GO_MEASURED_SURFACES.has(s.surface)) {
+          expect(c.go, `go ${s.surface} case ${c.name} must be measured true`).toBe(true);
+          if (c.go === true) goTrueBySurface[s.surface] = (goTrueBySurface[s.surface] ?? 0) + 1;
+        } else {
+          expect(c.go, `go must be null on ${c.name}`).toBeNull();
         }
 
         if (CS_MEASURED_SURFACES.has(s.surface)) {
@@ -238,6 +259,9 @@ describe("per-case detail — matrix.json joins the canonical registry with real
     }
     for (const [surface, count] of Object.entries(RS_MEASURED_CASE_COUNTS)) {
       expect(rsTrueBySurface[surface] ?? 0, `rs true count on ${surface}`).toBe(count);
+    }
+    for (const [surface, count] of Object.entries(GO_MEASURED_CASE_COUNTS)) {
+      expect(goTrueBySurface[surface] ?? 0, `go true count on ${surface}`).toBe(count);
     }
     expect(pyNonNullOutsideMeasured, "py measured outside a native-testee surface — impossible").toBe(0);
     expect(csNonNullOutsideMeasured, "cs measured outside a composite-testee surface — impossible").toBe(0);
@@ -296,6 +320,22 @@ describe("per-case detail — matrix.json joins the canonical registry with real
       if (!RS_MEASURED_SURFACES.has(s.surface)) {
         const r = s as unknown as { totals_rs?: unknown };
         expect(r.totals_rs ?? null, `${s.surface} must honestly carry no rs measurement`).toBeNull();
+      }
+    }
+  });
+
+  test("go-measured surfaces carry the container measurement evidence — totals and timestamps", () => {
+    const m = loadMatrix();
+    for (const [surface, count] of Object.entries(GO_MEASURED_CASE_COUNTS)) {
+      const s = m.surfaces.find((x) => x.surface === surface)!;
+      const raw = s as unknown as { totals_go?: { pass: number; fail: number } | null; measured_at_go?: string | null };
+      expect(raw.totals_go, `${surface} must carry totals_go from the real container execution`).toEqual({ pass: count, fail: 0 });
+      expect(typeof raw.measured_at_go, `${surface} must carry measured_at_go freshness evidence`).toBe("string");
+    }
+    for (const s of m.surfaces) {
+      if (!GO_MEASURED_SURFACES.has(s.surface)) {
+        const r = s as unknown as { totals_go?: unknown };
+        expect(r.totals_go ?? null, `${s.surface} must honestly carry no go measurement`).toBeNull();
       }
     }
   });
