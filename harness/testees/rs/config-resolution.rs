@@ -327,9 +327,11 @@ async fn execute_fetch_shared(input: &Value) -> Result<Value, String> {
     }
     nc.flush().await.map_err(|e| format!("flush: {e}"))?;
 
-    // the Rust fetch_shared_config cannot throw BY CONSTRUCTION — it returns
-    // a plain Value and every failure degrades inside. threw is therefore
-    // structurally false, exactly what the reference golden measures.
+    // the Rust fetch_shared_config cannot throw BY CONSTRUCTION — failure
+    // degrades to None inside the tri-state contract, never to a throw.
+    // threw is therefore structurally false, exactly what the reference
+    // golden measures. None projects to JSON null (silence), Some to the
+    // downloaded object — the tri-state byte contract.
     let fetched = fetch_shared_config(&nc, &provider).await;
     let threw = false;
 
@@ -352,7 +354,13 @@ async fn execute_fetch_shared(input: &Value) -> Result<Value, String> {
     drop(nc);
 
     outcome(vec![
-        ("fetched", describe_value(&fetched)),
+        (
+            "fetched",
+            match &fetched {
+                Some(v) => describe_value(v),
+                None => Value::Null,
+            },
+        ),
         ("threw", Value::Bool(threw)),
         ("request_frames", describe_value(&Value::Array(frames))),
     ])
