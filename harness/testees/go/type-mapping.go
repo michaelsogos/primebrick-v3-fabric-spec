@@ -12,6 +12,8 @@ package main
 
 import (
 	"encoding/base64"
+	"errors"
+	"math/big"
 	"fmt"
 	"strconv"
 	"strings"
@@ -21,6 +23,20 @@ import (
 	decimal "github.com/michaelsogos/primebrick-decimal-go/v3"
 	dal "github.com/michaelsogos/primebrick-v3-dal-go/v3"
 )
+
+
+// asInt reads a numeric input tolerantly: ext-json types every plain integer
+// as bigint by contract, so extraction must accept bigint within int range —
+// never AsNumber alone (it is false for bigint by design).
+func asInt(v core.Value) (int, bool) {
+	if f, ok := v.AsNumber(); ok {
+		return int(f), true
+	}
+	if bi, ok := v.AsBigInt(); ok && bi.IsInt64() {
+		return int(bi.Int64()), true
+	}
+	return 0, false
+}
 
 func typeMappingExecute(op string, input core.Value) (core.Value, error) {
 	if op != "type-map" {
@@ -39,8 +55,8 @@ func typeMappingExecute(op string, input core.Value) (core.Value, error) {
 	case "driver":
 		oid := 999999
 		if v, ok := obj.Get("oid"); ok && !v.IsNull() {
-			if f, isNum := v.AsNumber(); isNum {
-				oid = int(f)
+			if n, isNum := asInt(v); isNum {
+				oid = n
 			}
 		}
 		wire := mustStr(obj, "wire")
@@ -98,13 +114,16 @@ func typeMappingExecute(op string, input core.Value) (core.Value, error) {
 func typeError(err error) (core.Value, error) {
 	kv := core.NewOrderedObject()
 	kv.Set("k", core.Str("type-error"))
-	// the class name is part of the contract surface — decimal-go errors are
-	// DecimalError by construction; anything else reports its go shape.
-	name := "Error"
-	if strings.HasPrefix(err.Error(), "Decimal ") || strings.Contains(err.Error(), "Decimal cannot") {
-		name = "DecimalError"
+	// wire contract: the reference JS String(err) form is `<ClassName>: <message>`
+	// — the human message, never the machine-readable code. decimal-go carries
+	// the code inside Error() by leaf design (Code: Message); the adapter, as
+	// the protocol translator, emits the reference wire shape.
+	var decErr *decimal.DecimalError
+	if errors.As(err, &decErr) {
+		kv.Set("v", core.Str("DecimalError: "+decErr.Message))
+		return core.Object(kv), nil
 	}
-	kv.Set("v", core.Str(name+": "+err.Error()))
+	kv.Set("v", core.Str("Error: "+err.Error()))
 	return core.Object(kv), nil
 }
 
@@ -219,8 +238,17 @@ func materializeValue(desc core.Value) any {
 		b, _ := v.AsBool()
 		return b
 	case "number":
-		f, _ := v.AsNumber()
-		return f
+		if f, ok := v.AsNumber(); ok {
+			return f
+		}
+		// ext-json types plain integers as bigint — a number descriptor
+		// carrying an integer arrives as bigint; convert through big.Float,
+		// never silently zero.
+		if bi, ok := v.AsBigInt(); ok {
+			f, _ := new(big.Float).SetInt(bi).Float64()
+			return f
+		}
+		return float64(0)
 	case "bigint":
 		s, _ := v.AsString()
 		n, err := strconv.ParseInt(s, 10, 64)
