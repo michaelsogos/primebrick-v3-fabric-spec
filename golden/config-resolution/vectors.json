@@ -122,7 +122,7 @@
       },
       "outcome": {
         "kind": "returned",
-        "fetched": {},
+        "fetched": null,
         "threw": false,
         "request_frames": []
       }
@@ -135,7 +135,7 @@
       },
       "outcome": {
         "kind": "returned",
-        "fetched": {},
+        "fetched": null,
         "threw": false,
         "request_frames": [
           {

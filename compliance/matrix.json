@@ -1,7 +1,7 @@
 {
   "matrix_version": 1,
-  "generated_by": "tools/build-compliance.ts — machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
-  "semantics": "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured — blank is an honest statement, never a forgotten one",
+  "generated_by": "tools/build-compliance.ts â€” machine-generated from real harness executions in harness/out/compliance/; never hand-edited (DR-6, local ratified form M1.8)",
+  "semantics": "cells: '+' conforming by harness execution, '-' measured and failing, blank unknown/unmeasured â€” blank is an honest statement, never a forgotten one",
   "surfaces": [
     {
       "surface": "ext-json",
@@ -415,8 +415,11 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_go": null,
-      "totals_go": null,
+      "measured_at_go": "2026-12-31T14:06:38.844Z",
+      "totals_go": {
+        "pass": 16,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "fabric-crypto/derive/gen-1",
@@ -424,7 +427,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/derive/gen-100-same-partb",
@@ -432,7 +435,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/derive/gen-2",
@@ -440,7 +443,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/neg/tampered-ciphertext",
@@ -448,7 +451,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/neg/unknown-generation",
@@ -456,7 +459,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/neg/wrong-key",
@@ -464,7 +467,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-bigint-payload",
@@ -472,7 +475,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-null-payload",
@@ -480,7 +483,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-simple-payload",
@@ -488,7 +491,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-unicode",
@@ -496,7 +499,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-with-sensitive-headers",
@@ -504,7 +507,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/bigint-payload",
@@ -512,7 +515,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/null-payload",
@@ -520,7 +523,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/simple-payload",
@@ -528,7 +531,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/unicode",
@@ -536,7 +539,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/with-sensitive-headers",
@@ -544,7 +547,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         }
       ]
     },
@@ -1985,23 +1988,18 @@
     },
     {
       "surface": "config-resolution",
-      "measured_at": "2026-12-26T18:29:43.326Z",
+      "measured_at": "2026-12-30T23:53:11.991Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:50:17.476Z",
+      "measured_at_py": "2026-12-31T11:00:51.409Z",
       "totals_py": {
         "pass": 9,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:10:42.199Z",
-      "totals_rs": {
-        "pass": 9,
-        "fail": 0
-      },
       "measured_at_go": null,
       "totals_go": null,
       "cases": [
@@ -2077,7 +2075,12 @@
           "rs": true,
           "go": null
         }
-      ]
+      ],
+      "measured_at_rs": "2026-12-31T11:27:08.015Z",
+      "totals_rs": {
+        "pass": 9,
+        "fail": 0
+      }
     },
     {
       "surface": "auth-gateway-identity",
@@ -4033,23 +4036,18 @@
     },
     {
       "surface": "entity-export-engine",
-      "measured_at": "2026-12-26T18:26:20.780Z",
+      "measured_at": "2026-12-30T23:53:47.260Z",
       "totals": {
         "pass": 35,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:57:07.534Z",
+      "measured_at_py": "2026-12-31T11:21:39.833Z",
       "totals_py": {
         "pass": 35,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:17:57.464Z",
-      "totals_rs": {
-        "pass": 35,
-        "fail": 0
-      },
       "measured_at_go": null,
       "totals_go": null,
       "cases": [
@@ -4333,27 +4331,27 @@
           "rs": true,
           "go": null
         }
-      ]
+      ],
+      "measured_at_rs": "2026-12-31T11:26:18.824Z",
+      "totals_rs": {
+        "pass": 35,
+        "fail": 0
+      }
     },
     {
       "surface": "service-routes-composition",
-      "measured_at": "2026-12-26T18:27:26.810Z",
+      "measured_at": "2026-12-30T23:53:31.368Z",
       "totals": {
         "pass": 6,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T18:57:41.588Z",
+      "measured_at_py": "2026-12-31T11:09:21.459Z",
       "totals_py": {
         "pass": 6,
         "fail": 0
       },
       "measured_at_cs": null,
       "totals_cs": null,
-      "measured_at_rs": "2026-12-26T19:18:45.475Z",
-      "totals_rs": {
-        "pass": 6,
-        "fail": 0
-      },
       "measured_at_go": null,
       "totals_go": null,
       "cases": [
@@ -4405,7 +4403,12 @@
           "rs": true,
           "go": null
         }
-      ]
+      ],
+      "measured_at_rs": "2026-12-31T11:27:53.785Z",
+      "totals_rs": {
+        "pass": 6,
+        "fail": 0
+      }
     },
     {
       "surface": "microservice-boot-env",
@@ -4649,12 +4652,12 @@
     },
     {
       "surface": "boot-orchestration",
-      "measured_at": "2026-12-26T18:56:19.045Z",
+      "measured_at": "2026-12-31T01:32:35.984Z",
       "totals": {
         "pass": 9,
         "fail": 0
       },
-      "measured_at_py": "2026-12-26T19:00:14.938Z",
+      "measured_at_py": "2026-12-31T01:33:24.408Z",
       "totals_py": {
         "pass": 9,
         "fail": 0

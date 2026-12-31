@@ -74,7 +74,8 @@
                     "row_key": "uuid"
                   }
                 ],
-                "bulk_custom_actions": []
+                "bulk_custom_actions": [],
+                "entity_custom_actions": []
               },
               "display_name": "${name}",
               "collaboration": {
@@ -741,7 +742,8 @@
                     "row_key": "uuid"
                   }
                 ],
-                "bulk_custom_actions": []
+                "bulk_custom_actions": [],
+                "entity_custom_actions": []
               },
               "display_name": "${name}",
               "collaboration": {

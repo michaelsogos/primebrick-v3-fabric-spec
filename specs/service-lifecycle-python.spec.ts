@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const PY_MODULE = "../primebrick-v3-sdk-py/src/primebrick_sdk/service_registrar.py";
 const PY_TESTEE = "harness/testees/py/service-lifecycle-testee.py";
-const REPORT = "harness/out/report-service-lifecycle-py.json";
+const REPORT = "harness/out/compliance/service-lifecycle.py.json";
 const GOLDEN = "golden/service-lifecycle/vectors.json";
 const MATRIX = "compliance/matrix.json";
 

@@ -8,7 +8,7 @@ const GOLDEN="golden/message-key-provider/vectors.json";
 function load(p:string){return JSON.parse(readFileSync(p,"utf8"))}
 describe("message key provider — split-key derivation and generation window measured",()=>{
  test("golden carries the six contractual cases",()=>{expect(existsSync(GOLDEN)).toBe(true);const ids=load(GOLDEN).cases.map((c:{id:string})=>c.id);for(const id of ["happy/boot-refresh-ready-current-key","happy/window-old-generation-openable","happy/refresh-rotation-swaps-current","neg/missing-material-not-ready","neg/current-generation-absent-not-ready","neg/unknown-generation-miss"]) expect(ids).toContain(id)});
- for(const [lang,path] of [["typescript","harness/out/report-message-key-provider-ts.json"],["python","harness/out/report-message-key-provider-py.json"]] as const){
+ for(const [lang,path] of [["typescript","harness/out/compliance/message-key-provider.json"],["python","harness/out/compliance/message-key-provider.py.json"]] as const){
   test(`${lang} oracle measured green`,()=>{const r=load(path);expect(r.totals).toEqual({pass:6,fail:0});for(const c of r.cases) expect(c.verdict,`${c.id}: ${c.detail??""}`).toBe("pass")});
  }
  test("HMAC key bytes and rotation behavior are frozen",()=>{const v=load(GOLDEN);const boot=v.cases[0].outcome;expect(boot.current.generation).toBe(2);expect(boot.current.key).toMatch(/^[A-Za-z0-9_-]+$/);const rot=v.cases.find((c:{id:string})=>c.id==="happy/refresh-rotation-swaps-current").outcome;expect(rot.before.key).not.toBe(rot.after.key);expect(rot.old_generation_key).toBe(rot.before.key)});
