@@ -20,7 +20,7 @@ cells: `+` conforming by harness execution Â· `-` measured and failing Â· bl
 | schema-domain | + | + | + | + |  |
 | service-lifecycle | + | + |  | + |  |
 | entity-meta | + | + |  | + |  |
-| config-resolution | + | - |  |  |  |
+| config-resolution | + | + |  |  |  |
 | auth-gateway-identity | + | + |  | + |  |
 | http-server-boot | + | + |  | + |  |
 | rpc-route-dispatch | + | + |  | + |  |
