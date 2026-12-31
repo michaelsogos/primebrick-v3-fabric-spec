@@ -44,6 +44,8 @@ export const COVERAGE: readonly CoverageEntry[] = [
   { surface: "entity-authoring-parity", tool: "tools/extract-authoring-parity.ts", lane: "P" },
   { surface: "fabric-crypto", tool: "tools/extract-crypto.ts", lane: "P" },
   { surface: "signature-ed25519", tool: "tools/extract-signature-ed25519.ts", lane: "P" },
+  { surface: "canonical-json", tool: "tools/extract-canonical-json.ts", lane: "P" },
+  { surface: "brick-certification", tool: "tools/extract-brick-certification.ts", lane: "P" },
   { surface: "type-mapping", tool: "tools/extract-type-mapping.ts", lane: "P" },
   { surface: "sql-generation", tool: "tools/extract-sql.ts", lane: "P" },
   { surface: "http-crud", tool: "tools/extract-http.ts", lane: "P" },

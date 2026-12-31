@@ -1,0 +1,306 @@
+{
+  "surface": "canonical-json",
+  "version": 1,
+  "generated_by": "extract-canonical-json.ts running primebrick-dal-v3 migrations/manifest canonicalJson (reference implementation)",
+  "semantics": "stable JSON for signatures: object keys sorted recursively in UTF-16 code-unit order (NOT codepoints — they diverge on astral keys); arrays keep insertion order; bigint emits decimal digits identical to the same integer as number (integer-type-agnostic across the ext-json boundary); strings escaped per JSON.stringify (ECMA); numbers formatted per ECMAScript Number→String (5.0→'5', 1e-7→'1e-7', 0.000001→'0.000001')",
+  "input_encoding": "JSON tree; bigint leaves tagged {\"k\":\"bigint\",\"v\":\"<decimal digits>\"} — materialize as bigint (JS) or plain int (python: one integer type); float leaves tagged {\"k\":\"float\",\"v\":\"<decimal digits or exponent notation>\"} — materialize as float (python) or plain number (JS: one numeric type)",
+  "output": "the canonical string — byte-exact comparison",
+  "cases": [
+    {
+      "id": "scalar/null",
+      "input": null,
+      "canonical": "null"
+    },
+    {
+      "id": "scalar/true",
+      "input": true,
+      "canonical": "true"
+    },
+    {
+      "id": "scalar/false",
+      "input": false,
+      "canonical": "false"
+    },
+    {
+      "id": "scalar/zero",
+      "input": 0,
+      "canonical": "0"
+    },
+    {
+      "id": "scalar/positive-int",
+      "input": 42,
+      "canonical": "42"
+    },
+    {
+      "id": "scalar/negative-int",
+      "input": -17,
+      "canonical": "-17"
+    },
+    {
+      "id": "scalar/empty-string",
+      "input": "",
+      "canonical": "\"\""
+    },
+    {
+      "id": "scalar/simple-string",
+      "input": "primebrick",
+      "canonical": "\"primebrick\""
+    },
+    {
+      "id": "scalar/unicode-bmp",
+      "input": "città € é",
+      "canonical": "\"città € é\""
+    },
+    {
+      "id": "scalar/unicode-astral",
+      "input": "emoji 😀 astral",
+      "canonical": "\"emoji 😀 astral\""
+    },
+    {
+      "id": "scalar/escape-quote",
+      "input": "say \"hello\"",
+      "canonical": "\"say \\\"hello\\\"\""
+    },
+    {
+      "id": "scalar/escape-backslash",
+      "input": "back\\slash",
+      "canonical": "\"back\\\\slash\""
+    },
+    {
+      "id": "scalar/escape-newline",
+      "input": "line1\nline2",
+      "canonical": "\"line1\\nline2\""
+    },
+    {
+      "id": "scalar/escape-tab",
+      "input": "a\tb",
+      "canonical": "\"a\\tb\""
+    },
+    {
+      "id": "scalar/escape-control",
+      "input": "unit\u001fseparator",
+      "canonical": "\"unit\\u001fseparator\""
+    },
+    {
+      "id": "scalar/empty-array",
+      "input": [],
+      "canonical": "[]"
+    },
+    {
+      "id": "scalar/empty-object",
+      "input": {},
+      "canonical": "{}"
+    },
+    {
+      "id": "number/integer-valued-float",
+      "input": {
+        "k": "float",
+        "v": "5"
+      },
+      "canonical": "5"
+    },
+    {
+      "id": "number/fraction",
+      "input": {
+        "k": "float",
+        "v": "0.1"
+      },
+      "canonical": "0.1"
+    },
+    {
+      "id": "number/fraction-long",
+      "input": {
+        "k": "float",
+        "v": "3.141592653589793"
+      },
+      "canonical": "3.141592653589793"
+    },
+    {
+      "id": "number/small-negative",
+      "input": {
+        "k": "float",
+        "v": "-0.5"
+      },
+      "canonical": "-0.5"
+    },
+    {
+      "id": "number/exp-positive-large",
+      "input": {
+        "k": "float",
+        "v": "1e+21"
+      },
+      "canonical": "1e+21"
+    },
+    {
+      "id": "number/below-exp-threshold",
+      "input": {
+        "k": "float",
+        "v": "1e+20"
+      },
+      "canonical": "100000000000000000000"
+    },
+    {
+      "id": "number/exp-negative-edge",
+      "input": {
+        "k": "float",
+        "v": "1e-7"
+      },
+      "canonical": "1e-7"
+    },
+    {
+      "id": "number/decimal-edge",
+      "input": {
+        "k": "float",
+        "v": "0.000001"
+      },
+      "canonical": "0.000001"
+    },
+    {
+      "id": "number/decimal-one-micro-above",
+      "input": {
+        "k": "float",
+        "v": "0.0000015"
+      },
+      "canonical": "0.0000015"
+    },
+    {
+      "id": "number/bigint-small",
+      "input": {
+        "k": "bigint",
+        "v": "42"
+      },
+      "canonical": "42"
+    },
+    {
+      "id": "number/bigint-huge",
+      "input": {
+        "k": "bigint",
+        "v": "9007199254740993"
+      },
+      "canonical": "9007199254740993"
+    },
+    {
+      "id": "number/bigint-negative",
+      "input": {
+        "k": "bigint",
+        "v": "-123456789012345678"
+      },
+      "canonical": "-123456789012345678"
+    },
+    {
+      "id": "order/scrambled-simple",
+      "input": {
+        "z": 1,
+        "a": 2,
+        "m": 3
+      },
+      "canonical": "{\"a\":2,\"m\":3,\"z\":1}"
+    },
+    {
+      "id": "order/case-ordering",
+      "input": {
+        "b": 1,
+        "B": 2,
+        "a": 3,
+        "A": 4
+      },
+      "canonical": "{\"A\":4,\"B\":2,\"a\":3,\"b\":1}"
+    },
+    {
+      "id": "order/numeric-like-keys",
+      "input": {
+        "1": 3,
+        "2": 2,
+        "10": 1
+      },
+      "canonical": "{\"1\":3,\"10\":1,\"2\":2}"
+    },
+    {
+      "id": "order/unicode-bmp-keys",
+      "input": {
+        "zeta": 1,
+        "à la": 2,
+        "beta": 3
+      },
+      "canonical": "{\"beta\":3,\"zeta\":1,\"à la\":2}"
+    },
+    {
+      "id": "order/astral-vs-high-bmp",
+      "input": {
+        "😀": 1,
+        "豈": 2,
+        "z": 3
+      },
+      "canonical": "{\"z\":3,\"😀\":1,\"豈\":2}"
+    },
+    {
+      "id": "order/nested-recursive",
+      "input": {
+        "z": {
+          "y": 1,
+          "a": 2
+        },
+        "a": {
+          "m": [
+            {
+              "b": 1,
+              "a": 2
+            }
+          ]
+        }
+      },
+      "canonical": "{\"a\":{\"m\":[{\"a\":2,\"b\":1}]},\"z\":{\"a\":2,\"y\":1}}"
+    },
+    {
+      "id": "structure/array-ordered",
+      "input": [
+        3,
+        1,
+        2
+      ],
+      "canonical": "[3,1,2]"
+    },
+    {
+      "id": "structure/mixed-nesting",
+      "input": {
+        "module_code": "py_boilerplate",
+        "mesh_generation": {
+          "k": "bigint",
+          "v": "3"
+        },
+        "endpoints": {
+          "health": "/health",
+          "nav": [
+            {
+              "code": "x"
+            }
+          ]
+        },
+        "http_healthy": true,
+        "checks": {},
+        "part_of": null
+      },
+      "canonical": "{\"checks\":{},\"endpoints\":{\"health\":\"/health\",\"nav\":[{\"code\":\"x\"}]},\"http_healthy\":true,\"mesh_generation\":3,\"module_code\":\"py_boilerplate\",\"part_of\":null}"
+    },
+    {
+      "id": "structure/bigint-in-nested-array",
+      "input": {
+        "generations": [
+          {
+            "k": "bigint",
+            "v": "1"
+          },
+          {
+            "k": "bigint",
+            "v": "2"
+          },
+          {
+            "k": "bigint",
+            "v": "3"
+          }
+        ]
+      },
+      "canonical": "{\"generations\":[1,2,3]}"
+    }
+  ]
+}

@@ -539,6 +539,36 @@
    "counts": {
     "cases": 9
    }
+  },
+  {
+   "surface": "canonical-json",
+   "kind": "vector-corpus",
+   "spec_chapter": "spec/canonical-json.md",
+   "spec_version": "0.1.0",
+   "golden": "golden/canonical-json/vectors.json",
+   "golden_format_version": 1,
+   "counts": {
+    "cases": 38
+   }
+  },
+  {
+   "surface": "brick-certification",
+   "kind": "vector-corpus",
+   "spec_chapter": "spec/brick-certification.md",
+   "spec_version": "0.1.0",
+   "golden": "golden/brick-certification/vectors.json",
+   "golden_format_version": 1,
+   "counts": {
+    "keypair_spki": 2,
+    "artifact_hash": 1,
+    "manifest_verify": 3,
+    "pop_sign": 1,
+    "pop_verify": 3,
+    "cert_sign": 1,
+    "cert_verify": 3,
+    "payload_proof_sign": 1,
+    "payload_proof_verify": 3
+   }
   }
  ]
 }

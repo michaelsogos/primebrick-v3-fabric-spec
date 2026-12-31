@@ -1,0 +1,442 @@
+{
+  "surface": "brick-certification",
+  "version": 1,
+  "generated_by": "extract-brick-certification.ts running primebrick-v3-sdk brick/enrollment (reference implementation)",
+  "semantics": "the certification algebra: spki envelope wrapping, artifact hash (sha256 of canonical unsigned manifest), manifest author-signature verification, proof-of-possession sign/verify (CSR semantics), certificate sign/offline-verify, service payload proof sign/verify. All signatures ed25519 deterministic over canonicalJson — byte-exact reproducible. bigint/number coherence: the same payload in either integer form signs byte-identical. verify semantics: mismatch is boolean false, NEVER an exception.",
+  "input_encoding": "payload vectors encode bigint leaves as {\"k\":\"bigint\",\"v\":\"<digits>\"}; seeds and keys hex or base64 per field name",
+  "author_fingerprint": "168c59a54a0d5b6c6286758f1577df67037dc54bedfd40096a9102cc3d3e3eaa",
+  "keypair_spki": [
+    {
+      "id": "keypair-spki/runtime",
+      "seed_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "pub_raw_hex": "66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a",
+      "spki_base64": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo="
+    },
+    {
+      "id": "keypair-spki/author",
+      "seed_hex": "1616161616161616161616161616161616161616161616161616161616161616",
+      "pub_raw_hex": "511c34a1a2cb521df16bb246b8de8e7997ce235c7e76b22a3d7503a24819dd8a",
+      "spki_base64": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo="
+    }
+  ],
+  "artifact_hash": [
+    {
+      "id": "artifact-hash/fixture-manifest",
+      "manifest": {
+        "version": 1,
+        "brick": {
+          "code": "fixturebrick",
+          "name": "Fixture Brick",
+          "version": "1.0.0",
+          "author": "fixture-author"
+        },
+        "key_id": "fixture-author",
+        "algo": "sig:v1",
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "files": {
+          "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+          "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+          "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+        },
+        "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+        "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+      },
+      "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921"
+    }
+  ],
+  "manifest_verify": [
+    {
+      "id": "manifest-verify/valid",
+      "manifest": {
+        "version": 1,
+        "brick": {
+          "code": "fixturebrick",
+          "name": "Fixture Brick",
+          "version": "1.0.0",
+          "author": "fixture-author"
+        },
+        "key_id": "fixture-author",
+        "algo": "sig:v1",
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "files": {
+          "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+          "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+          "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+        },
+        "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+        "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+      },
+      "expect": true
+    },
+    {
+      "id": "manifest-verify/tampered-file-hash",
+      "manifest": {
+        "version": 1,
+        "brick": {
+          "code": "fixturebrick",
+          "name": "Fixture Brick",
+          "version": "1.0.0",
+          "author": "fixture-author"
+        },
+        "key_id": "fixture-author",
+        "algo": "sig:v1",
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "files": {
+          "dist/index.js": "0000000000000000000000000000000000000000000000000000000000000000",
+          "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+          "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+        },
+        "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+        "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+      },
+      "expect": false
+    },
+    {
+      "id": "manifest-verify/not-sigv1",
+      "manifest": {
+        "version": 1,
+        "brick": {
+          "code": "fixturebrick",
+          "name": "Fixture Brick",
+          "version": "1.0.0",
+          "author": "fixture-author"
+        },
+        "key_id": "fixture-author",
+        "algo": "sig:v2",
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "files": {
+          "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+          "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+          "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+        },
+        "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+        "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+      },
+      "expect": false
+    }
+  ],
+  "pop_sign": [
+    {
+      "id": "pop-sign/fixture",
+      "unsigned_request": {
+        "version": 1,
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "manifest": {
+          "version": 1,
+          "brick": {
+            "code": "fixturebrick",
+            "name": "Fixture Brick",
+            "version": "1.0.0",
+            "author": "fixture-author"
+          },
+          "key_id": "fixture-author",
+          "algo": "sig:v1",
+          "issued_at": "2026-12-31T00:00:00.000Z",
+          "files": {
+            "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+            "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+            "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+          },
+          "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+          "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+        }
+      },
+      "seed_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "pop_signature": "OnoYj/1APUNTU+IHHSve3uzW3VvzmfB6GY6bAfUY5rHcE2w/4xgHzghT26lAF5L4qHZhWUMsq9sojTy7o/J6BQ=="
+    }
+  ],
+  "pop_verify": [
+    {
+      "id": "pop-verify/valid",
+      "request": {
+        "version": 1,
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "manifest": {
+          "version": 1,
+          "brick": {
+            "code": "fixturebrick",
+            "name": "Fixture Brick",
+            "version": "1.0.0",
+            "author": "fixture-author"
+          },
+          "key_id": "fixture-author",
+          "algo": "sig:v1",
+          "issued_at": "2026-12-31T00:00:00.000Z",
+          "files": {
+            "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+            "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+            "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+          },
+          "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+          "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+        },
+        "pop_signature": "OnoYj/1APUNTU+IHHSve3uzW3VvzmfB6GY6bAfUY5rHcE2w/4xgHzghT26lAF5L4qHZhWUMsq9sojTy7o/J6BQ=="
+      },
+      "expect": true
+    },
+    {
+      "id": "pop-verify/tampered-field",
+      "request": {
+        "version": 1,
+        "module_code": "fixturebrick",
+        "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "manifest": {
+          "version": 1,
+          "brick": {
+            "code": "fixturebrick",
+            "name": "Fixture Brick",
+            "version": "1.0.0",
+            "author": "fixture-author"
+          },
+          "key_id": "fixture-author",
+          "algo": "sig:v1",
+          "issued_at": "2026-12-31T00:00:00.000Z",
+          "files": {
+            "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+            "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+            "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+          },
+          "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+          "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+        },
+        "pop_signature": "OnoYj/1APUNTU+IHHSve3uzW3VvzmfB6GY6bAfUY5rHcE2w/4xgHzghT26lAF5L4qHZhWUMsq9sojTy7o/J6BQ=="
+      },
+      "expect": false
+    },
+    {
+      "id": "pop-verify/wrong-key-signature",
+      "request": {
+        "version": 1,
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "manifest": {
+          "version": 1,
+          "brick": {
+            "code": "fixturebrick",
+            "name": "Fixture Brick",
+            "version": "1.0.0",
+            "author": "fixture-author"
+          },
+          "key_id": "fixture-author",
+          "algo": "sig:v1",
+          "issued_at": "2026-12-31T00:00:00.000Z",
+          "files": {
+            "dist/index.js": "aa6c388adedcebee3801b4a8daf7da4ff731784a4d0635856d2f1a3966c4b342",
+            "dist/lib/core.js": "9ade805a073c97560b5b2d3bad9a62670ded16fe8e83ae4ea898afc0391f69c3",
+            "Dockerfile": "bb57c7da220a8753d7bdabac0d3afdb6efa742e4c736c5bc93ab40dfd5e23b9b"
+          },
+          "public_key": "MCowBQYDK2VwAyEAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3Yo=",
+          "signature": "q8Lh4CC1qOoOGffbQboPgyRIuP90fND182eW8uT2Fb4333yQe9ORfbb2425KT8GDqK/MUs+OnKHuOI7YlhWPCA=="
+        },
+        "pop_signature": "rxpBDb8/0R3vWLlaqXAhx3QfETg6yEdCebc/xoFQXAT4OkMG169pWZZ3GelPMFi6TtEvpb2RzJZQ6sOdSVbCCw=="
+      },
+      "expect": false
+    }
+  ],
+  "cert_sign": [
+    {
+      "id": "cert-sign/fixture",
+      "unsigned_cert": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 3,
+        "issued_at": "2026-12-31T00:00:00.000Z"
+      },
+      "kms_seed_hex": "2121212121212121212121212121212121212121212121212121212121212121",
+      "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+    }
+  ],
+  "cert_verify": [
+    {
+      "id": "cert-verify/valid",
+      "certificate": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 3,
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+      },
+      "kms_pub_hex": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b",
+      "expect": true
+    },
+    {
+      "id": "cert-verify/tampered-generation",
+      "certificate": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 4,
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+      },
+      "kms_pub_hex": "884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b",
+      "expect": false
+    },
+    {
+      "id": "cert-verify/wrong-kms-key",
+      "certificate": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 3,
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+      },
+      "kms_pub_hex": "9475c6cf0eda34057528d8694781ecc92ad639d7e2bd27761ed3ef74924beb07",
+      "expect": false
+    }
+  ],
+  "payload_proof_sign": [
+    {
+      "id": "payload-proof-sign/fixture",
+      "payload": {
+        "code": "fixturebrick",
+        "base_url": "http://fixture:3000",
+        "instance_id": "fixture-instance-1",
+        "endpoints": {
+          "health": "/health"
+        },
+        "http_healthy": true,
+        "nats_connected": true,
+        "checks": {},
+        "version": {
+          "k": "bigint",
+          "v": "3"
+        },
+        "mesh_generation": {
+          "k": "bigint",
+          "v": "3"
+        }
+      },
+      "seed_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "payload_signature": "+vkR8jX9lCw5ON1R27FdGN5S9lOwRo8STfxh+gqdNJAT42KVibzDA9cmPQIK/t8V613xSL4YGFbwzhAhXQ+pBQ=="
+    }
+  ],
+  "payload_proof_verify": [
+    {
+      "id": "payload-proof-verify/valid",
+      "payload": {
+        "code": "fixturebrick",
+        "base_url": "http://fixture:3000",
+        "instance_id": "fixture-instance-1",
+        "endpoints": {
+          "health": "/health"
+        },
+        "http_healthy": true,
+        "nats_connected": true,
+        "checks": {},
+        "version": {
+          "k": "bigint",
+          "v": "3"
+        },
+        "mesh_generation": {
+          "k": "bigint",
+          "v": "3"
+        }
+      },
+      "certificate": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 3,
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+      },
+      "payload_signature": "+vkR8jX9lCw5ON1R27FdGN5S9lOwRo8STfxh+gqdNJAT42KVibzDA9cmPQIK/t8V613xSL4YGFbwzhAhXQ+pBQ==",
+      "expect": true
+    },
+    {
+      "id": "payload-proof-verify/corrupted-byte",
+      "payload": {
+        "code": "fixturebrick",
+        "base_url": "http://fixture:3000",
+        "instance_id": "fixture-instance-1",
+        "endpoints": {
+          "health": "/health"
+        },
+        "http_healthy": true,
+        "nats_connected": true,
+        "checks": {},
+        "version": {
+          "k": "bigint",
+          "v": "3"
+        },
+        "mesh_generation": {
+          "k": "bigint",
+          "v": "3"
+        }
+      },
+      "certificate": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 3,
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+      },
+      "payload_signature": "+vkR8jX9lCw5OCJR27FdGN5S9lOwRo8STfxh+gqdNJAT42KVibzDA9cmPQIK/t8V613xSL4YGFbwzhAhXQ+pBQ==",
+      "expect": false
+    },
+    {
+      "id": "payload-proof-verify/wrong-key",
+      "payload": {
+        "code": "fixturebrick",
+        "base_url": "http://fixture:3000",
+        "instance_id": "fixture-instance-1",
+        "endpoints": {
+          "health": "/health"
+        },
+        "http_healthy": true,
+        "nats_connected": true,
+        "checks": {},
+        "version": {
+          "k": "bigint",
+          "v": "3"
+        },
+        "mesh_generation": {
+          "k": "bigint",
+          "v": "3"
+        }
+      },
+      "certificate": {
+        "version": 1,
+        "cert_type": "brick-runtime-v1",
+        "module_code": "fixturebrick",
+        "artifact_hash": "b896db6739bb84765914831d5989ba27bca9d8fdbcd5e3bd3a4aa8a6c5dc3921",
+        "runtime_public_key": "MCowBQYDK2VwAyEAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "key_fingerprint": "fdf72a088f18f7399e8c52bce448441501f759a595a86980e5d9a422a01e5d55",
+        "mesh_generation": 3,
+        "issued_at": "2026-12-31T00:00:00.000Z",
+        "signature": "kQsAr5Azk5t8k4pT97FZP0a3wwqU6OJwGj2FMZz3IQuY3ZV1HinuMsHJikwjInBt9wouo0jsXw6rUsDYBLE/DQ=="
+      },
+      "payload_signature": "h7fRb5dIaUBD/ZR/Feaz07uS0nK8kwEtac6GQRSPR5DFjiVs9dEphvlJdaBEi/kkqDsu1cKaDxHBn2OfqO4RCA==",
+      "expect": false
+    }
+  ]
+}

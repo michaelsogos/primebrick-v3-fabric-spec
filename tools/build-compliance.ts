@@ -31,6 +31,8 @@ const HARNESS_SURFACES: { surface: string; golden: string; testee: string }[] = 
   { surface: "ext-json", golden: "golden/ext-json/vectors.json", testee: "harness/testees/ts/ext-json-testee.ts" },
   { surface: "fabric-crypto", golden: "golden/crypto/vectors.json", testee: "harness/testees/ts/crypto-testee.ts" },
   { surface: "signature-ed25519", golden: "golden/signature-ed25519/vectors.json", testee: "harness/testees/ts/signature-ed25519-testee.ts" },
+  { surface: "canonical-json", golden: "golden/canonical-json/vectors.json", testee: "harness/testees/ts/canonical-json-testee.ts" },
+  { surface: "brick-certification", golden: "golden/brick-certification/vectors.json", testee: "harness/testees/ts/brick-certification-testee.ts" },
   { surface: "sql-generation", golden: "golden/sql/vectors.json", testee: "harness/testees/ts/sql-testee.ts" },
   { surface: "entity-meta", golden: "golden/meta/test_item.json", testee: "harness/testees/ts/meta-testee.ts" },
   { surface: "entity-meta-derivation", golden: "golden/entity-meta-derivation/vectors.json", testee: "harness/testees/ts/entity-meta-derivation-testee.ts" },
