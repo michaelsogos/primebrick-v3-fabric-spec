@@ -20,7 +20,7 @@ cells: `+` conforming by harness execution Â· `-` measured and failing Â· bl
 | schema-domain | + | + | + | + |  |
 | service-lifecycle | + | + |  | + |  |
 | entity-meta | + | + |  | + |  |
-| config-resolution | + | - |  | + |  |
+| config-resolution | + | + |  | + |  |
 | auth-gateway-identity | + | + |  | + |  |
 | http-server-boot | + | + |  | + |  |
 | rpc-route-dispatch | + | + |  | + |  |
@@ -34,8 +34,8 @@ cells: `+` conforming by harness execution Â· `-` measured and failing Â· bl
 | entity-list-composition | + | + |  | + |  |
 | entity-meta-merge | + | + |  | + |  |
 | nav-derivation | + | + |  | + |  |
-| entity-export-engine | + | - |  | + |  |
-| service-routes-composition | + | - |  | + |  |
+| entity-export-engine | + | + |  | + |  |
+| service-routes-composition | + | + |  | + |  |
 | microservice-boot-env | + | + |  | + |  |
 | message-key-provider | + | + |  | + |  |
 | secret-vault-reader | + | + |  | + |  |
