@@ -251,6 +251,13 @@ const RS_TESTEES: Record<string, string> = {
 // (registration after measurement, never before — plan §7.2).
 const GO_TESTEES: Record<string, string> = {
   "ext-json": "harness/testees/go/ext-json.go",
+  // GO-W04 — registered after the fact, same doctrine: the 16/16 real
+  // containerized execution was already green before this line existed
+  // (registration after measurement, never before).
+  "fabric-crypto": "harness/testees/go/fabric-crypto.go",
+  // GO-W05 — 66/66 + 3/3 measured green before registration, same doctrine.
+  "entity-meta-derivation": "harness/testees/go/entity-meta-derivation.go",
+  "entity-authoring-parity": "harness/testees/go/entity-authoring-parity.go",
 };
 
 const PY_TESTEES: Record<string, string> = {

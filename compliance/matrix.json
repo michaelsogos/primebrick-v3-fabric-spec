@@ -415,8 +415,11 @@
     "pass": 16,
     "fail": 0
    },
-   "measured_at_go": null,
-   "totals_go": null,
+   "measured_at_go": "2026-12-31T14:06:38.844Z",
+   "totals_go": {
+    "pass": 16,
+    "fail": 0
+   },
    "cases": [
     {
      "name": "fabric-crypto/derive/gen-1",
@@ -424,7 +427,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/derive/gen-100-same-partb",
@@ -432,7 +435,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/derive/gen-2",
@@ -440,7 +443,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/neg/tampered-ciphertext",
@@ -448,7 +451,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/neg/unknown-generation",
@@ -456,7 +459,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/neg/wrong-key",
@@ -464,7 +467,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/open/seal-bigint-payload",
@@ -472,7 +475,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/open/seal-null-payload",
@@ -480,7 +483,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/open/seal-simple-payload",
@@ -488,7 +491,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/open/seal-unicode",
@@ -496,7 +499,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/open/seal-with-sensitive-headers",
@@ -504,7 +507,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/seal/bigint-payload",
@@ -512,7 +515,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/seal/null-payload",
@@ -520,7 +523,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/seal/simple-payload",
@@ -528,7 +531,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/seal/unicode",
@@ -536,7 +539,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "fabric-crypto/seal/with-sensitive-headers",
@@ -544,7 +547,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     }
    ]
   },
@@ -2495,7 +2498,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2503,7 +2506,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2511,7 +2514,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2519,7 +2522,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2527,7 +2530,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2535,7 +2538,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2543,7 +2546,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2551,7 +2554,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -2559,10 +2562,15 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     }
-   ]
+   ],
+   "measured_at_rs": "2026-12-31T11:27:08.015Z",
+   "totals_rs": {
+    "pass": 9,
+    "fail": 0
+   }
   },
   {
    "surface": "auth-gateway-identity",
@@ -4538,7 +4546,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4546,7 +4554,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4554,7 +4562,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4562,7 +4570,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4570,7 +4578,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4578,7 +4586,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4586,7 +4594,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4594,7 +4602,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4602,7 +4610,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4610,7 +4618,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4618,7 +4626,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4626,7 +4634,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4634,7 +4642,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4642,7 +4650,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4650,7 +4658,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4658,7 +4666,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4666,7 +4674,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4674,7 +4682,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4682,7 +4690,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4690,7 +4698,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4698,7 +4706,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4706,7 +4714,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4714,7 +4722,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4722,7 +4730,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4730,7 +4738,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4738,7 +4746,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4746,7 +4754,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4754,7 +4762,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4762,7 +4770,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4770,7 +4778,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4778,7 +4786,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4786,7 +4794,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4794,7 +4802,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4802,7 +4810,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4810,10 +4818,15 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     }
-   ]
+   ],
+   "measured_at_rs": "2026-12-31T11:26:18.824Z",
+   "totals_rs": {
+    "pass": 35,
+    "fail": 0
+   }
   },
   {
    "surface": "service-routes-composition",
@@ -4837,7 +4850,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4845,7 +4858,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4853,7 +4866,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4861,7 +4874,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4869,7 +4882,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -4877,10 +4890,15 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     }
-   ]
+   ],
+   "measured_at_rs": "2026-12-31T11:27:53.785Z",
+   "totals_rs": {
+    "pass": 6,
+    "fail": 0
+   }
   },
   {
    "surface": "microservice-boot-env",
@@ -5608,8 +5626,11 @@
     "pass": 66,
     "fail": 0
    },
-   "measured_at_go": null,
-   "totals_go": null,
+   "measured_at_go": "2026-12-31T19:39:49.374Z",
+   "totals_go": {
+    "pass": 66,
+    "fail": 0
+   },
    "cases": [
     {
      "name": "entity-meta-derivation/audit-autoderive/auditable-fields",
@@ -5617,7 +5638,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/audit-trail/class-level-facts",
@@ -5625,7 +5646,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/calculated/also-physical",
@@ -5633,7 +5654,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/calculated/expression-column",
@@ -5641,7 +5662,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/clone-field/clone-type-binding",
@@ -5649,7 +5670,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/default/auditable-autoderive",
@@ -5657,7 +5678,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/default/auto-uuidv7-key",
@@ -5665,7 +5686,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/default/enum-v4-on-uuid-key",
@@ -5673,7 +5694,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/default/explicit-overrides-auditable",
@@ -5681,7 +5702,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/default/mutually-exclusive",
@@ -5689,7 +5710,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/default/raw-sql-expression",
@@ -5697,7 +5718,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/deletable-field/deletion-tracking",
@@ -5705,7 +5726,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/events-config/except-list",
@@ -5713,7 +5734,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/events-config/full-opt-out",
@@ -5721,7 +5742,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/field-secured/personal-data-autoderive",
@@ -5729,7 +5750,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/foreign-key/no-target-key",
@@ -5737,7 +5758,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/foreign-key/physical-constraint",
@@ -5745,7 +5766,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/foreign-key/ref-binding",
@@ -5753,7 +5774,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/foreign-key/target-partitioned",
@@ -5761,7 +5782,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/combined-with-sequence",
@@ -5769,7 +5790,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/double-binding",
@@ -5777,7 +5798,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/non-text-storage",
@@ -5785,7 +5806,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/on-facet-column",
@@ -5793,7 +5814,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/partner-missing",
@@ -5801,7 +5822,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/partner-not-instant",
@@ -5809,7 +5830,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-of/self-binding",
@@ -5817,7 +5838,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/iana-pair/instant-zone-binding",
@@ -5825,7 +5846,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/index/naming-derivation",
@@ -5833,7 +5854,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/index/spec-unknown-column",
@@ -5841,7 +5862,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/index/where-unknown-column",
@@ -5849,7 +5870,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/ownership-edge/user-binding",
@@ -5857,7 +5878,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition-child-of/child-binding",
@@ -5865,7 +5886,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition-child-of/custom-parent-ref",
@@ -5873,7 +5894,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition-child-of/parent-not-entity",
@@ -5881,7 +5902,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition-child-of/parentref-not-column",
@@ -5889,7 +5910,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition-child-of/ref-not-column",
@@ -5897,7 +5918,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition-retention/time-axis-lifecycle",
@@ -5905,7 +5926,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition/multi-column",
@@ -5913,7 +5934,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition/non-time-axis",
@@ -5921,7 +5942,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/partition/unique-missing-key",
@@ -5929,7 +5950,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/combined-with-sequence",
@@ -5937,7 +5958,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/double-binding",
@@ -5945,7 +5966,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/empty-parent",
@@ -5953,7 +5974,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/non-nullable",
@@ -5961,7 +5982,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/non-text-storage",
@@ -5969,7 +5990,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/on-facet-column",
@@ -5977,7 +5998,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/parent-missing",
@@ -5985,7 +6006,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/reason-binding",
@@ -5993,7 +6014,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/reason-of/self-binding",
@@ -6001,7 +6022,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/retention/multi-column",
@@ -6009,7 +6030,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/retention/non-time-axis",
@@ -6017,7 +6038,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/retention/off-partition-column",
@@ -6025,7 +6046,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/sequence-field/counter-binding",
@@ -6033,7 +6054,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/sequence/invalid-tz",
@@ -6041,7 +6062,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/sequence/non-text-storage",
@@ -6049,7 +6070,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/sequence/on-facet-column",
@@ -6057,7 +6078,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/sequence/zero-step",
@@ -6065,7 +6086,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/unique-index/alive-only-non-deletable",
@@ -6073,7 +6094,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/unique-index/constraint-binding",
@@ -6081,7 +6102,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/unique-index/no-members",
@@ -6089,7 +6110,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/unique-index/where-references-deleted-at",
@@ -6097,7 +6118,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/unique-index/where-unknown-column",
@@ -6105,7 +6126,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/unique/named-without-class-spec",
@@ -6113,7 +6134,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/write-mode/on-audit-facet",
@@ -6121,7 +6142,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/write-mode/on-partition-column",
@@ -6129,7 +6150,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-meta-derivation/write-once/write-mode-declared",
@@ -6137,7 +6158,7 @@
      "py": true,
      "cs": true,
      "rs": true,
-     "go": null
+     "go": true
     }
    ]
   },
@@ -7824,8 +7845,11 @@
     "pass": 3,
     "fail": 0
    },
-   "measured_at_go": null,
-   "totals_go": null,
+   "measured_at_go": "2026-12-31T19:40:07.536Z",
+   "totals_go": {
+    "pass": 3,
+    "fail": 0
+   },
    "cases": [
     {
      "name": "entity-authoring-parity/entity/apikey-audit-only",
@@ -7833,7 +7857,7 @@
      "py": true,
      "cs": null,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-authoring-parity/entity/customer-full",
@@ -7841,7 +7865,7 @@
      "py": true,
      "cs": null,
      "rs": true,
-     "go": null
+     "go": true
     },
     {
      "name": "entity-authoring-parity/entity/telemetry-plain",
@@ -7849,7 +7873,7 @@
      "py": true,
      "cs": null,
      "rs": true,
-     "go": null
+     "go": true
     }
    ]
   },
