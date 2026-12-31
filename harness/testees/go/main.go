@@ -126,6 +126,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return configResolutionExecute(op, input)
 	case "entity-meta-merge":
 		return entityMetaMergeExecute(op, input)
+	case "schema-domain":
+		return schemaDomainExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
