@@ -12,7 +12,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 
-const REPORT = "harness/out/report-migrations-py.json";
+const REPORT = "harness/out/compliance/migration-outcomes.py.json";
 const VECTORS = "golden/migrations/vectors.json";
 
 describe("python migration-outcomes — measured conformance on real PG (WP6)", () => {
@@ -21,7 +21,7 @@ describe("python migration-outcomes — measured conformance on real PG (WP6)", 
   });
 
   test("a fresh conformance report exists from an actual harness execution", () => {
-    expect(existsSync(REPORT), "run the harness: bun harness/run.ts golden/migrations/vectors.json harness/testees/py/migrations-testee.py harness/out/report-migrations-py.json").toBe(true);
+    expect(existsSync(REPORT), "run the harness: bun harness/run.ts golden/migrations/vectors.json harness/testees/py/migrations-testee.py harness/out/compliance/migration-outcomes.py.json").toBe(true);
     const r = JSON.parse(readFileSync(REPORT, "utf8"));
     expect(typeof r.started_at).toBe("string");
   });

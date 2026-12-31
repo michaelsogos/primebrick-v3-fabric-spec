@@ -25,8 +25,8 @@ describe("logger format — byte-exact boot-log contract", () => {
       expect(ids).toContain(id);
   });
   for (const [lang, path] of [
-    ["typescript", "harness/out/report-logger-format-ts.json"],
-    ["python", "harness/out/report-logger-format-py.json"],
+    ["typescript", "harness/out/compliance/logger-format.json"],
+    ["python", "harness/out/compliance/logger-format.py.json"],
   ] as const) {
     test(`${lang} oracle measured green`, () => {
       const r = load(path);

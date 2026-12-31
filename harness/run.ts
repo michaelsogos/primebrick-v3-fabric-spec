@@ -96,6 +96,15 @@ function testeeCommand(file: string): { cmd: string; args: string[] } {
   if (file.endsWith(".rs")) {
     return rsDockerTesteeCommand(file);
   }
+  // GO CONFORMANCE — composite testee IN THE PINNED DEV CONTAINER.
+  // Compiled Go lives in the container — same doctrine canon as the cs/rs
+  // lanes. Build and execute both run inside: one spawn, the go build and
+  // module caches in linux-native volumes (never the virtiofs bind — the
+  // RS-W62 measurements hold byte-for-byte for the go toolchain), the
+  // source tree stays read-only.
+  if (file.endsWith(".go")) {
+    return goDockerTesteeCommand(file);
+  }
   return { cmd: "bun", args: [file] };
 }
 
@@ -151,6 +160,58 @@ function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   args.push("-v", "primebrick-rs-testee-target:/cargo-target");
   const target = "/cargo-target";
   const script = `CARGO_TARGET_DIR=${target} cargo build --release --locked --manifest-path ${containerRepo}/harness/testees/rs/Cargo.toml > /tmp/rs-testee-build.log 2>&1 || { cat /tmp/rs-testee-build.log >&2; exit 1; }; exec ${target}/release/rs-testee ${adapterId}`;
+  args.push(image, "bash", "-c", script);
+  return { cmd: "docker", args };
+}
+
+// The go docker target mirrors the rs one shape-for-shape: read-only
+// source mounts of the lane repo plus the implementation repos the
+// composite path-references, the shared linux-native go cache volumes
+// (concurrency-safe in Go — measured in the go-lane TIC: two parallel
+// builds rc=0×2, no per-instance volume needed), curated env forwarding.
+// stdout is the PROTOCOL channel — build noise surfaces on stderr only
+// when the build fails, then the run dies loud.
+//
+// Cache doctrine: GOMODCACHE/GOCACHE ride the same volumes the library
+// chains use — incremental rebuilds never cross the NTFS wall because the
+// go toolchain writes nothing into the checkout (unlike cargo target dirs,
+// go build artifacts live entirely in GOCACHE). The composite itself is
+// rebuilt per spawn — a no-op rebuild of two files costs milliseconds on
+// the warm cache, correctness preferred over artifact reuse across lanes.
+function goDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
+  const image = process.env.PRIMEBRICK_GO_DOCKER_IMAGE ?? "primebrick-v3-core-go:dev";
+  const adapterId = file.replace(/\\/g, "/").split("/").pop()!.replace(/\.go$/, "");
+  const root = resolve(".."); // workspace root — same cwd convention as the other targets
+  const rel = relative(root, resolve(file));
+  if (rel.startsWith("..")) throw new Error(`docker target: testee ${file} escapes workspace root ${root}`);
+  // lane-aware, exact mirror of the rs target: the spec repo dir name is
+  // derived from the testee path, never hardcoded — lane worktrees and the
+  // main checkout both resolve, the sibling path math holds at /ws depth.
+  const testeeRepo = rel.split(sep)[0]!;
+  const containerRepo = `/ws/${testeeRepo}`;
+  const args = ["run", "--rm", "-i", "--network", "host"];
+  // implementation repos the composite path-references: the codec lives in
+  // primebrick-v3-core-go, which depends on primebrick-decimal-go (the exact
+  // decimal leaf — the replace directives in the composite go.mod reach
+  // both). Every path-dependency repo must be mounted or go fails module
+  // resolution inside the container.
+  for (const repo of [testeeRepo, "primebrick-v3-core-go", "primebrick-decimal-go"]) {
+    args.push("-v", `${join(root, repo).replace(/\\/g, "/")}:/ws/${repo}:ro`);
+  }
+  args.push("-v", "primebrick-go-modcache:/go-modcache");
+  args.push("-v", "primebrick-go-buildcache:/go-buildcache");
+  args.push("-e", "GOMODCACHE=/go-modcache");
+  args.push("-e", "GOCACHE=/go-buildcache");
+  // env forwarding — curated, never wholesale: identical rule to the other
+  // docker targets (service-coordinate suffixes only).
+  const forwarded = new Map<string, string>();
+  const plumbed = plumbedDatabaseUrl();
+  if (plumbed) forwarded.set("DATABASE_URL", plumbed);
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v && /(_URL|_HOST|_PORT)$/.test(k)) forwarded.set(k, v);
+  }
+  for (const [k, v] of forwarded) args.push("-e", `${k}=${v}`);
+  const script = `cd ${containerRepo}/harness/testees/go && go build -o /tmp/go-testee . > /tmp/go-testee-build.log 2>&1 || { cat /tmp/go-testee-build.log >&2; exit 1; }; exec /tmp/go-testee ${adapterId}`;
   args.push(image, "bash", "-c", script);
   return { cmd: "docker", args };
 }

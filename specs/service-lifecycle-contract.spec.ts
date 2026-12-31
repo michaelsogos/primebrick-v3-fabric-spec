@@ -18,7 +18,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const GOLDEN = "golden/service-lifecycle/vectors.json";
 const TS_TESTEE = "harness/testees/ts/service-lifecycle-testee.ts";
-const REPORT = "harness/out/report-service-lifecycle-ts.json";
+const REPORT = "harness/out/compliance/service-lifecycle.json";
 
 describe("service lifecycle behavioral contract — extraction and measured oracle (W6a)", () => {
   test("the golden vectors exist as extraction output with the contractual shape", () => {

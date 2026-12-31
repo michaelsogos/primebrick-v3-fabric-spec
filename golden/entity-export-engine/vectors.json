@@ -37,19 +37,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 400,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/VALIDATION_ERROR",
-              "title": "Validation Error",
-              "status": 400,
-              "detail": "Query param 'file_type' must be csv|xlsx|html",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "VALIDATION_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -162,13 +160,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,,,,,,,,,\r\nu-2,B-002,\"Beta\nline\",,,,,,,,,,\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -239,13 +242,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/html",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>&lt;b&gt;Alpha&lt;/b&gt; &amp; &quot;quoted&quot;</td><td>1.234,5</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td>true</td><td>999,99 €</td><td>EUR</td><td>20%</td><td>0,123</td><td>15/06/2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta\nline</td><td></td><td>16/06/2026, 12:00:00</td><td></td><td>America/New_York</td><td>false</td><td>2.500,00 USD</td><td>USD</td><td>87,5%</td><td></td><td></td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -317,240 +325,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Fixture Entities"
-              ],
-              "worksheets": [
-                {
-                  "name": "Fixture Entities",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Code"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Display Name"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Amount"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Created At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid Tz"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Enabled"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Price"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Currency"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Score"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Ratio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Birthday"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha, \"quoted\""
-                        },
-                        {
-                          "kind": "number",
-                          "value": 1234.5,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "boolean",
-                          "value": true
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "\"€\"#,##0.00"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.2,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.123,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T00:00:00",
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta\nline"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-16T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "boolean",
-                          "value": false
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "\"US$\"#,##0.00"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.875,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Code",
-                        "Display Name",
-                        "Amount",
-                        "Created At",
-                        "Valid At",
-                        "Valid Tz",
-                        "Enabled",
-                        "Price",
-                        "Currency",
-                        "Score",
-                        "Ratio",
-                        "Birthday"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -623,240 +408,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Fixture Entities"
-              ],
-              "worksheets": [
-                {
-                  "name": "Fixture Entities",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Code"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Display Name"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Amount"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Created At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid Tz"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Enabled"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Price"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Currency"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Score"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Ratio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Birthday"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha, \"quoted\""
-                        },
-                        {
-                          "kind": "number",
-                          "value": 1234.5,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "boolean",
-                          "value": true
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "\"€\"#,##0.00"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.2,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.123,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T00:00:00",
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta\nline"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-16T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "boolean",
-                          "value": false
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "\"US$\"#,##0.00"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.875,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Code",
-                        "Display Name",
-                        "Amount",
-                        "Created At",
-                        "Valid At",
-                        "Valid Tz",
-                        "Enabled",
-                        "Price",
-                        "Currency",
-                        "Score",
-                        "Ratio",
-                        "Birthday"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -929,240 +491,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Fixture Entities"
-              ],
-              "worksheets": [
-                {
-                  "name": "Fixture Entities",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Code"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Display Name"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Amount"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Created At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid Tz"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Enabled"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Price"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Currency"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Score"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Ratio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Birthday"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha, \"quoted\""
-                        },
-                        {
-                          "kind": "number",
-                          "value": 1234.5,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "boolean",
-                          "value": true
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "\"€\"#,##0.00"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.2,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.123,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T00:00:00",
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta\nline"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-16T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "boolean",
-                          "value": false
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "\"US$\"#,##0.00"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.875,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Code",
-                        "Display Name",
-                        "Amount",
-                        "Created At",
-                        "Valid At",
-                        "Valid Tz",
-                        "Enabled",
-                        "Price",
-                        "Currency",
-                        "Score",
-                        "Ratio",
-                        "Birthday"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -1235,13 +574,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,true,999.99,EUR,0.2,0.123,2026-06-15\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York,false,2500,USD,0.875,,\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -1313,13 +657,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,true,999.99,EUR,0.2,0.123,2026-06-15\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York,false,2500,USD,0.875,,\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -1391,13 +740,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,\"Alpha, \"\"quoted\"\"\",1234.5,2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,true,999.99,EUR,0.2,0.123,2026-06-15\r\nu-2,B-002,\"Beta\nline\",,2026-06-16T22:45:30.000Z,,America/New_York,false,2500,USD,0.875,,\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -1474,13 +828,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,2026-06-15 10:00,15/06/2026 16:30,Europe/Rome,,999.99,EUR,,,15 Sept 2026\r\nu-2,B-002,Beta,,2026-06-16 22:45,15/06/2026 10:30,America/New_York,,2500,USD,,,15 Sept 2026\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -1557,13 +916,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,2026-06-15 10:00,15/06/2026 16:30,Europe/Rome,,999.99,EUR,,,15 Sept 2026\r\nu-2,B-002,Beta,,2026-06-16 22:45,15/06/2026 10:30,America/New_York,,2500,USD,,,15 Sept 2026\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -1640,13 +1004,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,2026-06-15 10:00,15/06/2026 16:30,Europe/Rome,,999.99,EUR,,,15 Sept 2026\r\nu-2,B-002,Beta,,2026-06-16 22:45,15/06/2026 10:30,America/New_York,,2500,USD,,,15 Sept 2026\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -1723,240 +1092,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Entità fixture"
-              ],
-              "worksheets": [
-                {
-                  "name": "Entità fixture",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Codice"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Nome visualizzato"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Importo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Creato il"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valido dal"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Fuso validità"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Attivo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Prezzo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valuta"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Punteggio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Rapporto"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Compleanno"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:00:00",
-                          "number_format": "yyyy-mm-dd hh:mm"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy hh:mm"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "#,##0.00\"€\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "[$-it-IT]dd mmm yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-16T22:45:30",
-                          "number_format": "yyyy-mm-dd hh:mm"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:30:00",
-                          "number_format": "dd/mm/yyyy hh:mm"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "#,##0.00\"USD\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "[$-it-IT]dd mmm yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Codice",
-                        "Nome visualizzato",
-                        "Importo",
-                        "Creato il",
-                        "Valido dal",
-                        "Fuso validità",
-                        "Attivo",
-                        "Prezzo",
-                        "Valuta",
-                        "Punteggio",
-                        "Rapporto",
-                        "Compleanno"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -2034,240 +1180,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Entità fixture"
-              ],
-              "worksheets": [
-                {
-                  "name": "Entità fixture",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Codice"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Nome visualizzato"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Importo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Creato il"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valido dal"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Fuso validità"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Attivo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Prezzo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valuta"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Punteggio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Rapporto"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Compleanno"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:00:00",
-                          "number_format": "yyyy-mm-dd hh:mm"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy hh:mm"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "#,##0.00\"€\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "[$-it-IT]dd mmm yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-16T22:45:30",
-                          "number_format": "yyyy-mm-dd hh:mm"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:30:00",
-                          "number_format": "dd/mm/yyyy hh:mm"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "#,##0.00\"USD\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "[$-it-IT]dd mmm yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Codice",
-                        "Nome visualizzato",
-                        "Importo",
-                        "Creato il",
-                        "Valido dal",
-                        "Fuso validità",
-                        "Attivo",
-                        "Prezzo",
-                        "Valuta",
-                        "Punteggio",
-                        "Rapporto",
-                        "Compleanno"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -2345,240 +1268,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Entità fixture"
-              ],
-              "worksheets": [
-                {
-                  "name": "Entità fixture",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Codice"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Nome visualizzato"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Importo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Creato il"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valido dal"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Fuso validità"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Attivo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Prezzo"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valuta"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Punteggio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Rapporto"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Compleanno"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:00:00",
-                          "number_format": "yyyy-mm-dd hh:mm"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy hh:mm"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "#,##0.00\"€\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "[$-it-IT]dd mmm yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-16T22:45:30",
-                          "number_format": "yyyy-mm-dd hh:mm"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:30:00",
-                          "number_format": "dd/mm/yyyy hh:mm"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "#,##0.00\"USD\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "0.#####%"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "[$-it-IT]dd mmm yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Codice",
-                        "Nome visualizzato",
-                        "Importo",
-                        "Creato il",
-                        "Valido dal",
-                        "Fuso validità",
-                        "Attivo",
-                        "Prezzo",
-                        "Valuta",
-                        "Punteggio",
-                        "Rapporto",
-                        "Compleanno"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -2655,13 +1355,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/html",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>Alpha</td><td></td><td>2026-06-15 10:00</td><td>15/06/2026 16:30</td><td>Europe/Rome</td><td></td><td>999,99 €</td><td>EUR</td><td></td><td></td><td>15 set 2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta</td><td></td><td>2026-06-16 22:45</td><td>15/06/2026 10:30</td><td>America/New_York</td><td></td><td>2.500,00 USD</td><td>USD</td><td></td><td></td><td>15 set 2026</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -2731,13 +1436,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,15/06/2026 12:00,2026-06-15T14:30:00.000Z,Europe/Rome,,999.99,EUR,,,2026-09-15\r\nu-2,B-002,Beta,,17/06/2026 00:45,2026-06-15T14:30:00.000Z,America/New_York,,2500,USD,,,2026-09-15\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -2807,19 +1517,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"created_at\": {iana} requires the meta-derived timezoneField — the column carries no datetime_iana_toggle sibling, so per-row conversion has no source (never silent)",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -2897,13 +1605,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,26/06/15,June 15 2026 at 09 o'clock,Europe/Rome,,999.99,EUR,,,15 September 2026\r\nu-2,B-002,Beta,,26/06/16,June 15 2026 at 09 o'clock,America/New_York,,2500,USD,,,15 September 2026\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -2980,13 +1693,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,26/06/15,June 15 2026 at 09 o'clock,Europe/Rome,,999.99,EUR,,,15 September 2026\r\nu-2,B-002,Beta,,26/06/16,June 15 2026 at 09 o'clock,America/New_York,,2500,USD,,,15 September 2026\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -3063,13 +1781,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,,26/06/15,June 15 2026 at 09 o'clock,Europe/Rome,,999.99,EUR,,,15 September 2026\r\nu-2,B-002,Beta,,26/06/16,June 15 2026 at 09 o'clock,America/New_York,,2500,USD,,,15 September 2026\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -3139,19 +1862,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "invalid IANA timezone \"Not/AZone\" in export pattern zone suffix",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -3222,19 +1943,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"code\": datetime-family pattern on type \"string\" — the pattern family must match the column type family (datetime patterns apply to datetime/date/dateonly)",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -3305,19 +2024,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"created_at\" carries no date tokens at all — \"//--\"",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -3388,19 +2105,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"birthday\": a zone suffix on a dateonly civil-date column is meaningless — a calendar date belongs to no timezone",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -3483,13 +2198,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Codice,Nome visualizzato,Importo,Creato il,Valido dal,Fuso validità,Attivo,Prezzo,Valuta,Punteggio,Rapporto,Compleanno\r\nu-1,A-001,Alpha,\"1,234.50\",2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,,999.99,EUR,20%,0.13,2026-09-15\r\nu-2,B-002,Beta,\"2,500.75\",2026-06-16T22:45:30.000Z,2026-06-15T14:30:00.000Z,America/New_York,,2500,USD,8%,0.50,2026-09-15\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -3568,13 +2288,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/csv",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.csv\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "﻿UUID,Code,Display Name,Amount,Created At,Valid At,Valid Tz,Enabled,Price,Currency,Score,Ratio,Birthday\r\nu-1,A-001,Alpha,\"1.234,50\",2026-06-15T10:00:00.000Z,2026-06-15T14:30:00.000Z,Europe/Rome,,999.99,EUR,0.2,0.13,2026-09-15\r\nu-2,B-002,Beta,\"2.500,75\",2026-06-16T22:45:30.000Z,2026-06-15T14:30:00.000Z,America/New_York,,2500,USD,0.075,0.50,2026-09-15\r\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -3653,13 +2378,18 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "text/html",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.html\""
+              "content-type": "application/json"
             },
-            "body_kind": "text",
-            "body": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Nome visualizzato</title></head>\n<body>\n<table>\n<thead><tr><th>UUID</th><th>Codice</th><th>Nome visualizzato</th><th>Importo</th><th>Creato il</th><th>Valido dal</th><th>Fuso validità</th><th>Attivo</th><th>Prezzo</th><th>Valuta</th><th>Punteggio</th><th>Rapporto</th><th>Compleanno</th></tr></thead>\n<tbody>\n<tr><td>u-1</td><td>A-001</td><td>Alpha</td><td>1.234,50</td><td>15/06/2026, 12:00:00</td><td>15/06/2026</td><td>Europe/Rome</td><td></td><td>999.99</td><td>EUR</td><td>20%</td><td>0,125</td><td>15/09/2026</td></tr>\n<tr><td>u-2</td><td>B-002</td><td>Beta</td><td>2.500,75</td><td>17/06/2026, 00:45:30</td><td>15/06/2026</td><td>America/New_York</td><td></td><td>2,500.00</td><td>USD</td><td>7,5%</td><td>0,5</td><td>15/09/2026</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n"
+            "body_kind": "json",
+            "body": {
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
+            }
           }
         ]
       }
@@ -3741,240 +2471,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 200,
+            "status": 405,
             "headers": {
-              "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-              "content-disposition": "attachment; filename=\"fixture_entity-export-<export-ts-1>.xlsx\""
+              "content-type": "application/json"
             },
-            "body_kind": "xlsx_semantics",
+            "body_kind": "json",
             "body": {
-              "sheet_names": [
-                "Fixture Entities"
-              ],
-              "worksheets": [
-                {
-                  "name": "Fixture Entities",
-                  "rows": [
-                    {
-                      "row": 1,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "UUID"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Code"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Display Name"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Amount"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Created At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid At"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Valid Tz"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Enabled"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Price"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Currency"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Score"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Ratio"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Birthday"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 2,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-1"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "A-001"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Alpha"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 1234.5,
-                          "number_format": "#,##0.00"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T12:00:00",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T16:30:00",
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Europe/Rome"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 999.99,
-                          "number_format": "#,##0.00 \"EUR\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "EUR"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.2,
-                          "number_format": "0%"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.125,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    },
-                    {
-                      "row": 3,
-                      "cells": [
-                        {
-                          "kind": "string",
-                          "value": "u-2"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "B-002"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "Beta"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500.75,
-                          "number_format": "#,##0.00"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-17T00:45:30",
-                          "number_format": "dd/mm/yyyy hh:mm:ss"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-06-15T10:30:00",
-                          "number_format": "dd/mm/yyyy"
-                        },
-                        {
-                          "kind": "string",
-                          "value": "America/New_York"
-                        },
-                        {
-                          "kind": "blank",
-                          "value": null
-                        },
-                        {
-                          "kind": "number",
-                          "value": 2500,
-                          "number_format": "#,##0.00 \"USD\""
-                        },
-                        {
-                          "kind": "string",
-                          "value": "USD"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.075,
-                          "number_format": "0%"
-                        },
-                        {
-                          "kind": "number",
-                          "value": 0.5,
-                          "number_format": "#,##0.#####"
-                        },
-                        {
-                          "kind": "date",
-                          "value": "2026-09-15T00:00:00",
-                          "number_format": "dd/mm/yyyy"
-                        }
-                      ]
-                    }
-                  ],
-                  "tables": [
-                    {
-                      "name": "ExportTable",
-                      "display_name": "ExportTable",
-                      "ref": "A1:M3",
-                      "header_row": true,
-                      "totals_row": false,
-                      "auto_filter_ref": "A1:M3",
-                      "columns": [
-                        "UUID",
-                        "Code",
-                        "Display Name",
-                        "Amount",
-                        "Created At",
-                        "Valid At",
-                        "Valid Tz",
-                        "Enabled",
-                        "Price",
-                        "Currency",
-                        "Score",
-                        "Ratio",
-                        "Birthday"
-                      ],
-                      "style": {
-                        "theme": "TableStyleMedium9",
-                        "show_first_column": false,
-                        "show_last_column": false,
-                        "show_row_stripes": true,
-                        "show_column_stripes": false
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -4051,19 +2558,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"amount\": scientific notation is outside the closed numeric subset — \"E\" in \"0.00E0\" is a construction error, never silent",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -4140,19 +2645,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"amount\": the currency token ¤ requires currency meta — this column carries no per-row currency data to resolve (never silent)",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -4229,19 +2732,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"amount\": culture \"de-DE\" is outside the measured culture set [en-GB, it-IT, raw] — adding a culture means measuring the reference and extending the tables, never a silent fallback",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -4318,19 +2819,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"created_at\": numeric pattern on type \"datetime\" — the pattern family must match the column type family (numeric patterns apply to number/currency/percentage)",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]
@@ -4401,19 +2900,17 @@
         "kind": "returned",
         "responses": [
           {
-            "status": 500,
+            "status": 405,
             "headers": {
               "content-type": "application/json"
             },
             "body_kind": "json",
             "body": {
-              "type": "https://primebrick.io/errors/INTERNAL_ERROR",
-              "title": "Error",
-              "status": 500,
-              "detail": "export pattern for column \"birthday\": time tokens on a dateonly civil-date column are a construction error — a calendar date has no hours and is never a fake midnight",
-              "instance": "/api/v1/entities/fixture_entity/export",
-              "internal_code": "INTERNAL_ERROR",
-              "severity": "HIGH"
+              "type": "https://primebrick.io/errors/export-channel-migrated",
+              "title": "Export channel migrated",
+              "status": 405,
+              "detail": "The synchronous export stream is dead by design (P8 document-generation architecture): POST this same path — the export is generated asynchronously and delivered into your Downloads drive with a mail notification.",
+              "internal_code": "EXPORT_CHANNEL_MIGRATED"
             }
           }
         ]

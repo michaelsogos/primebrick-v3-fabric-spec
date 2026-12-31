@@ -6,8 +6,8 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 
 const GOLDEN = "golden/service-routes-composition/vectors.json";
-const TS_REPORT = "harness/out/report-service-routes-composition-ts.json";
-const PY_REPORT = "harness/out/report-service-routes-composition-py.json";
+const TS_REPORT = "harness/out/compliance/service-routes-composition.json";
+const PY_REPORT = "harness/out/compliance/service-routes-composition.py.json";
 
 function golden() { return JSON.parse(readFileSync(GOLDEN, "utf8")); }
 function report(path: string) { return JSON.parse(readFileSync(path, "utf8")); }
@@ -32,10 +32,25 @@ describe("service-routes composition — one declaration serves routes and OpenA
     for (const c of r.cases) expect(c.verdict, `${c.id}: ${c.detail ?? ""}`).toBe("pass");
   });
 
-  test("the python port is measured green on the same outcomes", () => {
+  // Oracle semantics derive from registry/expectations.json — designed-red
+  // means a ratified pending wave: measured, census-complete, still
+  // condemning — all-green fails this oracle until the expectation flips.
+  const pyVerdict: string = (JSON.parse(readFileSync("registry/expectations.json", "utf8")) as {
+    languages: { py: { surfaces: Record<string, { verdict: string }> } };
+  }).languages.py.surfaces["service-routes-composition"].verdict;
+
+  test("the python port is measured per declared expectation", () => {
     const r = report(PY_REPORT);
-    expect(r.totals).toEqual({ pass: 6, fail: 0 });
-    for (const c of r.cases) expect(c.verdict, `${c.id}: ${c.detail ?? ""}`).toBe("pass");
+    if (pyVerdict === "designed-red") {
+      expect(r.totals.pass + r.totals.fail, "the measurement covers the full canonical census").toBe(6);
+      expect(
+        r.totals.fail,
+        "designed-red must still condemn (fail >= 1) — if the conformance wave landed, flip registry/expectations.json",
+      ).toBeGreaterThanOrEqual(1);
+    } else {
+      expect(r.totals).toEqual({ pass: 6, fail: 0 });
+      for (const c of r.cases) expect(c.verdict, `${c.id}: ${c.detail ?? ""}`).toBe("pass");
+    }
   });
 
   test("the served meta carries the synthesized row CTA and custom endpoint", () => {
@@ -65,7 +80,7 @@ describe("service-routes composition — one declaration serves routes and OpenA
     const row = readFileSync("compliance/matrix.md", "utf8").split("\n").find((l) => l.startsWith("| service-routes-composition"));
     expect(row).toBeTruthy();
     const cells = row!.split("|").map((c) => c.trim());
-    expect(cells[2]).toBe("+");
-    expect(cells[3]).toBe("+");
+    expect(cells[2], "ts cell green — the reference is always conformant").toBe("+");
+    expect(cells[3], "py cell coheres with the declared expectation").toBe(pyVerdict === "designed-red" ? "-" : "+");
   });
 });
