@@ -63,18 +63,18 @@ func trimLine(s string) string {
 func handle(adapter, line string) (response string) {
 	id := "unidentifiable"
 	op := ""
-	var input any
+	input := core.Null()
 
 	parsed, parseErr := core.ParseExtJSON(line)
 	if parseErr == nil {
-		if req, ok := parsed.(*core.OrderedObject); ok {
+		if req, ok := parsed.AsObject(); ok {
 			if v, ok := req.Get("id"); ok {
-				if s, isStr := v.(string); isStr {
+				if s, isStr := v.AsString(); isStr {
 					id = s
 				}
 			}
 			if v, ok := req.Get("op"); ok {
-				if s, isStr := v.(string); isStr {
+				if s, isStr := v.AsString(); isStr {
 					op = s
 				}
 			}
@@ -84,7 +84,7 @@ func handle(adapter, line string) (response string) {
 		}
 	}
 
-	var output any
+	var output core.Value
 	var outErr error
 	if parseErr != nil {
 		outErr = fmt.Errorf("request envelope did not parse: %v", parseErr)
@@ -96,34 +96,34 @@ func handle(adapter, line string) (response string) {
 
 // guardedDispatch runs the adapter behind a per-request recover — the
 // batch survives whatever a single case does.
-func guardedDispatch(adapter, op string, input any) (output any, outErr error) {
+func guardedDispatch(adapter, op string, input core.Value) (output core.Value, outErr error) {
 	defer func() {
 		if r := recover(); r != nil {
-			output = nil
+			output = core.Value{}
 			outErr = fmt.Errorf("panic: %v", r)
 		}
 	}()
 	return dispatch(adapter, op, input)
 }
 
-func dispatch(adapter, op string, input any) (any, error) {
+func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 	switch adapter {
 	case "ext-json":
 		return extJSONExecute(op, input)
 	default:
-		return nil, fmt.Errorf("unknown adapter '%s'", adapter)
+		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
 }
 
-func respond(id string, output any, outErr error) string {
+func respond(id string, output core.Value, outErr error) string {
 	body := core.NewOrderedObject()
-	body.Set("id", id)
+	body.Set("id", core.Str(id))
 	if outErr != nil {
-		body.Set("ok", false)
-		body.Set("error", outErr.Error())
+		body.Set("ok", core.Bool(false))
+		body.Set("error", core.Str(outErr.Error()))
 	} else {
-		body.Set("ok", true)
+		body.Set("ok", core.Bool(true))
 		body.Set("output", output)
 	}
-	return core.SerializeExtJSON(body)
+	return core.SerializeExtJSON(core.Object(body))
 }
