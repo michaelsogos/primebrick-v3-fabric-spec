@@ -35,7 +35,7 @@ cells: `+` conforming by harness execution Â· `-` measured and failing Â· bl
 | entity-meta-merge | + | + |  | + |  |
 | nav-derivation | + | + |  | + |  |
 | entity-export-engine | + | - |  |  |  |
-| service-routes-composition | + | - |  |  |  |
+| service-routes-composition | + | + |  |  |  |
 | microservice-boot-env | + | + |  | + |  |
 | message-key-provider | + | + |  | + |  |
 | secret-vault-reader | + | + |  | + |  |
