@@ -116,6 +116,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return entityMetaDerivationExecute(op, input)
 	case "entity-authoring-parity":
 		return entityAuthoringParityExecute(op, input)
+	case "type-mapping":
+		return typeMappingExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
