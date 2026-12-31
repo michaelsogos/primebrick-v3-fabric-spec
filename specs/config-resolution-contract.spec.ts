@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const GOLDEN = "golden/config-resolution/vectors.json";
 const TS_TESTEE = "harness/testees/ts/config-resolution-testee.ts";
-const REPORT = "harness/out/report-config-resolution-ts.json";
+const REPORT = "harness/out/compliance/config-resolution.json";
 
 describe("config resolution behavioral contract — extraction and measured oracle (W7a)", () => {
   test("the golden vectors exist as extraction output with the contractual shape", () => {
@@ -87,11 +87,16 @@ describe("config resolution behavioral contract — extraction and measured orac
     expect(happy.outcome.request_frames[0].payload).toEqual({});
     expect(happy.outcome.fetched.redis_url).toBeTruthy();
     expect(happy.outcome.fetched.telemetry).toBeTruthy();
+    // Tri-state fetch (security-lane config-plane evolution, absorbed
+    // 2026-12-31): degradation yields null — "no answer ever arrived" — a
+    // state distinct from `{}` ("the BE answered with empty config"). The
+    // consumer must distinguish silence from emptiness; the case ids carry
+    // the historical name, the truth is the tri-state.
     const noResp = v.cases.find((c: { id: string }) => c.id === "shared-config/no-responder-degrades-to-empty");
-    expect(noResp.outcome.fetched).toEqual({});
+    expect(noResp.outcome.fetched, "no responder — null, the tri-state silence, never a fake empty answer").toBe(null);
     expect(noResp.outcome.threw, "degradation must never throw").toBe(false);
     const timeout = v.cases.find((c: { id: string }) => c.id === "shared-config/timeout-degrades-to-empty");
-    expect(timeout.outcome.fetched).toEqual({});
+    expect(timeout.outcome.fetched, "timeout — same tri-state silence").toBe(null);
     expect(timeout.outcome.threw).toBe(false);
   });
 
@@ -106,20 +111,35 @@ describe("config resolution behavioral contract — extraction and measured orac
 
 // ── W7b — the python port measured against the same oracle ────────────────
 const PY_TESTEE = "harness/testees/py/config-resolution-testee.py";
-const PY_REPORT = "harness/out/report-config-resolution-py.json";
+const PY_REPORT = "harness/out/compliance/config-resolution.py.json";
 
 describe("config resolution python port — measured, never assumed (W7b)", () => {
   test("the python testee exists", () => {
     expect(existsSync(PY_TESTEE)).toBe(true);
   });
 
-  test("the python oracle is measured green on every case", () => {
+  // Oracle semantics derive from registry/expectations.json — designed-red
+  // means a ratified pending wave: measured, census-complete, still
+  // condemning — all-green fails this oracle until the expectation flips.
+  const pyVerdict: string = (JSON.parse(readFileSync("registry/expectations.json", "utf8")) as {
+    languages: { py: { surfaces: Record<string, { verdict: string }> } };
+  }).languages.py.surfaces["config-resolution"].verdict;
+
+  test("the python oracle is measured per declared expectation", () => {
     expect(existsSync(PY_REPORT), "run the harness against the python testee").toBe(true);
     const r = JSON.parse(readFileSync(PY_REPORT, "utf8"));
     const v = JSON.parse(readFileSync(GOLDEN, "utf8"));
-    expect(r.totals.fail).toBe(0);
-    expect(r.totals.pass).toBe(v.cases.length);
-    for (const c of r.cases) expect(c.verdict, `python case ${c.id} failed: ${c.detail ?? ""}`).toBe("pass");
+    if (pyVerdict === "designed-red") {
+      expect(r.totals.pass + r.totals.fail, "the measurement covers the full canonical census").toBe(v.cases.length);
+      expect(
+        r.totals.fail,
+        "designed-red must still condemn (fail >= 1) — if the conformance wave landed, flip registry/expectations.json",
+      ).toBeGreaterThanOrEqual(1);
+    } else {
+      expect(r.totals.fail).toBe(0);
+      expect(r.totals.pass).toBe(v.cases.length);
+      for (const c of r.cases) expect(c.verdict, `python case ${c.id} failed: ${c.detail ?? ""}`).toBe("pass");
+    }
   });
 
   test("the surface is wired into the machine-generated matrix for both languages", () => {
@@ -127,7 +147,7 @@ describe("config resolution python port — measured, never assumed (W7b)", () =
     const row = matrix.split(String.fromCharCode(10)).find((l) => l.startsWith("| config-resolution"));
     expect(row, "matrix row for config-resolution missing").toBeTruthy();
     const cells = row!.split("|").map((c) => c.trim());
-    expect(cells[2]).toBe("+");
-    expect(cells[3]).toBe("+");
+    expect(cells[2], "ts cell green — the reference is always conformant").toBe("+");
+    expect(cells[3], "py cell coheres with the declared expectation").toBe(pyVerdict === "designed-red" ? "-" : "+");
   });
 });

@@ -21,6 +21,17 @@ import { openFieldValue as fleOracleOpen } from "../../primebrick-dal-v3/src/cry
 import { InternalKmsProvider } from "../../primebrick-v3-sdk/src/kms/internal-kms-provider.ts";
 import { RedisMeshRootStore } from "../../primebrick-v3-sdk/src/kms/redis-mesh-root-store.ts";
 import { spawn, spawnSync } from "node:child_process";
+
+// RS-W71 container doctrine: every measurement container carries a spec-*
+// name and the prime-bricks-specs group label — attribution in census and
+// group-lifecycle membership, never an anonymous orphan (user directive
+// 2026-12-31). --rm still governs the normal death; name+label govern
+// census, diagnostics and command-driven sweeps.
+let dockerTesteeSeq = 0;
+function specTesteeDockerArgs(lane: string): string[] {
+  return ["--name", `spec-${lane}-testee-${process.pid}-${++dockerTesteeSeq}`,
+    "--label", "com.docker.compose.project=prime-bricks-specs"];
+}
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve, relative, join, sep } from "node:path";
 
@@ -137,6 +148,7 @@ function rsDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const testeeRepo = rel.split(sep)[0]!;
   const containerRepo = `/ws/${testeeRepo}`;
   const args = ["run", "--rm", "-i", "--network", "host"];
+  args.push(...specTesteeDockerArgs("rs"));
   // implementation repos the composite path-references — RS-W04 extended
   // the graph: core-rs now depends on primebrick-decimal-rs (the semantic
   // Decimal type of the extended value model) and the type-mapping testee
@@ -190,6 +202,7 @@ function goDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const testeeRepo = rel.split(sep)[0]!;
   const containerRepo = `/ws/${testeeRepo}`;
   const args = ["run", "--rm", "-i", "--network", "host"];
+  args.push(...specTesteeDockerArgs("go"));
   // implementation repos the composite path-references: the codec lives in
   // primebrick-v3-core-go, which depends on primebrick-decimal-go (the exact
   // decimal leaf — the replace directives in the composite go.mod reach
@@ -251,6 +264,7 @@ function csDockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   const containerRepo = `/ws/${testeeRepo}`;
   const containerCsproj = `${containerRepo}/harness/testees/cs/PrimeBrick.FabricSpec.Testees.csproj`;
   const args = ["run", "--rm", "-i", "--network", "host"];
+  args.push(...specTesteeDockerArgs("cs"));
   // read-only source mounts — the lane repo and the implementation repos the
   // composite references. nuget-cache volume mirrors the chain invocations.
   // implementation repos the composite references — additive per surface:
@@ -312,6 +326,7 @@ function dockerTesteeCommand(file: string): { cmd: string; args: string[] } {
   // or testee edit. Requires Docker Desktop ≥4.29ish (verified on 29.8);
   // on Linux docker it is native. Ledgered constraint of the docker target.
   const args = ["run", "--rm", "-i", "--network", "host"];
+  args.push(...specTesteeDockerArgs("py"));
   // lane-aware (CS-W01): the spec repo dir name is derived from the testee
   // path — lane worktrees (primebrick-v3-fabric-spec-<lane>) mount at their
   // own name so the computed container path actually exists inside.

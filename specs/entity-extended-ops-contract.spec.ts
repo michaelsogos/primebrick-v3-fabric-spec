@@ -14,8 +14,8 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 
 const GOLDEN = "golden/entity-extended-ops/vectors.json";
-const REPORT_TS = "harness/out/report-entity-extended-ops-ts.json";
-const REPORT_PY = "harness/out/report-entity-extended-ops-py.json";
+const REPORT_TS = "harness/out/compliance/entity-extended-ops.json";
+const REPORT_PY = "harness/out/compliance/entity-extended-ops.py.json";
 const MATRIX = "compliance/matrix.md";
 
 function goldenCases(): { id: string }[] {

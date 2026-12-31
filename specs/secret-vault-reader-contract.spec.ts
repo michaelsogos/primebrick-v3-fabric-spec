@@ -8,7 +8,7 @@ const GOLDEN="golden/secret-vault-reader/vectors.json";
 function load(p:string){return JSON.parse(readFileSync(p,"utf8"))}
 describe("secret vault reader — direct-DAL window read measured on live PG",()=>{
  test("golden carries the six contractual cases",()=>{expect(existsSync(GOLDEN)).toBe(true);const ids=load(GOLDEN).cases.map((c:{id:string})=>c.id);for(const id of ["happy/read-window-two-generations","happy/read-single-generation","happy/reader-feeds-message-key-provider","neg/empty-vault-returns-null","neg/unknown-ref-returns-null","construction/invalid-schema-throws"]) expect(ids).toContain(id)});
- for(const [lang,path] of [["typescript","harness/out/report-secret-vault-reader-ts.json"],["python","harness/out/report-secret-vault-reader-py.json"]] as const){
+ for(const [lang,path] of [["typescript","harness/out/compliance/secret-vault-reader.json"],["python","harness/out/compliance/secret-vault-reader.py.json"]] as const){
   test(`${lang} oracle measured green`,()=>{const r=load(path);expect(r.totals).toEqual({pass:6,fail:0});for(const c of r.cases) expect(c.verdict,`${c.id}: ${c.detail??""}`).toBe("pass")});
  }
  test("window shape: max generation first even under inverse insertion order",()=>{const v=load(GOLDEN);const two=v.cases.find((c:{id:string})=>c.id==="happy/read-window-two-generations").outcome.outcome;expect(two.generation).toBe(2);expect(Object.keys(two.generations).sort()).toEqual(["1","2"]);expect(two.generations["1"]).toContain("FIXTURE-FAKE")});

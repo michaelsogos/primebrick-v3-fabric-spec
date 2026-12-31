@@ -13,32 +13,13 @@
  *
  * Exit 0: all surfaces fresh (byte-identical). Exit 1: drift or extractor failure.
  */
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { applyDrift, EMPTY_ALERTS, type AlertsFile } from "./lib/surface-alerts.ts";
+import { COVERAGE, EXEMPT } from "./extraction-coverage.ts";
 
-const SURFACES: readonly [string, string][] = [
-  ["ext-json", "tools/extract-ext-json.ts"],
-  ["crypto", "tools/extract-crypto.ts"],
-  ["signature-ed25519", "tools/extract-signature-ed25519.ts"],
-  ["meta", "tools/extract-meta.ts"],
-  ["type-mapping", "tools/extract-type-mapping.ts"],
-  ["sql", "tools/extract-sql.ts"],
-  ["http", "tools/extract-http.ts"],
-  ["migrations", "tools/extract-migrations.ts"],
-  ["field-value-validation", "tools/extract-field-value-validation.ts"],
-  // auth plane (wave py-auth-gate-ory-fixtures, user-ratified D3 2026-12-31) —
-  // the iam-merge proved these surfaces can rot silently: the reference moved
-  // (machine: actor grammar, org/team wire fields) and nothing noticed for two
-  // weeks because the gate never re-ran them.
-  ["auth-gateway-identity", "tools/extract-auth-gateway-identity.ts"],
-  ["route-apikey-auth", "tools/extract-route-apikey-auth.ts"],
-  ["route-auth-rbac", "tools/extract-route-auth-rbac.ts"],
-  ["route-mfa-stepup", "tools/extract-route-mfa-stepup.ts"],
-  ["http-provenance", "tools/extract-http-provenance.ts"],
-];
 
 function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map<string, string> {
   for (const entry of readdirSync(dir)) {
@@ -53,18 +34,54 @@ function snapshot(dir: string, base = dir, out = new Map<string, string>()): Map
   return out;
 }
 
-console.log(`extraction-diff: checking ${SURFACES.length} surfaces against the local workspace state`);
+console.log(`extraction-diff: checking ${COVERAGE.length} surfaces against the local workspace state (${Object.keys(EXEMPT).length} documented exemptions)`);
 const before = snapshot("golden");
 let failed = false;
 
-for (const [surface, tool] of SURFACES) {
-  const r = spawnSync("bun", [tool], { encoding: "utf8", timeout: 120_000 });
-  if ((r.status ?? 1) !== 0) {
+// lane orchestration (wave D3-spirit — physics in tools/extraction-coverage.ts):
+// W/N/S0 serialize inside themselves, P parallelizes inside itself, the four
+// lanes run concurrently. Wall time ~= the slowest lane instead of the sum.
+function runOne(surface: string, tool: string): Promise<{ surface: string; tool: string; status: number; out: string }> {
+  return new Promise((resolve) => {
+    const proc = spawn("bun", [tool], { encoding: "utf8" } as never);
+    let out = "";
+    proc.stdout?.on("data", (c) => (out += c));
+    proc.stderr?.on("data", (c) => (out += c));
+    const kill = setTimeout(() => proc.kill("SIGKILL"), 120_000);
+    proc.on("close", (code) => {
+      clearTimeout(kill);
+      resolve({ surface, tool, status: code ?? 1, out });
+    });
+  });
+}
+
+async function runSerial(entries: readonly { surface: string; tool: string }[]) {
+  const results = [];
+  for (const e of entries) results.push(await runOne(e.surface, e.tool));
+  return results;
+}
+
+const lanes = {
+  S0: COVERAGE.filter((c) => c.lane === "S0"),
+  W: COVERAGE.filter((c) => c.lane === "W"),
+  N: COVERAGE.filter((c) => c.lane === "N"),
+  P: COVERAGE.filter((c) => c.lane === "P"),
+};
+
+const laneResults = await Promise.all([
+  runSerial(lanes.S0),
+  runSerial(lanes.W),
+  runSerial(lanes.N),
+  Promise.all(lanes.P.map((e) => runOne(e.surface, e.tool))),
+]);
+
+for (const r of laneResults.flat()) {
+  if (r.status !== 0) {
     failed = true;
-    console.error(`extraction-diff: ${surface} extractor FAILED (exit ${r.status}) — ${tool}`);
-    console.error(`${r.stderr ?? ""}${r.stdout ?? ""}`.slice(0, 800));
+    console.error(`extraction-diff: ${r.surface} extractor FAILED (exit ${r.status}) — ${r.tool}`);
+    console.error(r.out.slice(0, 800));
   } else {
-    console.log(`extraction-diff: ${surface} extractor ran clean`);
+    console.log(`extraction-diff: ${r.surface} extractor ran clean`);
   }
 }
 
@@ -167,5 +184,5 @@ if (drifted.length > 0) {
   console.error("extraction-diff: tree left regenerated — review the git diff, decide spec-evolution vs regression, commit the decision");
   process.exit(1);
 }
-console.log(`extraction-diff: fresh — all golden files byte-identical across ${SURFACES.map(([surface]) => surface).join(", ")}`);
+console.log(`extraction-diff: fresh — all golden files byte-identical across ${COVERAGE.length} gated surfaces`);
 process.exit(0);
