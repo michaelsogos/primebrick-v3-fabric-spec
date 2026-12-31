@@ -124,6 +124,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return dalErrorMappingExecute(op, input)
 	case "config-resolution":
 		return configResolutionExecute(op, input)
+	case "entity-meta-merge":
+		return entityMetaMergeExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
