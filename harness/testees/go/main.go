@@ -130,6 +130,10 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return schemaDomainExecute(op, input)
 	case "nav-derivation":
 		return navDerivationExecute(op, input)
+	case "schema-ddl-generation":
+		return schemaDdlGenerationExecute(op, input)
+	case "schema-diff-evolution":
+		return schemaDiffEvolutionExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
