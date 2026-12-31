@@ -110,6 +110,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 	switch adapter {
 	case "ext-json":
 		return extJSONExecute(op, input)
+	case "fabric-crypto":
+		return fabricCryptoExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
