@@ -571,6 +571,128 @@ if (golden.surface === "signature-ed25519") {
 }
 
 
+// ── canonical-json surface driver (additive — arch-module-certification
+// wave-4 closeout: the canonical serialization every signature is computed
+// over). One op: canonicalize. Input tree carries typed tags for bigint and
+// float leaves; comparison byte-exact on the canonical string. ──
+if (golden.surface === "canonical-json") {
+  interface CjGolden {
+    cases: { id: string; input: unknown; canonical: string }[];
+  }
+  const cg = golden as unknown as CjGolden;
+  const requests = cg.cases.map((c) => ({ id: c.id, op: "canonicalize", input: { value: c.input } }));
+  const responses = await drive(requests);
+
+  const cases: { id: string; verdict: string; detail?: string }[] = [];
+  for (const c of cg.cases) {
+    const r = responses.get(c.id);
+    if (!r) { cases.push({ id: c.id, verdict: "fail", detail: "no response from testee" }); continue; }
+    if (!r.ok) { cases.push({ id: c.id, verdict: "fail", detail: `testee errored: ${r.error}` }); continue; }
+    const got = (r.output as { v?: unknown })?.v;
+    if (got === c.canonical) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({
+      id: c.id, verdict: "fail",
+      detail: `canonical mismatch — expected ${JSON.stringify(c.canonical).slice(0, 200)} got ${JSON.stringify(got ?? null).slice(0, 200)}`,
+    });
+  }
+
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
+// ── brick-certification surface driver (additive — arch-module-certification
+// wave-4 closeout: the enrollment + payload-proof algebra). One op per
+// family; byte-exact comparison for signatures/hashes/envelopes, boolean
+// verdicts for verify families — an error on a verify case is a conformance
+// failure (mismatch is boolean false, never an exception). ──
+if (golden.surface === "brick-certification") {
+  interface BcGolden {
+    keypair_spki: { id: string; seed_hex: string; pub_raw_hex: string; spki_base64: string }[];
+    artifact_hash: { id: string; manifest: unknown; artifact_hash: string }[];
+    manifest_verify: { id: string; manifest: unknown; expect: boolean }[];
+    pop_sign: { id: string; unsigned_request: unknown; seed_hex: string; pop_signature: string }[];
+    pop_verify: { id: string; request: unknown; expect: boolean }[];
+    cert_sign: { id: string; unsigned_cert: unknown; kms_seed_hex: string; signature: string }[];
+    cert_verify: { id: string; certificate: unknown; kms_pub_hex: string; expect: boolean }[];
+    payload_proof_sign: { id: string; payload: unknown; seed_hex: string; payload_signature: string }[];
+    payload_proof_verify: { id: string; payload: unknown; certificate: unknown; payload_signature: string; expect: boolean }[];
+  }
+  const bg = golden as unknown as BcGolden;
+  const requests: { id: string; op: string; input: unknown }[] = [];
+  for (const c of bg.keypair_spki) requests.push({ id: c.id, op: "keypair-spki", input: { seed_hex: c.seed_hex } });
+  for (const c of bg.artifact_hash) requests.push({ id: c.id, op: "artifact-hash", input: { manifest: c.manifest } });
+  for (const c of bg.manifest_verify) requests.push({ id: c.id, op: "manifest-verify", input: { manifest: c.manifest } });
+  for (const c of bg.pop_sign) requests.push({ id: c.id, op: "pop-sign", input: { unsigned_request: c.unsigned_request, seed_hex: c.seed_hex } });
+  for (const c of bg.pop_verify) requests.push({ id: c.id, op: "pop-verify", input: { request: c.request } });
+  for (const c of bg.cert_sign) requests.push({ id: c.id, op: "cert-sign", input: { unsigned_cert: c.unsigned_cert, kms_seed_hex: c.kms_seed_hex } });
+  for (const c of bg.cert_verify) requests.push({ id: c.id, op: "cert-verify", input: { certificate: c.certificate, kms_pub_hex: c.kms_pub_hex } });
+  for (const c of bg.payload_proof_sign) requests.push({ id: c.id, op: "payload-proof-sign", input: { payload: c.payload, seed_hex: c.seed_hex } });
+  for (const c of bg.payload_proof_verify) requests.push({ id: c.id, op: "payload-proof-verify", input: { payload: c.payload, certificate: c.certificate, payload_signature: c.payload_signature } });
+
+  const responses = await drive(requests);
+  const cases: { id: string; verdict: string; detail?: string }[] = [];
+
+  const exact = (id: string, got: unknown, expected: unknown, what: string) => {
+    if (got === expected) cases.push({ id, verdict: "pass" });
+    else cases.push({ id, verdict: "fail", detail: `${what} mismatch — expected ${JSON.stringify(expected)?.slice(0, 160)} got ${JSON.stringify(got ?? null)?.slice(0, 160)}` });
+  };
+  const respond = (id: string): { ok: boolean; v?: unknown } | null => {
+    const r = responses.get(id);
+    if (!r) { cases.push({ id, verdict: "fail", detail: "no response from testee" }); return null; }
+    if (!r.ok) { cases.push({ id, verdict: "fail", detail: `testee errored: ${r.error}` }); return null; }
+    return { ok: true, v: (r.output as { v?: unknown })?.v };
+  };
+
+  for (const c of bg.keypair_spki) {
+    const r = respond(c.id);
+    if (!r) continue;
+    const out = r.v as { pub_raw_hex?: string; spki_base64?: string } | undefined;
+    if (out?.pub_raw_hex === c.pub_raw_hex && out?.spki_base64 === c.spki_base64) cases.push({ id: c.id, verdict: "pass" });
+    else cases.push({ id: c.id, verdict: "fail", detail: `keypair-spki mismatch — got ${JSON.stringify(out ?? null)?.slice(0, 160)}` });
+  }
+  for (const c of bg.artifact_hash) { const r = respond(c.id); if (r) exact(c.id, r.v, c.artifact_hash, "artifact-hash"); }
+  for (const c of bg.manifest_verify) { const r = respond(c.id); if (r) exact(c.id, r.v, c.expect, "manifest-verify verdict"); }
+  for (const c of bg.pop_sign) { const r = respond(c.id); if (r) exact(c.id, r.v, c.pop_signature, "pop signature"); }
+  for (const c of bg.pop_verify) { const r = respond(c.id); if (r) exact(c.id, r.v, c.expect, "pop-verify verdict"); }
+  for (const c of bg.cert_sign) { const r = respond(c.id); if (r) exact(c.id, r.v, c.signature, "cert signature"); }
+  for (const c of bg.cert_verify) { const r = respond(c.id); if (r) exact(c.id, r.v, c.expect, "cert-verify verdict"); }
+  for (const c of bg.payload_proof_sign) { const r = respond(c.id); if (r) exact(c.id, r.v, c.payload_signature, "payload proof signature"); }
+  for (const c of bg.payload_proof_verify) { const r = respond(c.id); if (r) exact(c.id, r.v, c.expect, "payload-proof-verify verdict"); }
+
+  const passC = cases.filter((c) => c.verdict === "pass").length;
+  const failC = cases.filter((c) => c.verdict === "fail").length;
+  const report = {
+    harness: "primebrick-fabric conformance harness v0",
+    surface: golden.surface,
+    testee: testeeFile,
+    started_at: new Date().toISOString(),
+    totals: { pass: passC, fail: failC },
+    cases,
+  };
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  console.log(`surface=${golden.surface} testee=${testeeFile}`);
+  console.log(`PASS ${passC}  FAIL ${failC}  total ${cases.length}`);
+  for (const c of cases) if (c.verdict === "fail") console.log(`  FAIL ${c.id}: ${c.detail}`);
+  console.log(`report: ${outPath}`);
+  process.exit(failC === 0 ? 0 : 1);
+}
+
 // ── field-value-validation surface driver (additive — W-VALID.1: the entity
 // field-value validation parity surface). Cases carry the language-neutral
 // input {meta, entity(tagged), partial, existing?(tagged)} verbatim; the
