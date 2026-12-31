@@ -415,8 +415,11 @@
         "pass": 16,
         "fail": 0
       },
-      "measured_at_go": null,
-      "totals_go": null,
+      "measured_at_go": "2026-12-31T14:06:38.844Z",
+      "totals_go": {
+        "pass": 16,
+        "fail": 0
+      },
       "cases": [
         {
           "name": "fabric-crypto/derive/gen-1",
@@ -424,7 +427,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/derive/gen-100-same-partb",
@@ -432,7 +435,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/derive/gen-2",
@@ -440,7 +443,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/neg/tampered-ciphertext",
@@ -448,7 +451,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/neg/unknown-generation",
@@ -456,7 +459,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/neg/wrong-key",
@@ -464,7 +467,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-bigint-payload",
@@ -472,7 +475,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-null-payload",
@@ -480,7 +483,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-simple-payload",
@@ -488,7 +491,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-unicode",
@@ -496,7 +499,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/open/seal-with-sensitive-headers",
@@ -504,7 +507,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/bigint-payload",
@@ -512,7 +515,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/null-payload",
@@ -520,7 +523,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/simple-payload",
@@ -528,7 +531,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/unicode",
@@ -536,7 +539,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         },
         {
           "name": "fabric-crypto/seal/with-sensitive-headers",
@@ -544,7 +547,7 @@
           "py": true,
           "cs": true,
           "rs": true,
-          "go": null
+          "go": true
         }
       ]
     },

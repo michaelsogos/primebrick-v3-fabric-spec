@@ -69,8 +69,8 @@ const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabri
 // GO-W02 — registered after the fact, same doctrine as cs/rs: the 45/45
 // containerized execution through the central harness existed before these
 // lines did (registration after measurement, never before).
-const GO_MEASURED_SURFACES = new Set(["ext-json"]);
-const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45 };
+const GO_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto"]);
+const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -148,7 +148,7 @@ describe("the OTel table — rows are surfaces, columns are languages", () => {
         expect(rsCell, `rs cell not blank on unmeasured surface ${surface}`).not.toMatch(/^[+-]$/);
       }
       // go: measured green ONLY where a composite testee exists and the
-      // containerized execution passed (GO-W02 ext-json); blank elsewhere —
+      // containerized execution passed (GO-W02 ext-json, GO-W04 fabric-crypto); blank elsewhere —
       // same honesty doctrine as cs/rs, never assumed.
       if (GO_MEASURED_SURFACES.has(surface)) {
         expect(goCell, `${surface} go cell must carry the measured +`).toBe("+");
