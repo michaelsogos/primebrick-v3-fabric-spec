@@ -118,6 +118,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return entityAuthoringParityExecute(op, input)
 	case "type-mapping":
 		return typeMappingExecute(op, input)
+	case "sql-generation":
+		return sqlGenerationExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
