@@ -136,6 +136,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return schemaDiffEvolutionExecute(op, input)
 	case "iana-pair-validation":
 		return ianaPairExecute(op, input)
+	case "write-path":
+		return writePathExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
