@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 
 	core "github.com/michaelsogos/primebrick-v3-core-go/v3"
@@ -136,8 +137,62 @@ func schemaDomainExecute(op string, input core.Value) (core.Value, error) {
 			outcome = core.Object(oc)
 		}
 
+	case "connection":
+		// live-PG behavior — the real dal-go pool is constructed with the
+		// declared config and the session settings are read back with SHOW:
+		// the SERVER canonicalizes (30000ms → 30s), never the testee.
+		schemasV, _ := inp.Get("schemas")
+		schemas, _ := stringArrayFromWire(schemasV)
+		timeoutMs := 0
+		if toV, ok := inp.Get("statementTimeoutMs"); ok && !toV.IsNull() {
+			if bi, isBi := toV.AsBigInt(); isBi {
+				timeoutMs = int(bi.Int64())
+			} else if f, isNum := toV.AsNumber(); isNum {
+				timeoutMs = int(f)
+			}
+		}
+		appName := ""
+		if anV, ok := inp.Get("applicationName"); ok && !anV.IsNull() {
+			appName, _ = anV.AsString()
+		}
+		connStr := writeConnectionString()
+		if connStr == "" {
+			return core.Value{}, fmt.Errorf("DATABASE_URL missing — connection cases measure the live server")
+		}
+		ctx := context.Background()
+		pool, err := dal.NewLivePool(ctx, dal.LivePoolConfig{
+			ConnectionString:   connStr,
+			Schemas:            schemas,
+			StatementTimeoutMs: timeoutMs,
+			ApplicationName:    appName,
+			MaxConns:           1,
+		})
+		if err != nil {
+			return core.Value{}, fmt.Errorf("live pool construction: %w", err)
+		}
+		defer pool.Close()
+		show := func(setting string) (core.Value, error) {
+			var s string
+			if err := pool.QueryRow(ctx, "SHOW "+setting).Scan(&s); err != nil {
+				return core.Value{}, err
+			}
+			return core.Str(s), nil
+		}
+		value := core.NewOrderedObject()
+		for _, setting := range []string{"search_path", "statement_timeout", "application_name"} {
+			v, err := show(setting)
+			if err != nil {
+				return core.Value{}, fmt.Errorf("SHOW %s: %w", setting, err)
+			}
+			value.Set(setting, v)
+		}
+		oc := core.NewOrderedObject()
+		oc.Set("kind", core.Str("returned"))
+		oc.Set("value", core.Object(value))
+		outcome = core.Object(oc)
+
 	default:
-		return core.Value{}, fmt.Errorf("unsupported kind '%s' — connection/* cases are live-PG by contract (pgx wave)", kind)
+		return core.Value{}, fmt.Errorf("unsupported kind '%s'", kind)
 	}
 
 	kv := core.NewOrderedObject()
