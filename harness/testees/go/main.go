@@ -116,6 +116,26 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return entityMetaDerivationExecute(op, input)
 	case "entity-authoring-parity":
 		return entityAuthoringParityExecute(op, input)
+	case "type-mapping":
+		return typeMappingExecute(op, input)
+	case "sql-generation":
+		return sqlGenerationExecute(op, input)
+	case "dal-error-mapping":
+		return dalErrorMappingExecute(op, input)
+	case "config-resolution":
+		return configResolutionExecute(op, input)
+	case "entity-meta-merge":
+		return entityMetaMergeExecute(op, input)
+	case "schema-domain":
+		return schemaDomainExecute(op, input)
+	case "nav-derivation":
+		return navDerivationExecute(op, input)
+	case "schema-ddl-generation":
+		return schemaDdlGenerationExecute(op, input)
+	case "schema-diff-evolution":
+		return schemaDiffEvolutionExecute(op, input)
+	case "iana-pair-validation":
+		return ianaPairExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}

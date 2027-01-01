@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 844,
+    "total": 900,
     "negative": 34
   },
   "cases": [
@@ -134,6 +134,114 @@
       "negative": false
     },
     {
+      "name": "brick-certification/artifact-hash/fixture-manifest",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/cert-sign/fixture",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/cert-verify/tampered-generation",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/cert-verify/valid",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/cert-verify/wrong-kms-key",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/keypair-spki/author",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/keypair-spki/runtime",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/manifest-verify/not-sigv1",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/manifest-verify/tampered-file-hash",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/manifest-verify/valid",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/payload-proof-sign/fixture",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/payload-proof-verify/corrupted-byte",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/payload-proof-verify/valid",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/payload-proof-verify/wrong-key",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/pop-sign/fixture",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/pop-verify/tampered-field",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/pop-verify/valid",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "brick-certification/pop-verify/wrong-key-signature",
+      "surface": "brick-certification",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "cache-runtime/conflict/guarded-write-evicts-key",
       "surface": "cache-runtime",
       "kind": "vector-corpus",
@@ -178,6 +286,234 @@
     {
       "name": "cache-runtime/write/update-invalidates-prefix",
       "surface": "cache-runtime",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/below-exp-threshold",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/bigint-huge",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/bigint-negative",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/bigint-small",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/decimal-edge",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/decimal-one-micro-above",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/exp-negative-edge",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/exp-positive-large",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/fraction",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/fraction-long",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/integer-valued-float",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/number/small-negative",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/order/astral-vs-high-bmp",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/order/case-ordering",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/order/nested-recursive",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/order/numeric-like-keys",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/order/scrambled-simple",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/order/unicode-bmp-keys",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/empty-array",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/empty-object",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/empty-string",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/escape-backslash",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/escape-control",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/escape-newline",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/escape-quote",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/escape-tab",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/false",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/negative-int",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/null",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/positive-int",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/simple-string",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/true",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/unicode-astral",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/unicode-bmp",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/scalar/zero",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/structure/array-ordered",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/structure/bigint-in-nested-array",
+      "surface": "canonical-json",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "canonical-json/structure/mixed-nesting",
+      "surface": "canonical-json",
       "kind": "vector-corpus",
       "negative": false
     },
