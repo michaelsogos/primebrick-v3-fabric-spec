@@ -138,6 +138,8 @@ func dispatch(adapter, op string, input core.Value) (core.Value, error) {
 		return ianaPairExecute(op, input)
 	case "write-path":
 		return writePathExecute(op, input)
+	case "write-modes-runtime":
+		return writeModesRuntimeExecute(op, input)
 	default:
 		return core.Value{}, fmt.Errorf("unknown adapter '%s'", adapter)
 	}
