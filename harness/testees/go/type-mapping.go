@@ -13,17 +13,16 @@ package main
 import (
 	"encoding/base64"
 	"errors"
-	"math/big"
 	"fmt"
+	"math/big"
 	"strconv"
 	"strings"
 	"time"
 
-	core "github.com/michaelsogos/primebrick-v3-core-go/v3"
 	decimal "github.com/michaelsogos/primebrick-decimal-go/v3"
+	core "github.com/michaelsogos/primebrick-v3-core-go/v3"
 	dal "github.com/michaelsogos/primebrick-v3-dal-go/v3"
 )
-
 
 // asInt reads a numeric input tolerantly: ext-json types every plain integer
 // as bigint by contract, so extraction must accept bigint within int range —
