@@ -148,6 +148,8 @@ mod field_value_validation_adapter;
 mod canonical_json_adapter;
 #[path = "../signature-ed25519.rs"]
 mod signature_ed25519_adapter;
+#[path = "../brick-certification.rs"]
+mod brick_certification_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -258,6 +260,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "field-value-validation" => field_value_validation_adapter::execute(op, input),
         "canonical-json" => canonical_json_adapter::execute(op, input),
         "signature-ed25519" => signature_ed25519_adapter::execute(op, input),
+        "brick-certification" => brick_certification_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }
