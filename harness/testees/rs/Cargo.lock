@@ -1759,7 +1759,7 @@ dependencies = [
 
 [[package]]
 name = "primebrick-core"
-version = "3.1.0"
+version = "3.2.0"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",
@@ -1775,7 +1775,7 @@ dependencies = [
 
 [[package]]
 name = "primebrick-dal-macros"
-version = "3.1.0"
+version = "3.2.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1784,7 +1784,7 @@ dependencies = [
 
 [[package]]
 name = "primebrick-dal-pg"
-version = "3.1.0"
+version = "3.2.0"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -1803,7 +1803,7 @@ dependencies = [
 
 [[package]]
 name = "primebrick-decimal"
-version = "3.1.0"
+version = "3.2.0"
 dependencies = [
  "num-bigint",
 ]
@@ -1830,7 +1830,7 @@ dependencies = [
 
 [[package]]
 name = "primebrick-sdk"
-version = "3.1.0"
+version = "3.2.0"
 dependencies = [
  "aes-gcm",
  "async-nats",
