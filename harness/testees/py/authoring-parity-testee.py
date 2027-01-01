@@ -60,10 +60,47 @@ class TelemetryEntity(EntityBase):
     payload: dict = column(nullable=False)
 
 
+# ── census entity 4 — events opt-out (W1 closure verb) ─────────────────────
+@entity("auditless_log", schema="ops", events=False)
+class AuditlessLogEntity(EntityBase):
+    uuid: UUID = key(pg_type="uuid")
+    message: str = column(nullable=False)
+
+
+# ── census entity 5 — events except-form ───────────────────────────────────
+@entity("sensitive_record", schema="crm", events={"except": ["delete", "purge"]})
+class SensitiveRecordEntity(Auditable, Deletable):
+    uuid: UUID = key(pg_type="uuid")
+    label: str = column(nullable=False)
+
+
+# ── census entity 6 — physical foreign key (W4 closure verb) ──────────────
+@entity("order_line", schema="crm")
+class OrderLineEntity(Auditable):
+    uuid: UUID = key(pg_type="uuid")
+    customer_uuid: UUID = column(pg_type="uuid", nullable=False, ref_entity="customer", foreign_key="customer")
+    note: str | None = column(nullable=True)
+
+
+# ── census entity 7 — relation edge entity (W3 closure verb) ──────────────
+@entity(
+    "contact_relations", schema="crm",
+    relation={"parent_field": "contact_uuid", "child_field": "related_contact_uuid"},
+)
+class ContactRelationEntity(Auditable, Deletable):
+    uuid: UUID = key(pg_type="uuid")
+    contact_uuid: UUID = column(pg_type="uuid", nullable=False, ref_entity="contact")
+    related_contact_uuid: UUID = column(pg_type="uuid", nullable=False, ref_entity="contact")
+
+
 PARITY_ENTITIES = {
     "customer": CustomerEntity,
     "apikey": ApiKeyEntity,
     "telemetry": TelemetryEntity,
+    "auditless_log": AuditlessLogEntity,
+    "sensitive_record": SensitiveRecordEntity,
+    "order_line": OrderLineEntity,
+    "contact_relations": ContactRelationEntity,
 }
 
 
@@ -86,11 +123,48 @@ def project(cls):
             "default_sql": c.effective_default_sql,
             "length": c.length,
         })
+    # the closure-verbs vocabulary — mirror of the TS fixture projection:
+    # events verbatim (null/false/{except}), resolved FKs snake_case in the
+    # canonical key order, derived indexes (the pair constraint), the
+    # relation facet from the class registry (never the persistence meta —
+    # exactly like the reference).
+    meta = cls.__persistence_meta__
+    relation_projected = None
+    if decl.relation is not None:
+        relation_projected = {"parent_field": decl.relation["parent_field"], "child_field": decl.relation["child_field"]}
+        if decl.relation.get("type_field") is not None:
+            relation_projected["type_field"] = decl.relation["type_field"]
+        if decl.relation.get("hierarchical") is not None:
+            relation_projected["hierarchical"] = decl.relation["hierarchical"]
     return {
         "entity_class": decl.entity_class,
         "table": decl.table,
         "schema": decl.schema,
         "columns": columns,
+        "events": decl.events if decl.events is not None else None,
+        "foreign_keys": [
+            {
+                "column": f["column"],
+                "ref_schema": f["refSchema"],
+                "ref_table": f["refTable"],
+                "ref_column": f["refColumn"],
+                "on_delete": f["onDelete"],
+                "on_update": f["onUpdate"],
+                "name": f["name"],
+            }
+            for f in (meta.get("foreignKeys") or [])
+        ],
+        "indexes": [
+            {
+                "name": i["name"],
+                "expressions": i.get("expressions") or [],
+                "columns": i.get("columns") or [],
+                "using": i.get("using"),
+                "is_unique": i.get("isUnique") is True,
+            }
+            for i in (meta.get("indexes") or [])
+        ],
+        "relation": relation_projected,
     }
 
 

@@ -181,7 +181,11 @@
             "default_sql": null,
             "length": null
           }
-        ]
+        ],
+        "events": null,
+        "foreign_keys": [],
+        "indexes": [],
+        "relation": null
       }
     },
     {
@@ -278,7 +282,11 @@
             "default_sql": null,
             "length": 16
           }
-        ]
+        ],
+        "events": null,
+        "foreign_keys": [],
+        "indexes": [],
+        "relation": null
       }
     },
     {
@@ -315,7 +323,456 @@
             "default_sql": null,
             "length": null
           }
-        ]
+        ],
+        "events": null,
+        "foreign_keys": [],
+        "indexes": [],
+        "relation": null
+      }
+    },
+    {
+      "id": "entity/auditless-events-off",
+      "input": {
+        "entity": "auditless_log"
+      },
+      "outcome": {
+        "entity_class": "AuditlessLogEntity",
+        "table": "auditless_log",
+        "schema": "ops",
+        "columns": [
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "message",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          }
+        ],
+        "events": false,
+        "foreign_keys": [],
+        "indexes": [],
+        "relation": null
+      }
+    },
+    {
+      "id": "entity/sensitive-events-except",
+      "input": {
+        "entity": "sensitive_record"
+      },
+      "outcome": {
+        "entity_class": "SensitiveRecordEntity",
+        "table": "sensitive_record",
+        "schema": "crm",
+        "columns": [
+          {
+            "name": "created_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "created_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "updated_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "updated_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "version",
+            "pg_type": "int4",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "version",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "1",
+            "length": null
+          },
+          {
+            "name": "deleted_at",
+            "pg_type": "timestamptz",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": "deleted_at",
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "deleted_by",
+            "pg_type": "text",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": "deleted_by",
+            "ref": "user_profile",
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "label",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          }
+        ],
+        "events": {
+          "except": [
+            "delete",
+            "purge"
+          ]
+        },
+        "foreign_keys": [],
+        "indexes": [],
+        "relation": null
+      }
+    },
+    {
+      "id": "entity/orderline-foreign-key",
+      "input": {
+        "entity": "order_line"
+      },
+      "outcome": {
+        "entity_class": "OrderLineEntity",
+        "table": "order_line",
+        "schema": "crm",
+        "columns": [
+          {
+            "name": "created_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "created_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "updated_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "updated_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "version",
+            "pg_type": "int4",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "version",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "1",
+            "length": null
+          },
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "customer_uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": "customer",
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "note",
+            "pg_type": "text",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          }
+        ],
+        "events": null,
+        "foreign_keys": [
+          {
+            "column": "customer_uuid",
+            "ref_schema": "crm",
+            "ref_table": "customer",
+            "ref_column": "uuid",
+            "on_delete": "restrict",
+            "on_update": "no_action",
+            "name": "order_line_customer_uuid_fkey"
+          }
+        ],
+        "indexes": [],
+        "relation": null
+      }
+    },
+    {
+      "id": "entity/contact-relation-edge",
+      "input": {
+        "entity": "contact_relations"
+      },
+      "outcome": {
+        "entity_class": "ContactRelationEntity",
+        "table": "contact_relations",
+        "schema": "crm",
+        "columns": [
+          {
+            "name": "created_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "created_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "created_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "updated_at",
+            "pg_type": "timestamptz",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_at",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "clock_timestamp()",
+            "length": null
+          },
+          {
+            "name": "updated_by",
+            "pg_type": "text",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "updated_by",
+            "deletable": null,
+            "ref": "user_profile",
+            "default_sql": "'system'",
+            "length": null
+          },
+          {
+            "name": "version",
+            "pg_type": "int4",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": "version",
+            "deletable": null,
+            "ref": null,
+            "default_sql": "1",
+            "length": null
+          },
+          {
+            "name": "deleted_at",
+            "pg_type": "timestamptz",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": "deleted_at",
+            "ref": null,
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "deleted_by",
+            "pg_type": "text",
+            "nullable": true,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": "deleted_by",
+            "ref": "user_profile",
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": true,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": null,
+            "default_sql": "uuidv7()",
+            "length": null
+          },
+          {
+            "name": "contact_uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": "contact",
+            "default_sql": null,
+            "length": null
+          },
+          {
+            "name": "related_contact_uuid",
+            "pg_type": "uuid",
+            "nullable": false,
+            "key": false,
+            "unique": false,
+            "audit": null,
+            "deletable": null,
+            "ref": "contact",
+            "default_sql": null,
+            "length": null
+          }
+        ],
+        "events": null,
+        "foreign_keys": [],
+        "indexes": [
+          {
+            "name": "contact_relations_pair_uq",
+            "expressions": [
+              "LEAST(contact_uuid, related_contact_uuid)",
+              "GREATEST(contact_uuid, related_contact_uuid)"
+            ],
+            "columns": [],
+            "using": "btree",
+            "is_unique": true
+          }
+        ],
+        "relation": {
+          "parent_field": "contact_uuid",
+          "child_field": "related_contact_uuid"
+        }
       }
     }
   ]

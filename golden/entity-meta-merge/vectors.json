@@ -2527,6 +2527,172 @@
      }
     }
    }
+  },
+  {
+   "id": "merge/depends-on-pivot-not-physical",
+   "input": {
+    "entity": "merge_ref",
+    "authored": {
+     "entity": "merge_ref",
+     "translation_key": "merge_ref",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_ref.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "customer_uuid",
+       "label_key": "fixture.entities.merge_ref.fields.customer_uuid",
+       "type": "ref",
+       "order": 20
+      },
+      {
+       "key": "local_address_uuid",
+       "label_key": "fixture.entities.merge_ref.fields.local_address_uuid",
+       "type": "ref",
+       "order": 30,
+       "depends_on": {
+        "field": "ghost_column",
+        "filter_field": "customer_uuid"
+       }
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "Error: withColumnConstraints[MergeRefEntity]: column \"local_address_uuid\" depends_on.field \"ghost_column\" must name a physical column on the entity class — the pivot is a stored sibling value on the same record",
+    "error_code": null
+   }
+  },
+  {
+   "id": "merge/depends-on-hidden-pivot-interactive",
+   "input": {
+    "entity": "merge_ref",
+    "authored": {
+     "entity": "merge_ref",
+     "translation_key": "merge_ref",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_ref.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "customer_uuid",
+       "label_key": "fixture.entities.merge_ref.fields.customer_uuid",
+       "type": "ref",
+       "order": 20,
+       "hidden": true
+      },
+      {
+       "key": "local_address_uuid",
+       "label_key": "fixture.entities.merge_ref.fields.local_address_uuid",
+       "type": "ref",
+       "order": 30,
+       "depends_on": {
+        "field": "customer_uuid",
+        "filter_field": "customer_uuid"
+       }
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "Error: withColumnConstraints[MergeRefEntity]: column \"local_address_uuid\" depends_on.field \"customer_uuid\" names a hidden column — interactive facets (filter_field / control_prop / disabled_when.prop) require a served pivot; only record-reading gates (set/equals/not/values) may use one",
+    "error_code": null
+   }
+  },
+  {
+   "id": "merge/depends-on-filter-field-nonref",
+   "input": {
+    "entity": "merge_ref",
+    "authored": {
+     "entity": "merge_ref",
+     "translation_key": "merge_ref",
+     "entities_ns": "fixture",
+     "uid": "uuid",
+     "display_field": "name",
+     "columns": [
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_ref.fields.name",
+       "type": "text",
+       "order": 10
+      },
+      {
+       "key": "customer_uuid",
+       "label_key": "fixture.entities.merge_ref.fields.customer_uuid",
+       "type": "ref",
+       "order": 20
+      },
+      {
+       "key": "name",
+       "label_key": "fixture.entities.merge_ref.fields.name",
+       "type": "text",
+       "order": 30,
+       "depends_on": {
+        "field": "customer_uuid",
+        "filter_field": "customer_uuid"
+       }
+      }
+     ],
+     "table": {
+      "default_view": "table",
+      "default_sort": {
+       "key": "updated_at",
+       "dir": "desc"
+      },
+      "default_page_size": 25,
+      "page_size_options": [
+       10,
+       25,
+       50
+      ]
+     }
+    }
+   },
+   "outcome": {
+    "kind": "thrown",
+    "error": "Error: withColumnConstraints[MergeRefEntity]: column \"name\" declares depends_on.filter_field on type \"text\" — filter_field scopes the options of a type:\"ref\" column (server-side /list filter) or of an entity-backed options_source column (client-side dictionary scoping) — meaningless elsewhere",
+    "error_code": null
+   }
   }
  ]
 }
