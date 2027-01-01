@@ -69,8 +69,19 @@ const CS_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabri
 // GO-W02 — registered after the fact, same doctrine as cs/rs: the 45/45
 // containerized execution through the central harness existed before these
 // lines did (registration after measurement, never before).
-const GO_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "entity-meta-derivation", "entity-authoring-parity"]);
-const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "entity-meta-derivation": 66, "entity-authoring-parity": 3 };
+const GO_MEASURED_SURFACES = new Set(["ext-json", "fabric-crypto", "entity-meta-derivation", "entity-authoring-parity", "type-mapping", "sql-generation", "schema-ddl-generation", "schema-diff-evolution", "entity-meta-merge", "schema-domain", "nav-derivation", "dal-error-mapping", "config-resolution", "iana-pair-validation"]);
+// Live-deferred by contract (GO-W06): these cases require a live transport
+// (PostgreSQL session canonicalization / NATS responder timing) that the
+// offline derivation plane does not carry. They are honestly go:null in the
+// matrix — never assumed green, never condemned red — and the deferral is
+// pinned here so a silent reclassification or an accidental measurement
+// cannot hide. When the live wave lands them this set MUST shrink.
+const GO_LIVE_DEFERRED_CASES: Record<string, string[]> = {
+  "schema-domain": ["schema-domain/connection/session-settings-live", "schema-domain/connection/multi-schema-search-path"],
+  "config-resolution": ["config-resolution/shared-config/no-responder-degrades-to-empty", "config-resolution/shared-config/timeout-degrades-to-empty", "config-resolution/shared-config/happy-path-wire-and-shape", "config-resolution/config-changed/broadcast-payload-shape"],
+};
+
+const GO_MEASURED_CASE_COUNTS: Record<string, number> = { "ext-json": 45, "fabric-crypto": 16, "entity-meta-derivation": 66, "entity-authoring-parity": 3, "type-mapping": 37, "sql-generation": 8, "schema-ddl-generation": 8, "schema-diff-evolution": 12, "entity-meta-merge": 17, "schema-domain": 11, "nav-derivation": 19, "dal-error-mapping": 26, "config-resolution": 5, "iana-pair-validation": 8 };
 
 interface MatrixJson {
   matrix_version: number;
@@ -225,8 +236,12 @@ describe("per-case detail — matrix.json joins the canonical registry with real
         }
 
         if (GO_MEASURED_SURFACES.has(s.surface)) {
-          expect(c.go, `go ${s.surface} case ${c.name} must be measured true`).toBe(true);
-          if (c.go === true) goTrueBySurface[s.surface] = (goTrueBySurface[s.surface] ?? 0) + 1;
+          if ((GO_LIVE_DEFERRED_CASES[s.surface] ?? []).includes(c.name)) {
+            expect(c.go, `go ${c.name} is live-deferred by contract — must stay honestly null until the live wave lands`).toBeNull();
+          } else {
+            expect(c.go, `go ${s.surface} case ${c.name} must be measured true`).toBe(true);
+            if (c.go === true) goTrueBySurface[s.surface] = (goTrueBySurface[s.surface] ?? 0) + 1;
+          }
         } else {
           expect(c.go, `go must be null on ${c.name}`).toBeNull();
         }
