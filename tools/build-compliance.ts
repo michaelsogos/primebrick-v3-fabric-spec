@@ -118,6 +118,9 @@ const RS_TESTEES: Record<string, string> = {
   // RS-W76a — registered after the fact: the 38/38 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "canonical-json": "harness/testees/rs/canonical-json.rs",
+  // RS-W76b — registered after the fact: the 24/24 harness measurement
+  // exists before this line does, never the reverse (registration doctrine).
+  "signature-ed25519": "harness/testees/rs/signature-ed25519.rs",
   // RS-W04 — registered after the fact: the 37/37 harness measurement
   // exists before this line does, never the reverse (registration doctrine).
   "type-mapping": "harness/testees/rs/type-mapping.rs",
