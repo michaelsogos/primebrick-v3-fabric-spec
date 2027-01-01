@@ -3,7 +3,7 @@
   "generated_by": "tools/build-test-registry.ts — machine-generated from the golden corpora declared in spec/manifest.json; never hand-edited",
   "naming_contract": "spec/golden-format.md §5 — ids are centrally named, stable, never reused; canonical test name is <surface>/<case-id> verbatim",
   "counts": {
-    "total": 900,
+    "total": 907,
     "negative": 34
   },
   "cases": [
@@ -734,7 +734,31 @@
       "negative": false
     },
     {
+      "name": "entity-authoring-parity/entity/auditless-events-off",
+      "surface": "entity-authoring-parity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-authoring-parity/entity/contact-relation-edge",
+      "surface": "entity-authoring-parity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
       "name": "entity-authoring-parity/entity/customer-full",
+      "surface": "entity-authoring-parity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-authoring-parity/entity/orderline-foreign-key",
+      "surface": "entity-authoring-parity",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-authoring-parity/entity/sensitive-events-except",
       "surface": "entity-authoring-parity",
       "kind": "vector-corpus",
       "negative": false
@@ -1821,6 +1845,24 @@
     },
     {
       "name": "entity-meta-merge/merge/canonical-audit-family",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/depends-on-filter-field-nonref",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/depends-on-hidden-pivot-interactive",
+      "surface": "entity-meta-merge",
+      "kind": "vector-corpus",
+      "negative": false
+    },
+    {
+      "name": "entity-meta-merge/merge/depends-on-pivot-not-physical",
       "surface": "entity-meta-merge",
       "kind": "vector-corpus",
       "negative": false

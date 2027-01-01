@@ -4211,164 +4211,178 @@
   },
   {
    "surface": "entity-meta-merge",
-   "measured_at": "2026-12-28T15:23:09.512Z",
+   "measured_at": "2027-01-01T23:05:48.593Z",
    "totals": {
-    "pass": 17,
+    "pass": 20,
     "fail": 0
    },
-   "measured_at_py": "2026-12-28T15:23:55.382Z",
+   "measured_at_py": "2027-01-01T23:05:51.727Z",
    "totals_py": {
-    "pass": 17,
+    "pass": 20,
     "fail": 0
    },
    "measured_at_cs": null,
    "totals_cs": null,
-   "measured_at_rs": "2026-12-28T15:25:15.019Z",
-   "totals_rs": {
-    "pass": 17,
-    "fail": 0
-   },
-   "measured_at_go": "2027-01-01T00:39:52.214Z",
-   "totals_go": {
-    "pass": 17,
-    "fail": 0
-   },
    "cases": [
     {
      "name": "entity-meta-merge/merge/authored-default-override",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
     },
     {
      "name": "entity-meta-merge/merge/canonical-audit-family",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/depends-on-filter-field-nonref",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/depends-on-hidden-pivot-interactive",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/depends-on-pivot-not-physical",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
     },
     {
      "name": "entity-meta-merge/merge/hidden-opt-out",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
     },
     {
      "name": "entity-meta-merge/merge/order-rearranged",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/secured-auto-derived",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/secured-cold-contradiction-throws",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/secured-cold-declared",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/secured-facts-authored-throws",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/secured-hot-declared",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/seq-bound-derived",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/seq-format-authored-throws",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/seq-identity-authored-throws",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/seq-surface-config-merges",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/seq-without-binding-throws",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/system-generated-authored-throws",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
-    },
-    {
-     "name": "entity-meta-merge/merge/unknown-column-key",
-     "ts": true,
-     "py": true,
-     "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
     },
     {
      "name": "entity-meta-merge/merge/ref-depends-on-preserved",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/secured-auto-derived",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/secured-cold-contradiction-throws",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/secured-cold-declared",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/secured-facts-authored-throws",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/secured-hot-declared",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/seq-bound-derived",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/seq-format-authored-throws",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/seq-identity-authored-throws",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/seq-surface-config-merges",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/seq-without-binding-throws",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/system-generated-authored-throws",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-meta-merge/merge/unknown-column-key",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
     }
    ]
   },
@@ -7864,52 +7878,74 @@
   },
   {
    "surface": "entity-authoring-parity",
-   "measured_at": "2026-12-26T18:08:41.189Z",
+   "measured_at": "2027-01-01T23:05:42.753Z",
    "totals": {
-    "pass": 3,
+    "pass": 7,
     "fail": 0
    },
-   "measured_at_py": "2026-12-26T18:45:02.675Z",
+   "measured_at_py": "2027-01-01T23:05:47.318Z",
    "totals_py": {
-    "pass": 3,
+    "pass": 7,
     "fail": 0
    },
    "measured_at_cs": null,
    "totals_cs": null,
-   "measured_at_rs": "2026-12-26T19:06:23.148Z",
-   "totals_rs": {
-    "pass": 3,
-    "fail": 0
-   },
-   "measured_at_go": "2026-12-31T19:40:07.536Z",
-   "totals_go": {
-    "pass": 3,
-    "fail": 0
-   },
    "cases": [
     {
      "name": "entity-authoring-parity/entity/apikey-audit-only",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-authoring-parity/entity/auditless-events-off",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-authoring-parity/entity/contact-relation-edge",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
     },
     {
      "name": "entity-authoring-parity/entity/customer-full",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-authoring-parity/entity/orderline-foreign-key",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
+    },
+    {
+     "name": "entity-authoring-parity/entity/sensitive-events-except",
+     "ts": true,
+     "py": true,
+     "cs": null,
+     "rs": null,
+     "go": null
     },
     {
      "name": "entity-authoring-parity/entity/telemetry-plain",
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": true,
-     "go": true
+     "rs": null,
+     "go": null
     }
    ]
   },

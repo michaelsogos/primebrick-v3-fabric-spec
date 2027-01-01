@@ -13,6 +13,10 @@ const CASES: { id: string; entity: string }[] = [
   { id: "entity/customer-full", entity: "customer" },
   { id: "entity/apikey-audit-only", entity: "apikey" },
   { id: "entity/telemetry-plain", entity: "telemetry" },
+  { id: "entity/auditless-events-off", entity: "auditless_log" },
+  { id: "entity/sensitive-events-except", entity: "sensitive_record" },
+  { id: "entity/orderline-foreign-key", entity: "order_line" },
+  { id: "entity/contact-relation-edge", entity: "contact_relations" },
 ];
 
 const out = [];

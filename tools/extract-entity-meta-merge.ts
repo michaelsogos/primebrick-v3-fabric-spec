@@ -313,6 +313,88 @@ const CASES: { id: string; scenario: MergeScenario }[] = [
       },
     },
   },
+  // ── closure wave (py-authoring-verbs-closure task 6) — the depends_on
+  // validation NEGATIVES. The reference validation existed since column-
+  // constraints but the extraction never measured it: malformed cascade
+  // declarations must REFUSE byte-exactly, in every language. Three
+  // contract edges of the oracle (meta/column-constraints.ts:519-575):
+  // the pivot must be a physical column; hidden pivots are forbidden for
+  // interactive facets; filter_field only lives on type:"ref" columns. ──
+  {
+    id: "merge/depends-on-pivot-not-physical",
+    scenario: {
+      entity: "merge_ref",
+      authored: {
+        entity: "merge_ref",
+        translation_key: "merge_ref",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_ref.fields.name", type: "text", order: 10 },
+          { key: "customer_uuid", label_key: "fixture.entities.merge_ref.fields.customer_uuid", type: "ref", order: 20 },
+          {
+            key: "local_address_uuid",
+            label_key: "fixture.entities.merge_ref.fields.local_address_uuid",
+            type: "ref",
+            order: 30,
+            depends_on: { field: "ghost_column", filter_field: "customer_uuid" },
+          },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
+  {
+    id: "merge/depends-on-hidden-pivot-interactive",
+    scenario: {
+      entity: "merge_ref",
+      authored: {
+        entity: "merge_ref",
+        translation_key: "merge_ref",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_ref.fields.name", type: "text", order: 10 },
+          { key: "customer_uuid", label_key: "fixture.entities.merge_ref.fields.customer_uuid", type: "ref", order: 20, hidden: true },
+          {
+            key: "local_address_uuid",
+            label_key: "fixture.entities.merge_ref.fields.local_address_uuid",
+            type: "ref",
+            order: 30,
+            depends_on: { field: "customer_uuid", filter_field: "customer_uuid" },
+          },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
+  {
+    id: "merge/depends-on-filter-field-nonref",
+    scenario: {
+      entity: "merge_ref",
+      authored: {
+        entity: "merge_ref",
+        translation_key: "merge_ref",
+        entities_ns: "fixture",
+        uid: "uuid",
+        display_field: "name",
+        columns: [
+          { key: "name", label_key: "fixture.entities.merge_ref.fields.name", type: "text", order: 10 },
+          { key: "customer_uuid", label_key: "fixture.entities.merge_ref.fields.customer_uuid", type: "ref", order: 20 },
+          {
+            key: "name",
+            label_key: "fixture.entities.merge_ref.fields.name",
+            type: "text",
+            order: 30,
+            depends_on: { field: "customer_uuid", filter_field: "customer_uuid" },
+          },
+        ],
+        table: { default_view: "table", default_sort: { key: "updated_at", dir: "desc" }, default_page_size: 25, page_size_options: [10, 25, 50] },
+      },
+    },
+  },
 ];
 
 const out: { id: string; input: unknown; outcome: unknown }[] = [];

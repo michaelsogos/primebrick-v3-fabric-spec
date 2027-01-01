@@ -18,7 +18,7 @@
  *   telemetry-plain   — EntityBase alone — capability-free composition
  */
 import "../../primebrick-dal-v3/node_modules/reflect-metadata/Reflect.js";
-import { Entity, Column, Key, Unique } from "../../primebrick-dal-v3/dist/meta/entity-decorators.js";
+import { Entity, Column, Key, Unique, Ref, ForeignKey, Relation, getRelationFacet } from "../../primebrick-dal-v3/dist/meta/entity-decorators.js";
 import { Auditable, Deletable, EntityBase } from "../../primebrick-dal-v3/dist/entities/entity-base.js";
 import { getEntityPersistenceMeta } from "../../primebrick-dal-v3/dist/meta/entity-decorators.js";
 import { extractEntityAnnotations, lookupEntityAnnotation } from "../../primebrick-dal-v3/dist/meta/entity-annotation-extract.js";
@@ -50,10 +50,45 @@ export class TelemetryEntity extends EntityBase {
   @Column({ pgType: "jsonb", nullable: false }) payload!: string;
 }
 
+// ── census entity 4 — events opt-out (silent entity, W1 closure verb) ─────
+@Entity("auditless_log", { schema: "ops", events: false })
+export class AuditlessLogEntity extends EntityBase {
+  @Key() @Column({ pgType: "uuid" }) uuid!: string;
+  @Column({ nullable: false }) message!: string;
+}
+
+// ── census entity 5 — events except-form (selective silence) ─────────────
+@Entity("sensitive_record", { schema: "crm", events: { except: ["delete", "purge"] } })
+export class SensitiveRecordEntity extends Deletable(Auditable(EntityBase)) {
+  @Key() @Column({ pgType: "uuid" }) uuid!: string;
+  @Column({ nullable: false }) label!: string;
+}
+
+// ── census entity 6 — physical foreign key (W4 closure verb) ─────────────
+@Entity("order_line", "crm")
+export class OrderLineEntity extends Auditable(EntityBase) {
+  @Key() @Column({ pgType: "uuid" }) uuid!: string;
+  @Ref("customer") @ForeignKey(() => CustomerEntity) @Column({ pgType: "uuid", nullable: false }) customer_uuid!: string;
+  @Column({ nullable: true }) note?: string;
+}
+
+// ── census entity 7 — relation edge entity (W3 closure verb) ─────────────
+@Relation({ parent_field: "contact_uuid", child_field: "related_contact_uuid" })
+@Entity("contact_relations", "crm")
+export class ContactRelationEntity extends Deletable(Auditable(EntityBase)) {
+  @Key() @Column({ pgType: "uuid" }) uuid!: string;
+  @Ref("contact") @Column({ pgType: "uuid", nullable: false }) contact_uuid!: string;
+  @Ref("contact") @Column({ pgType: "uuid", nullable: false }) related_contact_uuid!: string;
+}
+
 export const PARITY_ENTITIES: Record<string, never> = {
   customer: CustomerEntity as never,
   apikey: ApiKeyEntity as never,
   telemetry: TelemetryEntity as never,
+  auditless_log: AuditlessLogEntity as never,
+  sensitive_record: SensitiveRecordEntity as never,
+  order_line: OrderLineEntity as never,
+  contact_relations: ContactRelationEntity as never,
 };
 
 interface ParityColumn {
@@ -110,11 +145,42 @@ export async function projectAuthoringMeta(ctor: never): Promise<Record<string, 
       length: (c.length as number) ?? null,
     });
   }
+  // ── the closure-verbs vocabulary (2026-01-04 extension) — events opt-out,
+  // resolved physical foreign keys, derived indexes (the @Relation pair
+  // constraint), the relation facet read through getRelationFacet exactly
+  // like every dal consumer (the persistence meta never carries it — the
+  // class registry is the authoring truth). Absent facts project as null
+  // or empty arrays — deterministic both sides. ────────────────────────────
+  const relation = getRelationFacet(ctor as never);
+  let relationProjected: Record<string, unknown> | null = null;
+  if (relation !== undefined) {
+    relationProjected = { parent_field: relation.parent_field, child_field: relation.child_field };
+    if (relation.type_field !== undefined) relationProjected.type_field = relation.type_field;
+    if (relation.hierarchical !== undefined) relationProjected.hierarchical = relation.hierarchical;
+  }
   return {
     entity_class: (ctor as unknown as { name: string }).name,
     table: (meta as never as { tableName: string }).tableName,
     schema: (meta as never as { tableSchema: string }).tableSchema,
     columns,
+    events: (meta as never as { events?: unknown }).events ?? null,
+    foreign_keys: ((meta as never as { foreignKeys?: Record<string, unknown>[] }).foreignKeys ?? []).map((f) => ({
+      column: f.column,
+      ref_schema: f.refSchema,
+      ref_table: f.refTable,
+      ref_column: f.refColumn,
+      on_delete: f.onDelete,
+      on_update: f.onUpdate,
+      name: f.name,
+    })),
+    indexes: ((meta as never as { indexes?: Record<string, unknown>[] }).indexes ?? []).map((i) => ({
+      name: i.name,
+      expressions: i.expressions ?? [],
+      columns: i.columns ?? [],
+      using: i.using ?? null,
+      is_unique: i.isUnique === true,
+    })),
+    relation: relationProjected,
   };
 }
 

@@ -34,7 +34,7 @@ cells: `+` conforming by harness execution Â· `-` measured and failing Â· bl
 | entity-crud-core | + | + |  | + |  |
 | entity-extended-ops | + | + |  | + |  |
 | entity-list-composition | + | + |  | + |  |
-| entity-meta-merge | + | + |  | + | + |
+| entity-meta-merge | + | + |  |  |  |
 | nav-derivation | + | + |  | + | + |
 | entity-export-engine | + | + |  | + |  |
 | service-routes-composition | + | + |  | + |  |
@@ -53,7 +53,7 @@ cells: `+` conforming by harness execution Â· `-` measured and failing Â· bl
 | field-value-validation | + | + |  | + |  |
 | sequence-runtime | + | + |  | + |  |
 | cache-runtime | + | + |  | + |  |
-| entity-authoring-parity | + | + |  | + | + |
+| entity-authoring-parity | + | + |  |  |  |
 | dal-error-mapping | + | + |  | + | + |
 | fle-query-plane | + | + |  | + |  |
 | fle-erasure | + | + |  | + |  |
