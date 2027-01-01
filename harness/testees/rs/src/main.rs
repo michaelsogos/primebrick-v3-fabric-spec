@@ -144,6 +144,8 @@ mod dal_error_mapping_adapter;
 mod entity_meta_derivation_adapter;
 #[path = "../field-value-validation.rs"]
 mod field_value_validation_adapter;
+#[path = "../canonical-json.rs"]
+mod canonical_json_adapter;
 
 fn main() {
     let adapter = std::env::args().nth(1).unwrap_or_default();
@@ -252,6 +254,7 @@ fn dispatch(adapter: &str, op: &str, input: &Value) -> Result<Value, String> {
         "dal-error-mapping" => dal_error_mapping_adapter::execute(op, input),
         "entity-meta-derivation" => entity_meta_derivation_adapter::execute(op, input),
         "field-value-validation" => field_value_validation_adapter::execute(op, input),
+        "canonical-json" => canonical_json_adapter::execute(op, input),
         other => Err(format!("unknown adapter '{other}'")),
     }
 }

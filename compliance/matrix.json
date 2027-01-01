@@ -778,8 +778,11 @@
    },
    "measured_at_cs": null,
    "totals_cs": null,
-   "measured_at_rs": null,
-   "totals_rs": null,
+   "measured_at_rs": "2027-01-01T00:22:05.559Z",
+   "totals_rs": {
+    "pass": 38,
+    "fail": 0
+   },
    "measured_at_go": null,
    "totals_go": null,
    "cases": [
@@ -788,7 +791,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -796,7 +799,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -804,7 +807,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -812,7 +815,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -820,7 +823,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -828,7 +831,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -836,7 +839,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -844,7 +847,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -852,7 +855,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -860,7 +863,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -868,7 +871,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -876,7 +879,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -884,7 +887,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -892,7 +895,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -900,7 +903,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -908,7 +911,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -916,7 +919,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -924,7 +927,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -932,7 +935,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -940,7 +943,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -948,7 +951,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -956,7 +959,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -964,7 +967,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -972,7 +975,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -980,7 +983,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -988,7 +991,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -996,7 +999,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1004,7 +1007,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1012,7 +1015,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1020,7 +1023,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1028,7 +1031,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1036,7 +1039,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1044,7 +1047,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1052,7 +1055,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1060,7 +1063,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1068,7 +1071,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1076,7 +1079,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     },
     {
@@ -1084,7 +1087,7 @@
      "ts": true,
      "py": true,
      "cs": null,
-     "rs": null,
+     "rs": true,
      "go": null
     }
    ]
